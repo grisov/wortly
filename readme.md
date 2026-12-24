@@ -14,6 +14,15 @@ Open the NVDA menu, Tools, Wortly. You can also assign a gesture to the command 
 
 Choose a word set and an exercise, then press Start. The add-on remembers your last choice. The list of word sets also tells how many words are to be repeated today in the chosen exercise; to find a set, press the first letter of its title, several times if needed. If a set does not suit the chosen exercise, for example it has only verbs and the exercise is about nouns, the list says "not for this exercise", and the Start button tells what to choose instead. The training window opens with the focus in the answer field. Type the answer and press Enter to check it, then press Enter again to go to the next word.
 
+## Getting to know the words
+The button "Get to know the words" in the start dialog opens the words of the chosen set, so you can listen to them before the training. The first control is the list of words, for example "der Arzt - лікар". The next one is a read-only field with everything about the selected word: the article, the plural or the three forms of a verb, all translations, the synonyms, an example with its translation and your progress in each exercise. A word begins at level 0, each right repetition raises it, and the highest level is 5.
+
+* F3 or Enter in the list: pronunciation of the word with its article.
+* F4: pronunciation of the plural of a noun or of the three forms of a verb.
+* F5: spell the word.
+* F6: pronunciation of the example, always by a German voice of Windows or by NVDA.
+* Escape: return to the start dialog.
+
 ## Word sets
 The words of level A1 are grouped by situation, not by category: words of one category, for example only colours or only fruit, are easily confused when they are learned together. The irregular verbs are grouped by the pattern in which their vowel changes, so the pattern itself is learned too.
 

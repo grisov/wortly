@@ -12,7 +12,7 @@ from unittest.mock import patch
 from wortlySupport import REAL_CONFIGOBJ, CallbackCommand, LangChangeCommand, brailled, finishSpeaking, module, options, runDelayed, spoken, state
 from wortlySupport.case import ARZT, FIEBER, GEHEN, HELFEN, KOEPFE, PRAXIS, AddonTestCase, FakeAudio, makeWord
 
-trainerModule, messages = module("trainer"), module("messages")
+trainerModule, speakerModule, messages = module("trainer"), module("speaker"), module("messages")
 Session, Exercise = module("session").Session, module("exercises").Exercise
 Progress, Storage = module("repetition").Progress, module("storage").Storage
 
@@ -45,7 +45,9 @@ class TrainerTestCase(AddonTestCase):
 		self.view, self.audio, self.progress = FakeView(), FakeAudio(), Progress()
 		self.session = Session("a1/arzt", exercise.ask(words), self.progress)
 		storage = Storage(self.folder / "wortly")
-		self.trainer = trainerModule.Trainer(self.session, self.view, self.audio, storage, self.progress, {})
+		self.trainer = trainerModule.Trainer(
+			self.session, self.view, speakerModule.Speaker(self.audio, {}), storage, self.progress,
+		)
 		self.trainer.start()
 		runDelayed()
 		if finish:
@@ -173,7 +175,7 @@ class TestFeedback(TrainerTestCase):
 			("", ""),
 		):
 			self.start(Exercise.VERB_FORMS, GEHEN)
-			with patch.object(trainerModule, "findRecordings", find):
+			with patch.object(speakerModule, "findRecordings", find):
 				speech, braille, played = self.answer(answer)
 			isRight = expected == "Right."
 			self.assertEqual(speech, expected if isRight else (expected + label).strip())
@@ -195,7 +197,7 @@ class TestFeedback(TrainerTestCase):
 			("йти. preterite, you, one person.", "йти. gehen, Präteritum, du", ["gehen"]),
 		)
 		# The answer is never recorded
-		with patch.object(trainerModule, "findRecordings", side_effect=AssertionError):
+		with patch.object(speakerModule, "findRecordings", side_effect=AssertionError):
 			self.assertEqual(
 				self.answer("ging"),
 				(
@@ -486,7 +488,7 @@ class TestVoicesOfRecordings(TrainerTestCase):
 			found.append((wordId, voice.value))
 			return []
 
-		with patch.object(trainerModule, "findRecordings", find):
+		with patch.object(speakerModule, "findRecordings", find):
 			self.start(Exercise.DE_TO_UK, ARZT, HELFEN)
 			questions = []
 			for _number in range(count):

@@ -174,7 +174,7 @@ class TestPlayback(AddonTestCase):
 		):
 			self.play()
 			self.assertTrue(started.wait(5))
-			module("trainer").speech.cancelSpeech()
+			module("speaker").speech.cancelSpeech()
 			self.assertEqual(players[0].stops, 1)
 			stopped.set()
 			self.finish()

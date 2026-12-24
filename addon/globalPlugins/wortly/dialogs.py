@@ -8,7 +8,7 @@
 from collections.abc import Callable, Sequence
 from datetime import date
 from pathlib import Path
-from typing import Any, cast
+from typing import Any, cast, override
 
 import addonHandler
 import gui
@@ -21,13 +21,23 @@ from logHandler import log
 from .audio import GermanAudio
 from .configuration import ADDON_SUMMARY, getAddonConfig, getDataFolder, getOption
 from .exercises import Exercise, Question
-from .messages import getAnswerLabel, getExerciseName, getHardWords, getSummary
-from .recordings import RecordingVoice
+from .messages import (
+	describeProgress,
+	describeWord,
+	getAnswerLabel,
+	getExerciseName,
+	getHardWords,
+	getSummary,
+	getWordTitle,
+	spell,
+)
+from .recordings import RecordingKind, RecordingVoice
 from .repetition import Progress, countDueQuestions, selectExtraQuestions, selectQuestions
 from .session import Session
+from .speaker import Speaker
 from .storage import Storage
 from .trainer import Trainer
-from .wordsets import WordSet, loadWordSets
+from .wordsets import Word, WordSet, loadWordSets
 
 try:
 	addonHandler.initTranslation()
@@ -38,6 +48,7 @@ ngettext: Callable[[str, str, int], str]
 
 WORDS_FOLDER = Path(__file__).with_name("words")
 TEXT_FIELD_SIZE = (500, 60)
+DETAILS_FIELD_SIZE = (500, 200)
 # The main window of NVDA is hidden, so wxWidgets makes the active window the owner of a new dialog instead.
 # It would be the previous window of the add-on, and Windows would destroy the new one together with it.
 DIALOG_STYLE = wx.DEFAULT_DIALOG_STYLE | wx.DIALOG_NO_PARENT
@@ -78,6 +89,7 @@ class StartDialog(wx.Dialog):
 		lastChoice: tuple[str, str],
 		countDue: Callable[[WordSet, Exercise], int | None],
 		onStart: Callable[[WordSet, Exercise], None],
+		onBrowse: Callable[[WordSet, Exercise], None],
 		onClosed: Callable[[], None],
 	) -> None:
 		"""Create the dialog.
@@ -87,12 +99,14 @@ class StartDialog(wx.Dialog):
 		:param lastChoice: the id of the word set and the value of the exercise to select, if they exist
 		:param countDue: counts what is to be repeated today in an exercise, None if the set has no suitable words
 		:param onStart: called with the chosen set and exercise; the dialog stays open
+		:param onBrowse: called with the same to show the words of the set; the dialog stays open
 		:param onClosed: called when the user closes the dialog
 		"""
 		super().__init__(parent, title=ADDON_SUMMARY, style=DIALOG_STYLE)
 		self._wordSets = wordSets
 		self._countDue = countDue
 		self._onStart = onStart
+		self._onBrowse = onBrowse
 		self._onClosed = onClosed
 		mainSizer = wx.BoxSizer(wx.VERTICAL)
 		helper = guiHelper.BoxSizerHelper(self, orientation=wx.VERTICAL)
@@ -120,6 +134,9 @@ class StartDialog(wx.Dialog):
 		self.startButton: wx.Button = buttons.addButton(self, label=_("&Start"))
 		self.startButton.Bind(wx.EVT_BUTTON, self.onStartButton)
 		self.startButton.SetDefault()
+		# Translators: The button that shows the words of the chosen set
+		self.browseButton: wx.Button = buttons.addButton(self, label=_("&Get to know the words"))
+		self.browseButton.Bind(wx.EVT_BUTTON, self.onBrowseButton)
 		closeButton: wx.Button = buttons.addButton(self, id=wx.ID_CLOSE)
 		closeButton.Bind(wx.EVT_BUTTON, lambda event: self.Close())
 		self.SetEscapeId(wx.ID_CLOSE)
@@ -128,6 +145,9 @@ class StartDialog(wx.Dialog):
 		self.SetSizerAndFit(mainSizer)
 		self.CentreOnScreen()
 		self.wordSetChoice.SetFocus()
+
+	def _getWordSet(self) -> WordSet:
+		return self._wordSets[self.wordSetChoice.GetSelection()]
 
 	def _getExercise(self) -> Exercise:
 		return list(Exercise)[self.exerciseChoice.GetSelection()]
@@ -151,7 +171,14 @@ class StartDialog(wx.Dialog):
 
 		:param event: the event of the button
 		"""
-		self._onStart(self._wordSets[self.wordSetChoice.GetSelection()], self._getExercise())
+		self._onStart(self._getWordSet(), self._getExercise())
+
+	def onBrowseButton(self, event: wx.CommandEvent) -> None:
+		"""Show the words of the chosen set.
+
+		:param event: the event of the button
+		"""
+		self._onBrowse(self._getWordSet(), self._getExercise())
 
 	def onClose(self, event: wx.CloseEvent) -> None:
 		"""Destroy the dialog.
@@ -162,7 +189,79 @@ class StartDialog(wx.Dialog):
 		self.Destroy()
 
 
-class TrainingDialog(wx.Dialog):
+class ActionDialog(wx.Dialog):
+	"""A window whose actions have both function keys and buttons."""
+
+	def __init__(self, parent: wx.Window | None, title: str) -> None:
+		"""Create an empty window.
+
+		:param parent: the parent window
+		:param title: the title of the window
+		"""
+		super().__init__(parent, title=title, style=DIALOG_STYLE)
+		self._isClosed = False
+		self._keyActions: dict[int, Callable[[], None]] = {}
+		self.Bind(wx.EVT_CHAR_HOOK, self.onCharHook)
+
+	def _addActions(
+		self,
+		helper: guiHelper.BoxSizerHelper,
+		actions: Sequence[tuple[int, str, Callable[[], None]]],
+	) -> list[wx.Button]:
+		"""Add a row of buttons.
+
+		:param helper: the contents of the window
+		:param actions: the key code, the label with the name of the key and the action of each button
+		:return: the buttons
+		"""
+		row = guiHelper.ButtonHelper(wx.HORIZONTAL)
+		buttons: list[wx.Button] = []
+		for key, label, action in actions:
+			self._keyActions[key] = action
+			buttons.append(self._addButton(row, label, action))
+		helper.addItem(row)
+		return buttons
+
+	def _addButton(
+		self,
+		buttons: guiHelper.ButtonHelper,
+		label: str,
+		action: Callable[[], None],
+	) -> wx.Button:
+		button: wx.Button = buttons.addButton(self, label=label)
+		button.Bind(wx.EVT_BUTTON, lambda event: self._queueAction(action))
+		return button
+
+	def _isReady(self) -> bool:
+		"""Whether the user may act now."""
+		return not self._isClosed
+
+	def _queueAction(self, action: Callable[[], None]) -> None:
+		"""Run an action after NVDA has handled the pressed key: the key cancels speech,
+		so a message spoken immediately would be interrupted.
+
+		:param action: the action
+		"""
+
+		def run() -> None:
+			if self._isReady():
+				action()
+
+		queueHandler.queueFunction(queueHandler.eventQueue, run)
+
+	def onCharHook(self, event: wx.KeyEvent) -> None:
+		"""Handle the function keys.
+
+		:param event: the event of the pressed key
+		"""
+		action = self._keyActions.get(event.GetKeyCode())
+		if action is None or event.GetModifiers() != wx.MOD_NONE:
+			event.Skip()
+		elif not event.IsAutoRepeat():
+			self._queueAction(action)
+
+
+class TrainingDialog(ActionDialog):
 	"""The training window. The focus stays in the answer field, all actions have keys and buttons."""
 
 	def __init__(
@@ -181,10 +280,9 @@ class TrainingDialog(wx.Dialog):
 		:param onFinished: called when there are no more words, instead of onClosed
 		:param onClosed: called when the user closes the window
 		"""
-		super().__init__(parent, title=getExerciseName(exercise), style=DIALOG_STYLE)
+		super().__init__(parent, getExerciseName(exercise))
 		self._onFinished = onFinished
 		self._onClosed = onClosed
-		self._isClosed = False
 		self._trainer = createTrainer(self)
 		mainSizer = wx.BoxSizer(wx.VERTICAL)
 		helper = guiHelper.BoxSizerHelper(self, orientation=wx.VERTICAL)
@@ -209,44 +307,31 @@ class TrainingDialog(wx.Dialog):
 			size=self.FromDIP(wx.Size(*TEXT_FIELD_SIZE)),
 		)
 		trainer = self._trainer
-		self._keyActions: dict[int, Callable[[], None]] = {}
-		actionButtons = guiHelper.ButtonHelper(wx.HORIZONTAL)
-		for key, label, action in (
-			# Translators: A button of the training window, F2 is its key
-			(wx.WXK_F2, _("Repeat the question (F2)"), trainer.repeatQuestion),
-			# Translators: A button of the training window, F3 is its key
-			(wx.WXK_F3, _("Pronunciation (F3)"), trainer.pronounce),
-			# Translators: A button of the training window, F4 is its key
-			(wx.WXK_F4, _("Hint (F4)"), trainer.hint),
-			# Translators: A button of the training window, F5 is its key
-			(wx.WXK_F5, _("Spell the right answer (F5)"), trainer.spellAnswer),
-			# Translators: A button of the training window, F6 is its key
-			(wx.WXK_F6, _("Progress of the training (F6)"), trainer.reportProgress),
-		):
-			self._keyActions[key] = action
-			self._addButton(actionButtons, label, action)
-		helper.addItem(actionButtons)
+		self._addActions(
+			helper,
+			(
+				# Translators: A button of the training window, F2 is its key
+				(wx.WXK_F2, _("Repeat the question (F2)"), trainer.repeatQuestion),
+				# Translators: A button of the training window, F3 is its key
+				(wx.WXK_F3, _("Pronunciation (F3)"), trainer.pronounce),
+				# Translators: A button of the training window, F4 is its key
+				(wx.WXK_F4, _("Hint (F4)"), trainer.hint),
+				# Translators: A button of the training window, F5 is its key
+				(wx.WXK_F5, _("Spell the right answer (F5)"), trainer.spellAnswer),
+				# Translators: A button of the training window, F6 is its key
+				(wx.WXK_F6, _("Progress of the training (F6)"), trainer.reportProgress),
+			),
+		)
 		buttons = helper.addDialogDismissButtons(guiHelper.ButtonHelper(wx.HORIZONTAL))
 		closeButton: wx.Button = buttons.addButton(self, id=wx.ID_CLOSE)
 		closeButton.Bind(wx.EVT_BUTTON, lambda event: self.Close())
 		self.proceedButton.SetDefault()
 		self.SetEscapeId(wx.ID_CLOSE)
-		self.Bind(wx.EVT_CHAR_HOOK, self.onCharHook)
 		self.Bind(wx.EVT_CLOSE, self.onClose)
 		mainSizer.Add(helper.sizer, border=guiHelper.BORDER_FOR_DIALOGS, flag=wx.ALL)
 		self.SetSizerAndFit(mainSizer)
 		self.CentreOnScreen()
 		self.answerField.SetFocus()
-
-	def _addButton(
-		self,
-		buttons: guiHelper.ButtonHelper,
-		label: str,
-		action: Callable[[], None],
-	) -> wx.Button:
-		button: wx.Button = buttons.addButton(self, label=label)
-		button.Bind(wx.EVT_BUTTON, lambda event: self._queueAction(action))
-		return button
 
 	@staticmethod
 	def _getProceedLabel(isChecked: bool) -> str:
@@ -254,42 +339,32 @@ class TrainingDialog(wx.Dialog):
 		# or finishes the training after the last one
 		nextLabel = _("&Next")
 		# Translators: The button that checks the typed answer
-		return nextLabel if isChecked else _("&Check")
+		return nextLabel if isChecked else _("Chec&k")
 
 	def start(self) -> None:
 		"""Begin the training, after the window is shown."""
 		self._trainer.start()
 
-	def _queueAction(self, action: Callable[[], None]) -> None:
-		"""Run an action after NVDA has handled the pressed key: the key cancels speech,
-		so a message spoken immediately would be interrupted.
+	@override
+	def _isReady(self) -> bool:
+		return super()._isReady() and self._trainer.isReady
 
-		:param action: the action
-		"""
-
-		def run() -> None:
-			if not self._isClosed and self._trainer.isReady:
-				action()
-
-		queueHandler.queueFunction(queueHandler.eventQueue, run)
-
+	@override
 	def onCharHook(self, event: wx.KeyEvent) -> None:
-		"""Handle the keys of the training.
+		"""Handle Enter in addition to the function keys.
 
 		:param event: the event of the pressed key
 		"""
-		key: int = event.GetKeyCode()
-		isEnter = key in (wx.WXK_RETURN, wx.WXK_NUMPAD_ENTER)
-		action = self.proceed if isEnter else self._keyActions.get(key)
-		if action is None or event.GetModifiers() != wx.MOD_NONE:
-			event.Skip()
+		isEnter = event.GetKeyCode() in (wx.WXK_RETURN, wx.WXK_NUMPAD_ENTER)
+		if not isEnter or event.GetModifiers() != wx.MOD_NONE:
+			super().onCharHook(event)
 		elif event.IsAutoRepeat():
 			# Ignored: Enter held down must not check the next answer while it is still empty
 			pass
-		elif isEnter and isinstance(self.FindFocus(), wx.Button):
+		elif isinstance(self.FindFocus(), wx.Button):
 			event.Skip()
 		else:
-			self._queueAction(action)
+			self._queueAction(self.proceed)
 
 	def proceed(self) -> None:
 		"""Check the answer or go to the next question. The focus returns to the answer field."""
@@ -345,6 +420,131 @@ class TrainingDialog(wx.Dialog):
 		self._isClosed = True
 		self._trainer.close()
 		callback()
+		self.Destroy()
+
+
+class WordsDialog(ActionDialog):
+	"""The words of a set with everything about them, to get to know them before the training."""
+
+	def __init__(
+		self,
+		parent: wx.Window | None,
+		wordSet: WordSet,
+		progress: Progress,
+		speaker: Speaker,
+		onClosed: Callable[[], None],
+	) -> None:
+		"""Create the window.
+
+		:param parent: the parent window
+		:param wordSet: the word set
+		:param progress: the progress of all words
+		:param speaker: speaks the messages and plays German words
+		:param onClosed: called when the window is closed
+		"""
+		# Translators: The title of the window with the words of a set
+		title = _("Getting to know the words: {wordSet}")
+		super().__init__(parent, title.format(wordSet=wordSet.title["uk"]))
+		self._wordSet = wordSet
+		self._progress = progress
+		self._speaker = speaker
+		self._onClosed = onClosed
+		mainSizer = wx.BoxSizer(wx.VERTICAL)
+		helper = guiHelper.BoxSizerHelper(self, orientation=wx.VERTICAL)
+		self.wordsList = helper.addLabeledControl(
+			# Translators: The label of the list of words
+			_("&Words:"),
+			wx.ListBox,
+			choices=[getWordTitle(word) for word in wordSet.words],
+		)
+		self.wordsList.SetSelection(0)
+		self.wordsList.Bind(wx.EVT_LISTBOX, self.onWordChoice)
+		self.detailsField = helper.addLabeledControl(
+			# Translators: The label of the read-only field with everything about the selected word
+			_("&About the word:"),
+			wx.TextCtrl,
+			style=wx.TE_MULTILINE | wx.TE_READONLY,
+			size=self.FromDIP(wx.Size(*DETAILS_FIELD_SIZE)),
+		)
+		pronounceButton, *_others = self._addActions(
+			helper,
+			(
+				# Translators: A button of the window with words, F3 is its key
+				(wx.WXK_F3, _("Pronunciation (F3)"), self.pronounce),
+				# Translators: A button of the window with words, F4 is its key
+				(wx.WXK_F4, _("Plural or verb forms (F4)"), self.pronounceForms),
+				# Translators: A button of the window with words, F5 is its key
+				(wx.WXK_F5, _("Spell the word (F5)"), self.spell),
+				# Translators: A button of the window with words, F6 is its key
+				(wx.WXK_F6, _("Example (F6)"), self.pronounceExample),
+			),
+		)
+		buttons = helper.addDialogDismissButtons(guiHelper.ButtonHelper(wx.HORIZONTAL))
+		closeButton: wx.Button = buttons.addButton(self, id=wx.ID_CLOSE)
+		closeButton.Bind(wx.EVT_BUTTON, lambda event: self.Close())
+		pronounceButton.SetDefault()
+		self.SetEscapeId(wx.ID_CLOSE)
+		self.Bind(wx.EVT_CLOSE, self.onClose)
+		self._showDetails()
+		mainSizer.Add(helper.sizer, border=guiHelper.BORDER_FOR_DIALOGS, flag=wx.ALL)
+		self.SetSizerAndFit(mainSizer)
+		self.CentreOnScreen()
+		self.wordsList.SetFocus()
+
+	@property
+	def _word(self) -> Word:
+		return self._wordSet.words[self.wordsList.GetSelection()]
+
+	def _showDetails(self) -> None:
+		progress = describeProgress(self._progress, self._wordSet.id, self._word, date.today())
+		self.detailsField.ChangeValue(f"{describeWord(self._word)}\n{progress}")
+
+	def onWordChoice(self, event: wx.CommandEvent) -> None:
+		"""Show another word. The audio of the previous one stops, but not the speech: NVDA is reading the list.
+
+		:param event: the event of the list
+		"""
+		self._speaker.stopAudio()
+		self._showDetails()
+
+	def pronounce(self) -> None:
+		"""Play the word with its article. If the voices take turns, another one says it each time."""
+		self._speaker.changeVoice(self._wordSet.id, self._word.id)
+		self._play(RecordingKind.ARTICLE if self._word.article else RecordingKind.WORD, self._word.full)
+
+	def pronounceForms(self) -> None:
+		"""Play the plural of a noun or the three forms of a verb."""
+		word = self._word
+		if word.forms:
+			self._play(RecordingKind.FORMS, Question(Exercise.VERB_FORMS, word).fullAnswer)
+		elif word.plural and not word.pluralOnly:
+			self._play(RecordingKind.PLURAL, word.fullPlural)
+		else:
+			self._speaker.interrupt()
+			# Translators: Spoken when the user asks for the plural or the verb forms of a word without them
+			self._speaker.say(_("There are no plural or verb forms for this word."))
+
+	def pronounceExample(self) -> None:
+		"""Play the German example, it is never recorded."""
+		self._play(None, self._word.example["de"])
+
+	def _play(self, kind: RecordingKind | None, text: str) -> None:
+		self._speaker.interrupt()
+		self._speaker.play(self._wordSet.id, self._word.id, kind, text)
+
+	def spell(self) -> None:
+		"""Spell the word with its article."""
+		self._speaker.interrupt()
+		self._speaker.say(spell(self._word.full))
+
+	def onClose(self, event: wx.CloseEvent) -> None:
+		"""Stop the audio and destroy the window.
+
+		:param event: the closing event
+		"""
+		self._isClosed = True
+		self._speaker.close()
+		self._onClosed()
 		self.Destroy()
 
 
@@ -422,6 +622,7 @@ class WindowManager:
 		"""Nothing is loaded until the first window is opened."""
 		super().__init__()
 		self._window: wx.Dialog | None = None
+		self._isTerminated = False
 		self._audio: GermanAudio | None = None
 		self._wordSets: Sequence[WordSet] = ()
 		self._storage = Storage(getDataFolder())
@@ -455,11 +656,20 @@ class WindowManager:
 
 		lastChoice = getOption("wordSet"), getOption("exercise")
 		self._show(
-			StartDialog(getMainFrame(), wordSets, lastChoice, countDue, self._onStart, self._forgetWindow),
+			StartDialog(
+				getMainFrame(),
+				wordSets,
+				lastChoice,
+				countDue,
+				self._onStart,
+				self._browse,
+				self._forgetWindow,
+			),
 		)
 
 	def terminate(self) -> None:
 		"""Close the window and stop the audio."""
+		self._isTerminated = True
 		if self._window:
 			self._window.Close(force=True)
 		self._window = None
@@ -510,11 +720,36 @@ class WindowManager:
 				if dialog.ShowModal() != ReturnCode.OK:
 					return
 			chosen = selectExtraQuestions(progress, wordSet.id, questions)
-		options = getAddonConfig()
-		options["wordSet"], options["exercise"] = wordSet.id, exercise.value
+		self._rememberChoice(wordSet, exercise)
 		self._startTraining(wordSet.id, exercise, chosen, progress)
 		if startDialog:
 			startDialog.Destroy()
+
+	@staticmethod
+	def _rememberChoice(wordSet: WordSet, exercise: Exercise) -> None:
+		options = getAddonConfig()
+		options["wordSet"], options["exercise"] = wordSet.id, exercise.value
+
+	def _browse(self, wordSet: WordSet, exercise: Exercise) -> None:
+		"""Replace the start dialog with the window with words, after which it opens again with the same choice."""
+		startDialog = self._window
+		self._rememberChoice(wordSet, exercise)
+
+		def onClosed() -> None:
+			self._window = None
+			if not self._isTerminated:
+				self.open()
+
+		self._show(
+			WordsDialog(getMainFrame(), wordSet, self._storage.load(), self._createSpeaker(), onClosed),
+		)
+		if startDialog:
+			startDialog.Destroy()
+
+	def _createSpeaker(self) -> Speaker:
+		if self._audio is None:
+			self._audio = GermanAudio()
+		return Speaker(self._audio, self._lastVoices)
 
 	def _suggestAnotherChoice(self, wordSet: WordSet, exercise: Exercise) -> str:
 		"""Explain why a word set does not suit an exercise and what to choose instead."""
@@ -544,13 +779,11 @@ class WindowManager:
 		progress: Progress,
 	) -> None:
 		session = Session(setId, questions, progress)
-		if self._audio is None:
-			self._audio = GermanAudio()
-		audio = self._audio
+		speaker = self._createSpeaker()
 		window = TrainingDialog(
 			getMainFrame(),
 			exercise,
-			lambda view: Trainer(session, view, audio, self._storage, progress, self._lastVoices),
+			lambda view: Trainer(session, view, speaker, self._storage, progress),
 			lambda: self._showSummary(session, exercise, progress),
 			self._forgetWindow,
 		)

@@ -46,7 +46,7 @@ msgstr "&Почати"
 
 #. Translators: The label of the read-only field with the question
 msgid "&Question:"
-msgstr "&Запитання:"
+msgstr "Запи&тання:"
 
 #. Translators: The label of the read-only field with the result of the checked answer
 msgid "&Result:"
@@ -78,7 +78,7 @@ msgid "&Next"
 msgstr "&Далі"
 
 #. Translators: The button that checks the typed answer
-msgid "&Check"
+msgid "Chec&k"
 msgstr "&Перевірити"
 
 #. Translators: The title of the window with the result of the training
@@ -555,6 +555,117 @@ msgid ""
 "The first development version: twelve exercises with spaced repetition and "
 "19 word sets."
 msgstr "Перша версія для розробки: дванадцять вправ з інтервальним повторенням і 19 наборів слів."
+
+#. Translators: The button that shows the words of the chosen set
+msgid "&Get to know the words"
+msgstr "Познайо&митися зі словами"
+
+#. Translators: The title of the window with the words of a set
+#, python-brace-format
+msgid "Getting to know the words: {wordSet}"
+msgstr "Знайомство зі словами: {wordSet}"
+
+#. Translators: The label of the list of words
+msgid "&Words:"
+msgstr "&Слова:"
+
+#. Translators: The label of the read-only field with everything about the selected word
+msgid "&About the word:"
+msgstr "&Про слово:"
+
+#. Translators: A button of the window with words, F4 is its key
+msgid "Plural or verb forms (F4)"
+msgstr "Множина або форми дієслова (F4)"
+
+#. Translators: A button of the window with words, F5 is its key
+msgid "Spell the word (F5)"
+msgstr "Слово по літерах (F5)"
+
+#. Translators: A button of the window with words, F6 is its key
+msgid "Example (F6)"
+msgstr "Приклад (F6)"
+
+#. Translators: Spoken when the user asks for the plural or the verb forms of a word without them
+msgid "There are no plural or verb forms for this word."
+msgstr "Для цього слова немає множини чи форм дієслова."
+
+#. Translators: A line about a German verb, {forms} is e.g. "geht, ging, ist gegangen"
+#, python-brace-format
+msgid "Three forms: {forms}"
+msgstr "Три форми: {forms}"
+
+#. Translators: A line about a German noun such as "Eltern"
+msgid "Used only in the plural"
+msgstr "Вживається лише в множині"
+
+#. Translators: A line about a German noun, {forms} is e.g. "die Ärzte"
+#, python-brace-format
+msgid "Plural: {forms}"
+msgstr "Множина: {forms}"
+
+#. Translators: A line about a German noun such as "Milch"
+msgid "No plural"
+msgstr "Без множини"
+
+#. Translators: A line about a German word with all its main translations
+#, python-brace-format
+msgid "Translation: {words}"
+msgstr "Переклад: {words}"
+
+#. Translators: A line about a German word with its rarer translations
+#, python-brace-format
+msgid "Also accepted: {words}"
+msgstr "Також приймається: {words}"
+
+#. Translators: A line about a German word with a clarification of its meaning
+#, python-brace-format
+msgid "Note: {text}"
+msgstr "Уточнення: {text}"
+
+#. Translators: A line about a German word with its German synonyms
+#, python-brace-format
+msgid "Synonyms: {words}"
+msgstr "Синоніми: {words}"
+
+#. Translators: A line with a German sentence and its translation
+#, python-brace-format
+msgid "Example: {german} - {translation}"
+msgstr "Приклад: {german} - {translation}"
+
+#. Translators: The name of the progress shared by the two exercises with nouns and articles
+msgid "Nouns with the article"
+msgstr "Іменники з артиклем"
+
+#. Translators: Added to the name of the exercise with the conjugation of verbs,
+#. {started} is the number of persons (I, you, he...) already asked
+#, python-brace-format
+msgid "persons {started} of {total}"
+msgstr "осіб: {started} з {total}"
+
+#. Translators: When a word is to be repeated
+#, python-brace-format
+msgid "repeat in {count} day"
+msgid_plural "repeat in {count} days"
+msgstr[0] "повторити через {count} день"
+msgstr[1] "повторити через {count} дні"
+msgstr[2] "повторити через {count} днів"
+
+#. Translators: When a word is to be repeated
+msgid "repeat today"
+msgstr "повторити сьогодні"
+
+#. Translators: The progress of a word in an exercise, {when} is e.g. "repeat in 3 days"
+#, python-brace-format
+msgid "{exercise}: level {level} of {highest}, {when}"
+msgstr "{exercise}: рівень {level} з {highest}, {when}"
+
+#. Translators: The progress of a word that was not asked yet
+msgid "Progress: not started yet"
+msgstr "Прогрес: ще не розпочато"
+
+#. Translators: Precedes the lines with the progress of a word in each exercise
+msgid "Progress:"
+msgstr "Прогрес:"
 
 #. Translators: A part of the answer about a verb: "du" in "du gingst"
 msgid "Pronoun"

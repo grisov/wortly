@@ -90,6 +90,9 @@ class FakeAudio:
 	def stop(self) -> None:
 		self.stops += 1
 
+	def terminate(self) -> None:
+		self.stop()
+
 
 class AddonTestCase(unittest.TestCase):
 	"""Every test begins with the default options, an empty folder and nothing recorded."""

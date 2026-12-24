@@ -5,6 +5,7 @@
 
 """The windows with the real wxPython, never shown on the screen, and the settings panel."""
 
+import builtins
 import re
 import unittest
 from dataclasses import replace
@@ -56,7 +57,7 @@ class WindowTestCase(AddonTestCase):
 		self.enterContext(patch.object(windows.TrainingDialog, "FindFocus", lambda dialog: self.focus, create=True))
 		self.enterContext(patch.object(wx.TextCtrl, "SetFocus", setFocus, create=True))
 		self.enterContext(patch.object(wx.Button, "SetLabel", setLabel, create=True))
-		for name in ("StartDialog", "TrainingDialog", "SummaryDialog"):
+		for name in ("StartDialog", "WordsDialog", "TrainingDialog", "SummaryDialog"):
 			dialogClass = getattr(windows, name)
 			self.enterContext(patch.object(dialogClass, "Show", lambda dialog: self.shown.append(dialog), create=True))
 			self.enterContext(patch.object(dialogClass, "Raise", lambda dialog: None, create=True))
@@ -102,7 +103,7 @@ class TestWindows(WindowTestCase):
 		self.manager.open()
 		dialog = self.window
 		self.assertEqual(
-			[type(control).__name__ for control in controls(dialog)], ["Choice", "Choice", "Button", "Button"],
+			[type(control).__name__ for control in controls(dialog)], ["Choice", "Choice", "Button", "Button", "Button"],
 		)
 		self.assertEqual(dialog.exerciseChoice.GetCount(), 12)
 		self.assertIs(dialog.GetDefaultItem(), dialog.startButton)
@@ -146,6 +147,89 @@ class TestWindows(WindowTestCase):
 			self.assertEqual(sum("repeat" in text for text in dialog.wordSetChoice.GetStrings()), expected)
 			self.assertEqual(dialog.wordSetChoice.GetSelection(), selected)
 			self.assertEqual(dialog.wordSetChoice.GetCount(), len(texts))
+
+	def browse(self, setId="a1/arzt"):
+		options["wordSet"] = setId
+		self.manager.open()
+		self.click(self.window.browseButton)
+		self.assertIsInstance(self.window, windows.WordsDialog)
+		return self.window
+
+	def choose(self, dialog, wordId):
+		dialog.wordsList.SetSelection([word.id for word in dialog._wordSet.words].index(wordId))
+		dialog.wordsList.ProcessEvent(wx.CommandEvent(wx.wxEVT_LISTBOX, dialog.wordsList.GetId()))
+
+	def test_words_of_a_set(self):
+		dialog = self.browse()
+		self.assertEqual(
+			[type(control).__name__ for control in controls(dialog)], ["ListBox", "TextCtrl", *["Button"] * 5],
+		)
+		self.assertIn("У лікаря", dialog.GetTitle())
+		self.assertEqual(dialog.wordsList.GetCount(), 25)
+		self.assertEqual(dialog.wordsList.GetStringSelection(), "der Arzt - лікар")
+		self.assertTrue(dialog.detailsField.GetValue().startswith("der Arzt\nPlural: die Ärzte\n"))
+		self.assertFalse(dialog.detailsField.IsEditable())
+		self.assertIn("(F3)", dialog.GetDefaultItem().GetLabel())
+		played = self.manager._audio.played
+		for key, text in ((wx.WXK_F3, "der Arzt"), (wx.WXK_F4, "die Ärzte"), (wx.WXK_F6, "Der Arzt kommt gleich.")):
+			self.assertFalse(self.press(key, focus=dialog.wordsList))
+			self.assertEqual(played.pop(), text)
+		spoken.clear()
+		self.press(wx.WXK_F5, focus=dialog.wordsList)
+		self.assertEqual(spoken, [["d, e, r, space, capital a, r, z, t"]])
+		self.assertTrue(self.press(wx.WXK_RETURN, focus=dialog.wordsList))
+		self.assertTrue(self.press(wx.WXK_F4, modifiers=True, focus=dialog.wordsList))
+		self.choose(dialog, "helfen")
+		self.assertIn("Three forms: hilft, half, hat geholfen", dialog.detailsField.GetValue())
+		self.press(wx.WXK_F4, focus=dialog.wordsList)
+		self.assertEqual(played, ["hilft, half, hat geholfen"])
+
+	def test_keys_reach_the_window_with_words(self):
+		dialog = self.browse()
+		event = wx.KeyEvent(wx.wxEVT_CHAR_HOOK)
+		event.SetKeyCode(wx.WXK_F3)
+		with patch.object(wx.KeyEvent, "IsAutoRepeat", lambda event: False):
+			dialog.ProcessEvent(event)
+		pump()
+		self.assertEqual(self.manager._audio.played, ["der Arzt"])
+
+	def test_another_word_stops_the_audio_but_not_nvda(self):
+		dialog = self.browse()
+		stops = self.manager._audio.stops
+		with patch.object(module("speaker").speech, "cancelSpeech", side_effect=AssertionError):
+			self.choose(dialog, "helfen")
+		self.assertEqual(self.manager._audio.stops, stops + 1)
+
+	def test_word_without_other_forms(self):
+		dialog = self.browse()
+		plain = next(word for word in dialog._wordSet.words if not word.plural and not word.forms)
+		self.choose(dialog, plain.id)
+		spoken.clear()
+		self.press(wx.WXK_F4, focus=dialog.wordsList)
+		self.assertEqual((spoken, self.manager._audio.played), ([["There are no plural or verb forms for this word."]], []))
+
+	def test_voices_alternate_when_a_word_is_repeated(self):
+		voices = []
+
+		def find(_folder, _setId, _wordId, _kind, voice):
+			voices.append(voice)
+			return []
+
+		dialog = self.browse()
+		with patch.object(module("speaker"), "findRecordings", find):
+			for _number in range(4):
+				self.press(wx.WXK_F3, focus=dialog.wordsList)
+		self.assertEqual(voices, [voices[0], voices[0].other] * 2)
+
+	def test_start_dialog_returns_after_the_words(self):
+		self.browse("a1/reisen").Close()
+		dialog = self.window
+		self.assertIsInstance(dialog, windows.StartDialog)
+		self.assertEqual(dialog._getWordSet().id, "a1/reisen")
+		self.click(dialog.browseButton)
+		count = len(self.shown)
+		self.manager.terminate()
+		self.assertEqual((len(self.shown), self.manager._window), (count, None))
 
 	def test_set_without_suitable_words(self):
 		self.manager.open()
@@ -204,7 +288,7 @@ class TestWindows(WindowTestCase):
 		self.press(wx.WXK_RETURN)
 		self.assertEqual(dialog.questionField.GetValue(), "лікарка")
 		self.assertEqual((dialog.resultField.GetValue(), dialog.answerField.GetValue()), ("", ""))
-		self.assertEqual(dialog.proceedButton.GetLabel(), "&Check")
+		self.assertEqual(dialog.proceedButton.GetLabel(), "Chec&k")
 		self.press(wx.WXK_RETURN)
 		self.press(wx.WXK_RETURN)
 		dialog.answerField.SetValue("Aerztin")
@@ -218,13 +302,13 @@ class TestWindows(WindowTestCase):
 		self.assertIsInstance(self.window, windows.TrainingDialog)
 
 	def test_voices_continue_when_the_mistakes_are_practised(self):
-		trainer, voices = module("trainer"), []
+		speaker, voices = module("speaker"), []
 
 		def find(_folder, _setId, _wordId, _kind, voice):
 			voices.append(voice)
 			return []
 
-		with patch.object(trainer, "findRecordings", find):
+		with patch.object(speaker, "findRecordings", find):
 			self.startTraining(Exercise.DE_TO_UK, newWords=1)
 			trained = self.window
 			self.press(wx.WXK_RETURN)
@@ -235,11 +319,41 @@ class TestWindows(WindowTestCase):
 			last = voices[-1]
 			voices.clear()
 			# A new training that begins by chance would repeat the last voice
-			with patch.object(trainer.random, "choice", lambda _voices: last.other):
+			with patch.object(speaker.random, "choice", lambda _voices: last.other):
 				self.click(self.window.practiseButton)
 			runDelayed()
 			finishSpeaking()
 		self.assertEqual(voices, [last.other])
+
+	def assertUniqueAccessKeys(self, closeLabel):
+		"""Check the current window. wxWidgets translates the label of the standard button Close itself."""
+		labels = [
+			closeLabel if child.GetId() == wx.ID_CLOSE else child.GetLabel()
+			for child in self.window.GetChildren() if isinstance(child, (wx.StaticText, wx.Button))
+		]
+		keys = [label[label.index("&") + 1].lower() for label in labels if "&" in label]
+		self.assertGreater(len(keys), 1)
+		self.assertEqual(len(set(keys)), len(keys), labels)
+
+	def test_access_keys_are_unique_in_every_window(self):
+		file = windows.WORDS_FOLDER.parent / "addon/locale/uk/LC_MESSAGES/nvda.po"
+		translations = dict(re.findall(r'^msgid "(.+)"\nmsgstr "(.+)"$', file.read_text(encoding="utf-8"), re.MULTILINE))
+		for close, translate in (("&Close", str), ("&Закрити", lambda text: translations.get(text, text))):
+			with patch.dict(builtins.__dict__, _=translate):
+				self.browse()
+				self.assertUniqueAccessKeys(close)
+				self.window.Close()
+				self.assertUniqueAccessKeys(close)
+				self.window.Close()
+				self.startTraining(newWords=1)
+				self.assertUniqueAccessKeys(close)
+				self.press(wx.WXK_RETURN)
+				# The button Check has become Next
+				self.assertUniqueAccessKeys(close)
+				self.window._closeWith(self.window._onFinished)
+				self.assertTrue(self.window.practiseButton)
+				self.assertUniqueAccessKeys(close)
+				self.window.Close()
 
 	def test_keys_left_to_windows(self):
 		self.startTraining()
@@ -316,7 +430,7 @@ class TestWindows(WindowTestCase):
 		self.startTraining(Exercise.ARTICLE_BY_EAR)
 		finishSpeaking()
 		dialog, played = self.window, self.manager._audio.played
-		for label, answer in (("&Next", "der Arzt"), ("&Check", "")):
+		for label, answer in (("&Next", "der Arzt"), ("Chec&k", "")):
 			played.clear()
 			spoken.clear()
 			self.announced.clear()
