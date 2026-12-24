@@ -34,6 +34,8 @@ jobs:
         sudo apt-get update  -y
         sudo apt-get install -y gettext
         uv sync
+        # The packages of NVDA used by the add-on exist only for Windows: ty needs their files, nothing runs them
+        uv pip install --python-platform windows --only-binary :all: --group nvda
 
     - name: Code checks
       run: export PREK_SKIP=no-commit-to-branch; uv run prek run --all-files

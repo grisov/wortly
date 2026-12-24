@@ -69,6 +69,15 @@ wheels = [
 ]
 
 [[package]]
+name = "comtypes"
+version = "1.4.13"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/c0/5c/848f18615227fe20f5ba61b271bbeb670f2ea894f76fb3a533e53d4b52d4/comtypes-1.4.13.zip", hash = "sha256:fc573997ae32b374891cfa8d79ebb8289809ed3a4a3f789d5348371099c7788a", size = 281325, upload-time = "2025-10-12T14:25:09.061Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/66/95/f30c80615fda0d3c0ee6493ac9db61183313b43499b62dec136773b0e870/comtypes-1.4.13-py3-none-any.whl", hash = "sha256:21546210748ba52e839e52112124b16ffab7d7fb68096493165fbc249e9023ad", size = 254433, upload-time = "2025-10-12T14:25:07.539Z" },
+]
+
+[[package]]
 name = "configobj"
 version = "5.0.9"
 source = { registry = "https://pypi.org/simple" }
@@ -405,6 +414,7 @@ build = [
     { name = "tomlkit" },
 ]
 dev = [
+    { name = "comtypes", marker = "sys_platform == 'win32'" },
     { name = "configobj", marker = "sys_platform == 'win32'" },
     { name = "crowdin-api-client" },
     { name = "lxml" },
@@ -436,6 +446,7 @@ lint = [
     { name = "uv" },
 ]
 nvda = [
+    { name = "comtypes", marker = "sys_platform == 'win32'" },
     { name = "configobj", marker = "sys_platform == 'win32'" },
     { name = "wxpython", marker = "sys_platform == 'win32'" },
 ]
@@ -449,6 +460,7 @@ build = [
     { name = "tomlkit", specifier = "==0.15.0" },
 ]
 dev = [
+    { name = "comtypes", marker = "sys_platform == 'win32'", specifier = "==1.4.13" },
     { name = "configobj", marker = "sys_platform == 'win32'", specifier = "==5.0.9" },
     { name = "crowdin-api-client", specifier = "==1.24.1" },
     { name = "lxml", specifier = "==6.1.0" },
@@ -480,6 +492,7 @@ lint = [
     { name = "uv", specifier = "==0.13.4" },
 ]
 nvda = [
+    { name = "comtypes", marker = "sys_platform == 'win32'", specifier = "==1.4.13" },
     { name = "configobj", marker = "sys_platform == 'win32'", specifier = "==5.0.9" },
     { name = "wxpython", marker = "sys_platform == 'win32'", specifier = "==4.2.4" },
 ]

@@ -1,0 +1,592 @@
+{
+	"format": 1,
+	"id": "a1/arzt",
+	"version": 1,
+	"level": "A1",
+	"title": {
+		"uk": "У лікаря",
+		"de": "Beim Arzt"
+	},
+	"words": [
+		{
+			"id": "arzt",
+			"type": "noun",
+			"de": "Arzt",
+			"article": [
+				"der"
+			],
+			"plural": "Ärzte",
+			"uk": [
+				"лікар",
+				"доктор"
+			],
+			"deAlso": [
+				{
+					"de": "Doktor",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Der Arzt kommt gleich.",
+				"uk": "Лікар зараз прийде."
+			}
+		},
+		{
+			"id": "aerztin",
+			"type": "noun",
+			"de": "Ärztin",
+			"article": [
+				"die"
+			],
+			"plural": "Ärztinnen",
+			"uk": [
+				"лікарка",
+				"жінка-лікар",
+				"докторка"
+			],
+			"example": {
+				"de": "Die Ärztin ist sehr nett.",
+				"uk": "Лікарка дуже привітна."
+			},
+			"deAlso": [
+				{
+					"de": "Doktorin",
+					"article": [
+						"die"
+					]
+				}
+			]
+		},
+		{
+			"id": "praxis",
+			"type": "noun",
+			"de": "Praxis",
+			"article": [
+				"die"
+			],
+			"plural": "Praxen",
+			"uk": [
+				"кабінет лікаря",
+				"лікарська практика",
+				"лікарський кабінет",
+				"практика",
+				"медичний кабінет"
+			],
+			"example": {
+				"de": "Die Praxis ist heute geschlossen.",
+				"uk": "Кабінет лікаря сьогодні зачинено."
+			},
+			"deAlso": [
+				{
+					"de": "Arztpraxis",
+					"article": [
+						"die"
+					]
+				}
+			],
+			"hint": "місце, де працює і приймає лікар"
+		},
+		{
+			"id": "termin",
+			"type": "noun",
+			"de": "Termin",
+			"article": [
+				"der"
+			],
+			"plural": "Termine",
+			"uk": [
+				"запис на прийом",
+				"призначений час",
+				"зустріч",
+				"запис",
+				"запис до лікаря",
+				"прийом",
+				"прийом у лікаря",
+				"візит",
+				"запис на прийом до лікаря"
+			],
+			"example": {
+				"de": "Ich habe einen Termin beim Arzt.",
+				"uk": "У мене запис на прийом до лікаря."
+			},
+			"deAlso": [
+				{
+					"de": "Arzttermin",
+					"article": [
+						"der"
+					]
+				}
+			]
+		},
+		{
+			"id": "krankenhaus",
+			"type": "noun",
+			"de": "Krankenhaus",
+			"article": [
+				"das"
+			],
+			"plural": "Krankenhäuser",
+			"uk": [
+				"лікарня",
+				"клініка",
+				"шпиталь",
+				"госпіталь"
+			],
+			"deAlso": [
+				{
+					"de": "Klinik",
+					"article": [
+						"die"
+					]
+				},
+				{
+					"de": "Spital",
+					"article": [
+						"das"
+					]
+				},
+				{
+					"de": "Hospital",
+					"article": [
+						"das"
+					]
+				}
+			],
+			"example": {
+				"de": "Er liegt im Krankenhaus.",
+				"uk": "Він лежить у лікарні."
+			}
+		},
+		{
+			"id": "apotheke",
+			"type": "noun",
+			"de": "Apotheke",
+			"article": [
+				"die"
+			],
+			"plural": "Apotheken",
+			"uk": [
+				"аптека"
+			],
+			"example": {
+				"de": "Die Apotheke ist um die Ecke.",
+				"uk": "Аптека за рогом."
+			}
+		},
+		{
+			"id": "medikament",
+			"type": "noun",
+			"de": "Medikament",
+			"article": [
+				"das"
+			],
+			"plural": "Medikamente",
+			"uk": [
+				"ліки",
+				"медикамент",
+				"лікарський засіб",
+				"препарат"
+			],
+			"deAlso": [
+				{
+					"de": "Arznei",
+					"article": [
+						"die"
+					]
+				},
+				{
+					"de": "Arzneimittel",
+					"article": [
+						"das"
+					]
+				},
+				{
+					"de": "Medizin",
+					"article": [
+						"die"
+					]
+				},
+				{
+					"de": "Heilmittel",
+					"article": [
+						"das"
+					]
+				}
+			],
+			"example": {
+				"de": "Dieses Medikament hilft gegen Schmerzen.",
+				"uk": "Ці ліки допомагають від болю."
+			},
+			"hint": "однина"
+		},
+		{
+			"id": "tablette",
+			"type": "noun",
+			"de": "Tablette",
+			"article": [
+				"die"
+			],
+			"plural": "Tabletten",
+			"uk": [
+				"таблетка",
+				"пігулка"
+			],
+			"deAlso": [
+				{
+					"de": "Pille",
+					"article": [
+						"die"
+					]
+				}
+			],
+			"example": {
+				"de": "Nehmen Sie eine Tablette am Abend.",
+				"uk": "Приймайте одну таблетку ввечері."
+			}
+		},
+		{
+			"id": "rezept",
+			"type": "noun",
+			"de": "Rezept",
+			"article": [
+				"das"
+			],
+			"plural": "Rezepte",
+			"uk": [
+				"рецепт"
+			],
+			"example": {
+				"de": "Ich brauche ein Rezept.",
+				"uk": "Мені потрібен рецепт."
+			}
+		},
+		{
+			"id": "schmerz",
+			"type": "noun",
+			"de": "Schmerz",
+			"article": [
+				"der"
+			],
+			"plural": "Schmerzen",
+			"uk": [
+				"біль"
+			],
+			"example": {
+				"de": "Der Schmerz ist stark.",
+				"uk": "Біль сильний."
+			}
+		},
+		{
+			"id": "fieber",
+			"type": "noun",
+			"de": "Fieber",
+			"article": [
+				"das"
+			],
+			"plural": null,
+			"uk": [
+				"температура",
+				"гарячка",
+				"жар",
+				"лихоманка",
+				"висока температура",
+				"підвищена температура"
+			],
+			"hint": "підвищена температура тіла",
+			"example": {
+				"de": "Das Kind hat Fieber.",
+				"uk": "У дитини температура."
+			},
+			"deAlso": [
+				{
+					"de": "Temperatur",
+					"article": [
+						"die"
+					]
+				}
+			]
+		},
+		{
+			"id": "husten",
+			"type": "noun",
+			"de": "Husten",
+			"article": [
+				"der"
+			],
+			"plural": null,
+			"uk": [
+				"кашель",
+				"кашляння"
+			],
+			"example": {
+				"de": "Der Husten ist schon besser.",
+				"uk": "Кашель уже слабший."
+			}
+		},
+		{
+			"id": "erkaeltung",
+			"type": "noun",
+			"de": "Erkältung",
+			"article": [
+				"die"
+			],
+			"plural": "Erkältungen",
+			"uk": [
+				"застуда"
+			],
+			"example": {
+				"de": "Ich habe eine Erkältung.",
+				"uk": "У мене застуда."
+			}
+		},
+		{
+			"id": "kopf",
+			"type": "noun",
+			"de": "Kopf",
+			"article": [
+				"der"
+			],
+			"plural": "Köpfe",
+			"uk": [
+				"голова"
+			],
+			"example": {
+				"de": "Mein Kopf tut weh.",
+				"uk": "У мене болить голова."
+			}
+		},
+		{
+			"id": "bauch",
+			"type": "noun",
+			"de": "Bauch",
+			"article": [
+				"der"
+			],
+			"plural": "Bäuche",
+			"uk": [
+				"живіт"
+			],
+			"example": {
+				"de": "Mir tut der Bauch weh.",
+				"uk": "У мене болить живіт."
+			}
+		},
+		{
+			"id": "hals",
+			"type": "noun",
+			"de": "Hals",
+			"article": [
+				"der"
+			],
+			"plural": "Hälse",
+			"uk": [
+				"горло",
+				"шия"
+			],
+			"example": {
+				"de": "Mein Hals tut weh.",
+				"uk": "У мене болить горло."
+			},
+			"deAlso": [
+				{
+					"de": "Kehle",
+					"article": [
+						"die"
+					]
+				}
+			],
+			"hint": "слово означає також шию"
+		},
+		{
+			"id": "zahn",
+			"type": "noun",
+			"de": "Zahn",
+			"article": [
+				"der"
+			],
+			"plural": "Zähne",
+			"uk": [
+				"зуб"
+			],
+			"example": {
+				"de": "Der Zahn muss gezogen werden.",
+				"uk": "Зуб треба вирвати."
+			}
+		},
+		{
+			"id": "versicherung",
+			"type": "noun",
+			"de": "Versicherung",
+			"article": [
+				"die"
+			],
+			"plural": "Versicherungen",
+			"uk": [
+				"страхування",
+				"страховка"
+			],
+			"example": {
+				"de": "Haben Sie eine Versicherung?",
+				"uk": "У вас є страховка?"
+			}
+		},
+		{
+			"id": "helfen",
+			"type": "verb",
+			"de": "helfen",
+			"uk": [
+				"допомагати",
+				"допомогти",
+				"помагати",
+				"помогти"
+			],
+			"forms": {
+				"present3": "hilft",
+				"preterite": "half",
+				"participle": "geholfen",
+				"auxiliary": "haben"
+			},
+			"example": {
+				"de": "Können Sie mir helfen?",
+				"uk": "Ви можете мені допомогти?"
+			}
+		},
+		{
+			"id": "untersuchen",
+			"type": "verb",
+			"de": "untersuchen",
+			"uk": [
+				"обстежувати",
+				"оглядати",
+				"обстежити",
+				"оглянути",
+				"досліджувати",
+				"дослідити"
+			],
+			"forms": {
+				"present3": "untersucht",
+				"preterite": "untersuchte",
+				"participle": "untersucht",
+				"auxiliary": "haben"
+			},
+			"example": {
+				"de": "Die Ärztin untersucht das Kind.",
+				"uk": "Лікарка оглядає дитину."
+			}
+		},
+		{
+			"id": "brauchen",
+			"type": "verb",
+			"de": "brauchen",
+			"uk": [
+				"потребувати",
+				"мати потребу",
+				"потрібно",
+				"треба"
+			],
+			"forms": {
+				"present3": "braucht",
+				"preterite": "brauchte",
+				"participle": "gebraucht",
+				"auxiliary": "haben"
+			},
+			"deAlso": [
+				{
+					"de": "benötigen"
+				}
+			],
+			"example": {
+				"de": "Ich brauche Hilfe.",
+				"uk": "Мені потрібна допомога."
+			}
+		},
+		{
+			"id": "warten",
+			"type": "verb",
+			"de": "warten",
+			"uk": [
+				"чекати",
+				"очікувати",
+				"зачекати",
+				"почекати",
+				"ждати"
+			],
+			"forms": {
+				"present3": "wartet",
+				"preterite": "wartete",
+				"participle": "gewartet",
+				"auxiliary": "haben"
+			},
+			"example": {
+				"de": "Bitte warten Sie hier.",
+				"uk": "Будь ласка, зачекайте тут."
+			}
+		},
+		{
+			"id": "krank",
+			"type": "adjective",
+			"de": "krank",
+			"uk": [
+				"хворий",
+				"хвора",
+				"хворе",
+				"хворі"
+			],
+			"example": {
+				"de": "Ich bin krank.",
+				"uk": "Я хворію."
+			},
+			"deAlso": [
+				{
+					"de": "erkrankt"
+				}
+			]
+		},
+		{
+			"id": "gesund",
+			"type": "adjective",
+			"de": "gesund",
+			"uk": [
+				"здоровий",
+				"здорова",
+				"здорове",
+				"здорові",
+				"корисний",
+				"корисна",
+				"корисне",
+				"корисні"
+			],
+			"example": {
+				"de": "Obst ist gesund.",
+				"uk": "Фрукти корисні для здоров’я."
+			}
+		},
+		{
+			"id": "muede",
+			"type": "adjective",
+			"de": "müde",
+			"uk": [
+				"втомлений",
+				"втомлена",
+				"втомлене",
+				"втомлені",
+				"стомлений",
+				"стомлена",
+				"стомлене",
+				"стомлені",
+				"утомлений",
+				"утомлена",
+				"утомлене",
+				"утомлені",
+				"зморений",
+				"зморена"
+			],
+			"example": {
+				"de": "Ich bin sehr müde.",
+				"uk": "Я дуже втомлений."
+			}
+		}
+	]
+}

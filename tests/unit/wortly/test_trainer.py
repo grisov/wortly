@@ -1,0 +1,302 @@
+# A part of the Wortly add-on for NVDA
+# Copyright (C) 2026 Oleksandr Gryshchenko <grisov.nvaccess@mailgw.com>
+# This file is covered by the GNU General Public License.
+# See the file COPYING for more details.
+
+"""What the user hears and reads during the training."""
+
+from unittest.mock import patch
+
+from wortlySupport import CallbackCommand, LangChangeCommand, brailled, finishSpeaking, module, runDelayed, spoken, state
+from wortlySupport.case import ARZT, FIEBER, HELFEN, KOEPFE, PRAXIS, AddonTestCase, FakeAudio
+
+trainerModule, messages = module("trainer"), module("messages")
+Session, Exercise = module("session").Session, module("session").Exercise
+Progress, Storage = module("repetition").Progress, module("storage").Storage
+
+
+class FakeView:
+	"""Stands for the training window."""
+
+	def __init__(self):
+		self.question = self.result = self.answer = ""
+		self.isFinished = self.isChecked = False
+
+	def showQuestion(self, question):
+		self.question, self.result, self.answer = question, "", ""
+
+	def setChecked(self, isChecked):
+		self.isChecked = isChecked
+
+	def showResult(self, result):
+		self.result = result
+
+	def getAnswer(self):
+		return self.answer
+
+	def finish(self):
+		self.isFinished = True
+
+
+class TrainerTestCase(AddonTestCase):
+	def start(self, exercise, *words, finish=True):
+		self.view, self.audio, self.progress = FakeView(), FakeAudio(), Progress()
+		self.session = Session("a1/arzt", exercise, words, self.progress)
+		storage = Storage(self.folder / "wortly")
+		self.trainer = trainerModule.Trainer(self.session, self.view, self.audio, storage, self.progress)
+		self.trainer.start()
+		runDelayed()
+		if finish:
+			finishSpeaking()
+
+	def do(self, action, *args):
+		"""Run an action to the end of its speech and return what is spoken, shown in braille and played."""
+		spoken.clear()
+		brailled.clear()
+		self.audio.played.clear()
+		action(*args)
+		finishSpeaking()
+		return self.speech(), " ".join(brailled), list(self.audio.played)
+
+	@staticmethod
+	def speech():
+		return " ".join(item for sequence in spoken for item in sequence if isinstance(item, str))
+
+	def answer(self, text):
+		self.view.answer = text
+		return self.do(self.trainer.proceed)
+
+
+class TestAnswerIsNotRevealed(TrainerTestCase):
+	def everythingBeforeTheAnswer(self, exercise, word):
+		"""Everything told or shown before the answer in lower case, and separately the played words."""
+		self.start(exercise, word)
+		texts = [self.speech(), *brailled, self.view.question]
+		allPlayed = list(self.audio.played)
+		texts += [messages.getExerciseName(exercise), messages.getAnswerLabel(exercise)]
+		for action in (
+			self.trainer.repeatQuestion,
+			self.trainer.pronounce,
+			self.trainer.spellAnswer,
+			self.trainer.reportProgress,
+		):
+			speech, braille, played = self.do(action)
+			texts += [speech, braille]
+			allPlayed += played
+		return " | ".join(texts).lower(), allPlayed
+
+	def test_translation_into_german(self):
+		text, played = self.everythingBeforeTheAnswer(Exercise.UK_TO_DE, ARZT)
+		self.assertIn("лікар", text)
+		self.assertNotIn("arzt", text)
+		self.assertEqual(played, [])
+
+	def test_translation_into_ukrainian(self):
+		text, played = self.everythingBeforeTheAnswer(Exercise.DE_TO_UK, ARZT)
+		self.assertIn("arzt", text)
+		self.assertNotIn("der arzt", text)
+		self.assertNotIn("лікар", text)
+		self.assertEqual(played, ["Arzt"] * 3)
+
+	def test_article_by_ear(self):
+		text, played = self.everythingBeforeTheAnswer(Exercise.ARTICLE_BY_EAR, FIEBER)
+		self.assertNotIn("fieber", text)
+		self.assertNotIn("температура", text)
+		self.assertNotRegex(text, r"\bdas\b")
+		self.assertEqual(played, ["Fieber"] * 3)
+
+	def test_article_from_translation(self):
+		text, played = self.everythingBeforeTheAnswer(Exercise.ARTICLE_TRANSLATION, FIEBER)
+		self.assertIn("температура (підвищена)", text)
+		self.assertNotIn("fieber", text)
+		self.assertNotRegex(text, r"\bdas\b")
+		self.assertEqual(played, [])
+
+
+class TestFeedback(TrainerTestCase):
+	def test_right_answer(self):
+		self.start(Exercise.UK_TO_DE, ARZT)
+		self.assertEqual(self.answer("Arzt"), ("Right.", "Right.", ["der Arzt"]))
+		self.assertEqual(self.view.result, "Right.")
+
+	def test_remarks_to_a_right_answer(self):
+		self.start(Exercise.UK_TO_DE, ARZT)
+		self.assertIn("capital letter", self.answer("arzt")[0])
+		self.start(Exercise.UK_TO_DE, ARZT)
+		self.assertEqual(
+			self.answer("die Arzt")[0], "Right. Wrong article: der is needed instead of die.",
+		)
+		self.start(Exercise.UK_TO_DE, ARZT)
+		speech, braille, played = self.answer("Doktor")
+		self.assertEqual(speech, "Right. It is a synonym, the word being learned:")
+		self.assertTrue(braille.endswith("the word being learned: der Arzt"))
+		self.assertEqual(played, ["der Arzt"])
+
+	def test_article_of_a_synonym(self):
+		for answer, expected in (
+			("die Ordination", "Right. It is a synonym, the word being learned:"),
+			(
+				"das Ordination",
+				"The word is right, the article is not. Wrong article: die is needed instead of das. "
+				"It is a synonym, the word being learned:",
+			),
+			(
+				"Ordination",
+				"The word is right, the article is not. The article is missing: die. "
+				"It is a synonym, the word being learned:",
+			),
+		):
+			self.start(Exercise.ARTICLE_TRANSLATION, PRAXIS)
+			speech, braille, played = self.answer(answer)
+			self.assertEqual((speech, braille, played), (expected, f"{expected} die Praxis", ["die Praxis"]))
+
+	def test_missing_space_after_the_article(self):
+		self.start(Exercise.ARTICLE_BY_EAR, ARZT)
+		self.assertEqual(
+			self.answer("derArzt")[0],
+			"The article is right, the word is not. The space between the article and the noun is missing. "
+			"The right answer:",
+		)
+
+	def test_letter_of_another_alphabet(self):
+		self.start(Exercise.DE_TO_UK, ARZT)
+		self.assertIn("Latin keyboard layout: letter 2 must be the Ukrainian і.", self.answer("лiкар")[0])
+		self.start(Exercise.UK_TO_DE, ARZT)
+		self.assertIn("Cyrillic keyboard layout: letter 1 must be the German a.", self.answer("\u0410rzt")[0])
+
+	def test_answer_revealed_by_hints(self):
+		self.start(Exercise.UK_TO_DE, ARZT)
+		for _number in range(4):
+			self.do(self.trainer.hint)
+		text = "Right. But the hints told the whole answer, so the word will come back once more."
+		self.assertEqual(self.answer("Arzt"), (text, text, ["der Arzt"]))
+		self.start(Exercise.ARTICLE_BY_EAR, ARZT)
+		self.do(self.trainer.hint)
+		text = "Right. But the hint told the article, so the word will come back once more."
+		self.assertEqual(self.answer("der Arzt")[0], text)
+		self.start(Exercise.ARTICLE_BY_EAR, ARZT)
+		self.do(self.trainer.hint)
+		self.assertTrue(self.answer("die Arzt")[0].startswith("The word is right, the article is not. Wrong article"))
+
+	def test_answer_that_cannot_be_written_to_the_history(self):
+		self.start(Exercise.UK_TO_DE, ARZT)
+		self.assertTrue(self.answer("Arz\ud800t")[0].startswith("Wrong."))
+		self.assertEqual(Storage(self.folder / "wortly").load().cards, self.progress.cards)
+
+	def test_forgotten_umlaut(self):
+		self.start(Exercise.UK_TO_DE, KOEPFE)
+		speech, braille, played = self.answer("Kopfe")
+		self.assertEqual(
+			speech, "Wrong. Forgotten umlaut: o umlaut instead of o, letter 2. The right answer:",
+		)
+		self.assertEqual(
+			braille, "Wrong. Forgotten umlaut: ö instead of o, letter 2. The right answer: die Köpfe",
+		)
+		self.assertEqual(played, ["die Köpfe"])
+
+	def test_article_and_word(self):
+		for answer, expected in (
+			("der Arzt", "Right."),
+			("die Arzt", "The word is right, the article is not. Wrong article: der is needed instead of die."),
+			("Arzt", "The word is right, the article is not. The article is missing: der."),
+			("der Arz", "The article is right, the word is not. Missing letter: t, letter 4."),
+			("das Kopf", "Wrong. Wrong article: der is needed instead of das."),
+		):
+			self.start(Exercise.ARTICLE_BY_EAR, ARZT)
+			speech, _braille, played = self.answer(answer)
+			self.assertEqual(speech.removesuffix(" The right answer:"), expected)
+			self.assertEqual(played, ["der Arzt"])
+
+	def test_empty_answer_shows_the_right_one(self):
+		self.start(Exercise.ARTICLE_TRANSLATION, ARZT)
+		self.assertEqual(self.answer(""), ("The right answer:", "The right answer: der Arzt", ["der Arzt"]))
+		self.start(Exercise.DE_TO_UK, ARZT)
+		text = "The right answer: лікар, доктор"
+		self.assertEqual(self.answer(" "), (text, text, []))
+		self.assertEqual(self.session.mistakeCount, 1)
+
+	def test_mistake_in_one_of_the_translations(self):
+		self.start(Exercise.DE_TO_UK, ARZT)
+		self.assertEqual(
+			self.answer("дктор")[0],
+			"Wrong. It seems you mean доктор. Missing letter: о, letter 2. The right answer: лікар, доктор",
+		)
+
+	def test_spelling_and_pronunciation_after_the_answer(self):
+		self.start(Exercise.UK_TO_DE, KOEPFE)
+		self.answer("Köpfe")
+		speech, braille, _played = self.do(self.trainer.spellAnswer)
+		self.assertEqual(speech, "d, i, e, space, capital k, o umlaut, p, f, e")
+		self.assertEqual(braille, "die Köpfe")
+		self.assertEqual(self.do(self.trainer.pronounce)[2], ["die Köpfe"])
+		self.assertIn("already", self.do(self.trainer.hint)[0])
+
+	def test_hint(self):
+		self.start(Exercise.UK_TO_DE, KOEPFE)
+		self.do(self.trainer.hint)
+		self.assertEqual(self.do(self.trainer.hint)[:2], ("Begins with: capital k, o umlaut", "Begins with: Kö"))
+
+	def test_warning_about_unsaved_progress_is_told_once(self):
+		self.start(Exercise.UK_TO_DE, ARZT, HELFEN)
+		with patch.object(Storage, "save", return_value=False):
+			self.assertIn("can't be saved", self.answer("Arzt")[0])
+			self.do(self.trainer.proceed)
+			self.assertNotIn("can't be saved", self.answer("helfen")[0])
+
+
+class TestFlow(TrainerTestCase):
+	def test_progress_is_saved_after_every_answer(self):
+		self.start(Exercise.UK_TO_DE, ARZT, HELFEN)
+		self.answer("Arzt")
+		self.assertEqual(Storage(self.folder / "wortly").load().cards, self.progress.cards)
+		self.assertTrue((self.folder / "wortly" / "history.jsonl").exists())
+
+	def test_the_end(self):
+		self.start(Exercise.UK_TO_DE, ARZT)
+		self.answer("Arzt")
+		self.assertFalse(self.view.isFinished)
+		self.trainer.proceed()
+		self.assertTrue(self.view.isFinished)
+
+	def test_next_question(self):
+		self.start(Exercise.DE_TO_UK, ARZT, HELFEN)
+		self.answer("лікар")
+		self.assertEqual(self.do(self.trainer.proceed), ("", "helfen", ["helfen"]))
+		self.assertEqual((self.view.question, self.view.result), ("helfen", ""))
+		self.answer("допомогти")
+
+	def test_audio_waits_for_the_speech(self):
+		self.start(Exercise.ARTICLE_BY_EAR, ARZT, finish=False)
+		self.assertEqual(self.audio.played, [])
+		self.assertIsInstance(spoken[-1][-1], CallbackCommand)
+		finishSpeaking()
+		self.assertEqual(self.audio.played, ["Arzt"])
+
+	def test_audio_of_an_older_message_is_not_played(self):
+		self.start(Exercise.ARTICLE_BY_EAR, ARZT, finish=False)
+		callback = spoken[-1][-1]
+		self.do(self.trainer.reportProgress)
+		callback.run()
+		self.assertEqual(self.audio.played, [])
+		self.trainer.close()
+
+	def test_no_audio_after_the_window_is_closed(self):
+		self.start(Exercise.ARTICLE_BY_EAR, ARZT, finish=False)
+		callback = spoken[-1][-1]
+		self.trainer.close()
+		callback.run()
+		self.assertEqual(self.audio.played, [])
+
+	def test_audio_without_speech(self):
+		for mode, callbacks in ((0, True), (1, True), (3, True), (2, False)):
+			state.speechMode, state.callbacks = mode, callbacks
+			self.start(Exercise.ARTICLE_BY_EAR, ARZT, finish=False)
+			self.assertEqual(self.audio.played, ["Arzt"], (mode, callbacks))
+
+	def test_nvda_speaks_german_without_a_voice(self):
+		self.start(Exercise.DE_TO_UK, ARZT)
+		self.audio.isAvailable = False
+		self.do(self.trainer.repeatQuestion)
+		before, text, after = spoken[-1]
+		self.assertIsInstance(before, LangChangeCommand)
+		self.assertEqual((before.value, text, after.value), ("de", "Arzt", None))

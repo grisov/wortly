@@ -104,6 +104,15 @@ pythonFiles = expandGlobs(buildVars.pythonSources)
 for file in pythonFiles:
 	env.Depends(addon, file)
 
+# The word sets are kept in words/ and copied into the package of the add-on, without the sets removed from there
+bundledWordsDir = addonDir / "globalPlugins" / buildVars.addon_info["addon_name"] / "words"
+for bundledFile in bundledWordsDir.rglob("*.json"):
+	if not (Path("words") / bundledFile.relative_to(bundledWordsDir)).is_file():
+		bundledFile.unlink()
+for wordsFile in Path("words").rglob("*.json"):
+	bundledFile = bundledWordsDir / wordsFile.relative_to("words")
+	env.Depends(addon, env.Command(str(bundledFile), str(wordsFile), Copy("$TARGET", "$SOURCE")))
+
 # Convert markdown files to html
 # We need at least doc in English and should enable the Help button for the add-on in Add-ons Manager
 if (cssFile := Path("style.css")).is_file():

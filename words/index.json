@@ -1,0 +1,16 @@
+{
+	"format": 1,
+	"sets": [
+		{
+			"id": "a1/arzt",
+			"version": 1,
+			"level": "A1",
+			"title": {
+				"uk": "У лікаря",
+				"de": "Beim Arzt"
+			},
+			"file": "a1/arzt.json",
+			"words": 25
+		}
+	]
+}

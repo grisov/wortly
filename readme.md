@@ -5,16 +5,59 @@
 * NVDA compatibility: 2026.1 and beyond
 * Download: [releases of the add-on][1]
 
-Wortly helps blind and visually impaired people learn German words with NVDA. The add-on speaks a word in Ukrainian, and you type it in German. Learning is based on flashcards and spaced repetition: the words you get wrong come back more often, and the words you know well come back less often.
+Wortly helps blind and visually impaired people learn German words with NVDA. The add-on speaks a word in Ukrainian or plays it in German, and you type the answer. Learning is based on flashcards and spaced repetition: the words you get wrong come back more often, and the words you know well come back less often.
 
-This is an early development version: the features of the add-on are being designed and are not available yet.
+This is an early development version with one word set, "At the doctor".
 
-## Planned features
-* Flashcards with spaced repetition: the words with mistakes are repeated more often.
-* Word sets grouped by topics and levels, convenient for learning.
-* Vocabulary dictations, filling in missing letters and other exercises.
-* Pronunciation of German words, if a public audio service is available.
-* Word sets and audio downloaded from one server, so the data stay in sync.
+## Getting started
+Open the NVDA menu, Tools, Wortly. You can also assign a gesture to the command "Open Wortly" in the NVDA Input gestures dialog, category "Wortly - German vocabulary trainer".
+
+Choose a word set and an exercise, then press Start. The training window opens with the focus in the answer field. Type the answer and press Enter to check it, then press Enter again to go to the next word.
+
+## Exercises
+* From Ukrainian into German: NVDA speaks the Ukrainian translation, you type the German word. A noun may be typed with its article; a wrong article is mentioned, but the word still counts as right.
+* From German into Ukrainian, by ear: the German word is played, you type any of its Ukrainian translations.
+* Nouns with the article, by ear: a noun is played without its article, you type both, for example "der Arzt".
+* Nouns with the article, from Ukrainian: the same answer, but the question is the Ukrainian translation. A synonym is accepted too, with its own article.
+
+In the last two exercises the article and the word are judged and repeated separately. These two exercises share the same progress: a word learned in one of them is also learned in the other.
+
+## Keys of the training window
+* Enter: check the answer, then go to the next word.
+* F2: repeat the question.
+* F3: pronunciation. Before the answer is checked it works only if the question itself is a German word.
+* F4: hint, one more letter each time. In the exercises with articles the first hint is the article.
+* F5: spell the right answer after your answer is checked.
+* F6: progress of the training.
+* Escape: close the window. All checked answers are already saved.
+
+The same actions are available as buttons. The window also has read-only fields with the question and with the result, where you can review the text letter by letter.
+
+## Typing the answers
+* Without a German keyboard layout type ae, oe, ue and ss instead of ä, ö, ü and ß. A plain a, o or u instead of a letter with an umlaut is a mistake.
+* A noun without its capital letter is accepted with a remark.
+* The case, the stress mark and the kind of apostrophe do not matter in Ukrainian answers. You may type several translations separated by commas, then all of them must be right.
+* If a letter of another keyboard layout is typed, for example a Latin i in a Ukrainian word, the add-on tells about it: such letters may sound the same.
+* If you do not know the answer, leave the field empty and press Enter: the right answer is shown and counts as a mistake.
+
+## Repetition
+Each word has separate progress in translation into German, in translation into Ukrainian, and in the exercises with articles, where the article and the word have their own progress. A right answer moves the next repetition to 1, 3, 7, 14 and then 30 days later. After a mistake the word comes back in the same training after about three other words, until you answer it right, and then the next day. An answer given with a hint does not increase the interval.
+
+If the hints revealed the whole answer before you typed it, it counts as a mistake even when it is typed right: the add-on says so, and the word comes back in the same training. In the exercises with articles this applies to the article and to the word separately. The first hint there is the whole article, so after it the article counts as a mistake.
+
+A training contains all words to be repeated today and several new ones. If there is nothing to repeat, you can practise anyway; right answers then do not change the dates of the next repetitions.
+
+The progress is stored in the folder `wortly` of the NVDA user configuration: `progress.json` and the history of answers `history.jsonl`. If the progress file is damaged, it is kept under another name.
+
+## German pronunciation
+The words are played from recordings, if you have them, otherwise with a German voice of Windows. The synthesizer of NVDA is not changed. If there is no German voice, NVDA speaks the word itself. You can add a German voice in the Windows settings: Time & language, Speech.
+
+## Settings
+The panel "Wortly - German vocabulary trainer" in the NVDA settings has these options:
+
+* German voice for the words without recordings.
+* Folder with recordings of words: by default `wortly\audio` in the NVDA user configuration.
+* The largest number of new words in a training: from 1 to 20, 7 by default.
 
 ## Change log
 The history of changes for each version of the add-on is published on the [Releases page][1] of the add-on repository.

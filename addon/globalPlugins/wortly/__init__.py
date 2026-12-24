@@ -4,17 +4,25 @@
 # See the file COPYING for more details.
 
 """Helps to learn German words with flashcards and spaced repetition:
-speaks a word in Ukrainian and checks the German word typed by the user.
+speaks a word in Ukrainian or plays it in German and checks the answer typed by the user.
 """
 
 from collections.abc import Callable
-from typing import Any
+from typing import Any, cast, override
 
 import addonHandler
+import config
 import globalPluginHandler
+import wx
+from globalVars import appArgs
+from gui.settingsDialogs import NVDASettingsDialog
+from inputCore import InputGesture
 from logHandler import log
+from scriptHandler import script
 
-from .configuration import ADDON_SUMMARY
+from .configuration import ADDON_NAME, ADDON_SUMMARY, confspec
+from .dialogs import WindowManager, getMainFrame
+from .settings import WortlySettingsPanel
 
 try:
 	addonHandler.initTranslation()
@@ -23,6 +31,29 @@ except addonHandler.AddonError:
 _: Callable[[str], str]
 
 
+def disableInSecureMode[PluginT: type[globalPluginHandler.GlobalPlugin]](decoratedCls: PluginT) -> PluginT:
+	"""Replace the global plugin with an empty one in the secure mode of NVDA (e.g. on the logon screen).
+
+	:param decoratedCls: the global plugin of the add-on
+	:return: the global plugin to use, the empty base class in the secure mode
+	"""
+	# appArgs of NVDA has no type annotations
+	if cast(Any, appArgs).secure:
+		# The empty base class stands for the plugin: NVDA only creates it and calls its methods
+		return cast(PluginT, globalPluginHandler.GlobalPlugin)
+	return decoratedCls
+
+
+def describeScript[ScriptT: Callable[..., None]](description: str) -> Callable[[ScriptT], ScriptT]:
+	"""Make a method a command of NVDA. The decorator of NVDA has no type annotations.
+
+	:param description: the name of the command in the NVDA input gestures dialog
+	:return: the decorator
+	"""
+	return cast(Callable[[ScriptT], ScriptT], script(description=description))
+
+
+@disableInSecureMode
 class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 	"""The entry point of the add-on in NVDA."""
 
@@ -32,3 +63,42 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 	def __init__(self, *args: Any, **kwargs: Any) -> None:
 		"""Initialize the add-on when NVDA starts or the plugins are reloaded."""
 		super().__init__(*args, **kwargs)
+		cast(Any, config.conf).spec[ADDON_NAME] = confspec
+		self._windows = WindowManager()
+		NVDASettingsDialog.categoryClasses.append(WortlySettingsPanel)
+		self._trayIcon = getMainFrame().sysTrayIcon
+		self._menuItem: wx.MenuItem = self._trayIcon.toolsMenu.Append(
+			wx.ID_ANY,
+			# Translators: The item of the NVDA menu, Tools
+			_("&Wortly..."),
+			# Translators: The description of the item of the NVDA menu
+			_("Learn German words"),
+		)
+		self._trayIcon.Bind(wx.EVT_MENU, self.onMenuItem, self._menuItem)
+
+	@override
+	def terminate(self) -> None:
+		"""Remove everything added to NVDA."""
+		self._windows.terminate()
+		self._trayIcon.Unbind(wx.EVT_MENU, source=self._menuItem)
+		self._trayIcon.toolsMenu.Remove(self._menuItem)
+		self._menuItem.Destroy()
+		try:
+			NVDASettingsDialog.categoryClasses.remove(WortlySettingsPanel)
+		except ValueError:
+			log.warning("The settings panel of Wortly is already removed")
+		super().terminate()
+
+	def onMenuItem(self, event: wx.CommandEvent) -> None:
+		"""Open the add-on from the NVDA menu.
+
+		:param event: the event of the menu item
+		"""
+		# After the menu is closed and the focus has returned from it
+		wx.CallAfter(self._windows.open)
+
+	# Translators: The name of the command in the NVDA input gestures dialog
+	@describeScript(_("Open Wortly"))
+	def script_openWortly(self, gesture: InputGesture) -> None:
+		"""Open the window of the add-on."""
+		wx.CallAfter(self._windows.open)
