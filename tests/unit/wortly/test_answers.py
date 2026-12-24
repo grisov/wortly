@@ -8,10 +8,11 @@
 import unittest
 from unittest.mock import patch
 
-from wortlySupport import module
-from wortlySupport.case import ARZT, FIEBER, HELFEN, JOGHURT, KOEPFE, STRASSE, Synonym, makeWord
+from wortlySupport import WORDS_DIR, module
+from wortlySupport.case import ARZT, FIEBER, GEHEN, HELFEN, JOGHURT, KOEPFE, STRASSE, Synonym, makeWord
 
-answers = module("answers")
+answers, conjugation = module("answers"), module("conjugation")
+Exercise = module("exercises").Exercise
 Flaw, ArticleFlaw = answers.Flaw, answers.ArticleFlaw
 
 
@@ -213,3 +214,117 @@ class TestUkrainian(unittest.TestCase):
 		self.assertTrue(answers.checkUkrainian("друг, товариш", word).right)
 		self.assertEqual(answers.checkUkrainian("товарш", word).expected, "товариш")
 		self.assertEqual(answers.checkUkrainian("стіл", word).expected, "друг")
+
+
+class TestVerbs(unittest.TestCase):
+	EINSTEIGEN = makeWord(
+		"einsteigen",
+		"einsteigen",
+		"сідати",
+		forms={"present3": "steigt ein", "preterite": "stieg ein", "participle": "eingestiegen", "auxiliary": "sein"},
+	)
+	FAHREN = makeWord(
+		"fahren",
+		"fahren",
+		"їхати",
+		forms={"present3": "fährt", "preterite": "fuhr", "participle": "gefahren", "auxiliary": "sein"},
+	)
+
+	def wrongParts(self, answer, word):
+		"""The names of the parts that are wrong, None if the answer is right."""
+		match, parts = answers.checkVerbForms(answer, conjugation.getPrincipalParts(word), "right")
+		return None if match.right else [part.part.name for part in parts if not part.match.right]
+
+	def test_right_forms(self):
+		for answer in (
+			"geht, ging, ist gegangen", "geht ging ist gegangen", "geht, ging, gegangen", "geht ging gegangen", "geht,ging,gegangen,",
+			"er geht, er ging, er ist gegangen", "Geht, ging; ist gegangen.", "geht ging, ist gegangen", "geht, ging ist, gegangen",
+		):
+			self.assertIsNone(self.wrongParts(answer, GEHEN), answer)
+		for answer in ("steigt ein, stieg ein, ist eingestiegen", "steigt ein stieg ein eingestiegen"):
+			self.assertIsNone(self.wrongParts(answer, self.EINSTEIGEN), answer)
+		self.assertIsNone(self.wrongParts("faehrt fuhr gefahren", self.FAHREN))
+
+	def test_wrong_forms(self):
+		for answer, expected in (
+			("geht, gehte, ist gegangen", ["PRETERITE"]),
+			("geht gingt gegangen", ["PRETERITE"]),
+			("geht, ging, hat gegangen", ["AUXILIARY"]),
+			("geht ging hat gegangen", ["AUXILIARY"]),
+			("geht, , ist gegangen", ["PRETERITE"]),
+			("geht, ist gegangen", ["PRETERITE"]),
+			("geht ist gegangen", ["PRETERITE"]),
+			("geht, ist, gegangen", ["PRETERITE"]),
+			("geht hat gegangen", ["PRETERITE", "AUXILIARY"]),
+			# The commas tell which form is meant
+			("ging, , ist gegangen", ["PRESENT", "PRETERITE"]),
+			("geht, ging", ["PARTICIPLE"]),
+			("geht, ging, ist gegangt", ["PARTICIPLE"]),
+			("ging, geht, gegangen", ["PRESENT", "PRETERITE"]),
+			("", []),
+			("щось інше", []),
+			("geht " * 200, []),
+		):
+			self.assertEqual(self.wrongParts(answer, GEHEN), expected, answer)
+		for answer, expected in (
+			("steigt, stieg ein, ist eingestiegen", ["PRESENT"]),
+			("steigt ein stieg eingestiegen", ["PRETERITE"]),
+			("steigt ein, ist eingestiegen", ["PRETERITE"]),
+			("steigt ein hat eingestiegen", ["PRETERITE", "AUXILIARY"]),
+			("einsteigt, stieg ein, eingestiegen", ["PRESENT"]),
+		):
+			self.assertEqual(self.wrongParts(answer, self.EINSTEIGEN), expected, answer)
+		self.assertEqual(self.wrongParts("fahrt, fuhr, ist gefahren", self.FAHREN), ["PRESENT"])
+
+	def test_skipped_preterite_is_missing(self):
+		"""The auxiliary verb must not be taken for the preterite."""
+		for wordSet in module("wordsets").loadWordSets(WORDS_DIR)[0]:
+			for word in Exercise.VERB_FORMS.getWords(wordSet.words):
+				if word.de in ("haben", "sein"):
+					# Their present or preterite looks like the auxiliary verb
+					continue
+				right = {"haben": "hat", "sein": "ist"}[word.forms["auxiliary"]]
+				for auxiliary in ("hat", "ist"):
+					for separator in (" ", ", "):
+						answer = f"{word.forms['present3']}{separator}{auxiliary} {word.forms['participle']}"
+						_match, parts = answers.checkVerbForms(answer, conjugation.getPrincipalParts(word), "right")
+						self.assertEqual([part.typed for part in parts][1:3], ["", auxiliary], answer)
+						self.assertEqual(parts[2].match.right, auxiliary == right)
+
+	def test_wrong_pronoun_is_a_mistake_of_its_own(self):
+		Tense = conjugation.Tense
+		for tense, person, answer, expected in (
+			(Tense.PRETERITE, 1, "er gingst", [("PRONOUN", "er", "du")]),
+			(Tense.PRETERITE, 5, "wir gingen", [("PRONOUN", "wir", "sie/Sie")]),
+			(Tense.PRETERITE, 2, "ihr ging", [("PRONOUN", "ihr", "er/sie/es")]),
+			(Tense.PERFECT, 1, "er bist gegangen", [("PRONOUN", "er", "du")]),
+			(Tense.PERFECT, 1, "er ist gegangen", [("PRONOUN", "er", "du"), ("AUXILIARY", "ist", "bist")]),
+			(Tense.PRETERITE, 1, "er wohnte", [("PRONOUN", "er", "du")]),
+			(Tense.PRETERITE, 1, "du gingst", []),
+		):
+			match, parts = answers.checkConjugation(answer, conjugation.conjugate(GEHEN, tense, person), person, "right")
+			wrong = [(item.part.name, item.typed, item.match.expected) for item in parts if not item.match.right]
+			self.assertEqual((match.right, wrong), (not expected, expected), answer)
+
+	def test_every_bundled_verb(self):
+		for wordSet in module("wordsets").loadWordSets(WORDS_DIR)[0]:
+			for exercise in Exercise:
+				if not exercise.withVerbs:
+					continue
+				for question in exercise.ask(wordSet.words):
+					for answer in (question.answer, question.fullAnswer):
+						session = module("session").Session("s", [question], module("repetition").Progress())
+						self.assertTrue(session.check(answer).right, answer)
+
+	def test_conjugation(self):
+		Tense = conjugation.Tense
+		for tense, person, answer, isRight in (
+			(Tense.PRESENT, 0, "gehe", True), (Tense.PRESENT, 0, "ich gehe", True), (Tense.PRESENT, 0, "geht", False),
+			(Tense.PRETERITE, 1, "gingst", True), (Tense.PRETERITE, 1, "Du gingst", True), (Tense.PRETERITE, 1, "er gingst", False),
+			(Tense.PRETERITE, 2, "es ging", True), (Tense.PRETERITE, 2, "er/sie/es ging", True), (Tense.PRETERITE, 2, "ihr ging", False),
+			(Tense.PERFECT, 3, "wir sind gegangen", True), (Tense.PERFECT, 3, "gegangen", False), (Tense.PERFECT, 3, "haben gegangen", False),
+			(Tense.PERFECT, 5, "Sie sind gegangen", True), (Tense.FUTURE, 4, "ihr werdet gehen", True), (Tense.FUTURE, 4, "gehen werdet", False),
+			(Tense.FUTURE, 4, "", False), (Tense.FUTURE, 4, "ihr", False),
+		):
+			parts = conjugation.conjugate(GEHEN, tense, person)
+			self.assertEqual(answers.checkConjugation(answer, parts, person, "right")[0].right, isRight, (tense, person, answer))

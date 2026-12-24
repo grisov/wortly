@@ -96,9 +96,9 @@ class TestStorage(AddonTestCase):
 		self.assertEqual(self.file.read_bytes(), b"{")
 
 	def addAnswer(self, answer):
-		exercise = session.Exercise.ARTICLE_BY_EAR
-		outcome = session.Session("s", exercise, [ARZT], self.progress).check(answer)
-		self.storage.addToHistory("s", exercise, outcome)
+		questions = module("exercises").Exercise.ARTICLE_BY_EAR.ask([ARZT])
+		outcome = session.Session("s", questions, self.progress).check(answer)
+		self.storage.addToHistory("s", outcome)
 
 	def test_history_with_a_character_that_cannot_be_encoded(self):
 		self.addAnswer("Arz\ud800t")

@@ -16,7 +16,7 @@ from logHandler import log
 from NVDAState import shouldWriteToDisk
 
 from .repetition import Progress
-from .session import Exercise, Outcome
+from .session import Outcome
 
 # The version of the format of the progress file
 FORMAT = 1
@@ -110,11 +110,10 @@ class Storage:
 			return False
 		return True
 
-	def addToHistory(self, setId: str, exercise: Exercise, outcome: Outcome) -> None:
+	def addToHistory(self, setId: str, outcome: Outcome) -> None:
 		"""Append an answer to the history, one line for each skill.
 
 		:param setId: the word set
-		:param exercise: the exercise
 		:param outcome: the result of the answer
 		"""
 		if not shouldWriteToDisk():
@@ -126,7 +125,7 @@ class Storage:
 				"set": setId,
 				"word": outcome.word.id,
 				"skill": mark.skill.value,
-				"exercise": exercise.value,
+				"exercise": outcome.question.exercise.value,
 				"right": mark.right,
 				"hinted": mark.hinted,
 				"box": mark.card.box,

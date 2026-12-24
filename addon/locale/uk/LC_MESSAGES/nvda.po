@@ -97,11 +97,6 @@ msgstr "&Повторити слова з помилками"
 msgid "There are no word sets. Please install the add-on again."
 msgstr "Немає жодного набору слів. Будь ласка, встановіть додаток ще раз."
 
-#. Translators: Shown when the exercise is about articles, but the word set has no nouns
-msgid ""
-"This word set has no nouns for this exercise. Please choose another one."
-msgstr "У цьому наборі слів немає іменників для цієї вправи. Будь ласка, виберіть інший набір або вправу."
-
 #. Translators: A question shown when all words are learned for now
 msgid ""
 "There is nothing to repeat in this exercise today. Do you want to practise "
@@ -172,14 +167,6 @@ msgstr "&Відповідь, артикль та іменник:"
 #. Translators: The label of the field where a German word is typed
 msgid "&Answer in German:"
 msgstr "&Відповідь німецькою:"
-
-#. Translators: The number of words in the training, spoken when it starts
-#, python-brace-format
-msgid "{count} word."
-msgid_plural "{count} words."
-msgstr[0] "{count} слово."
-msgstr[1] "{count} слова."
-msgstr[2] "{count} слів."
 
 #. Translators: The main keys of the training window, spoken once when the training starts
 msgid ""
@@ -329,11 +316,6 @@ msgstr "Схоже, ви маєте на увазі {word}."
 msgid "It is a synonym, the word being learned:"
 msgstr "Це синонім, а слово, яке вивчаємо:"
 
-#. Translators: The progress of the training
-#, python-brace-format
-msgid "Words left: {remaining}. Right: {right}. Mistakes: {mistakes}."
-msgstr "Залишилося слів: {remaining}. Правильно: {right}. Помилок: {mistakes}."
-
 #. Translators: The result of the finished training
 #, python-brace-format
 msgid "The training is finished. Right at once: {right}. Mistakes: {mistakes}."
@@ -430,7 +412,150 @@ msgstr "Wortly - тренажер німецьких слів"
 msgid "Learn German words with flashcards and spaced repetition."
 msgstr "Вивчайте німецькі слова за допомогою карток та інтервального повторення."
 
-#. Brief changelog for this version
+#. Translators: Added to a word set in the list if the chosen exercise can't be done with it,
+#. e.g. it is about nouns and the set has only verbs
+msgid "not for this exercise"
+msgstr "не для цієї вправи"
+
+#. Translators: Shown when the word set has no suitable verbs for the exercise
+#, python-brace-format
+msgid ""
+"The exercise “{exercise}” needs verbs, but the word set “{wordSet}” has none."
+msgstr "Для вправи «{exercise}» потрібні дієслова, а в наборі «{wordSet}» їх немає."
+
+#. Translators: Shown when the word set has no suitable nouns for the exercise
+#, python-brace-format
+msgid ""
+"The exercise “{exercise}” needs nouns, but the word set “{wordSet}” has none."
+msgstr "Для вправи «{exercise}» потрібні іменники, а в наборі «{wordSet}» їх немає."
+
+#. Translators: Advice after a message that the word set does not suit the exercise
+#, python-brace-format
+msgid "For this exercise choose another word set, for example “{wordSet}”."
+msgstr "Для цієї вправи виберіть інший набір, наприклад «{wordSet}»."
+
+#. Translators: Advice after a message that the word set does not suit the exercise
+#, python-brace-format
+msgid "For this word set choose another exercise, for example “{exercise}”."
+msgstr "Для цього набору виберіть іншу вправу, наприклад «{exercise}»."
+
+#. Translators: The name of an exercise: forms of German verbs in the present are typed
+msgid "Conjugation of verbs, present (Präsens)"
+msgstr "Відмінювання дієслів, теперішній час (Präsens)"
+
+#. Translators: The name of an exercise: forms of German verbs in the future are typed
+msgid "Conjugation of verbs, future (Futur I)"
+msgstr "Відмінювання дієслів, майбутній час (Futur I)"
+
+#. Translators: The name of an exercise: forms of German verbs in the perfect are typed
+msgid "Conjugation of verbs, perfect (Perfekt)"
+msgstr "Відмінювання дієслів, перфект (Perfekt)"
+
+#. Translators: The name of an exercise: forms of German verbs in the preterite are typed
+msgid "Conjugation of verbs, preterite (Präteritum)"
+msgstr "Відмінювання дієслів, претерит (Präteritum)"
+
+#. Translators: The name of an exercise: three forms of a German verb are typed, e.g. "geht, ging, ist gegangen"
+msgid "Three forms of verbs"
+msgstr "Три форми дієслів"
+
+#. Translators: The label of the field where the present, the preterite and the perfect of a verb are typed
+msgid "&Answer, present, preterite and perfect:"
+msgstr "&Відповідь, теперішній час, претерит і перфект:"
+
+#. Translators: The label of the field where a form of a German verb is typed
+msgid "&Answer, the form of the verb:"
+msgstr "&Відповідь, форма дієслова:"
+
+#. Translators: The number of questions in the training, spoken when it starts
+#, python-brace-format
+msgid "{count} question."
+msgid_plural "{count} questions."
+msgstr[0] "{count} запитання."
+msgstr[1] "{count} запитання."
+msgstr[2] "{count} запитань."
+
+#. Translators: A German tense, spoken in a question about a verb
+msgid "present"
+msgstr "теперішній час"
+
+#. Translators: A German tense, spoken in a question about a verb
+msgid "future"
+msgstr "майбутній час"
+
+#. Translators: A German tense, spoken in a question about a verb
+msgid "perfect"
+msgstr "перфект"
+
+#. Translators: A German tense, spoken in a question about a verb
+msgid "preterite"
+msgstr "претерит"
+
+#. Translators: The German pronoun "ich", spoken in a question about a verb
+msgid "I"
+msgstr "я"
+
+#. Translators: The German pronoun "du", spoken in a question about a verb
+msgid "you, one person"
+msgstr "ти"
+
+#. Translators: The German pronouns "er, sie, es", spoken in a question about a verb
+msgid "he, she, it"
+msgstr "він, вона, воно"
+
+#. Translators: The German pronoun "wir", spoken in a question about a verb
+msgid "we"
+msgstr "ми"
+
+#. Translators: The German pronoun "ihr", spoken in a question about a verb
+msgid "you, several people"
+msgstr "ви, кілька осіб"
+
+#. Translators: The German pronouns "sie, Sie", spoken in a question about a verb
+msgid "they or polite you"
+msgstr "вони або ввічливе Ви"
+
+#. Translators: A part of the answer about a verb: the form of the present, e.g. "geht"
+msgid "Present"
+msgstr "Теперішній час"
+
+#. Translators: A part of the answer about a verb: the form of the preterite, e.g. "ging"
+msgid "Preterite"
+msgstr "Претерит"
+
+#. Translators: A part of the answer about a verb: "ist" in "ist gegangen"
+msgid "Auxiliary verb"
+msgstr "Допоміжне дієслово"
+
+#. Translators: A part of the answer about a verb: "gegangen" in "ist gegangen"
+msgid "Participle"
+msgstr "Дієприкметник"
+
+#. Translators: A part of the answer about a verb: "gehen" in "wird gehen"
+msgid "Infinitive"
+msgstr "Інфінітив"
+
+#. Translators: A mistake in the answer about a verb: {part} is e.g. "Participle"
+#, python-brace-format
+msgid "{part} is missing: {right}."
+msgstr "{part}: пропущено {right}."
+
+#. Translators: A mistake in the answer about a verb: {part} is e.g. "Auxiliary verb"
+#, python-brace-format
+msgid "{part}: {right} is needed instead of {typed}."
+msgstr "{part}: потрібно {right} замість {typed}."
+
+#. Translators: The progress of the training
+#, python-brace-format
+msgid "Questions left: {remaining}. Right: {right}. Mistakes: {mistakes}."
+msgstr "Залишилося запитань: {remaining}. Правильно: {right}. Помилок: {mistakes}."
+
 #. Translators: what's new content for the add-on version to be shown in the add-on store
-msgid "The first development version: seven exercises with spaced repetition and 19 word sets."
-msgstr "Перша версія для розробки: сім вправ з інтервальним повторенням і 19 наборів слів."
+msgid ""
+"The first development version: twelve exercises with spaced repetition and "
+"19 word sets."
+msgstr "Перша версія для розробки: дванадцять вправ з інтервальним повторенням і 19 наборів слів."
+
+#. Translators: A part of the answer about a verb: "du" in "du gingst"
+msgid "Pronoun"
+msgstr "Займенник"

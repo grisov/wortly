@@ -21,11 +21,12 @@ MAX_SECONDS = 30
 
 
 class RecordingKind(StrEnum):
-	"""What is recorded: the word alone, with its article or in the plural."""
+	"""What is recorded: the word alone, with its article, in the plural or the three forms of a verb."""
 
 	WORD = "word"
 	ARTICLE = "article"
 	PLURAL = "plural"
+	FORMS = "forms"
 
 
 class RecordingVoice(StrEnum):

@@ -19,19 +19,19 @@ from speech.commands import CallbackCommand, LangChangeCommand
 
 from .audio import GermanAudio
 from .configuration import ALTERNATE_VOICES, getOption, getRecordingsFolder
+from .exercises import Exercise
 from .messages import (
 	Message,
 	getFeedback,
 	getHint,
 	getIntroduction,
 	getQuestion,
-	getRightAnswer,
 	getSessionProgress,
 	spell,
 )
 from .recordings import RecordingKind, RecordingVoice, findRecordings
 from .repetition import Progress
-from .session import Exercise, Session
+from .session import Session
 from .storage import Storage
 
 try:
@@ -217,8 +217,8 @@ class Trainer:
 			# Translators: Spoken when the user asks to spell the right answer too early
 			self._say(_("The right answer can be spelled after your answer is checked."))
 			return
-		word, exercise = self._session.word, self._session.exercise
-		self._say(spell(word.uk[0] if exercise is Exercise.DE_TO_UK else getRightAnswer(exercise, word)))
+		question = self._session.question
+		self._say(spell(question.answer if question.exercise is Exercise.DE_TO_UK else question.fullAnswer))
 
 	def reportProgress(self) -> None:
 		"""Tell how the session goes."""
@@ -230,9 +230,9 @@ class Trainer:
 		session = self._session
 		outcome = session.check(self._view.getAnswer())
 		isSaved = self._storage.save(self._progress)
-		self._storage.addToHistory(session.setId, session.exercise, outcome)
+		self._storage.addToHistory(session.setId, outcome)
 		isAnswerPlayed = session.exercise is not Exercise.DE_TO_UK
-		feedback = getFeedback(session.exercise, outcome, isAnswerPlayed)
+		feedback = getFeedback(outcome, isAnswerPlayed)
 		if not isSaved and not self._isSaveFailureTold:
 			self._isSaveFailureTold = True
 			# Translators: A warning spoken once before the result of an answer
@@ -280,31 +280,37 @@ class Trainer:
 
 	def _playQuestion(self) -> None:
 		"""Play the German word of the question, the article only if it is not a part of the answer."""
-		isPlural = self._session.exercise is Exercise.PLURAL
-		self._play(RecordingKind.ARTICLE if isPlural else RecordingKind.WORD)
+		word = self._session.word
+		if self._session.exercise is Exercise.PLURAL:
+			self._play(RecordingKind.ARTICLE, word.full)
+		else:
+			self._play(RecordingKind.WORD, word.de)
 
 	def _playAnswer(self) -> None:
-		"""Play the German word after the answer is checked."""
-		isPlural = self._session.exercise is Exercise.PLURAL
-		self._play(RecordingKind.PLURAL if isPlural else RecordingKind.ARTICLE)
+		"""Play the right German answer after the answer is checked."""
+		question = self._session.question
+		if question.exercise.tense:
+			kind = None
+		elif question.exercise is Exercise.VERB_FORMS:
+			kind = RecordingKind.FORMS
+		elif question.exercise is Exercise.PLURAL:
+			kind = RecordingKind.PLURAL
+		else:
+			kind = RecordingKind.ARTICLE if question.word.article else RecordingKind.WORD
+		self._play(kind, question.fullAnswer)
 
-	def _play(self, kind: RecordingKind) -> None:
-		"""Play the current German word.
+	def _play(self, kind: RecordingKind | None, text: str) -> None:
+		"""Play a German text about the current word.
 
-		:param kind: the word alone, with its article, if it has one, or in the plural
+		:param kind: which recordings contain the text, None if it is never recorded
+		:param text: the text for the German voice
 		"""
 		word = self._session.word
-		if not word.article:
-			kind = RecordingKind.WORD
 		chosen: str = getOption("recordingVoice")
 		voice = self._turn if chosen == ALTERNATE_VOICES else RecordingVoice(chosen)
-		text = {
-			RecordingKind.WORD: word.de,
-			RecordingKind.ARTICLE: word.full,
-			RecordingKind.PLURAL: word.fullPlural,
-		}[kind]
 		try:
-			files = findRecordings(getRecordingsFolder(), self._session.setId, word.id, kind, voice)
+			folder = getRecordingsFolder()
+			files = findRecordings(folder, self._session.setId, word.id, kind, voice) if kind else []
 		except (OSError, ValueError):
 			log.warning("The recordings are not used", exc_info=True)
 			files = []

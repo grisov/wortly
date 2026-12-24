@@ -9,24 +9,26 @@ import unittest
 from unittest.mock import patch
 
 from wortlySupport import WORDS_DIR, module
-from wortlySupport.case import ARZT, FIEBER, HELFEN, JOGHURT, KOEPFE, STRASSE, WORDS, Clock, makeWord
+from wortlySupport.case import ARZT, FIEBER, GEHEN, HELFEN, JOGHURT, KOEPFE, STRASSE, WORDS, Clock, makeWord
 
-Session, Exercise = module("session").Session, module("session").Exercise
+Session, Exercise = module("session").Session, module("exercises").Exercise
 Progress, Skill = module("repetition").Progress, module("repetition").Skill
 
 
-class TestSession(unittest.TestCase):
+class SessionTestCase(unittest.TestCase):
 	def setUp(self):
 		self.progress = Progress()
 		self.clock = Clock()
 
 	def start(self, exercise, *words):
-		return Session("s", exercise, words, self.progress, self.clock)
+		return Session("s", exercise.ask(words), self.progress, self.clock)
 
 	def box(self, word, skill):
 		card = self.progress.cards.get(("s", word.id, skill))
 		return card and card.box
 
+
+class TestSession(SessionTestCase):
 	def test_mistaken_word_comes_back_after_three_others(self):
 		session = self.start(Exercise.UK_TO_DE, ARZT, KOEPFE, FIEBER, STRASSE, JOGHURT)
 		session.check("falsch")
@@ -56,7 +58,7 @@ class TestSession(unittest.TestCase):
 			session.check(session.word.de if answer != "x" else "x")
 		self.assertFalse(session.next())
 		self.assertEqual((session.rightCount, session.mistakeCount, session.remaining), (1, 3, 0))
-		self.assertEqual([(word.id, count) for word, count in session.hardWords], [("arzt", 2), ("helfen", 1)])
+		self.assertEqual([(question.word.id, count) for question, count in session.hardQuestions], [("arzt", 2), ("helfen", 1)])
 
 	def test_article_and_word_are_separate(self):
 		session = self.start(Exercise.ARTICLE_BY_EAR, ARZT)
@@ -87,7 +89,8 @@ class TestSession(unittest.TestCase):
 	def test_nouns_used_only_in_the_plural_have_no_article_to_learn(self):
 		eltern = makeWord("eltern", "Eltern", "батьки", article=("die",), plural="Eltern", pluralOnly=True)
 		for exercise in Exercise:
-			self.assertEqual(exercise.getWords([eltern]), [] if exercise.withArticle or exercise is Exercise.PLURAL else [eltern])
+			isAsked = not (exercise.withArticle or exercise.withVerbs or exercise is Exercise.PLURAL)
+			self.assertEqual(exercise.getWords([eltern]), [eltern] if isAsked else [])
 
 	def test_only_nouns_with_a_plural(self):
 		milch = makeWord("milch", "Milch", "молоко", article=("die",))
@@ -96,14 +99,15 @@ class TestSession(unittest.TestCase):
 
 	def test_every_exercise_has_its_skill(self):
 		"""Only the two exercises with articles share their skills."""
-		skills = [exercise.skills for exercise in Exercise if exercise is not Exercise.ARTICLE_TRANSLATION]
-		self.assertEqual(sorted(skill for group in skills for skill in group), sorted(Skill))
-		self.assertEqual(Exercise.ARTICLE_TRANSLATION.skills, Exercise.ARTICLE_BY_EAR.skills)
+		words = (makeWord("a", "Arzt", "лікар", article=("der",), plural="Ärzte"), GEHEN)
+		skills = {exercise: {skill for item in exercise.ask(words) for skill in item.skills} for exercise in Exercise}
+		self.assertEqual(skills.pop(Exercise.ARTICLE_TRANSLATION), skills[Exercise.ARTICLE_BY_EAR])
+		self.assertEqual(sorted(skill for group in skills.values() for skill in group), sorted(Skill))
 
 	def test_gaps(self):
 		for text, count in (("Krankenhaus", 4), ("neu", 1), ("Ei", 1), ("E-Mail", 2), ("Guten Tag", 3)):
 			for _number in range(50):
-				gaps = module("session").chooseGaps(text)
+				gaps = module("exercises").chooseGaps(text)
 				self.assertEqual(len(gaps), count, text)
 				self.assertEqual(list(gaps), sorted(set(gaps)))
 				self.assertTrue(all(index and text[index].isalpha() and text[index - 1].isalpha() for index in gaps))
@@ -111,7 +115,7 @@ class TestSession(unittest.TestCase):
 	def test_every_bundled_word_has_gaps(self):
 		for wordSet in module("wordsets").loadWordSets(WORDS_DIR)[0]:
 			for word in wordSet.words:
-				self.assertTrue(module("session").chooseGaps(word.de), word.de)
+				self.assertTrue(module("exercises").chooseGaps(word.de), word.de)
 
 	def test_word_with_gaps(self):
 		with patch.object(module("session"), "chooseGaps", side_effect=[(1, 3), (2,)]):
@@ -241,3 +245,31 @@ class TestSession(unittest.TestCase):
 		self.clock.advance(1)
 		session.check("Arzt")
 		self.assertEqual((self.progress.cards["s", "arzt", Skill.UK_TO_DE].due - self.clock.today).days, 1)
+
+
+class TestVerbs(SessionTestCase):
+	def test_every_person_has_its_own_progress(self):
+		questions = Exercise.CONJUGATION_PRETERITE.ask([GEHEN, ARZT])
+		self.assertEqual([item.fullAnswer for item in questions], ["ich ging", "du gingst", "er ging", "wir gingen", "ihr gingt", "sie gingen"])
+		session = Session("s", questions, self.progress, self.clock)
+		self.assertTrue(session.check("ging").right)
+		session.next()
+		self.assertFalse(session.check("ging").right)
+		self.assertEqual((self.box(GEHEN, Skill("preterite1")), self.box(GEHEN, Skill("preterite2"))), (1, 0))
+		self.assertEqual((session.rightCount, session.mistakeCount, session.remaining), (1, 1, 5))
+		self.assertEqual(session.hardQuestions, [(questions[1], 1)])
+
+	def test_impersonal_verb_is_not_conjugated(self):
+		regnen = makeWord("regnen", "regnen", "йти (про дощ)", forms=GEHEN.forms)
+		self.assertEqual(Exercise.CONJUGATION_PRESENT.ask([regnen]), [])
+		self.assertEqual(len(Exercise.VERB_FORMS.ask([regnen])), 1)
+
+	def test_hints_reveal_the_forms_one_by_one(self):
+		session = self.start(Exercise.VERB_FORMS, GEHEN)
+		self.assertEqual([session.hint() for _number in range(3)], [("geht", False), ("geht, ging", False), ("geht, ging, ist gegangen", True)])
+		self.assertFalse(session.check("geht, ging, ist gegangen").right)
+
+	def test_hints_for_a_compound_tense(self):
+		session = self.start(Exercise.CONJUGATION_PERFECT, GEHEN)
+		hints = [session.hint()[0] for _number in range(4)]
+		self.assertEqual(hints, ["b", "bi", "bin", "bin g"])

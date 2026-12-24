@@ -20,13 +20,14 @@ from logHandler import log
 
 from .audio import GermanAudio
 from .configuration import ADDON_SUMMARY, getAddonConfig, getDataFolder, getOption
+from .exercises import Exercise, Question
 from .messages import getAnswerLabel, getExerciseName, getHardWords, getSummary
 from .recordings import RecordingVoice
-from .repetition import Progress, countDueWords, selectExtraWords, selectWords
-from .session import Exercise, Session
+from .repetition import Progress, countDueQuestions, selectExtraQuestions, selectQuestions
+from .session import Session
 from .storage import Storage
 from .trainer import Trainer
-from .wordsets import Word, WordSet, loadWordSets
+from .wordsets import WordSet, loadWordSets
 
 try:
 	addonHandler.initTranslation()
@@ -51,13 +52,17 @@ def getMainFrame() -> Any:
 	return cast(Any, gui).mainFrame
 
 
-def _describeWordSet(wordSet: WordSet, dueCount: int) -> str:
+def _describeWordSet(wordSet: WordSet, dueCount: int | None) -> str:
 	count = len(wordSet.words)
 	# Translators: A word set in the list, e.g. "At the doctor, A1, 25 words".
 	# The title is the first, so it can be found by pressing its first letter
 	text = ngettext("{title}, {level}, {count} word", "{title}, {level}, {count} words", count)
 	text = text.format(level=wordSet.level, title=wordSet.title["uk"], count=count)
-	if dueCount:
+	if dueCount is None:
+		# Translators: Added to a word set in the list if the chosen exercise can't be done with it,
+		# e.g. it is about nouns and the set has only verbs
+		text += ", " + _("not for this exercise")
+	elif dueCount:
 		# Translators: Added to a word set in the list if some of its words are to be repeated today
 		text += ", " + _("to repeat: {count}").format(count=dueCount)
 	return text
@@ -71,7 +76,7 @@ class StartDialog(wx.Dialog):
 		parent: wx.Window | None,
 		wordSets: Sequence[WordSet],
 		lastChoice: tuple[str, str],
-		countDue: Callable[[WordSet, Exercise], int],
+		countDue: Callable[[WordSet, Exercise], int | None],
 		onStart: Callable[[WordSet, Exercise], None],
 		onClosed: Callable[[], None],
 	) -> None:
@@ -80,7 +85,7 @@ class StartDialog(wx.Dialog):
 		:param parent: the parent window
 		:param wordSets: the word sets, at least one
 		:param lastChoice: the id of the word set and the value of the exercise to select, if they exist
-		:param countDue: counts the words of a set to be repeated today in an exercise
+		:param countDue: counts what is to be repeated today in an exercise, None if the set has no suitable words
 		:param onStart: called with the chosen set and exercise; the dialog stays open
 		:param onClosed: called when the user closes the dialog
 		"""
@@ -128,7 +133,7 @@ class StartDialog(wx.Dialog):
 		return list(Exercise)[self.exerciseChoice.GetSelection()]
 
 	def _showDueCounts(self) -> None:
-		"""Tell in the list of word sets how many words are to be repeated today in the chosen exercise."""
+		"""Tell in the list of word sets how much is to be repeated today in the chosen exercise."""
 		for index, wordSet in enumerate(self._wordSets):
 			text = _describeWordSet(wordSet, self._countDue(wordSet, self._getExercise()))
 			if text != self.wordSetChoice.GetString(index):
@@ -418,6 +423,7 @@ class WindowManager:
 		super().__init__()
 		self._window: wx.Dialog | None = None
 		self._audio: GermanAudio | None = None
+		self._wordSets: Sequence[WordSet] = ()
 		self._storage = Storage(getDataFolder())
 		# The voices of the recordings continue to take turns in the next training
 		self._lastVoices: dict[tuple[str, str], RecordingVoice] = {}
@@ -440,11 +446,12 @@ class WindowManager:
 				ADDON_SUMMARY,
 			)
 			return
+		self._wordSets = wordSets
 		progress = self._storage.load()
 
-		def countDue(wordSet: WordSet, exercise: Exercise) -> int:
-			words = exercise.getWords(wordSet.words)
-			return countDueWords(progress, wordSet.id, words, exercise.skills, date.today())
+		def countDue(wordSet: WordSet, exercise: Exercise) -> int | None:
+			questions = exercise.ask(wordSet.words)
+			return countDueQuestions(progress, wordSet.id, questions, date.today()) if questions else None
 
 		lastChoice = getOption("wordSet"), getOption("exercise")
 		self._show(
@@ -476,20 +483,15 @@ class WindowManager:
 		self._window = None
 
 	def _onStart(self, wordSet: WordSet, exercise: Exercise) -> None:
-		"""Choose the words and replace the start dialog with the training window."""
+		"""Choose the questions and replace the start dialog with the training window."""
 		startDialog = self._window
-		words = exercise.getWords(wordSet.words)
-		if not words:
-			MessageDialog.alert(
-				# Translators: Shown when the exercise is about articles, but the word set has no nouns
-				_("This word set has no nouns for this exercise. Please choose another one."),
-				ADDON_SUMMARY,
-				startDialog,
-			)
+		questions = exercise.ask(wordSet.words)
+		if not questions:
+			MessageDialog.alert(self._suggestAnotherChoice(wordSet, exercise), ADDON_SUMMARY, startDialog)
 			return
 		progress = self._storage.load()
 		newLimit: int = getOption("newWords")
-		chosen = selectWords(progress, wordSet.id, words, exercise.skills, date.today(), newLimit)
+		chosen = selectQuestions(progress, wordSet.id, questions, date.today(), newLimit)
 		if not chosen:
 			with MessageDialog(
 				startDialog,
@@ -507,21 +509,41 @@ class WindowManager:
 				dialog.addCancelButton()
 				if dialog.ShowModal() != ReturnCode.OK:
 					return
-			chosen = selectExtraWords(progress, wordSet.id, words, exercise.skills)
+			chosen = selectExtraQuestions(progress, wordSet.id, questions)
 		options = getAddonConfig()
 		options["wordSet"], options["exercise"] = wordSet.id, exercise.value
 		self._startTraining(wordSet.id, exercise, chosen, progress)
 		if startDialog:
 			startDialog.Destroy()
 
+	def _suggestAnotherChoice(self, wordSet: WordSet, exercise: Exercise) -> str:
+		"""Explain why a word set does not suit an exercise and what to choose instead."""
+		if exercise.withVerbs:
+			# Translators: Shown when the word set has no suitable verbs for the exercise
+			text = _("The exercise “{exercise}” needs verbs, but the word set “{wordSet}” has none.")
+		else:
+			# Translators: Shown when the word set has no suitable nouns for the exercise
+			text = _("The exercise “{exercise}” needs nouns, but the word set “{wordSet}” has none.")
+		text = text.format(exercise=getExerciseName(exercise), wordSet=wordSet.title["uk"])
+		bestSet = max(self._wordSets, key=lambda item: len(exercise.getWords(item.words)))
+		if exercise.getWords(bestSet.words):
+			# Translators: Advice after a message that the word set does not suit the exercise
+			advice = _("For this exercise choose another word set, for example “{wordSet}”.")
+			text += " " + advice.format(wordSet=bestSet.title["uk"])
+		suitable = [item for item in Exercise if item.getWords(wordSet.words)]
+		# Translators: Advice after a message that the word set does not suit the exercise
+		advice = _("For this word set choose another exercise, for example “{exercise}”.")
+		# The last one is the most special, e.g. about verbs for a set of verbs
+		return f"{text} {advice.format(exercise=getExerciseName(suitable[-1]))}"
+
 	def _startTraining(
 		self,
 		setId: str,
 		exercise: Exercise,
-		words: Sequence[Word],
+		questions: Sequence[Question],
 		progress: Progress,
 	) -> None:
-		session = Session(setId, exercise, words, progress)
+		session = Session(setId, questions, progress)
 		if self._audio is None:
 			self._audio = GermanAudio()
 		audio = self._audio
@@ -529,19 +551,19 @@ class WindowManager:
 			getMainFrame(),
 			exercise,
 			lambda view: Trainer(session, view, audio, self._storage, progress, self._lastVoices),
-			lambda: self._showSummary(session, progress),
+			lambda: self._showSummary(session, exercise, progress),
 			self._forgetWindow,
 		)
 		self._show(window)
 		window.start()
 
-	def _showSummary(self, session: Session, progress: Progress) -> None:
-		words = [word for word, _count in session.hardWords]
+	def _showSummary(self, session: Session, exercise: Exercise, progress: Progress) -> None:
+		questions = [question for question, _count in session.hardQuestions]
 		self._show(
 			SummaryDialog(
 				getMainFrame(),
 				session,
-				lambda: self._startTraining(session.setId, session.exercise, words, progress),
+				lambda: self._startTraining(session.setId, exercise, questions, progress),
 				self._forgetWindow,
 			),
 		)

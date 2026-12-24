@@ -43,6 +43,17 @@ FIEBER = makeWord("fieber", "Fieber", "температура", article=("das",)
 STRASSE = makeWord("strasse", "Straße", "вулиця", article=("die",))
 JOGHURT = makeWord("joghurt", "Joghurt", "йогурт", article=("der", "das"))
 HELFEN = makeWord("helfen", "helfen", "допомагати", "допомогти")
+GEHEN = makeWord(
+	"gehen",
+	"gehen",
+	"йти",
+	"піти",
+	forms={"present3": "geht", "preterite": "ging", "participle": "gegangen", "auxiliary": "sein"},
+	conjugation={
+		"present": (("gehe",), ("gehst",), ("geht",), ("gehen",), ("geht",), ("gehen",)),
+		"preterite": (("ging",), ("gingst",), ("ging",), ("gingen",), ("gingt",), ("gingen",)),
+	},
+)
 WORDS = (ARZT, KOEPFE, FIEBER, STRASSE, JOGHURT, HELFEN)
 
 

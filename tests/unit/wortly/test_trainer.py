@@ -6,13 +6,14 @@
 """What the user hears and reads during the training."""
 
 import unittest
+from dataclasses import replace
 from unittest.mock import patch
 
 from wortlySupport import REAL_CONFIGOBJ, CallbackCommand, LangChangeCommand, brailled, finishSpeaking, module, options, runDelayed, spoken, state
-from wortlySupport.case import ARZT, FIEBER, HELFEN, KOEPFE, PRAXIS, AddonTestCase, FakeAudio, makeWord
+from wortlySupport.case import ARZT, FIEBER, GEHEN, HELFEN, KOEPFE, PRAXIS, AddonTestCase, FakeAudio, makeWord
 
 trainerModule, messages = module("trainer"), module("messages")
-Session, Exercise = module("session").Session, module("session").Exercise
+Session, Exercise = module("session").Session, module("exercises").Exercise
 Progress, Storage = module("repetition").Progress, module("storage").Storage
 
 
@@ -42,7 +43,7 @@ class FakeView:
 class TrainerTestCase(AddonTestCase):
 	def start(self, exercise, *words, finish=True):
 		self.view, self.audio, self.progress = FakeView(), FakeAudio(), Progress()
-		self.session = Session("a1/arzt", exercise, words, self.progress)
+		self.session = Session("a1/arzt", exercise.ask(words), self.progress)
 		storage = Storage(self.folder / "wortly")
 		self.trainer = trainerModule.Trainer(self.session, self.view, self.audio, storage, self.progress, {})
 		self.trainer.start()
@@ -138,8 +139,75 @@ class TestAnswerIsNotRevealed(TrainerTestCase):
 		self.assertNotRegex(text, r"\bdas\b")
 		self.assertEqual(played, [])
 
+	def test_forms_of_a_verb(self):
+		text, played = self.everythingBeforeTheAnswer(Exercise.VERB_FORMS, GEHEN)
+		self.assertIn("йти. gehen", text)
+		for form in ("geht", "ging", "gegangen", "ist"):
+			self.assertNotRegex(text, rf"\b{form}\b")
+		self.assertEqual(played, ["gehen"] * 3)
+		for exercise, answer in (
+			(Exercise.CONJUGATION_PRESENT, "gehe"),
+			(Exercise.CONJUGATION_PRETERITE, "ging"),
+			(Exercise.CONJUGATION_PERFECT, "gegangen"),
+			(Exercise.CONJUGATION_FUTURE, "werde"),
+		):
+			text, played = self.everythingBeforeTheAnswer(exercise, GEHEN)
+			self.assertNotRegex(text, rf"\b{answer}\b")
+			self.assertEqual(played, ["gehen"] * 3)
+
 
 class TestFeedback(TrainerTestCase):
+	def test_three_forms(self):
+		kinds = []
+
+		def find(_folder, _setId, _wordId, kind, _voice):
+			kinds.append(kind.value)
+			return []
+
+		label, right = " The right answer:", "geht, ging, ist gegangen"
+		for answer, expected in (
+			("geht ging gegangen", "Right."),
+			("geht, gang, ist gegangen", "Wrong. Preterite. Wrong letter: i is needed instead of a, letter 2."),
+			("geht, ging, hat gegangen", "Wrong. Auxiliary verb: ist is needed instead of hat."),
+			("geht, ging", "Wrong. Participle is missing: gegangen."),
+			("", ""),
+		):
+			self.start(Exercise.VERB_FORMS, GEHEN)
+			with patch.object(trainerModule, "findRecordings", find):
+				speech, braille, played = self.answer(answer)
+			isRight = expected == "Right."
+			self.assertEqual(speech, expected if isRight else (expected + label).strip())
+			self.assertEqual(braille, expected if isRight else f"{expected}{label} {right}".strip())
+			self.assertEqual(played, [right])
+		self.assertEqual(kinds, ["forms"] * 5)
+		self.assertEqual(self.do(self.trainer.spellAnswer)[1], right)
+
+	def test_auxiliary_verb_is_explained_without_letters(self):
+		self.start(Exercise.CONJUGATION_PERFECT, replace(GEHEN, forms={**GEHEN.forms, "auxiliary": "haben"}))
+		self.assertIn("Auxiliary verb: habe is needed instead of haben.", self.answer("haben gegangen")[0])
+
+	def test_conjugation(self):
+		self.start(Exercise.CONJUGATION_PRETERITE, GEHEN)
+		self.assertEqual(self.view.question, "йти. gehen, Präteritum, ich")
+		self.answer("ich ging")
+		self.assertEqual(
+			self.do(self.trainer.proceed),
+			("йти. preterite, you, one person.", "йти. gehen, Präteritum, du", ["gehen"]),
+		)
+		# The answer is never recorded
+		with patch.object(trainerModule, "findRecordings", side_effect=AssertionError):
+			self.assertEqual(
+				self.answer("ging"),
+				(
+					"Wrong. Preterite. Missing letter: s, letter 5. Missing letter: t, letter 6. The right answer:",
+					"Wrong. Preterite. Missing letter: s, letter 5. Missing letter: t, letter 6. The right answer: du gingst",
+					["du gingst"],
+				),
+			)
+		self.assertEqual(messages.getHardWords(self.session), ["du gingst - йти, 1 mistake"])
+		self.do(self.trainer.proceed)
+		self.assertTrue(self.answer("du ging")[0].startswith("Wrong. Pronoun: er/sie/es is needed instead of du. The right"))
+
 	def test_right_answer(self):
 		self.start(Exercise.UK_TO_DE, ARZT)
 		self.assertEqual(self.answer("Arzt"), ("Right.", "Right.", ["der Arzt"]))

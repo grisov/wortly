@@ -7,6 +7,7 @@
 
 import re
 import unittest
+from dataclasses import replace
 from unittest.mock import patch
 
 from wortlySupport import REAL_CONFIGOBJ, REAL_WX, delayed, dialogAnswers, dialogs, finishSpeaking, module, options, pump, runDelayed, spoken
@@ -16,7 +17,7 @@ if REAL_WX:
 	import wx
 
 windows, configuration = module("dialogs"), module("configuration")
-Exercise = module("session").Exercise
+Exercise = module("exercises").Exercise
 
 
 def controls(window):
@@ -103,7 +104,7 @@ class TestWindows(WindowTestCase):
 		self.assertEqual(
 			[type(control).__name__ for control in controls(dialog)], ["Choice", "Choice", "Button", "Button"],
 		)
-		self.assertEqual(dialog.exerciseChoice.GetCount(), 7)
+		self.assertEqual(dialog.exerciseChoice.GetCount(), 12)
 		self.assertIs(dialog.GetDefaultItem(), dialog.startButton)
 		self.assertEqual(dialog.GetEscapeId(), wx.ID_CLOSE)
 		self.manager.open()
@@ -145,6 +146,37 @@ class TestWindows(WindowTestCase):
 			self.assertEqual(sum("repeat" in text for text in dialog.wordSetChoice.GetStrings()), expected)
 			self.assertEqual(dialog.wordSetChoice.GetSelection(), selected)
 			self.assertEqual(dialog.wordSetChoice.GetCount(), len(texts))
+
+	def test_set_without_suitable_words(self):
+		self.manager.open()
+		dialog = self.window
+		texts = dialog.wordSetChoice.GetStrings()
+		verbs = next(index for index, wordSet in enumerate(dialog._wordSets) if wordSet.id == "verben/a")
+		self.assertFalse([text for text in texts if "not for" in text])
+		dialog.exerciseChoice.SetSelection(list(Exercise).index(Exercise.PLURAL))
+		dialog.exerciseChoice.ProcessEvent(wx.CommandEvent(wx.wxEVT_CHOICE, dialog.exerciseChoice.GetId()))
+		texts = dialog.wordSetChoice.GetStrings()
+		self.assertEqual(sum("not for this exercise" in text for text in texts), 4)
+		self.assertTrue(texts[verbs].endswith(", not for this exercise"))
+		dialog.wordSetChoice.SetSelection(verbs)
+		self.click(dialog.startButton)
+		self.assertIs(self.window, dialog)
+		message = str(dialogs[-1])
+		self.assertIn("“Plural of nouns” needs nouns", message)
+		self.assertIn("choose another word set, for example “", message)
+		self.assertIn("choose another exercise, for example “Three forms of verbs”", message)
+		# A set without verbs
+		nouns = dialog._wordSets[0]
+		nouns = replace(nouns, words=tuple(word for word in nouns.words if word.isNoun))
+		text = self.manager._suggestAnotherChoice(nouns, Exercise.VERB_FORMS)
+		self.assertIn("“Three forms of verbs” needs verbs", text)
+		self.assertIn("for example “Plural of nouns”", text)
+
+	def test_conjugation_training(self):
+		self.startTraining(Exercise.CONJUGATION_PRESENT)
+		self.assertRegex(self.window.questionField.GetValue(), r"^.+\. \w+, Präsens, [\w/]+$")
+		self.press(wx.WXK_RETURN)
+		self.assertIn("The right answer:", self.window.resultField.GetValue())
 
 	def test_training_window(self):
 		self.startTraining()

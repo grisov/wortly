@@ -12,7 +12,7 @@ This is an early development version with 19 word sets, 444 entries in total.
 ## Getting started
 Open the NVDA menu, Tools, Wortly. You can also assign a gesture to the command "Open Wortly" in the NVDA Input gestures dialog, category "Wortly - German vocabulary trainer".
 
-Choose a word set and an exercise, then press Start. The add-on remembers your last choice. The list of word sets also tells how many words are to be repeated today in the chosen exercise; to find a set, press the first letter of its title, several times if needed. The training window opens with the focus in the answer field. Type the answer and press Enter to check it, then press Enter again to go to the next word.
+Choose a word set and an exercise, then press Start. The add-on remembers your last choice. The list of word sets also tells how many words are to be repeated today in the chosen exercise; to find a set, press the first letter of its title, several times if needed. If a set does not suit the chosen exercise, for example it has only verbs and the exercise is about nouns, the list says "not for this exercise", and the Start button tells what to choose instead. The training window opens with the focus in the answer field. Type the answer and press Enter to check it, then press Enter again to go to the next word.
 
 ## Word sets
 The words of level A1 are grouped by situation, not by category: words of one category, for example only colours or only fruit, are easily confused when they are learned together. The irregular verbs are grouped by the pattern in which their vowel changes, so the pattern itself is learned too.
@@ -30,6 +30,10 @@ The exercises go from the easiest to the hardest.
 * Nouns with the article, by ear: a noun is played without its article, you type both, for example "der Arzt".
 * Nouns with the article, from Ukrainian: the same answer, but the question is the Ukrainian translation. A synonym is accepted too, with its own article.
 * Plural of nouns: NVDA speaks the translation, then the noun is played with its article, for example "der Arzt"; you type the plural, "Ärzte" or "die Ärzte". The plural itself is always said by a German voice of Windows or by NVDA. Nouns without a plural are not asked. A wrong article is only a remark, but if the plural looks like the singular, as in "die Enkel", it is a mistake: "der Enkel" is the singular.
+* Conjugation of verbs, a separate exercise for each tense: present (Präsens), future (Futur I), perfect (Perfekt) and preterite (Präteritum). NVDA speaks the translation, the tense and the person, then the infinitive is played. For "gehen, Präteritum, du" you type "gingst" or "du gingst"; for "er/sie/es" and "sie/Sie" any of the pronouns is accepted. The answer is said by a German voice of Windows or by NVDA. Impersonal verbs such as "regnen" are not asked.
+* Three forms of verbs: the question is the translation and the infinitive, you type the present, the preterite and the perfect, for example "geht, ging, ist gegangen". Separate them with commas or spaces. "ist" or "hat" may be omitted, but if it is typed, it must be right. For a separable verb type "steigt ein, stieg ein, ist eingestiegen". If there is a mistake, the add-on tells which form is wrong and why.
+
+In the conjugation a training mixes different verbs and persons, where possible the persons of one verb are not asked in a row. After "ich ging" the answer "er ging" would be only copied, while with a mix you have to remember every form.
 
 Nouns used only in the plural, such as "Eltern", are not asked in the exercises with articles and in the plural of nouns. In the two exercises with articles the article and the word are judged and repeated separately. They share the same progress: a word learned in one of them is also learned in the other.
 
@@ -37,7 +41,7 @@ Nouns used only in the plural, such as "Eltern", are not asked in the exercises 
 * Enter: check the answer, then go to the next word.
 * F2: repeat the question.
 * F3: pronunciation. Before the answer is checked it works only if the question itself is a German word.
-* F4: hint, one more letter each time. In the exercises with articles the first hint is the article, in missing letters a hint fills the next gap.
+* F4: hint, one more letter each time. In the exercises with articles the first hint is the article, in missing letters a hint fills the next gap, in three forms of verbs it tells the next form.
 * F5: spell the right answer after your answer is checked.
 * F6: progress of the training.
 * Escape: close the window. All checked answers are already saved.
@@ -52,7 +56,7 @@ The same actions are available as buttons. The window also has read-only fields 
 * If you do not know the answer, leave the field empty and press Enter: the right answer is shown and counts as a mistake.
 
 ## Repetition
-Each word has separate progress in translation into German, in translation into Ukrainian, in missing letters, in dictation, in the plural, and in the exercises with articles, where the article and the word have their own progress. A right answer moves the next repetition to 1, 3, 7, 14 and then 30 days later. After a mistake the word comes back in the same training after about three other words, until you answer it right, and then the next day. An answer given with a hint does not increase the interval.
+Each word has separate progress in translation into German, in translation into Ukrainian, in missing letters, in dictation, in the plural, in three forms of verbs, and in the exercises with articles, where the article and the word have their own progress. In the conjugation the progress is separate for each verb, tense and person. A right answer moves the next repetition to 1, 3, 7, 14 and then 30 days later. After a mistake the word comes back in the same training after about three other words, until you answer it right, and then the next day. An answer given with a hint does not increase the interval.
 
 If the hints revealed the whole answer before you typed it, it counts as a mistake even when it is typed right: the add-on says so, and the word comes back in the same training. In the exercises with articles this applies to the article and to the word separately. The first hint there is the whole article, so after it the article counts as a mistake.
 
@@ -69,7 +73,7 @@ The panel "Wortly - German vocabulary trainer" in the NVDA settings has these op
 * Voice of the recordings: the female and the male voice take turns by default, or choose one of them. If a word is not recorded with this voice, another recording is played.
 * German voice for the words without recordings.
 * Folder with recordings of words: by default `wortly\audio` in the NVDA user configuration.
-* The largest number of new words in a training: from 1 to 20, 7 by default.
+* The largest number of new words in a training: from 1 to 20, 7 by default. In the conjugation it is the number of new forms.
 
 ## Change log
 The history of changes for each version of the add-on is published on the [Releases page][1] of the add-on repository.

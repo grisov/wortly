@@ -11,10 +11,11 @@ from typing import NamedTuple
 import addonHandler
 from logHandler import log
 
-from .answers import ArticleFlaw, ArticleMatch, Edit, Flaw
+from .answers import ArticleFlaw, ArticleMatch, Edit, Flaw, PartMatch
+from .conjugation import PERSONS, Part, Tense
+from .exercises import GAP, Exercise, Question
 from .repetition import Skill
-from .session import GAP, Exercise, Outcome, Session
-from .wordsets import Word
+from .session import Outcome, Session
 
 try:
 	addonHandler.initTranslation()
@@ -53,6 +54,16 @@ def getExerciseName(exercise: Exercise) -> str:
 		Exercise.ARTICLE_TRANSLATION: _("Nouns with the article, from Ukrainian"),
 		# Translators: The name of an exercise: a German noun is played, its plural is typed
 		Exercise.PLURAL: _("Plural of nouns"),
+		# Translators: The name of an exercise: forms of German verbs in the present are typed
+		Exercise.CONJUGATION_PRESENT: _("Conjugation of verbs, present (Präsens)"),
+		# Translators: The name of an exercise: forms of German verbs in the future are typed
+		Exercise.CONJUGATION_FUTURE: _("Conjugation of verbs, future (Futur I)"),
+		# Translators: The name of an exercise: forms of German verbs in the perfect are typed
+		Exercise.CONJUGATION_PERFECT: _("Conjugation of verbs, perfect (Perfekt)"),
+		# Translators: The name of an exercise: forms of German verbs in the preterite are typed
+		Exercise.CONJUGATION_PRETERITE: _("Conjugation of verbs, preterite (Präteritum)"),
+		# Translators: The name of an exercise: three forms of a German verb are typed, e.g. "geht, ging, ist gegangen"
+		Exercise.VERB_FORMS: _("Three forms of verbs"),
 	}[exercise]
 
 
@@ -74,6 +85,12 @@ def getAnswerLabel(exercise: Exercise) -> str:
 	if exercise is Exercise.PLURAL:
 		# Translators: The label of the field where the plural of a German noun is typed
 		return _("&Answer in the plural:")
+	if exercise is Exercise.VERB_FORMS:
+		# Translators: The label of the field where the present, the preterite and the perfect of a verb are typed
+		return _("&Answer, present, preterite and perfect:")
+	if exercise.withVerbs:
+		# Translators: The label of the field where a form of a German verb is typed
+		return _("&Answer, the form of the verb:")
 	# Translators: The label of the field where a German word is typed
 	return _("&Answer in German:")
 
@@ -82,14 +99,14 @@ def getIntroduction(exercise: Exercise, count: int) -> str:
 	"""Get the message spoken once, when the training starts.
 
 	:param exercise: the exercise
-	:param count: the number of words in the session
+	:param count: the number of questions in the session
 	:return: the translated message
 	"""
-	# Translators: The number of words in the training, spoken when it starts
-	words = ngettext("{count} word.", "{count} words.", count).format(count=count)
+	# Translators: The number of questions in the training, spoken when it starts
+	questions = ngettext("{count} question.", "{count} questions.", count).format(count=count)
 	# Translators: The main keys of the training window, spoken once when the training starts
 	keys = _("Enter checks the answer, F2 repeats the question, F4 gives a hint, Escape closes the window.")
-	return f"{words} {keys}"
+	return f"{questions} {keys}"
 
 
 def getQuestion(session: Session) -> Message:
@@ -114,7 +131,46 @@ def getQuestion(session: Session) -> Message:
 		return Message(f"{translation}. {spelled.speech}", f"{translation}. {spelled.braille}")
 	if exercise is Exercise.PLURAL:
 		return Message(f"{translation}.", f"{translation}. {word.full}")
+	if exercise is Exercise.VERB_FORMS:
+		return Message(f"{translation}.", f"{translation}. {word.de}")
+	if exercise.tense:
+		return _askConjugation(translation, exercise.tense, session.question)
 	return Message(translation, translation)
+
+
+def _askConjugation(translation: str, tense: Tense, question: Question) -> Message:
+	"""Ask for a form of a verb. The tense and the pronoun are shown in German, but spoken in the language of NVDA:
+	a voice of another language would make e.g. "ihr" and "er" hard to understand.
+	"""
+	spokenTense, shownTense = {
+		# Translators: A German tense, spoken in a question about a verb
+		Tense.PRESENT: (_("present"), "Präsens"),
+		# Translators: A German tense, spoken in a question about a verb
+		Tense.FUTURE: (_("future"), "Futur I"),
+		# Translators: A German tense, spoken in a question about a verb
+		Tense.PERFECT: (_("perfect"), "Perfekt"),
+		# Translators: A German tense, spoken in a question about a verb
+		Tense.PRETERITE: (_("preterite"), "Präteritum"),
+	}[tense]
+	spokenPerson = (
+		# Translators: The German pronoun "ich", spoken in a question about a verb
+		_("I"),
+		# Translators: The German pronoun "du", spoken in a question about a verb
+		_("you, one person"),
+		# Translators: The German pronouns "er, sie, es", spoken in a question about a verb
+		_("he, she, it"),
+		# Translators: The German pronoun "wir", spoken in a question about a verb
+		_("we"),
+		# Translators: The German pronoun "ihr", spoken in a question about a verb
+		_("you, several people"),
+		# Translators: The German pronouns "sie, Sie", spoken in a question about a verb
+		_("they or polite you"),
+	)[question.person]
+	shownPerson = PERSONS[question.person]
+	return Message(
+		f"{translation}. {spokenTense}, {spokenPerson}.",
+		f"{translation}. {question.word.de}, {shownTense}, {shownPerson}",
+	)
 
 
 def getLetterName(letter: str) -> str:
@@ -219,16 +275,50 @@ def _explainArticle(article: ArticleMatch) -> str:
 	return _("Wrong article: {right} is needed instead of {typed}.").format(right=right, typed=article.typed)
 
 
-def getRightAnswer(exercise: Exercise, word: Word) -> str:
+def getRightAnswer(question: Question) -> str:
 	"""Get the right answer told to the user.
 
-	:param exercise: the exercise
-	:param word: the word in question
-	:return: all main translations or the German word with its article
+	:param question: the question
+	:return: all main translations or the German answer with the article or the pronoun
 	"""
-	if exercise is Exercise.DE_TO_UK:
-		return ", ".join(word.uk)
-	return word.fullPlural if exercise is Exercise.PLURAL else word.full
+	return ", ".join(question.word.uk) if question.exercise is Exercise.DE_TO_UK else question.fullAnswer
+
+
+def _getPartName(part: Part) -> str:
+	return {
+		# Translators: A part of the answer about a verb: "du" in "du gingst"
+		Part.PRONOUN: _("Pronoun"),
+		# Translators: A part of the answer about a verb: the form of the present, e.g. "geht"
+		Part.PRESENT: _("Present"),
+		# Translators: A part of the answer about a verb: the form of the preterite, e.g. "ging"
+		Part.PRETERITE: _("Preterite"),
+		# Translators: A part of the answer about a verb: "ist" in "ist gegangen"
+		Part.AUXILIARY: _("Auxiliary verb"),
+		# Translators: A part of the answer about a verb: "gegangen" in "ist gegangen"
+		Part.PARTICIPLE: _("Participle"),
+		# Translators: A part of the answer about a verb: "gehen" in "wird gehen"
+		Part.INFINITIVE: _("Infinitive"),
+	}[part]
+
+
+def _explainPart(item: PartMatch, name: Callable[[str], str]) -> str:
+	"""Explain what is wrong in one part of the answer about a verb."""
+	if not item.typed:
+		# Translators: A mistake in the answer about a verb: {part} is e.g. "Participle"
+		return _("{part} is missing: {right}.").format(
+			part=_getPartName(item.part),
+			right=item.match.expected,
+		)
+	# Another auxiliary verb is a mistake in grammar, its letters do not matter
+	if item.part is Part.AUXILIARY or not item.match.edits:
+		# Translators: A mistake in the answer about a verb: {part} is e.g. "Auxiliary verb"
+		return _("{part}: {right} is needed instead of {typed}.").format(
+			part=_getPartName(item.part),
+			right=item.match.expected,
+			typed=item.typed,
+		)
+	explanation = " ".join(_explainEdit(edit, name) for edit in item.match.edits)
+	return f"{_getPartName(item.part)}. {explanation}"
 
 
 def _getVerdict(outcome: Outcome) -> str:
@@ -254,16 +344,16 @@ def _explainRevealed(exercise: Exercise, outcome: Outcome) -> str:
 	return _("But the hints told the whole answer, so the word will come back once more.")
 
 
-def getFeedback(exercise: Exercise, outcome: Outcome, isAnswerPlayed: bool) -> Message:
+def getFeedback(outcome: Outcome, isAnswerPlayed: bool) -> Message:
 	"""Explain the result of an answer.
 
-	:param exercise: the exercise
 	:param outcome: the result
 	:param isAnswerPlayed: whether the German answer is played after the message, so it is not spoken in it
 	:return: the message
 	"""
 	word, match, article = outcome.word, outcome.match, outcome.article
-	rightAnswer = getRightAnswer(exercise, word)
+	question, exercise = outcome.question, outcome.question.exercise
+	rightAnswer = getRightAnswer(question)
 	# Translators: The right answer after a mistake; the answer itself follows
 	rightLabel = _("The right answer:")
 	if outcome.isEmpty:
@@ -277,12 +367,13 @@ def getFeedback(exercise: Exercise, outcome: Outcome, isAnswerPlayed: bool) -> M
 		if match.capitalMissing:
 			# Translators: A remark to a right answer typed without the capital letter
 			parts.append(_("But German nouns begin with a capital letter."))
-		if match.edits and match.expected != exercise.getAnswer(word):
+		if match.edits and match.expected != question.answer:
 			# Translators: Precedes the mistakes in one of several accepted words
 			parts.append(_("It seems you mean {word}.").format(word=match.expected))
 		if article is not None and not article.right and (exercise.withArticle or article.typed):
 			parts.append(_explainArticle(article))
 		parts += [_explainEdit(edit, name) for edit in match.edits]
+		parts += [_explainPart(item, name) for item in outcome.verbParts if not item.match.right]
 		# The answer is the last part: it may be played instead of being spoken
 		if match.right and exercise.withSynonyms and match.expected != word.de:
 			# Translators: A remark when a synonym of the word being learned is typed; the word itself follows
@@ -301,7 +392,7 @@ def getSessionProgress(session: Session) -> str:
 	:return: the translated message
 	"""
 	# Translators: The progress of the training
-	return _("Words left: {remaining}. Right: {right}. Mistakes: {mistakes}.").format(
+	return _("Questions left: {remaining}. Right: {right}. Mistakes: {mistakes}.").format(
 		remaining=session.remaining,
 		right=session.rightCount,
 		mistakes=session.mistakeCount,
@@ -328,9 +419,10 @@ def getHardWords(session: Session) -> list[str]:
 	:return: the hardest words first
 	"""
 
-	def describe(word: Word, count: int) -> str:
+	def describe(question: Question, count: int) -> str:
 		# Translators: A word in the list of hard words, e.g. "der Arzt - doctor, 2 mistakes"
 		text = ngettext("{german} - {word}, {count} mistake", "{german} - {word}, {count} mistakes", count)
-		return text.format(german=word.full, word=word.uk[0], count=count)
+		german = question.fullAnswer if question.exercise.withVerbs else question.word.full
+		return text.format(german=german, word=question.word.uk[0], count=count)
 
-	return [describe(word, count) for word, count in session.hardWords]
+	return [describe(question, count) for question, count in session.hardQuestions]

@@ -5,96 +5,28 @@
 
 """The flow of a training session: questions, checking, repeated words. This module does not depend on NVDA."""
 
-import random
-from collections.abc import Callable, Iterable, Sequence
+from collections import Counter
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import date
-from enum import Enum
 
-from .answers import ArticleMatch, Match, checkGerman, checkPlural, checkUkrainian, clean
-from .repetition import Card, Progress, Skill
+from .answers import (
+	ArticleMatch,
+	Match,
+	PartMatch,
+	checkConjugation,
+	checkGerman,
+	checkPlural,
+	checkUkrainian,
+	checkVerbForms,
+	clean,
+)
+from .exercises import GAP, Exercise, Question, chooseGaps
+from .repetition import Card, Progress, Skill, spreadWords
 from .wordsets import Word
 
-# A word with a mistake comes back after this number of other words
+# A question with a mistake comes back after this number of other ones
 REPEAT_AFTER = 3
-# The part of the letters replaced with gaps
-GAP_SHARE = 0.4
-GAP = "_"
-
-
-def chooseGaps(text: str) -> tuple[int, ...]:
-	"""Choose the letters to replace with gaps, never the first letter of a word.
-
-	:param text: a German word or a phrase
-	:return: the positions of the letters in ascending order, at least one if the text has a suitable letter
-	"""
-	letters = [index for index, char in enumerate(text) if char.isalpha()]
-	suitable = [index for index in letters if index and text[index - 1].isalpha()]
-	count = min(max(1, round(len(letters) * GAP_SHARE)), len(suitable))
-	return tuple(sorted(random.sample(suitable, count)))
-
-
-class Exercise(Enum):
-	"""The exercises from the easiest to the hardest; the values are written to the history of answers."""
-
-	DE_TO_UK = "de2uk"
-	MISSING_LETTERS = "missingLetters"
-	UK_TO_DE = "uk2de"
-	WORD_BY_EAR = "wordByEar"
-	ARTICLE_BY_EAR = "articleByEar"
-	ARTICLE_TRANSLATION = "articleTranslation"
-	PLURAL = "plural"
-
-	@property
-	def withArticle(self) -> bool:
-		"""Whether the article is a part of the answer."""
-		return self in (Exercise.ARTICLE_BY_EAR, Exercise.ARTICLE_TRANSLATION)
-
-	@property
-	def byEar(self) -> bool:
-		"""Whether a German word is played as the question or as a part of it."""
-		return self in (Exercise.DE_TO_UK, Exercise.WORD_BY_EAR, Exercise.ARTICLE_BY_EAR, Exercise.PLURAL)
-
-	@property
-	def withSynonyms(self) -> bool:
-		"""Whether a German synonym is a right answer: the user does not see or hear the word itself."""
-		return self in (Exercise.UK_TO_DE, Exercise.ARTICLE_TRANSLATION)
-
-	@property
-	def skills(self) -> tuple[Skill, ...]:
-		"""The skills trained by the exercise."""
-		if self.withArticle:
-			return Skill.ARTICLE, Skill.DICTATION
-		return (
-			{
-				Exercise.DE_TO_UK: Skill.DE_TO_UK,
-				Exercise.MISSING_LETTERS: Skill.MISSING_LETTERS,
-				Exercise.UK_TO_DE: Skill.UK_TO_DE,
-				Exercise.WORD_BY_EAR: Skill.WORD_BY_EAR,
-				Exercise.PLURAL: Skill.PLURAL,
-			}[self],
-		)
-
-	def getAnswer(self, word: Word) -> str:
-		"""Get the main right answer without the article: hints reveal it and mistakes are explained by it.
-
-		:param word: a word suitable for the exercise
-		:return: the answer
-		"""
-		if self is Exercise.DE_TO_UK:
-			return word.uk[0]
-		return word.plural or "" if self is Exercise.PLURAL else word.de
-
-	def getWords(self, words: Iterable[Word]) -> list[Word]:
-		"""Choose the words suitable for the exercise.
-
-		:param words: the words of a set
-		:return: all words; for articles only nouns, but not those used only in the plural: they all have "die";
-			for the plural only nouns that have both numbers
-		"""
-		if self is Exercise.PLURAL:
-			return [word for word in words if word.plural and not word.pluralOnly]
-		return [word for word in words if not self.withArticle or (word.article and not word.pluralOnly)]
 
 
 @dataclass(frozen=True)
@@ -114,11 +46,18 @@ class Mark:
 class Outcome:
 	"""The result of an answer."""
 
-	word: Word
+	question: Question
 	answer: str
 	match: Match
 	article: ArticleMatch | None
+	# The parts of an answer about a verb, empty if the answer is not similar to the right one
+	verbParts: tuple[PartMatch, ...]
 	marks: tuple[Mark, ...]
+
+	@property
+	def word(self) -> Word:
+		"""The word in question."""
+		return self.question.word
 
 	@property
 	def isEmpty(self) -> bool:
@@ -142,69 +81,86 @@ class Outcome:
 
 
 class Session:
-	"""A training session over the chosen words."""
+	"""A training session over the chosen questions."""
 
 	def __init__(
 		self,
 		setId: str,
-		exercise: Exercise,
-		words: Sequence[Word],
+		questions: Sequence[Question],
 		progress: Progress,
 		getToday: Callable[[], date] = date.today,
 	) -> None:
-		"""Start the session with the first word.
+		"""Start the session with the first question.
 
 		:param setId: the word set
-		:param exercise: the exercise
-		:param words: the words to ask, at least one
+		:param questions: the questions to ask, at least one; neighbours about the same word are moved apart
 		:param progress: the progress updated by the answers
 		:param getToday: returns the current day
 		"""
 		super().__init__()
 		self.setId = setId
-		self.exercise = exercise
 		self._progress = progress
 		self._getToday = getToday
-		self._queue = list(words)
+		self._queue = spreadWords(questions)
 		self._startQuestion()
-		self._rightIds: set[str] = set()
-		# The words with mistakes and the number of the mistakes, by the ids of the words
-		self._mistakes: dict[str, tuple[Word, int]] = {}
+		self._rightQuestions: set[Question] = set()
+		# The questions with mistakes and the number of the mistakes
+		self._mistakes: Counter[Question] = Counter()
+
+	@property
+	def word(self) -> Word:
+		"""The word in question."""
+		return self.question.word
+
+	@property
+	def exercise(self) -> Exercise:
+		"""The exercise of the current question."""
+		return self.question.exercise
 
 	def _startQuestion(self) -> None:
-		"""Take the next word from the queue."""
-		self.word: Word = self._queue.pop(0)
+		"""Take the next question from the queue."""
+		self.question: Question = self._queue.pop(0)
 		self.outcome: Outcome | None = None
-		self._hintSteps = 0
 		# The positions of the letters not shown in the question, the same while it is repeated
 		self._gaps = chooseGaps(self.word.de) if self.exercise is Exercise.MISSING_LETTERS else ()
+		self._hints = self._getHints()
+		self._hintSteps = 0
+
+	def _getHints(self) -> list[str]:
+		"""Get what each hint reveals, the last one is the whole answer."""
+		if self._gaps:
+			return [self._fillGaps(count) for count in range(1, len(self._gaps) + 1)]
+		answer = self.question.answer
+		if self.exercise is Exercise.VERB_FORMS:
+			# The whole forms one by one: otherwise the last of them would need too many hints
+			forms = answer.split(", ")
+			return [", ".join(forms[:count]) for count in range(1, len(forms) + 1)]
+		# A space alone would look like the previous hint
+		hints = [answer[:count] for count in range(1, len(answer) + 1) if answer[count - 1] != " "]
+		if self.exercise.withArticle:
+			article = " / ".join(self.word.article)
+			return [article, *(f"{article} {hint}" for hint in hints)]
+		return hints
 
 	@property
 	def rightCount(self) -> int:
-		"""The number of words answered without a single mistake."""
-		return len(self._rightIds - self._mistakes.keys())
+		"""The number of questions answered without a single mistake."""
+		return len(self._rightQuestions - self._mistakes.keys())
 
 	@property
 	def mistakeCount(self) -> int:
 		"""The number of all mistaken answers."""
-		return sum(count for _word, count in self._mistakes.values())
+		return self._mistakes.total()
 
 	@property
-	def hardWords(self) -> list[tuple[Word, int]]:
-		"""The words with mistakes and the number of the mistakes, the hardest first."""
-		return sorted(self._mistakes.values(), key=lambda item: -item[1])
+	def hardQuestions(self) -> list[tuple[Question, int]]:
+		"""The questions with mistakes and the number of the mistakes, the hardest first."""
+		return self._mistakes.most_common()
 
 	@property
 	def remaining(self) -> int:
-		"""The number of words left, including the current one until it is answered."""
+		"""The number of questions left, including the current one until it is answered."""
 		return len(self._queue) + (self.outcome is None)
-
-	@property
-	def _totalHintSteps(self) -> int:
-		"""The number of hints that reveal the whole answer: the letters of the word and the article."""
-		if self._gaps:
-			return len(self._gaps)
-		return len(self.exercise.getAnswer(self.word)) + self.exercise.withArticle
 
 	@property
 	def wordWithGaps(self) -> str:
@@ -218,36 +174,36 @@ class Session:
 
 	def hint(self) -> tuple[str, bool]:
 		"""Reveal the next part of the answer: first the whole article if it is asked, then letter by letter.
-		In a word with gaps the next gap is filled.
+		In a word with gaps the next gap is filled, of the three forms of a verb the next one is revealed.
 
 		:return: the revealed part and whether it is the whole answer
 		"""
-		answer = self.exercise.getAnswer(self.word)
-		article = " / ".join(self.word.article) if self.exercise.withArticle else ""
-		total = self._totalHintSteps
-		self._hintSteps = min(self._hintSteps + 1, total)
-		if self._gaps:
-			return self._fillGaps(self._hintSteps), self._hintSteps == total
-		letters = answer[: self._hintSteps - bool(article)]
-		if letters.endswith(" "):
-			# A space alone looks like the previous hint, so the next letter is revealed too
-			self._hintSteps += 1
-			letters = answer[: len(letters) + 1]
-		return f"{article} {letters}".strip(), self._hintSteps == total
+		self._hintSteps = min(self._hintSteps + 1, len(self._hints))
+		return self._hints[self._hintSteps - 1], self._hintSteps == len(self._hints)
 
 	def check(self, answer: str) -> Outcome:
-		"""Check the answer, update the progress and return the word to the queue after a mistake.
+		"""Check the answer, update the progress and return the question to the queue after a mistake.
 
 		:param answer: the typed answer, empty if the user does not know it
 		:return: the result
 		"""
 		word, exercise = self.word, self.exercise
 		article: ArticleMatch | None = None
-		isWholeRevealed = self._hintSteps == self._totalHintSteps
+		verbParts: tuple[PartMatch, ...] = ()
+		isWholeRevealed = self._hintSteps == len(self._hints)
 		if exercise is Exercise.DE_TO_UK:
 			match = checkUkrainian(answer, word)
 		elif exercise is Exercise.PLURAL:
 			match, article = checkPlural(answer, word)
+		elif exercise is Exercise.VERB_FORMS:
+			match, verbParts = checkVerbForms(answer, self.question.verbParts, self.question.answer)
+		elif exercise.tense:
+			match, verbParts = checkConjugation(
+				answer,
+				self.question.verbParts,
+				self.question.person,
+				self.question.answer,
+			)
 		else:
 			match, article = checkGerman(answer, word, synonyms=exercise.withSynonyms)
 		if exercise.withArticle:
@@ -260,14 +216,13 @@ class Session:
 					self._mark(Skill.ARTICLE, article.right, isArticleRevealed, isArticleRevealed),
 				)
 		else:
-			marks = [self._mark(exercise.skills[0], match.right, self._hintSteps > 0, isWholeRevealed)]
-		self.outcome = outcome = Outcome(word, answer, match, article, tuple(marks))
+			marks = [self._mark(self.question.skills[0], match.right, self._hintSteps > 0, isWholeRevealed)]
+		self.outcome = outcome = Outcome(self.question, answer, match, article, verbParts, tuple(marks))
 		if outcome.right:
-			self._rightIds.add(word.id)
+			self._rightQuestions.add(self.question)
 		else:
-			_word, count = self._mistakes.get(word.id, (word, 0))
-			self._mistakes[word.id] = word, count + 1
-			self._queue.insert(REPEAT_AFTER, word)
+			self._mistakes[self.question] += 1
+			self._queue.insert(REPEAT_AFTER, self.question)
 		return outcome
 
 	def _mark(self, skill: Skill, typedRight: bool, isHinted: bool, isRevealed: bool) -> Mark:
@@ -277,9 +232,9 @@ class Session:
 		return Mark(skill, right, isHinted, card, revealed=typedRight and isRevealed)
 
 	def next(self) -> bool:
-		"""Go to the next word.
+		"""Go to the next question.
 
-		:return: False if there are no more words
+		:return: False if there are no more questions
 		"""
 		if not self._queue:
 			return False

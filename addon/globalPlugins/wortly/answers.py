@@ -9,7 +9,10 @@ import re
 import unicodedata
 from dataclasses import dataclass
 from enum import Enum, auto
+from functools import cache
+from itertools import combinations_with_replacement
 
+from .conjugation import AUXILIARIES, PERSONS, THIRD_PERSON, Part, VerbParts
 from .wordsets import ARTICLES, Word
 
 # The letters that can be typed without a German keyboard layout
@@ -26,6 +29,14 @@ MAX_EDITS = 2
 OTHER_ARTICLES = ("den", "dem", "des", "ein", "eine", "einen", "einem", "einer", "eines")
 # Separate several translations typed in one answer
 SEPARATORS = re.compile("[,;/]")
+# A longer answer about a verb is not analysed
+MAX_VERB_WORDS = 12
+PRONOUNS = frozenset("/".join(PERSONS).lower().split("/"))
+# The auxiliary verbs of the perfect as they are typed in the three forms of a verb: hat, ist
+PERFECT_AUXILIARIES = frozenset(AUXILIARIES[name][THIRD_PERSON] for name in ("haben", "sein"))
+# Added to the number of mistakes if an auxiliary verb would be taken for another form: more than the longest
+# possible difference between leaving the form out with a wrong auxiliary verb and comparing the two words
+MISPLACED_AUXILIARY = 7
 
 
 class Flaw(Enum):
@@ -87,6 +98,16 @@ class ArticleMatch:
 	def right(self) -> bool:
 		"""Whether the article is right."""
 		return self.flaw is None
+
+
+@dataclass(frozen=True)
+class PartMatch:
+	"""The result of checking one part of an answer about a verb."""
+
+	part: Part
+	# Empty if the part is missing
+	typed: str
+	match: Match
 
 
 def clean(text: str) -> str:
@@ -296,3 +317,113 @@ def _checkForms(
 	if article not in expected:
 		flaw = ArticleFlaw.WRONG if article else ArticleFlaw.MISSING
 	return match, ArticleMatch(flaw, article, expected)
+
+
+def checkVerbForms(answer: str, parts: VerbParts, right: str) -> tuple[Match, tuple[PartMatch, ...]]:
+	"""Check the three forms of a verb separated by commas or spaces, e.g. "geht, ging, ist gegangen".
+	The auxiliary verb may be omitted. The pronouns er, sie, es are ignored.
+
+	:param answer: the typed answer
+	:param parts: the present, the preterite, the auxiliary verb and the participle
+	:param right: the main right answer
+	:return: the results for the whole answer and for its parts
+	"""
+	pronouns = PERSONS[THIRD_PERSON].split("/")
+	groups = [
+		[word for word in group.split() if word not in pronouns]
+		for group in SEPARATORS.split(clean(answer).lower())
+	]
+	if sum(map(len, groups)) > MAX_VERB_WORDS:
+		return Match(False, right), ()
+	joined = _matchParts([word for group in groups for word in group], parts, isAuxiliaryOptional=True)
+	matches = joined
+	isPreteriteSkipped = len(groups) == 3 and len(groups[1]) == 1 and groups[1][0] in PERFECT_AUXILIARIES
+	if len(groups) == 3 and not isPreteriteSkipped and not all(item.match.right for item in joined):
+		# The commas tell for sure which form is wrong or missing
+		matches = (
+			*_matchParts(groups[0], parts[:1]),
+			*_matchParts(groups[1], parts[1:2]),
+			*_matchParts(groups[2], parts[2:], isAuxiliaryOptional=True),
+		)
+	return _summarizeParts(matches, right)
+
+
+def checkConjugation(
+	answer: str,
+	parts: VerbParts,
+	person: int,
+	right: str,
+) -> tuple[Match, tuple[PartMatch, ...]]:
+	"""Check a form of a verb typed with or without a pronoun of the person.
+
+	:param answer: the typed answer
+	:param parts: the parts of the form
+	:param person: the number of the person in PERSONS
+	:param right: the main right answer
+	:return: the results for the whole answer and for its parts
+	"""
+	words = clean(answer).lower().replace("/", " ").split()
+	expected = PERSONS[person]
+	wrongPronouns: list[str] = []
+	while words and words[0] in PRONOUNS:
+		pronoun = words.pop(0)
+		if pronoun not in expected.lower().split("/"):
+			wrongPronouns.append(pronoun)
+	if len(words) > MAX_VERB_WORDS:
+		return Match(False, right), ()
+	match, matches = _summarizeParts(_matchParts(words, parts), right)
+	if not wrongPronouns:
+		return match, matches
+	# Told even if the rest is not similar to the right answer
+	pronounMatch = PartMatch(Part.PRONOUN, " ".join(wrongPronouns), Match(False, expected))
+	return Match(False, right), (pronounMatch, *matches)
+
+
+def _summarizeParts(matches: tuple[PartMatch, ...], right: str) -> tuple[Match, tuple[PartMatch, ...]]:
+	"""Join the results of the parts, which are not told if the answer is not similar to the right one."""
+	isSimilar = any(item.typed and (item.match.right or item.match.edits) for item in matches)
+	return Match(all(item.match.right for item in matches), right), matches if isSimilar else ()
+
+
+def _matchParts(
+	words: list[str],
+	parts: VerbParts,
+	isAuxiliaryOptional: bool = False,
+) -> tuple[PartMatch, ...]:
+	"""Divide the typed words between the parts of the right answer so that there are as few mistakes as possible."""
+
+	def compare(typed: str, form: str) -> int:
+		# As in _matchBest: a much longer text is not compared
+		isLong = len(typed) > len(form) * 2 + MAX_EDITS
+		return len(typed) if isLong else len(findEdits(typed, form.lower()))
+
+	@cache
+	def countMistakes(number: int, start: int, end: int) -> int:
+		part, forms = parts[number]
+		typed = " ".join(words[start:end])
+		if not typed:
+			return 0 if isAuxiliaryOptional and part is Part.AUXILIARY else len(forms[0])
+		mistakes = min(compare(typed, form) for form in forms)
+		if isAuxiliaryOptional and part is not Part.AUXILIARY:
+			misplaced = PERFECT_AUXILIARIES.intersection(words[start:end]).difference(" ".join(forms).split())
+			mistakes += MISPLACED_AUXILIARY * len(misplaced)
+		return mistakes
+
+	def getSegments(cuts: tuple[int, ...]) -> list[tuple[int, int, int]]:
+		return list(zip(range(len(parts)), (0, *cuts), (*cuts, len(words)), strict=True))
+
+	def rate(cuts: tuple[int, ...]) -> tuple[int, int]:
+		mistakes = [countMistakes(*segment) for segment in getSegments(cuts)]
+		# Of equal variants the one with more right parts is better
+		return sum(mistakes), -mistakes.count(0)
+
+	best = min(combinations_with_replacement(range(len(words) + 1), len(parts) - 1), key=rate)
+	result: list[PartMatch] = []
+	for number, start, end in getSegments(best):
+		part, forms = parts[number]
+		typed = " ".join(words[start:end])
+		match = _matchBest(typed, {form.lower(): form for form in forms})
+		if not typed and isAuxiliaryOptional and part is Part.AUXILIARY:
+			match = Match(True, forms[0])
+		result.append(PartMatch(part, typed, match))
+	return tuple(result)
