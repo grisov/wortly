@@ -44,6 +44,16 @@ class TestPlugin(AddonTestCase):
 			plugin.onMenuItem(None)
 		self.assertEqual(opened.call_count, 2)
 
+	def test_the_command_of_the_daily_training(self):
+		plugin = addon.GlobalPlugin()
+		self.addCleanup(plugin.terminate)
+		with (
+			patch.object(sys.modules["wx"], "CallAfter", lambda function: function()),
+			patch.object(plugin._windows, "startDaily") as started,
+		):
+			plugin.script_startDailyTraining(None)
+		started.assert_called_once_with()
+
 	def test_secure_mode_replaces_the_plugin(self):
 		with patch.object(sys.modules["globalVars"].appArgs, "secure", True):
 			replaced = addon.disableInSecureMode(addon.GlobalPlugin)

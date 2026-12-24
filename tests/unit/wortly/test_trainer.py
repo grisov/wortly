@@ -24,7 +24,8 @@ class FakeView:
 		self.question = self.result = self.answer = ""
 		self.isFinished = self.isChecked = False
 
-	def showQuestion(self, question):
+	def showQuestion(self, question, answerLabel):
+		self.label = answerLabel
 		self.question, self.result, self.answer = question, "", ""
 
 	def setChecked(self, isChecked):
@@ -41,12 +42,12 @@ class FakeView:
 
 
 class TrainerTestCase(AddonTestCase):
-	def start(self, exercise, *words, finish=True):
+	def start(self, exercise, *words, finish=True, isDaily=False):
 		self.view, self.audio, self.progress = FakeView(), FakeAudio(), Progress()
-		self.session = Session("a1/arzt", exercise.ask(words), self.progress)
+		self.session = Session(exercise.ask("a1/arzt", words), self.progress)
 		storage = Storage(self.folder / "wortly")
 		self.trainer = trainerModule.Trainer(
-			self.session, self.view, speakerModule.Speaker(self.audio, {}), storage, self.progress,
+			self.session, self.view, speakerModule.Speaker(self.audio, {}), storage, self.progress, None if isDaily else exercise,
 		)
 		self.trainer.start()
 		runDelayed()
@@ -69,6 +70,23 @@ class TrainerTestCase(AddonTestCase):
 	def answer(self, text):
 		self.view.answer = text
 		return self.do(self.trainer.proceed)
+
+
+class TestRepeatedQuestion(TrainerTestCase):
+	def test_exercise_is_named_only_in_the_daily_training(self):
+		names = {Exercise.WORD_BY_EAR: "Dictation.", Exercise.ARTICLE_BY_EAR: "Dictation with the article.", Exercise.DE_TO_UK: "Into Ukrainian."}
+		for exercise, name in names.items():
+			self.start(exercise, ARZT, FIEBER, isDaily=True)
+			for _number in range(2):
+				speech, braille, played = self.do(self.trainer.repeatQuestion)
+				self.assertTrue(speech.startswith(name), speech)
+				self.assertTrue(braille.startswith(name), braille)
+				self.assertEqual(played, ["Arzt"])
+			self.answer("x")
+			# The next question of the same exercise
+			self.assertNotIn(name, self.do(self.trainer.proceed)[0])
+			self.start(exercise, ARZT)
+			self.assertNotIn(name, self.do(self.trainer.repeatQuestion)[0])
 
 
 ARZT_WITH_PLURAL = makeWord("arzt", "Arzt", "лікар", article=("der",), plural="Ärzte", pluralAlso=("Ärztes",))

@@ -80,28 +80,31 @@ class Outcome:
 		return tuple(mark.skill for mark in self.marks if mark.revealed)
 
 
+def _isInUkrainian(question: Question) -> bool:
+	"""Whether the answer is typed in Ukrainian."""
+	return question.exercise is Exercise.DE_TO_UK
+
+
 class Session:
 	"""A training session over the chosen questions."""
 
 	def __init__(
 		self,
-		setId: str,
 		questions: Sequence[Question],
 		progress: Progress,
 		getToday: Callable[[], date] = date.today,
 	) -> None:
 		"""Start the session with the first question.
 
-		:param setId: the word set
-		:param questions: the questions to ask, at least one; neighbours about the same word are moved apart
+		:param questions: the questions to ask, at least one; neighbours about the same word are moved apart,
+			the answers in Ukrainian are the last, so the keyboard layout is changed only once
 		:param progress: the progress updated by the answers
 		:param getToday: returns the current day
 		"""
 		super().__init__()
-		self.setId = setId
 		self._progress = progress
 		self._getToday = getToday
-		self._queue = spreadWords(questions)
+		self._queue = sorted(spreadWords(questions), key=_isInUkrainian)
 		self._startQuestion()
 		self._rightQuestions: set[Question] = set()
 		# The questions with mistakes and the number of the mistakes
@@ -222,13 +225,21 @@ class Session:
 			self._rightQuestions.add(self.question)
 		else:
 			self._mistakes[self.question] += 1
-			self._queue.insert(REPEAT_AFTER, self.question)
+			# Not among the answers in the other language
+			isInUkrainian = _isInUkrainian(self.question)
+			sameLanguage = sum(_isInUkrainian(question) == isInUkrainian for question in self._queue)
+			self._queue.insert(min(REPEAT_AFTER, sameLanguage), self.question)
 		return outcome
 
 	def _mark(self, skill: Skill, typedRight: bool, isHinted: bool, isRevealed: bool) -> Mark:
 		"""Update the progress of a skill. An answer revealed by the hints counts as a mistake."""
 		right = typedRight and not isRevealed
-		card = self._progress.answer((self.setId, self.word.id, skill), right, isHinted, self._getToday())
+		card = self._progress.answer(
+			(self.question.setId, self.word.id, skill),
+			right,
+			isHinted,
+			self._getToday(),
+		)
 		return Mark(skill, right, isHinted, card, revealed=typedRight and isRevealed)
 
 	def next(self) -> bool:

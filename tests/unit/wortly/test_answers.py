@@ -311,9 +311,9 @@ class TestVerbs(unittest.TestCase):
 			for exercise in Exercise:
 				if not exercise.withVerbs:
 					continue
-				for question in exercise.ask(wordSet.words):
+				for question in exercise.ask(wordSet.id, wordSet.words):
 					for answer in (question.answer, question.fullAnswer):
-						session = module("session").Session("s", [question], module("repetition").Progress())
+						session = module("session").Session([question], module("repetition").Progress())
 						self.assertTrue(session.check(answer).right, answer)
 
 	def test_conjugation(self):

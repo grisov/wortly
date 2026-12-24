@@ -16,8 +16,9 @@ from typing import Any, Protocol, cast
 from .conjugation import Tense
 from .wordsets import PERSON_COUNT, Word
 
-# Days until the next repetition for each box
-INTERVALS = (0, 1, 3, 7, 14, 30)
+# Days until the next repetition for each box after a right answer. A mistake is due on the same day.
+# In the first box a right answer stays only if a hint was used, and it was enough for today.
+INTERVALS = (1, 1, 3, 7, 14, 30)
 # The largest number of questions in a session of extra practice, when nothing is due
 EXTRA_LIMIT = 20
 
@@ -141,6 +142,11 @@ class Trainable(Protocol):
 	"""A question as it is seen by the selection."""
 
 	@property
+	def setId(self) -> str:
+		"""The word set."""
+		...
+
+	@property
 	def word(self) -> Word:
 		"""The word in question."""
 		...
@@ -151,35 +157,33 @@ class Trainable(Protocol):
 		...
 
 
-def _getCards(progress: Progress, setId: str, question: Trainable) -> list[Card | None]:
-	return [progress.cards.get((setId, question.word.id, skill)) for skill in question.skills]
+def _getCards(progress: Progress, question: Trainable) -> list[Card | None]:
+	return [progress.cards.get((question.setId, question.word.id, skill)) for skill in question.skills]
 
 
-def _getDueDate(progress: Progress, setId: str, question: Trainable, today: date) -> date | None:
+def _getDueDate(progress: Progress, question: Trainable, today: date) -> date | None:
 	"""Get the day when a question is to be repeated, None for a new one."""
-	cards = _getCards(progress, setId, question)
+	cards = _getCards(progress, question)
 	if not any(cards):
 		return None
 	# A skill that was never judged is due together with the others
 	return min(card.due if card else today for card in cards)
 
 
-def countDueQuestions(progress: Progress, setId: str, questions: Iterable[Trainable], today: date) -> int:
+def countDueQuestions(progress: Progress, questions: Iterable[Trainable], today: date) -> int:
 	"""Count the questions to be repeated today, without the new ones.
 
 	:param progress: the progress of all words
-	:param setId: the word set
 	:param questions: the questions of an exercise
 	:param today: the current day
 	:return: the number of questions
 	"""
-	dates = (_getDueDate(progress, setId, question, today) for question in questions)
+	dates = (_getDueDate(progress, question, today) for question in questions)
 	return sum(due is not None and due <= today for due in dates)
 
 
 def selectQuestions[T: Trainable](
 	progress: Progress,
-	setId: str,
 	questions: Sequence[T],
 	today: date,
 	newLimit: int,
@@ -191,7 +195,6 @@ def selectQuestions[T: Trainable](
 	words as far as possible: after "ich ging" the answer "er ging" would be only copied, not remembered.
 
 	:param progress: the progress of all words
-	:param setId: the word set
 	:param questions: the questions of an exercise in the order of the words
 	:param today: the current day
 	:param newLimit: the largest number of new questions
@@ -203,7 +206,7 @@ def selectQuestions[T: Trainable](
 	# The number of questions already asked about each word
 	asked: Counter[str] = Counter()
 	for question in questions:
-		dueDate = _getDueDate(progress, setId, question, today)
+		dueDate = _getDueDate(progress, question, today)
 		if dueDate is None:
 			new.append(question)
 			continue
@@ -225,21 +228,19 @@ def selectQuestions[T: Trainable](
 
 def selectExtraQuestions[T: Trainable](
 	progress: Progress,
-	setId: str,
 	questions: Sequence[T],
 	shuffle: Callable[[list[Any]], None] = random.shuffle,
 ) -> list[T]:
 	"""Choose the questions of an extra practice, when nothing is due: those due the soonest.
 
 	:param progress: the progress of all words
-	:param setId: the word set
 	:param questions: the questions of an exercise
 	:param shuffle: mixes the questions due on the same day
 	:return: the questions to ask
 	"""
 
 	def due(question: T) -> date:
-		return min((card.due for card in _getCards(progress, setId, question) if card), default=date.min)
+		return min((card.due for card in _getCards(progress, question) if card), default=date.min)
 
 	result = list(questions)
 	shuffle(result)
@@ -254,26 +255,30 @@ def spreadWords[T: Trainable](questions: Iterable[T]) -> list[T]:
 	:param questions: the chosen questions, the first ones are the most important
 	:return: the same questions, the order changes only as much as needed
 	"""
+
+	def identify(question: T) -> tuple[str, str]:
+		return question.setId, question.word.id
+
 	rest = list(questions)
-	counts = Counter(question.word.id for question in rest)
+	counts = Counter(map(identify, rest))
 	result: list[T] = []
 
-	def canFollow(wordId: str) -> bool:
+	def canFollow(word: tuple[str, str]) -> bool:
 		"""Whether the others can be spread too if this word is the next."""
 		left = len(rest) - 1
 		return all(
-			count - 1 <= left // 2 if other == wordId else count <= (left + 1) // 2
+			count - 1 <= left // 2 if other == word else count <= (left + 1) // 2
 			for other, count in counts.items()
 		)
 
 	while rest:
-		last = result[-1].word.id if result else None
-		others = [question for question in rest if question.word.id != last] or rest
-		following = next((question for question in others if canFollow(question.word.id)), None)
+		last = identify(result[-1]) if result else None
+		others = [question for question in rest if identify(question) != last] or rest
+		following = next((question for question in others if canFollow(identify(question))), None)
 		if following is None:
 			# Some neighbours will be about the most frequent word anyway
-			following = max(others, key=lambda question: counts[question.word.id])
+			following = max(others, key=lambda question: counts[identify(question)])
 		rest.remove(following)
-		counts[following.word.id] -= 1
+		counts[identify(following)] -= 1
 		result.append(following)
 	return result

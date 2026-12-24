@@ -97,14 +97,15 @@ class Exercise(Enum):
 			return [word for word in words if word.plural and not word.pluralOnly]
 		return [word for word in words if not self.withArticle or (word.article and not word.pluralOnly)]
 
-	def ask(self, words: Iterable[Word]) -> list["Question"]:
+	def ask(self, setId: str, words: Iterable[Word]) -> list["Question"]:
 		"""Create the questions about words, those not suitable for the exercise are skipped.
 
-		:param words: the words of a set
+		:param setId: the word set, the progress is kept for each set
+		:param words: the words of the set
 		:return: the questions in the order of the words, for a conjugation one for each person
 		"""
 		persons = range(len(PERSONS)) if self.tense else (0,)
-		return [Question(self, word, person) for word in self.getWords(words) for person in persons]
+		return [Question(self, word, person, setId) for word in self.getWords(words) for person in persons]
 
 
 @dataclass(frozen=True)
@@ -115,6 +116,8 @@ class Question:
 	word: Word
 	# The number of the person in PERSONS for a conjugation, otherwise always 0
 	person: int = 0
+	# The word set, needed only for the progress and the recordings
+	setId: str = ""
 
 	@property
 	def skills(self) -> tuple[Skill, ...]:

@@ -8,6 +8,7 @@
 import random
 from collections.abc import Callable
 
+import api
 import braille
 import speech
 import synthDriverHandler
@@ -73,6 +74,13 @@ class Speaker:
 		key = setId, wordId
 		self._turn = self._lastVoices.get(key, self._turn).other
 		self._lastVoices[key] = self._turn
+
+	def refreshBraille(self) -> None:
+		"""Show the new label of the focused field on a braille display. NVDA does not notice that it has changed."""
+		focus = api.getFocusObject()
+		if braille.handler is not None and focus is not None:
+			focus.invalidateCache()
+			braille.handler.handleGainFocus(focus)
 
 	def say(self, message: Message | str, then: Callable[[], None] | None = None) -> None:
 		"""Present a message in speech and braille.

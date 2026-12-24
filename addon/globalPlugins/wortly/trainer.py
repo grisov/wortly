@@ -15,11 +15,13 @@ from logHandler import log
 from .exercises import Exercise
 from .messages import (
 	Message,
+	getAnswerLabel,
 	getFeedback,
 	getHint,
 	getIntroduction,
 	getQuestion,
 	getSessionProgress,
+	getShortName,
 	spell,
 )
 from .recordings import RecordingKind
@@ -41,8 +43,8 @@ FOCUS_DELAY = 500
 class TrainingView(Protocol):
 	"""The training window as the trainer sees it."""
 
-	def showQuestion(self, question: str) -> None:
-		"""Show a new question and clear the answer and the result."""
+	def showQuestion(self, question: str, answerLabel: str) -> None:
+		"""Show a new question with the label of the answer field and clear the answer and the result."""
 		...
 
 	def setChecked(self, isChecked: bool) -> None:
@@ -72,6 +74,7 @@ class Trainer:
 		speaker: Speaker,
 		storage: Storage,
 		progress: Progress,
+		toldExercise: Exercise | None,
 	) -> None:
 		"""Prepare the session, nothing is spoken until start().
 
@@ -80,6 +83,7 @@ class Trainer:
 		:param speaker: speaks the messages and plays German words
 		:param storage: saves the progress
 		:param progress: the progress updated by the session
+		:param toldExercise: the exercise named by the title of the window, None if it changes during the session
 		"""
 		super().__init__()
 		self._session = session
@@ -91,14 +95,15 @@ class Trainer:
 		# Whether the user may act: not while the trainer waits to speak after a change of the focus
 		self.isReady = False
 		self._isSaveFailureTold = False
+		# The exercise is named when it changes and when the question is repeated
+		self._isExerciseChanging = toldExercise is None
+		self._toldExercise = toldExercise
 		self._changeVoice()
 
 	def start(self) -> None:
 		"""Show the first question at once and ask it after NVDA has announced the window."""
-		self._view.showQuestion(getQuestion(self._session).braille)
-		self._callAfterFocus(
-			lambda: self._ask(getIntroduction(self._session.exercise, self._session.remaining)),
-		)
+		self._showQuestion()
+		self._callAfterFocus(lambda: self._ask(getIntroduction(self._session.remaining)))
 
 	def _callAfterFocus(self, action: Callable[[], None]) -> None:
 		"""Speak after NVDA has announced the new focus. Until then the actions of the user are ignored,
@@ -138,22 +143,30 @@ class Trainer:
 		else:
 			self._changeVoice()
 			# At once, so the text typed while NVDA is announcing the focus is not erased
-			self._view.showQuestion(getQuestion(self._session).braille)
+			self._showQuestion()
 			if isFocusMoving:
 				self._callAfterFocus(self._askNext)
 			else:
+				if self._session.exercise is not self._toldExercise:
+					self._speaker.refreshBraille()
 				self._askNext()
 
 	def _changeVoice(self) -> None:
-		self._speaker.changeVoice(self._session.setId, self._session.word.id)
+		self._speaker.changeVoice(self._session.question.setId, self._session.word.id)
+
+	def _showQuestion(self) -> None:
+		self._view.showQuestion(getQuestion(self._session).braille, getAnswerLabel(self._session.exercise))
 
 	def _askNext(self) -> None:
 		self._view.setChecked(False)
-		self.repeatQuestion()
+		self._speaker.interrupt()
+		self._ask()
 
 	def repeatQuestion(self) -> None:
-		"""Ask the current question again."""
+		"""Ask the current question again, with the exercise if the title of the window does not tell it."""
 		self._speaker.interrupt()
+		if self._isExerciseChanging:
+			self._toldExercise = None
 		self._ask()
 
 	def pronounce(self) -> None:
@@ -198,7 +211,7 @@ class Trainer:
 		session = self._session
 		outcome = session.check(self._view.getAnswer())
 		isSaved = self._storage.save(self._progress)
-		self._storage.addToHistory(session.setId, outcome)
+		self._storage.addToHistory(outcome)
 		isAnswerPlayed = session.exercise is not Exercise.DE_TO_UK
 		feedback = getFeedback(outcome, isAnswerPlayed)
 		if not isSaved and not self._isSaveFailureTold:
@@ -215,6 +228,10 @@ class Trainer:
 
 		:param introduction: the text spoken before the question
 		"""
+		exercise = self._session.exercise
+		if exercise is not self._toldExercise:
+			self._toldExercise = exercise
+			introduction = f"{introduction} {getShortName(exercise)}."
 		question = getQuestion(self._session)
 		message = Message(*(f"{introduction} {text}".strip() for text in question))
 		self._speaker.say(message, self._playQuestion if self._session.exercise.byEar else None)
@@ -241,4 +258,4 @@ class Trainer:
 		self._play(kind, question.fullAnswer)
 
 	def _play(self, kind: RecordingKind | None, text: str) -> None:
-		self._speaker.play(self._session.setId, self._session.word.id, kind, text)
+		self._speaker.play(self._session.question.setId, self._session.word.id, kind, text)

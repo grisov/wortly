@@ -23,6 +23,9 @@ ADDON_SUMMARY: str = _addon.manifest["summary"]
 # The limits of the option "newWords"
 MIN_NEW_WORDS = 1
 MAX_NEW_WORDS = 20
+# The limits of the option "dailyLimit"
+MIN_DAILY_LIMIT = 10
+MAX_DAILY_LIMIT = 200
 
 # The value of the option "recordingVoice" when the voices take turns, the other values are RecordingVoice
 ALTERNATE_VOICES = "alternate"
@@ -40,6 +43,8 @@ confspec: dict[str, str] = {
 	"exercise": 'string(default="")',
 	# The largest number of new words in a session
 	"newWords": f"integer(default=7,min={MIN_NEW_WORDS},max={MAX_NEW_WORDS})",
+	# The largest number of questions in a session of today's training
+	"dailyLimit": f"integer(default=40,min={MIN_DAILY_LIMIT},max={MAX_DAILY_LIMIT})",
 }
 
 

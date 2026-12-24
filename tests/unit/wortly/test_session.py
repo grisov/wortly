@@ -21,7 +21,7 @@ class SessionTestCase(unittest.TestCase):
 		self.clock = Clock()
 
 	def start(self, exercise, *words):
-		return Session("s", exercise.ask(words), self.progress, self.clock)
+		return Session(exercise.ask("s", words), self.progress, self.clock)
 
 	def box(self, word, skill):
 		card = self.progress.cards.get(("s", word.id, skill))
@@ -38,6 +38,23 @@ class TestSession(SessionTestCase):
 			session.check(session.word.de)
 		self.assertEqual(order, ["koepfe", "fieber", "strasse", "arzt", "joghurt"])
 		self.assertEqual(self.box(ARZT, Skill.UK_TO_DE), 1)
+
+	def test_keyboard_layout_is_changed_once(self):
+		german = Exercise.UK_TO_DE.ask("s", [ARZT, FIEBER])
+		ukrainian = Exercise.DE_TO_UK.ask("s", [KOEPFE, HELFEN, STRASSE, JOGHURT, GEHEN])
+		session = Session([ukrainian[0], german[0], *ukrainian[1:], german[1]], self.progress, self.clock)
+		order, mistaken = [], {"arzt", "fieber", "koepfe", "gehen"}
+		while True:
+			word = session.word
+			order.append(word.id)
+			isWrong = word.id in mistaken
+			mistaken.discard(word.id)
+			session.check("x" if isWrong else word.uk[0] if session.exercise is Exercise.DE_TO_UK else word.de)
+			if not session.next():
+				break
+		self.assertEqual(
+			order, ["arzt", "fieber", "arzt", "fieber", "koepfe", "helfen", "strasse", "joghurt", "koepfe", "gehen", "gehen"],
+		)
 
 	def test_the_last_word_is_asked_until_it_is_right(self):
 		session = self.start(Exercise.UK_TO_DE, ARZT)
@@ -100,7 +117,7 @@ class TestSession(SessionTestCase):
 	def test_every_exercise_has_its_skill(self):
 		"""Only the two exercises with articles share their skills."""
 		words = (makeWord("a", "Arzt", "лікар", article=("der",), plural="Ärzte"), GEHEN)
-		skills = {exercise: {skill for item in exercise.ask(words) for skill in item.skills} for exercise in Exercise}
+		skills = {exercise: {skill for item in exercise.ask("s", words) for skill in item.skills} for exercise in Exercise}
 		self.assertEqual(skills.pop(Exercise.ARTICLE_TRANSLATION), skills[Exercise.ARTICLE_BY_EAR])
 		self.assertEqual(sorted(skill for group in skills.values() for skill in group), sorted(Skill))
 
@@ -249,9 +266,9 @@ class TestSession(SessionTestCase):
 
 class TestVerbs(SessionTestCase):
 	def test_every_person_has_its_own_progress(self):
-		questions = Exercise.CONJUGATION_PRETERITE.ask([GEHEN, ARZT])
+		questions = Exercise.CONJUGATION_PRETERITE.ask("s", [GEHEN, ARZT])
 		self.assertEqual([item.fullAnswer for item in questions], ["ich ging", "du gingst", "er ging", "wir gingen", "ihr gingt", "sie gingen"])
-		session = Session("s", questions, self.progress, self.clock)
+		session = Session(questions, self.progress, self.clock)
 		self.assertTrue(session.check("ging").right)
 		session.next()
 		self.assertFalse(session.check("ging").right)
@@ -261,8 +278,8 @@ class TestVerbs(SessionTestCase):
 
 	def test_impersonal_verb_is_not_conjugated(self):
 		regnen = makeWord("regnen", "regnen", "йти (про дощ)", forms=GEHEN.forms)
-		self.assertEqual(Exercise.CONJUGATION_PRESENT.ask([regnen]), [])
-		self.assertEqual(len(Exercise.VERB_FORMS.ask([regnen])), 1)
+		self.assertEqual(Exercise.CONJUGATION_PRESENT.ask("s", [regnen]), [])
+		self.assertEqual(len(Exercise.VERB_FORMS.ask("s", [regnen])), 1)
 
 	def test_hints_reveal_the_forms_one_by_one(self):
 		session = self.start(Exercise.VERB_FORMS, GEHEN)

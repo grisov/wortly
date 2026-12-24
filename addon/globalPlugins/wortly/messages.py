@@ -69,6 +69,35 @@ def getExerciseName(exercise: Exercise) -> str:
 	}[exercise]
 
 
+def getShortName(exercise: Exercise) -> str:
+	"""Get the short name of an exercise, spoken in today's training when the exercise changes.
+
+	:param exercise: the exercise
+	:return: the translated name, it tells what to type
+	"""
+	if exercise.tense:
+		# Translators: The short name of an exercise: a form of a German verb is typed
+		return _("Conjugation")
+	return {
+		# Translators: The short name of an exercise: the Ukrainian translation is typed
+		Exercise.DE_TO_UK: _("Into Ukrainian"),
+		# Translators: The short name of an exercise: a German word shown with gaps is typed
+		Exercise.MISSING_LETTERS: _("Missing letters"),
+		# Translators: The short name of an exercise: the German translation is typed
+		Exercise.UK_TO_DE: _("Into German"),
+		# Translators: The short name of an exercise: a German word is played and typed
+		Exercise.WORD_BY_EAR: _("Dictation"),
+		# Translators: The short name of an exercise: a German noun is played and typed with its article
+		Exercise.ARTICLE_BY_EAR: _("Dictation with the article"),
+		# Translators: The short name of an exercise: the German translation is typed with its article
+		Exercise.ARTICLE_TRANSLATION: _("Into German with the article"),
+		# Translators: The short name of an exercise: the plural of a German noun is typed
+		Exercise.PLURAL: _("Plural"),
+		# Translators: The short name of an exercise: three forms of a German verb are typed
+		Exercise.VERB_FORMS: _("Three forms"),
+	}[exercise]
+
+
 def getAnswerLabel(exercise: Exercise) -> str:
 	"""Get the label of the answer field.
 
@@ -97,10 +126,9 @@ def getAnswerLabel(exercise: Exercise) -> str:
 	return _("&Answer in German:")
 
 
-def getIntroduction(exercise: Exercise, count: int) -> str:
+def getIntroduction(count: int) -> str:
 	"""Get the message spoken once, when the training starts.
 
-	:param exercise: the exercise
 	:param count: the number of questions in the session
 	:return: the translated message
 	"""
@@ -414,6 +442,32 @@ def getSummary(session: Session) -> str:
 	)
 
 
+def getDailyLabel(dueCount: int, newCount: int) -> str:
+	"""Get the label of the button that begins today's training.
+
+	:param dueCount: the number of words to be repeated today
+	:param newCount: the number of new words
+	:return: the translated label
+	"""
+	# Translators: The button that begins today's training: {due} is the number of words to be repeated
+	return _("&Today's training, to repeat: {due}, new words: {new}").format(due=dueCount, new=newCount)
+
+
+def getLeftCount(count: int) -> str:
+	"""Tell how many words wait for the next training because the length of a session is limited.
+
+	:param count: the number of words
+	:return: the translated text, empty if there are none
+	"""
+	if not count:
+		return ""
+	# Translators: Told after today's training
+	template = _(
+		"Words left to repeat: {count}. You can continue now or tomorrow, the longest overdue come first.",
+	)
+	return template.format(count=count)
+
+
 def getHardWords(session: Session) -> list[str]:
 	"""Describe the words with mistakes.
 
@@ -495,7 +549,7 @@ def describeProgress(progress: Progress, setId: str, word: Word, today: date) ->
 		if exercise is Exercise.ARTICLE_TRANSLATION:
 			# It shares the progress with the other exercise with articles
 			continue
-		questions = exercise.ask([word])
+		questions = exercise.ask(setId, [word])
 		cards = [
 			card
 			for question in questions

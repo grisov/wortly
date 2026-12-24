@@ -9,9 +9,10 @@ import builtins
 import re
 import unittest
 from dataclasses import replace
+from datetime import timedelta
 from unittest.mock import patch
 
-from wortlySupport import REAL_CONFIGOBJ, REAL_WX, delayed, dialogAnswers, dialogs, finishSpeaking, module, options, pump, runDelayed, spoken
+from wortlySupport import REAL_CONFIGOBJ, REAL_WX, delayed, dialogAnswers, dialogs, finishSpeaking, module, options, pump, refreshed, runDelayed, spoken
 from wortlySupport.case import AddonTestCase, FakeAudio
 
 if REAL_WX:
@@ -103,9 +104,11 @@ class TestWindows(WindowTestCase):
 		self.manager.open()
 		dialog = self.window
 		self.assertEqual(
-			[type(control).__name__ for control in controls(dialog)], ["Choice", "Choice", "Button", "Button", "Button"],
+			[type(control).__name__ for control in controls(dialog)], ["Button", "Choice", "Choice", "Button", "Button", "Button"],
 		)
 		self.assertEqual(dialog.exerciseChoice.GetCount(), 12)
+		# A focused button is the default one itself, Start is pressed with Enter in the lists
+		dialog.wordSetChoice.SetFocus()
 		self.assertIs(dialog.GetDefaultItem(), dialog.startButton)
 		self.assertEqual(dialog.GetEscapeId(), wx.ID_CLOSE)
 		self.manager.open()
@@ -147,6 +150,172 @@ class TestWindows(WindowTestCase):
 			self.assertEqual(sum("repeat" in text for text in dialog.wordSetChoice.GetStrings()), expected)
 			self.assertEqual(dialog.wordSetChoice.GetSelection(), selected)
 			self.assertEqual(dialog.wordSetChoice.GetCount(), len(texts))
+
+	def startDaily(self, setId="a1/arzt", newWords=2):
+		options.update(newWords=newWords, wordSet=setId)
+		self.manager.open()
+		self.click(self.window.dailyButton)
+		self.assertIsInstance(self.window, windows.TrainingDialog)
+		runDelayed()
+		return self.window
+
+	def answerRight(self):
+		"""Answer the current question and go to the next one."""
+		dialog = self.window
+		question = dialog._trainer._session.question
+		dialog.answerField.SetValue(question.answer if question.exercise is Exercise.DE_TO_UK else question.fullAnswer)
+		self.press(wx.WXK_RETURN)
+		self.press(wx.WXK_RETURN)
+
+	def setCard(self, wordId, skill, days, setId="a1/arzt", isAskedToday=False):
+		"""Save a card that is due the given number of days ago."""
+		repetition, today = module("repetition"), windows.date.today()
+		storage = self.manager._storage
+		progress = storage.load()
+		day = today - timedelta(days=days)
+		progress.cards[setId, wordId, repetition.Skill(skill)] = repetition.Card(
+			1, day, today if isAskedToday else min(day, today) - timedelta(days=1),
+		)
+		storage.save(progress)
+
+	def test_daily_button_tells_what_is_waiting(self):
+		self.setCard("arzt", "uk2de", 3)
+		options.update(newWords=5, wordSet="a1/arzt")
+		self.manager.open()
+		dialog = self.window
+		self.assertEqual(dialog.dailyButton.GetLabel(), "&Today's training, to repeat: 1, new words: 5")
+		# A focused button is the default one itself, Start is pressed with Enter in the lists
+		dialog.wordSetChoice.SetFocus()
+		self.assertIs(dialog.GetDefaultItem(), dialog.startButton)
+		for word in dialog._getWordSet().words[:22]:
+			self.setCard(word.id, "uk2de", -3, isAskedToday=True)
+		dialog.Close()
+		self.manager.open()
+		dialog = self.window
+		self.assertEqual(dialog.dailyButton.GetLabel(), "&Today's training, to repeat: 0, new words: 3")
+		dialog.wordSetChoice.SetSelection(0)
+		dialog.wordSetChoice.ProcessEvent(wx.CommandEvent(wx.wxEVT_CHOICE, dialog.wordSetChoice.GetId()))
+		self.assertEqual(dialog.dailyButton.GetLabel(), "&Today's training, to repeat: 0, new words: 5")
+
+	def test_daily_training_changes_the_exercise(self):
+		options["exercise"] = "plural"
+		self.setCard("arzt", "uk2de", 3)
+		self.setCard("aerztin", "missingLetters", 2)
+		self.setCard("gehen", "verbForms", 1, setId="verben/d")
+		self.setCard("gehen", "uk2de", -5, setId="verben/d")
+		dialog = self.startDaily(newWords=1)
+		self.assertEqual(dialog.GetTitle(), "Today's training")
+		label = dialog.answerField.GetPrevSibling()
+		seen, counts = [], []
+		for _number in range(4):
+			seen.append((label.GetLabel(), dialog.questionField.GetValue().partition(".")[0]))
+			finishSpeaking()
+			counts.append(len(refreshed))
+			self.answerRight()
+		self.assertEqual(
+      [item[0] for item in seen], [
+       "&Answer in German:", "&Answer in German:", "&Answer, present, preterite and perfect:", "&Answer in Ukrainian:",
+      ],
+  )
+		self.assertEqual(counts, [0, 0, 1, 2])
+		texts = [item for sequence in spoken for item in sequence if isinstance(item, str)]
+		self.assertTrue(next(text for text in texts if "4 questions" in text).endswith("Into German. лікар"))
+		self.assertTrue(any(text.startswith("Three forms. ") for text in texts))
+		self.assertIn("Into Ukrainian.", [text.strip() for text in texts])
+		self.assertIsInstance(self.window, windows.SummaryDialog)
+		self.assertEqual((options["exercise"], options["wordSet"]), ("plural", "a1/arzt"))
+		history = (self.folder / "history.jsonl").read_text(encoding="utf-8")
+		self.assertIn('"set": "verben/d"', history)
+
+	def test_daily_training_continues_after_the_limit(self):
+		words = module("wordsets").loadWordSets(windows.WORDS_FOLDER)[0][0].words
+		for number, word in enumerate(words[:5]):
+			self.setCard(word.id, "uk2de", number, setId="a1/kennenlernen")
+		# Less than the user can choose in the settings
+		with patch.object(windows, "getOption", lambda name: 3 if name == "dailyLimit" else options[name]):
+			self.startDaily()
+			for _number in range(3):
+				self.answerRight()
+			summary = self.window
+			self.assertIsInstance(summary, windows.SummaryDialog)
+			text = next(child for child in summary.GetChildren() if isinstance(child, wx.StaticText)).GetLabel()
+			self.assertIn("Words left to repeat: 2.", text)
+			self.assertIs(summary.GetDefaultItem(), summary.continueButton)
+			self.click(summary.continueButton)
+			self.assertIsInstance(self.window, windows.TrainingDialog)
+			runDelayed()
+			self.assertEqual(self.window._trainer._session.remaining, 3)
+			for _number in range(3):
+				self.answerRight()
+			self.assertFalse(hasattr(self.window, "continueButton"))
+
+	def test_limit_of_the_daily_training_is_an_option(self):
+		words = module("wordsets").loadWordSets(windows.WORDS_FOLDER)[0][0].words
+		for word in words[:20]:
+			self.setCard(word.id, "uk2de", 1, setId="a1/kennenlernen")
+		for limit, new in ((10, 0), (21, 1), (200, 2)):
+			options["dailyLimit"] = limit
+			dialog = self.startDaily()
+			self.assertEqual(dialog._trainer._session.remaining, min(limit, 20) + new)
+			dialog.Close()
+
+	def test_nothing_for_today(self):
+		wordSets = module("wordsets").loadWordSets(windows.WORDS_FOLDER)[0]
+		last = wordSets[-1]
+		for word in last.words:
+			self.setCard(word.id, "uk2de", -3, setId=last.id, isAskedToday=True)
+		options["wordSet"] = last.id
+		self.manager.startDaily()
+		self.assertEqual(self.shown, [])
+		self.assertIn("nothing to repeat today. All words of the set", dialogs[-1])
+		self.assertIn(f"for example “{wordSets[0].title['uk']}”", dialogs[-1])
+
+	def test_new_words_that_were_conjugated_today(self):
+		wordSets = module("wordsets").loadWordSets(windows.WORDS_FOLDER)[0]
+		verbs = next(item for item in wordSets if item.id == "verben/a")
+		for word in verbs.words:
+			self.setCard(word.id, "present1", -1, setId=verbs.id, isAskedToday=True)
+		options["wordSet"] = verbs.id
+		self.manager.startDaily()
+		self.assertIn(f"The remaining new words of the set “{verbs.title['uk']}” were already asked today", dialogs[-1])
+		self.assertNotIn("already started", dialogs[-1])
+		# There are no new words in the other sets
+		for wordSet in wordSets:
+			for word in wordSet.words if wordSet is not verbs else ():
+				if word.full not in [verb.full for verb in verbs.words]:
+					self.setCard(word.id, "uk2de", -3, setId=wordSet.id, isAskedToday=True)
+		names = {verb.full for verb in verbs.words}
+		options["wordSet"] = next(item.id for item in wordSets if names.isdisjoint(word.full for word in item.words))
+		self.manager.startDaily()
+		self.assertIn("were already asked today", dialogs[-1])
+		self.assertEqual(self.shown, [])
+
+	def test_label_counts_a_conjugated_verb_once(self):
+		for wordId in ("gehen", "stehen"):
+			self.setCard(wordId, "present1", 1, setId="verben/d")
+		verbs = next(item for item in module("wordsets").loadWordSets(windows.WORDS_FOLDER)[0] if item.id == "verben/d")
+		self.assertLessEqual({"gehen", "stehen"}, {word.id for word in verbs.words})
+		options.update(newWords=20, wordSet="verben/d")
+		self.manager.open()
+		self.assertEqual(
+			self.window.dailyButton.GetLabel(), f"&Today's training, to repeat: 0, new words: {min(20, len(verbs.words))}",
+		)
+
+	def test_label_counts_a_word_started_in_the_dictation(self):
+		self.setCard("arzt", "wordByEar", 0)
+		self.setCard("fieber", "wordByEar", -2)
+		options.update(newWords=20, wordSet="a1/arzt")
+		self.manager.open()
+		# Both are to be repeated: one in the dictation, the other goes on along its path
+		self.assertEqual(self.window.dailyButton.GetLabel(), "&Today's training, to repeat: 2, new words: 20")
+
+	def test_daily_training_without_the_start_dialog(self):
+		options.update(newWords=1, wordSet="a1/reisen")
+		self.manager.startDaily()
+		self.assertIsInstance(self.window, windows.TrainingDialog)
+		self.assertEqual(self.window._trainer._session.question.setId, "a1/reisen")
+		self.manager.startDaily()
+		self.assertEqual(len(self.shown), 1)
 
 	def browse(self, setId="a1/arzt"):
 		options["wordSet"] = setId
@@ -354,6 +523,15 @@ class TestWindows(WindowTestCase):
 				self.assertTrue(self.window.practiseButton)
 				self.assertUniqueAccessKeys(close)
 				self.window.Close()
+				for wordId in ("arzt", "aerztin"):
+					self.setCard(wordId, "uk2de", 1)
+				with patch.object(windows, "getOption", lambda name: 1 if name == "dailyLimit" else options[name]):
+					self.startDaily()
+					self.press(wx.WXK_RETURN)
+					self.window._closeWith(self.window._onFinished)
+				self.assertTrue(self.window.practiseButton and self.window.continueButton)
+				self.assertUniqueAccessKeys(close)
+				self.window.Close()
 
 	def test_keys_left_to_windows(self):
 		self.startTraining()
@@ -532,8 +710,10 @@ class TestSettings(WindowTestCase):
 		self.assertEqual(panel.recordingVoiceChoice.GetSelection(), 0)
 		panel.recordingVoiceChoice.SetSelection(2)
 		panel.newWordsField.SetValue(12)
+		self.assertEqual((panel.dailyLimitField.GetMin(), panel.dailyLimitField.GetMax()), (10, 200))
+		panel.dailyLimitField.SetValue(100)
 		panel.onSave()
-		self.assertEqual(options, {"voice": "id2", "recordingVoice": "male", "recordingsFolder": "", "newWords": 12})
+		self.assertEqual(options, {"voice": "id2", "recordingVoice": "male", "recordingsFolder": "", "newWords": 12, "dailyLimit": 100})
 		panel.folderField.SetValue(str(self.folder))
 		panel.onSave()
 		self.assertEqual(configuration.getRecordingsFolder(), self.folder)
@@ -548,13 +728,13 @@ class TestSettings(WindowTestCase):
 
 	@unittest.skipUnless(REAL_CONFIGOBJ, "needs configobj")
 	def test_panel_with_wrong_options(self):
-		options.update(recordingVoice="Male", newWords="many", voice=["a", "b"])
+		options.update(recordingVoice="Male", newWords="many", dailyLimit=5, voice=["a", "b"])
 		panel = self.createPanel()
 		self.assertEqual(panel.recordingVoiceChoice.GetSelection(), 0)
 		self.assertEqual(panel.voiceChoice.GetSelection(), 0)
-		self.assertEqual(panel.newWordsField.GetValue(), 7)
+		self.assertEqual((panel.newWordsField.GetValue(), panel.dailyLimitField.GetValue()), (7, 40))
 		panel.onSave()
-		self.assertEqual(options, {"voice": "", "recordingVoice": "alternate", "recordingsFolder": "", "newWords": 7})
+		self.assertEqual(options, {"voice": "", "recordingVoice": "alternate", "recordingsFolder": "", "newWords": 7, "dailyLimit": 40})
 
 	def test_access_keys_are_unique(self):
 		"""Also with those of the settings dialog of NVDA: its list of categories and the button Apply."""
@@ -562,12 +742,12 @@ class TestSettings(WindowTestCase):
 			return [label[label.index("&") + 1].lower() for label in labels if "&" in label]
 
 		labels = [child.GetLabel() for child in self.createPanel().GetChildren() if isinstance(child, (wx.StaticText, wx.Button))]
-		self.assertEqual(len(findKeys(labels)), 5)
+		self.assertEqual(len(findKeys(labels)), 6)
 		file = module("wordsets").Path(__file__).parents[3] / "addon/locale/uk/LC_MESSAGES/nvda.po"
 		translations = dict(re.findall(r'^msgid "(.+)"\nmsgstr "(.+)"$', file.read_text(encoding="utf-8"), re.MULTILINE))
 		for keys in (
 			findKeys([*labels, "&Categories:", "&Apply"]),
-			findKeys([*(translations[label] for label in labels), "&Категорії:", "За&стосувати"]),
+			findKeys([*(translations[label] for label in labels), "&Категорії:", "&Застосувати"]),
 		):
 			self.assertEqual(len(set(keys)), len(keys), keys)
 
@@ -580,5 +760,5 @@ class TestSettings(WindowTestCase):
 
 	def test_every_field_has_a_label(self):
 		panel = self.createPanel()
-		for control in (panel.recordingVoiceChoice, panel.voiceChoice, panel.folderField, panel.newWordsField):
+		for control in (panel.recordingVoiceChoice, panel.voiceChoice, panel.folderField, panel.newWordsField, panel.dailyLimitField):
 			self.assertIsInstance(control.GetPrevSibling(), wx.StaticText)

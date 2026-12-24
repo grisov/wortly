@@ -110,10 +110,9 @@ class Storage:
 			return False
 		return True
 
-	def addToHistory(self, setId: str, outcome: Outcome) -> None:
+	def addToHistory(self, outcome: Outcome) -> None:
 		"""Append an answer to the history, one line for each skill.
 
-		:param setId: the word set
 		:param outcome: the result of the answer
 		"""
 		if not shouldWriteToDisk():
@@ -122,7 +121,7 @@ class Storage:
 		records: list[Mapping[str, Any]] = [
 			{
 				"time": time,
-				"set": setId,
+				"set": outcome.question.setId,
 				"word": outcome.word.id,
 				"skill": mark.skill.value,
 				"exercise": outcome.question.exercise.value,

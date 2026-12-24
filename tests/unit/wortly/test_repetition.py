@@ -63,8 +63,12 @@ class TestBoxes(unittest.TestCase):
 		self.progress.cards[KEY] = Card(2, TODAY, day(-3))
 		self.assertEqual(self.answer(True, TODAY, hinted=True), (2, 3))
 
-	def test_hinted_new_word_stays_due(self):
-		self.assertEqual(self.answer(True, TODAY, hinted=True), (0, 0))
+	def test_hinted_new_word_is_due_tomorrow(self):
+		self.assertEqual(self.answer(True, TODAY, hinted=True), (0, 1))
+
+	def test_mistake_corrected_with_a_hint_is_due_tomorrow(self):
+		self.assertEqual(self.answer(False, TODAY), (0, 0))
+		self.assertEqual(self.answer(True, TODAY, hinted=True), (0, 1))
 
 
 class TestData(unittest.TestCase):
@@ -94,15 +98,15 @@ class TestSelection(unittest.TestCase):
 		self.progress.cards["s", word.id, skill] = Card(1, due, day(-9))
 
 	def select(self, newLimit=7, exercise=Exercise.UK_TO_DE):
-		questions = repetition.selectQuestions(self.progress, "s", exercise.ask(WORDS), TODAY, newLimit, lambda items: None)
+		questions = repetition.selectQuestions(self.progress, exercise.ask("s", WORDS), TODAY, newLimit, lambda items: None)
 		return [question.word for question in questions]
 
 	def test_due_words_are_counted_without_new_ones(self):
 		self.setCard(HELFEN, day(-5))
 		self.setCard(FIEBER, TODAY)
 		self.setCard(KOEPFE, day(1))
-		self.assertEqual(repetition.countDueQuestions(self.progress, "s", Exercise.UK_TO_DE.ask(WORDS), TODAY), 2)
-		self.assertEqual(repetition.countDueQuestions(self.progress, "other", Exercise.UK_TO_DE.ask(WORDS), TODAY), 0)
+		self.assertEqual(repetition.countDueQuestions(self.progress, Exercise.UK_TO_DE.ask("s", WORDS), TODAY), 2)
+		self.assertEqual(repetition.countDueQuestions(self.progress, Exercise.UK_TO_DE.ask("other", WORDS), TODAY), 0)
 
 	def test_due_words_first_then_new_ones(self):
 		self.setCard(HELFEN, day(-5))
@@ -115,7 +119,7 @@ class TestSelection(unittest.TestCase):
 			self.setCard(word, day(3))
 		self.setCard(FIEBER, day(1))
 		self.assertEqual(self.select(), [])
-		extra = repetition.selectExtraQuestions(self.progress, "s", Exercise.UK_TO_DE.ask(WORDS), lambda items: None)
+		extra = repetition.selectExtraQuestions(self.progress, Exercise.UK_TO_DE.ask("s", WORDS), lambda items: None)
 		self.assertEqual(len(extra), len(WORDS))
 		self.assertIs(extra[0].word, FIEBER)
 
@@ -135,10 +139,10 @@ class TestSelection(unittest.TestCase):
 	def test_new_forms_are_about_different_verbs(self):
 		"""The persons of one verb in a row would be only copied from each other."""
 		verbs = [replace(GEHEN, id=wordId) for wordId in ("a", "b", "c")]
-		questions = Exercise.CONJUGATION_PRESENT.ask(verbs)
+		questions = Exercise.CONJUGATION_PRESENT.ask("s", verbs)
 
 		def select(newLimit):
-			chosen = repetition.selectQuestions(self.progress, "s", questions, TODAY, newLimit)
+			chosen = repetition.selectQuestions(self.progress, questions, TODAY, newLimit)
 			return [(question.word.id, question.person) for question in chosen]
 
 		self.assertEqual([wordId for wordId, _person in select(7)], ["a", "b", "c", "a", "b", "c", "a"])
@@ -153,7 +157,7 @@ class TestSelection(unittest.TestCase):
 
 class TestSpreadWords(unittest.TestCase):
 	def spread(self, ids):
-		questions = [Exercise.CONJUGATION_PRESENT.ask([replace(GEHEN, id=wordId)])[number % 6] for number, wordId in enumerate(ids)]
+		questions = [Exercise.CONJUGATION_PRESENT.ask("s", [replace(GEHEN, id=wordId)])[number % 6] for number, wordId in enumerate(ids)]
 		result = repetition.spreadWords(questions)
 		self.assertEqual(sorted(map(id, result)), sorted(map(id, questions)))
 		return "".join(question.word.id for question in result)
@@ -174,7 +178,7 @@ class TestSpreadWords(unittest.TestCase):
 
 	def test_session_uses_it(self):
 		verbs = [replace(GEHEN, id=wordId) for wordId in "ab"]
-		session = module("session").Session("s", Exercise.CONJUGATION_PRESENT.ask(verbs), Progress())
+		session = module("session").Session(Exercise.CONJUGATION_PRESENT.ask("s", verbs), Progress())
 		order = [session.word.id]
 		while session.check(session.question.answer) and session.next():
 			order.append(session.word.id)

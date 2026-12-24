@@ -1,0 +1,239 @@
+# A part of the Wortly add-on for NVDA
+# Copyright (C) 2026 Oleksandr Gryshchenko <grisov.nvaccess@mailgw.com>
+# This file is covered by the GNU General Public License.
+# See the file COPYING for more details.
+
+"""The choice of questions for today's training."""
+
+import unittest
+from dataclasses import replace
+from datetime import timedelta
+
+from wortlySupport import WORDS_DIR, module
+from wortlySupport.case import ARZT, GEHEN, TODAY, Clock, makeWord
+
+daily, repetition = module("daily"), module("repetition")
+Exercise, Skill, Card = module("exercises").Exercise, repetition.Skill, repetition.Card
+WordSet, Session = module("wordsets").WordSet, module("session").Session
+NOUN = replace(ARZT, plural="Ärzte")
+NEU = makeWord("neu", "neu", "новий")
+
+
+def makeSet(setId, *words):
+	return WordSet(id=setId, version=1, level="A1", title={"uk": setId}, words=words)
+
+
+class TestPath(unittest.TestCase):
+	def test_path(self):
+		first = [Exercise.DE_TO_UK, Exercise.MISSING_LETTERS, Exercise.UK_TO_DE]
+		wohnen = makeWord(
+			"w", "wohnen", "жити", forms={"present3": "wohnt", "preterite": "wohnte", "participle": "gewohnt", "auxiliary": "haben"},
+		)
+		eltern = makeWord("e", "Eltern", "батьки", article=("die",), plural="Eltern", pluralOnly=True)
+		for word, others in (
+			(NOUN, [Exercise.ARTICLE_BY_EAR, Exercise.PLURAL]), (ARZT, [Exercise.ARTICLE_BY_EAR]), (eltern, [Exercise.WORD_BY_EAR]),
+			(NEU, [Exercise.WORD_BY_EAR]), (GEHEN, [Exercise.WORD_BY_EAR, Exercise.VERB_FORMS]), (wohnen, [Exercise.WORD_BY_EAR]),
+		):
+			self.assertEqual(list(daily.getPath(word)), first + others, word.de)
+
+	def test_irregular_verbs(self):
+		verbs = {
+			word.de: word for wordSet in module("wordsets").loadWordSets(WORDS_DIR)[0] for word in wordSet.words if word.forms
+		}
+		for name in ("arbeiten", "wandern", "ausfüllen", "anmelden", "telefonieren", "regnen"):
+			self.assertFalse(daily.isIrregular(verbs[name]), name)
+		for name in ("sein", "haben", "bringen", "müssen", "wissen", "schneiden", "einladen", "tun", "kennen", "wollen", "sollen"):
+			self.assertTrue(daily.isIrregular(verbs[name]), name)
+
+
+class TestPlan(unittest.TestCase):
+	def setUp(self):
+		self.progress = repetition.Progress()
+		self.clock = Clock()
+
+	def plan(self, *wordSets):
+		return daily.DailyPlan.create(self.progress, wordSets, self.clock.today)
+
+	def due(self, *wordSets):
+		return [(question.setId, question.word.id, question.exercise) for question in self.plan(*wordSets).due]
+
+	def card(self, setId, wordId, skill, box, due=0, last=-1):
+		day = self.clock.today
+		self.progress.cards[setId, wordId, Skill(skill)] = Card(box, day + timedelta(days=due), day + timedelta(days=last))
+
+	def test_new_word_goes_through_its_path(self):
+		wordSet, asked = makeSet("s", NOUN), []
+		for _day in range(8):
+			questions = self.plan(wordSet).choose("s", 40, 7)
+			session = Session(questions, self.progress, self.clock)
+			asked.append(session.exercise)
+			self.assertEqual(session.remaining, 1)
+			self.assertTrue(session.check(session.question.fullAnswer if len(asked) > 1 else "лікар").right)
+			# Once a day
+			self.assertEqual(self.plan(wordSet).choose("s", 40, 7), [])
+			self.clock.advance(1)
+		self.assertEqual(
+      asked, [
+       Exercise.DE_TO_UK, Exercise.MISSING_LETTERS, Exercise.UK_TO_DE, Exercise.UK_TO_DE, Exercise.ARTICLE_BY_EAR,
+       Exercise.ARTICLE_BY_EAR, Exercise.UK_TO_DE, Exercise.PLURAL,
+      ],
+  )
+
+	def test_exercise_is_repeated_until_it_is_right(self):
+		wordSet = makeSet("s", NOUN)
+		self.card("s", "arzt", "missingLetters", 0, due=0, last=-3)
+		self.assertEqual(self.due(wordSet), [("s", "arzt", Exercise.MISSING_LETTERS)])
+		# The mistake of today was not corrected: the window was closed
+		self.card("s", "arzt", "missingLetters", 0, due=0, last=0)
+		self.assertEqual(self.due(wordSet), [("s", "arzt", Exercise.MISSING_LETTERS)])
+
+	def test_preparation_is_replaced_by_the_next_exercise(self):
+		wordSet = makeSet("s", NOUN)
+		self.card("s", "arzt", "de2uk", 1)
+		self.assertEqual(self.due(wordSet), [("s", "arzt", Exercise.MISSING_LETTERS)])
+		# A harder exercise trained separately makes the easier ones unnecessary
+		self.card("s", "arzt", "uk2de", 2, due=2)
+		self.assertEqual(self.due(wordSet), [("s", "arzt", Exercise.ARTICLE_BY_EAR)])
+
+	def test_word_known_in_another_set(self):
+		first, second = makeSet("a", GEHEN), makeSet("b", replace(GEHEN, id="gehen2"), NEU)
+		plan = self.plan(first, second)
+		self.assertEqual((len(plan.new["a"]), len(plan.new["b"])), (1, 2))
+		self.card("a", "gehen", "uk2de", 3, due=-1, last=-8)
+		plan = self.plan(first, second)
+		self.assertEqual([question.word.id for question in plan.new["b"]], ["neu"])
+		self.assertNotIn("a", plan.new)
+		self.assertEqual(self.due(first, second), [("a", "gehen", Exercise.UK_TO_DE)])
+		# The latest answer matters: the word was repeated in the other set
+		self.card("b", "gehen2", "uk2de", 4, due=9, last=-5)
+		self.assertEqual(self.due(first, second), [("b", "gehen2", Exercise.WORD_BY_EAR)])
+		self.card("b", "gehen2", "uk2de", 4, due=9, last=0)
+		self.assertEqual(self.due(first, second), [])
+
+	def test_every_started_exercise_is_repeated(self):
+		wordSet = makeSet("s", NOUN)
+		for skill in ("uk2de", "article", "dictation", "plural"):
+			self.card("s", "arzt", skill, 3, due=5)
+		self.assertEqual(self.due(wordSet), [])
+		for skill, exercise in (("wordByEar", Exercise.WORD_BY_EAR), ("article", Exercise.ARTICLE_BY_EAR), ("plural", Exercise.PLURAL)):
+			self.card("s", "arzt", skill, 3, due=-3 if skill == "wordByEar" else -4 if skill == "article" else -5)
+			self.assertEqual(self.due(wordSet), [("s", "arzt", exercise)])
+
+	def test_other_exercises_of_a_word_wait_until_tomorrow(self):
+		wordSet = makeSet("s", NOUN)
+		self.card("s", "arzt", "uk2de", 4, due=9, last=0)
+		for skill in ("article", "dictation"):
+			self.card("s", "arzt", skill, 1, due=-2, last=-3)
+		self.assertEqual(self.due(wordSet), [])
+		self.clock.advance(1)
+		self.assertEqual(self.due(wordSet), [("s", "arzt", Exercise.ARTICLE_BY_EAR)])
+
+	def test_conjugation_waits_for_the_word_itself(self):
+		wordSet = makeSet("s", GEHEN)
+		for skill in ("uk2de", "wordByEar", "verbForms"):
+			self.card("s", "gehen", skill, 3, due=5)
+		self.card("s", "gehen", "preterite2", 1, due=-9)
+		self.card("s", "gehen", "present1", 1, due=-4)
+		question, = self.plan(wordSet).due
+		self.assertEqual(question.fullAnswer, "du gingst")
+		self.card("s", "gehen", "verbForms", 3, due=0)
+		self.assertEqual(self.due(wordSet), [("s", "gehen", Exercise.VERB_FORMS)])
+
+	def test_conjugated_verb_is_still_new(self):
+		verbs = [replace(GEHEN, id=f"g{number}", de=f"gehen{number}") for number in range(20)]
+		wordSet, other = makeSet("s", *verbs), makeSet("t", replace(verbs[0], id="same"), NEU)
+		for verb in verbs:
+			for person in range(1, 7):
+				self.card("s", verb.id, f"present{person}", 1, due=-person)
+		plan = self.plan(wordSet, other)
+		self.assertEqual((len(plan.due), len(plan.new["s"]), len(plan.new["t"])), (20, 20, 2))
+		chosen = plan.choose("s", 40, 7)
+		# Each verb once: as a new word or in the conjugation
+		self.assertEqual(len({question.word.id for question in chosen}), len(chosen))
+		new = [question for question in chosen if question.exercise is Exercise.DE_TO_UK]
+		self.assertEqual((len(new), new), (7, chosen[-7:]))
+		chosen = plan.choose("t", 40, 7)
+		self.assertEqual(len({question.word.full for question in chosen}), len(chosen))
+		self.assertEqual([question.word.id for question in chosen[-2:]], ["same", "neu"])
+
+	def test_word_started_in_a_separate_exercise(self):
+		"""It is not new, although the exercise is not on its path, and the path goes on day by day."""
+		wohnen = makeWord(
+			"w", "wohnen", "жити", forms={"present3": "wohnt", "preterite": "wohnte", "participle": "gewohnt", "auxiliary": "haben"},
+		)
+		for word, exercise in ((NOUN, Exercise.WORD_BY_EAR), (wohnen, Exercise.VERB_FORMS)):
+			self.assertNotIn(exercise, daily.getPath(word))
+			self.progress = repetition.Progress()
+			wordSet, asked = makeSet("s", word), []
+			session = Session(exercise.ask("s", [word]), self.progress, self.clock)
+			self.assertTrue(session.check(session.question.answer).right)
+			plan = self.plan(wordSet)
+			self.assertEqual((plan.due, plan.new, plan.postponed), ((), {}, frozenset()))
+			for _day in range(12):
+				self.clock.advance(1)
+				plan = self.plan(wordSet)
+				self.assertEqual(plan.new, {})
+				if plan.due:
+					session = Session(plan.choose("s", 40, 7), self.progress, self.clock)
+					asked.append(session.exercise)
+					isUkrainian = session.exercise is Exercise.DE_TO_UK
+					self.assertTrue(session.check(word.uk[0] if isUkrainian else session.question.fullAnswer).right)
+					self.assertEqual(self.plan(wordSet).due, ())
+			self.assertEqual(asked[:3], [exercise, Exercise.DE_TO_UK, Exercise.MISSING_LETTERS])
+			self.assertLessEqual({*daily.getPath(word), exercise}, {*asked})
+
+	def test_new_word_is_not_asked_twice_a_day(self):
+		first, second = makeSet("s", GEHEN), makeSet("t", replace(GEHEN, id="same"), NEU)
+		self.card("s", "gehen", "present1", 1, due=1, last=0)
+		plan = self.plan(first, second)
+		self.assertEqual((plan.due, [question.word.id for question in plan.new["t"]]), ((), ["neu"]))
+		self.assertEqual((plan.new.get("s"), plan.postponed), (None, {"s", "t"}))
+		self.clock.advance(1)
+		plan = self.plan(first, second)
+		self.assertEqual((len(plan.new["s"]), len(plan.new["t"]), plan.postponed), (1, 2, frozenset()))
+
+	def test_long_pause(self):
+		words = [replace(NEU, id=f"n{number}", de=f"neu{number}") for number in range(100)]
+		verbs = [replace(GEHEN, id=f"g{number}", de=f"gehen{number}") for number in range(50)]
+		for number, word in enumerate(words):
+			self.card("s", word.id, "uk2de", 2, due=-number)
+		for number, verb in enumerate(verbs):
+			for skill in ("uk2de", "wordByEar", "verbForms"):
+				self.card("s", verb.id, skill, 4, due=9)
+			self.card("s", verb.id, "present1", 1, due=-200 - number)
+		plan = self.plan(makeSet("s", *words, *verbs), makeSet("new", ARZT))
+		self.assertEqual(len(plan.due), 150)
+		chosen = plan.choose("new", 40, 7)
+		self.assertEqual(len(chosen), 40)
+		tenses = [question.word.id for question in chosen if question.exercise.tense]
+		self.assertEqual(tenses, [f"g{number}" for number in range(49, 39, -1)])
+		self.assertEqual(sum(question.exercise.tense is not None for question in plan.choose("new", 10, 7)), 2)
+		others = [question.word.id for question in chosen if not question.exercise.tense]
+		self.assertEqual(others, [f"n{number}" for number in range(99, 69, -1)])
+
+	def test_right_answer_with_a_hint_is_enough_for_today(self):
+		wordSet = makeSet("s", NEU)
+		self.card("s", "neu", "uk2de", 2)
+		session = Session(self.plan(wordSet).choose("s", 40, 7), self.progress, self.clock)
+		session.check("x")
+		session.next()
+		session.hint()
+		self.assertTrue(session.check("neu").right)
+		self.assertEqual(self.due(wordSet), [])
+		self.clock.advance(1)
+		self.assertEqual(self.due(wordSet), [("s", "neu", Exercise.UK_TO_DE)])
+
+	def test_new_words_after_the_others(self):
+		words = [replace(NEU, id=f"n{number}", de=f"neu{number}") for number in range(20)]
+		self.card("s", "n0", "de2uk", 0, due=-5)
+		self.card("s", "n1", "uk2de", 1, due=-1)
+		chosen = self.plan(makeSet("s", *words)).choose("s", 40, 3)
+		self.assertEqual([question.word.id for question in chosen], ["n0", "n1", "n2", "n3", "n4"])
+		for number in range(2, 20):
+			self.card("s", f"n{number}", "uk2de", 1, due=-1)
+		more = [replace(word, id=f"m{word.id}", de=f"m{word.de}") for word in words]
+		many = [replace(NEU, id=f"x{number}", de=f"x{number}") for number in range(18)]
+		for word in many:
+			self.card("s", word.id, "uk2de", 1, due=-1)
+		chosen = self.plan(makeSet("s", *words, *many), makeSet("t", *more)).choose("t", 40, 7)
+		self.assertEqual((len(chosen), [question.setId for question in chosen][-3:]), (40, ["s", "t", "t"]))

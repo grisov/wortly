@@ -18,7 +18,9 @@ from logHandler import log
 from .configuration import (
 	ADDON_SUMMARY,
 	ALTERNATE_VOICES,
+	MAX_DAILY_LIMIT,
 	MAX_NEW_WORDS,
+	MIN_DAILY_LIMIT,
 	MIN_NEW_WORDS,
 	getAddonConfig,
 	getDefaultRecordingsFolder,
@@ -99,6 +101,14 @@ class WortlySettingsPanel(SettingsPanel):
 			max=MAX_NEW_WORDS,
 			initial=getOption("newWords"),
 		)
+		self.dailyLimitField = helper.addLabeledControl(
+			# Translators: The label of a number in the settings panel
+			_("The largest number of &questions in today's training:"),
+			nvdaControls.SelectOnFocusSpinCtrl,
+			min=MIN_DAILY_LIMIT,
+			max=MAX_DAILY_LIMIT,
+			initial=getOption("dailyLimit"),
+		)
 
 	def onBrowseButton(self, event: wx.CommandEvent) -> None:
 		"""Choose the folder with recordings.
@@ -123,3 +133,4 @@ class WortlySettingsPanel(SettingsPanel):
 		options["voice"] = self._voiceIds[self.voiceChoice.GetSelection()]
 		options["recordingsFolder"] = "" if Path(folder) == getDefaultRecordingsFolder() else folder
 		options["newWords"] = self.newWordsField.GetValue()
+		options["dailyLimit"] = self.dailyLimitField.GetValue()

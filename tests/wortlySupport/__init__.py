@@ -30,6 +30,7 @@ WORDS_DIR = ROOT / "words"
 # What the add-on did, inspected by the tests: spoken sequences, braille messages, callbacks waiting for speech
 spoken: list[list[Any]] = []
 brailled: list[str] = []
+refreshed: list[Any] = []
 waitingCallbacks: list[Any] = []
 # Functions put into the queue of NVDA, and those delayed with core.callLater
 queued: list[Any] = []
@@ -323,7 +324,10 @@ def _installNvda() -> None:
 		queueFunction=lambda queue, function, *args: queued.append(lambda: function(*args)),
 	)
 	_module("core", callLater=lambda delay, function, *args: delayed.append(lambda: function(*args)))
-	_module("braille", handler=types.SimpleNamespace(message=brailled.append))
+	focus = types.SimpleNamespace(invalidateCache=lambda: None)
+	_module("api", getFocusObject=lambda: focus)
+	handler = types.SimpleNamespace(message=brailled.append, handleGainFocus=refreshed.append)
+	_module("braille", handler=handler)
 	_module("nvwave", WavePlayer=FakePlayer)
 	extensions = _module("speech.extensions", pre_speechCanceled=_Action())
 	commands = _module("speech.commands", LangChangeCommand=LangChangeCommand, CallbackCommand=CallbackCommand)

@@ -12,7 +12,20 @@ This is an early development version with 19 word sets, 444 entries in total.
 ## Getting started
 Open the NVDA menu, Tools, Wortly. You can also assign a gesture to the command "Open Wortly" in the NVDA Input gestures dialog, category "Wortly - German vocabulary trainer".
 
-Choose a word set and an exercise, then press Start. The add-on remembers your last choice. The list of word sets also tells how many words are to be repeated today in the chosen exercise; to find a set, press the first letter of its title, several times if needed. If a set does not suit the chosen exercise, for example it has only verbs and the exercise is about nouns, the list says "not for this exercise", and the Start button tells what to choose instead. The training window opens with the focus in the answer field. Type the answer and press Enter to check it, then press Enter again to go to the next word.
+The focus is on the button "Today's training", so press Enter to begin: the add-on chooses the words and the exercises itself, see below. To begin even faster, assign a gesture to the command "Start today's training of Wortly".
+
+For a separate exercise choose a word set and an exercise, then press Start. The add-on remembers your last choice. The list of word sets also tells how many words are to be repeated today in the chosen exercise; to find a set, press the first letter of its title, several times if needed. If a set does not suit the chosen exercise, for example it has only verbs and the exercise is about nouns, the list says "not for this exercise", and the Start button tells what to choose instead. The training window opens with the focus in the answer field. Type the answer and press Enter to check it, then press Enter again to go to the next word.
+
+## Today's training
+One training over all word sets, enough for every day. The button tells how many words are to be repeated and how many new ones will be added from the chosen word set, so choose the set from which you want to learn. If the set has no new words left, the add-on suggests another one.
+
+* A new word goes from easy to hard exercises: from German into Ukrainian, missing letters, from Ukrainian into German, then dictation, for nouns with the article, and the plural of nouns or the three forms of irregular verbs. The next exercise begins on another day, after the previous one is answered right and nothing else about the word is to be repeated.
+* The first two exercises only prepare for the translation into German: here they are not repeated after a right answer, a harder exercise follows instead. All the other exercises that you have started are repeated on their days, also those you train separately.
+* A word is asked about once a day. If the same German word is in several sets, it is asked once, and it is not new if you know it from another set.
+* The conjugation is repeated too if you have started it separately, but it takes at most a quarter of a training. A verb that was asked only in the conjugation is still a new word.
+* A training has at most 40 questions, you can change this limit in the settings. The words overdue for the longest time come first, new words are added only if there is room. After a long pause you will not get hundreds of questions at once: the result tells how many words are left, and the button "Continue the training" goes on with them.
+* The limit and the number of new words work together: every new word brings repetitions on the following days, so each 20 questions of the limit leave room for about one new word a day, that is about 2 with the limit of 40 and about 6 with 120; the option with the number of new words only sets how many may be added at once.
+* The exercise may change with every question. Its short name is spoken when it changes, and the label of the answer field tells what to type. The answers in Ukrainian come last, so you change the keyboard layout only once.
 
 ## Getting to know the words
 The button "Get to know the words" in the start dialog opens the words of the chosen set, so you can listen to them before the training. The first control is the list of words, for example "der Arzt - лікар". The next one is a read-only field with everything about the selected word: the article, the plural or the three forms of a verb, all translations, the synonyms, an example with its translation and your progress in each exercise. A word begins at level 0, each right repetition raises it, and the highest level is 5.
@@ -48,7 +61,7 @@ Nouns used only in the plural, such as "Eltern", are not asked in the exercises 
 
 ## Keys of the training window
 * Enter: check the answer, then go to the next word.
-* F2: repeat the question.
+* F2: repeat the question, in today's training with the name of the exercise.
 * F3: pronunciation. Before the answer is checked it works only if the question itself is a German word.
 * F4: hint, one more letter each time. In the exercises with articles the first hint is the article, in missing letters a hint fills the next gap, in three forms of verbs it tells the next form.
 * F5: spell the right answer after your answer is checked.
@@ -83,6 +96,7 @@ The panel "Wortly - German vocabulary trainer" in the NVDA settings has these op
 * German voice for the words without recordings.
 * Folder with recordings of words: by default `wortly\audio` in the NVDA user configuration.
 * The largest number of new words in a training: from 1 to 20, 7 by default. In the conjugation it is the number of new forms.
+* The largest number of questions in today's training: from 10 to 200, 40 by default.
 
 ## Change log
 The history of changes for each version of the add-on is published on the [Releases page][1] of the add-on repository.
