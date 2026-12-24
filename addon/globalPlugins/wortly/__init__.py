@@ -23,6 +23,7 @@ from scriptHandler import script
 from .configuration import ADDON_NAME, ADDON_SUMMARY, confspec
 from .dialogs import WindowManager, getMainFrame
 from .settings import WortlySettingsPanel
+from .updater import Updater
 
 try:
 	addonHandler.initTranslation()
@@ -65,6 +66,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		super().__init__(*args, **kwargs)
 		cast(Any, config.conf).spec[ADDON_NAME] = confspec
 		self._windows = WindowManager()
+		self._updater = Updater(self._windows)
 		NVDASettingsDialog.categoryClasses.append(WortlySettingsPanel)
 		self._trayIcon = getMainFrame().sysTrayIcon
 		self._menuItem: wx.MenuItem = self._trayIcon.toolsMenu.Append(
@@ -79,6 +81,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 	@override
 	def terminate(self) -> None:
 		"""Remove everything added to NVDA."""
+		self._updater.terminate()
 		self._windows.terminate()
 		self._trayIcon.Unbind(wx.EVT_MENU, source=self._menuItem)
 		self._trayIcon.toolsMenu.Remove(self._menuItem)

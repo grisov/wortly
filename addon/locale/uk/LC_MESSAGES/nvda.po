@@ -810,3 +810,44 @@ msgstr "{title}: не розпочато, слів: {total}"
 #, python-brace-format
 msgid "{title}: started {started} of {total}, learned {learned}"
 msgstr "{title}: розпочато {started} з {total}, вивчено {learned}"
+
+#. Translators: A check box in the settings panel
+msgid "Check for &updates once a day"
+msgstr "&Щодня перевіряти оновлення"
+
+#. Translators: The title of the window that offers a newer version of the add-on
+#. Translators: The title of the window with the progress of the update
+msgid "Update of the add-on Wortly"
+msgstr "Оновлення додатку Wortly"
+
+#. Translators: The question about the update, {current} and {new} are versions, e.g. 0.1.0
+#, python-brace-format
+msgid ""
+"There is a new version of Wortly. Do you want to update from {current} to "
+"{new}?"
+msgstr "Є нова версія Wortly. Оновити з {current} до {new}?"
+
+#. Translators: The label of the read-only field with the changes in the newer version
+msgid "&What's new:"
+msgstr "&Що нового:"
+
+#. Translators: The button that installs the newer version of the add-on
+msgid "&Update"
+msgstr "&Оновити"
+
+#. Translators: The button that puts the update of the add-on off until the next daily check
+msgid "&Later"
+msgstr "&Пізніше"
+
+#. Translators: The text of the window with the progress of the update
+msgid "Downloading and installing the new version"
+msgstr "Завантаження і встановлення нової версії"
+
+#. Translators: An error message
+msgid "The add-on Wortly could not be updated."
+msgstr "Не вдалося оновити додаток Wortly."
+
+#. Translators: Added to a message that the update failed
+#, python-brace-format
+msgid "You can download the new version from this page: {address}"
+msgstr "Нову версію можна завантажити з цієї сторінки: {address}"

@@ -782,7 +782,7 @@ class WindowManager:
 			return getDailyLabel(sum(question.word.full not in new for question in plan.due), len(new))
 
 		lastChoice = getOption("wordSet"), getOption("exercise")
-		self._show(
+		self.show(
 			StartDialog(
 				getMainFrame(),
 				self._wordSets,
@@ -793,7 +793,7 @@ class WindowManager:
 				self._onStart,
 				self._browse,
 				self._showStatistics,
-				self._forgetWindow,
+				self.release,
 			),
 		)
 
@@ -807,7 +807,7 @@ class WindowManager:
 			self._audio.terminate()
 			self._audio = None
 
-	def _show(self, window: wx.Dialog) -> None:
+	def show(self, window: wx.Dialog) -> None:
 		"""Show a window instead of the previous one, which destroys itself.
 
 		:param window: the new window
@@ -819,8 +819,21 @@ class WindowManager:
 		window.Raise()
 		mainFrame.postPopup()
 
-	def _forgetWindow(self) -> None:
+	def occupy(self, window: wx.Dialog) -> None:
+		"""Do not open other windows until release() is called.
+
+		:param window: a window that is already shown
+		"""
+		self._window = window
+
+	def release(self) -> None:
+		"""Forget the window, it is closed."""
 		self._window = None
+
+	@property
+	def isBusy(self) -> bool:
+		"""Whether a window is open."""
+		return bool(self._window)
 
 	def _onStart(self, wordSet: WordSet, exercise: Exercise) -> None:
 		"""Choose the questions and replace the start dialog with the training window."""
@@ -955,7 +968,7 @@ class WindowManager:
 	def _showBeforeStart(self, window: wx.Dialog) -> None:
 		"""Replace the start dialog with a window after which it opens again with the same choice."""
 		startDialog = self._window
-		self._show(window)
+		self.show(window)
 		if startDialog:
 			startDialog.Destroy()
 
@@ -1014,9 +1027,9 @@ class WindowManager:
 			title or (getExerciseName(exercise) if exercise else _("Today's training")),
 			lambda view: Trainer(session, view, speaker, self._storage, progress, exercise),
 			lambda: showSummary(session),
-			self._forgetWindow,
+			self.release,
 		)
-		self._show(window)
+		self.show(window)
 		window.start()
 
 	def _showSummary(
@@ -1039,14 +1052,14 @@ class WindowManager:
 				title,
 			)
 
-		self._show(
+		self.show(
 			SummaryDialog(
 				getMainFrame(),
 				session,
 				remark,
 				onContinue,
 				practise,
-				self._forgetWindow,
+				self.release,
 			),
 		)
 

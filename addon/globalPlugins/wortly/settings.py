@@ -109,6 +109,11 @@ class WortlySettingsPanel(SettingsPanel):
 			max=MAX_DAILY_LIMIT,
 			initial=getOption("dailyLimit"),
 		)
+		self.updatesCheckBox: wx.CheckBox = helper.addItem(
+			# Translators: A check box in the settings panel
+			wx.CheckBox(self, label=_("Check for &updates once a day")),
+		)
+		self.updatesCheckBox.SetValue(getOption("checkUpdates"))
 
 	def onBrowseButton(self, event: wx.CommandEvent) -> None:
 		"""Choose the folder with recordings.
@@ -134,3 +139,4 @@ class WortlySettingsPanel(SettingsPanel):
 		options["recordingsFolder"] = "" if Path(folder) == getDefaultRecordingsFolder() else folder
 		options["newWords"] = self.newWordsField.GetValue()
 		options["dailyLimit"] = self.dailyLimitField.GetValue()
+		options["checkUpdates"] = self.updatesCheckBox.GetValue()

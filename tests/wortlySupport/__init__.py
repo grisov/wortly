@@ -14,6 +14,7 @@ to use the stand-ins on Windows too. The tests show no windows and play no sound
 import builtins
 import enum
 import importlib.util
+import json
 import os
 import sys
 import tempfile
@@ -202,6 +203,21 @@ class _MessageDialog:
 		return False
 
 
+class _AddonBundle:
+	"""Stands for addonHandler.AddonBundle: the package in the tests is only a manifest in JSON."""
+
+	def __init__(self, path: str) -> None:
+		self.manifest = json.loads(Path(path).read_bytes())
+
+
+class DisplayableError(Exception):
+	"""Stands for the error of NVDA with a message for the user."""
+
+	def __init__(self, displayMessage: str) -> None:
+		super().__init__(displayMessage)
+		self.displayMessage = displayMessage
+
+
 class _Conf(dict[str, Any]):
 	spec: dict[str, Any] = {}
 	validator: Any = None
@@ -293,8 +309,8 @@ def _createSettingsPanel() -> Any:
 
 def _installNvda() -> None:
 	"""Replace the modules of NVDA used by the add-on."""
-	addon = types.SimpleNamespace(name=PACKAGE, manifest={"summary": "Wortly"})
-	_module("addonHandler", initTranslation=lambda: None, AddonError=RuntimeError, getCodeAddon=lambda: addon)
+	addon = types.SimpleNamespace(name=PACKAGE, manifest={"summary": "Wortly", "version": "0.1.0"}, isPendingRemove=False)
+	_module("addonHandler", initTranslation=lambda: None, AddonError=RuntimeError, getCodeAddon=lambda: addon, AddonBundle=_AddonBundle)
 	if REAL_CONFIGOBJ:
 		from configobj.validate import Validator
 
@@ -363,7 +379,11 @@ def _installNvda() -> None:
 		MessageDialog=_MessageDialog,
 		DialogType=types.SimpleNamespace(STANDARD=0),
 		ReturnCode=types.SimpleNamespace(OK=1, CANCEL=0),
+		DisplayableError=DisplayableError,
+		isModalMessageBoxActive=lambda: False,
 	)
+	_module("gui.addonGui", promptUserForRestart=MagicMock(name="promptUserForRestart"))
+	_module("addonStore", install=_module("addonStore.install", installAddon=MagicMock(name="installAddon")))
 	builtins.__dict__["_"] = lambda text: text
 	builtins.__dict__["ngettext"] = lambda one, many, count: one if count == 1 else many
 

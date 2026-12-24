@@ -116,6 +116,15 @@ The panel "Wortly - German vocabulary trainer" in the NVDA settings has these op
 * Folder with recordings of words: by default `wortly\audio` in the NVDA user configuration.
 * The largest number of new words in a training: from 1 to 20, 7 by default. In the conjugation it is the number of new forms.
 * The largest number of questions in today's training: from 10 to 200, 40 by default.
+* Check for updates once a day: on by default, see below.
+
+## Updates
+Once a day the add-on asks GitHub, where it is published, whether there is a newer version. If there is one, a window tells your version and the new one and shows the changes. It never interrupts a training: it waits until the window of the add-on is closed.
+
+* Update: the new version is downloaded and installed, then NVDA asks whether to restart. If something fails, a message tells the address of the page from which you can download it yourself.
+* Later or Escape: nothing changes, and the update is offered again after the next daily check.
+
+The request contains only the name and the version of the add-on, nothing about you, your NVDA or your progress. As with any site, GitHub sees your IP address. To turn the check off, clear the check box "Check for updates once a day" in the settings.
 
 ## Change log
 The history of changes for each version of the add-on is published on the [Releases page][1] of the add-on repository.

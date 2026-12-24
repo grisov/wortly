@@ -19,6 +19,7 @@ from NVDAState import WritePaths
 _addon = cast(Any, addonHandler).getCodeAddon()
 ADDON_NAME: str = _addon.name
 ADDON_SUMMARY: str = _addon.manifest["summary"]
+ADDON_VERSION: str = _addon.manifest["version"]
 
 # The limits of the option "newWords"
 MIN_NEW_WORDS = 1
@@ -45,6 +46,8 @@ confspec: dict[str, str] = {
 	"newWords": f"integer(default=7,min={MIN_NEW_WORDS},max={MAX_NEW_WORDS})",
 	# The largest number of questions in a session of today's training
 	"dailyLimit": f"integer(default=40,min={MIN_DAILY_LIMIT},max={MAX_DAILY_LIMIT})",
+	# Whether to look for a newer version of the add-on once a day
+	"checkUpdates": "boolean(default=True)",
 }
 
 
@@ -79,6 +82,15 @@ def getOption(name: str) -> Any:
 	except ValidateError as error:
 		log.warning(f"The default value of the option {name} is used: {error}")
 		return cast(Any, config.conf).validator.get_default_value(confspec[name])
+
+
+def isAddonPendingRemove() -> bool:
+	"""Whether this version of the add-on works only until the restart of NVDA: the user removed it
+	or another version is already installed.
+
+	:return: whether NVDA is going to remove it
+	"""
+	return bool(_addon.isPendingRemove)
 
 
 def getDataFolder() -> Path:

@@ -26,7 +26,9 @@ class TestPlugin(AddonTestCase):
 		self.assertEqual(settingsDialog.categoryClasses, [module("settings").WortlySettingsPanel])
 		trayIcon.toolsMenu.Append.assert_called_once()
 		item = trayIcon.toolsMenu.Append.return_value
+		self.assertFalse(plugin._updater._isTerminated.is_set())
 		plugin.terminate()
+		self.assertTrue(plugin._updater._isTerminated.is_set())
 		self.assertEqual(settingsDialog.categoryClasses, [])
 		trayIcon.toolsMenu.Remove.assert_called_once_with(item)
 		self.assertTrue(plugin.isTerminated)

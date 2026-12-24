@@ -764,7 +764,12 @@ class TestSettings(WindowTestCase):
 		self.assertEqual((panel.dailyLimitField.GetMin(), panel.dailyLimitField.GetMax()), (10, 200))
 		panel.dailyLimitField.SetValue(100)
 		panel.onSave()
-		self.assertEqual(options, {"voice": "id2", "recordingVoice": "male", "recordingsFolder": "", "newWords": 12, "dailyLimit": 100})
+		self.assertEqual(options, {"voice": "id2", "recordingVoice": "male", "recordingsFolder": "", "newWords": 12, "dailyLimit": 100, "checkUpdates": True})
+		self.assertIs(controls(panel)[-1], panel.updatesCheckBox)
+		panel.updatesCheckBox.SetValue(False)
+		panel.onSave()
+		self.assertIs(options["checkUpdates"], False)
+		self.assertFalse(self.createPanel().updatesCheckBox.GetValue())
 		panel.folderField.SetValue(str(self.folder))
 		panel.onSave()
 		self.assertEqual(configuration.getRecordingsFolder(), self.folder)
@@ -785,15 +790,15 @@ class TestSettings(WindowTestCase):
 		self.assertEqual(panel.voiceChoice.GetSelection(), 0)
 		self.assertEqual((panel.newWordsField.GetValue(), panel.dailyLimitField.GetValue()), (7, 40))
 		panel.onSave()
-		self.assertEqual(options, {"voice": "", "recordingVoice": "alternate", "recordingsFolder": "", "newWords": 7, "dailyLimit": 40})
+		self.assertEqual(options, {"voice": "", "recordingVoice": "alternate", "recordingsFolder": "", "newWords": 7, "dailyLimit": 40, "checkUpdates": True})
 
 	def test_access_keys_are_unique(self):
 		"""Also with those of the settings dialog of NVDA: its list of categories and the button Apply."""
 		def findKeys(labels):
 			return [label[label.index("&") + 1].lower() for label in labels if "&" in label]
 
-		labels = [child.GetLabel() for child in self.createPanel().GetChildren() if isinstance(child, (wx.StaticText, wx.Button))]
-		self.assertEqual(len(findKeys(labels)), 6)
+		labels = [child.GetLabel() for child in self.createPanel().GetChildren() if isinstance(child, (wx.StaticText, wx.Button, wx.CheckBox))]
+		self.assertEqual(len(findKeys(labels)), 7)
 		file = module("wordsets").Path(__file__).parents[3] / "addon/locale/uk/LC_MESSAGES/nvda.po"
 		translations = dict(re.findall(r'^msgid "(.+)"\nmsgstr "(.+)"$', file.read_text(encoding="utf-8"), re.MULTILINE))
 		for keys in (
