@@ -13,7 +13,7 @@ from logHandler import log
 
 from .answers import ArticleFlaw, ArticleMatch, Edit, Flaw
 from .repetition import Skill
-from .session import Exercise, Outcome, Session
+from .session import GAP, Exercise, Outcome, Session
 from .wordsets import Word
 
 try:
@@ -39,14 +39,20 @@ def getExerciseName(exercise: Exercise) -> str:
 	:return: the translated name
 	"""
 	return {
-		# Translators: The name of an exercise: a Ukrainian word is spoken, its German translation is typed
-		Exercise.UK_TO_DE: _("From Ukrainian into German"),
 		# Translators: The name of an exercise: a German word is played, its Ukrainian translation is typed
 		Exercise.DE_TO_UK: _("From German into Ukrainian, by ear"),
+		# Translators: The name of an exercise: a Ukrainian word and the German one with gaps instead of some letters
+		Exercise.MISSING_LETTERS: _("Missing letters"),
+		# Translators: The name of an exercise: a Ukrainian word is spoken, its German translation is typed
+		Exercise.UK_TO_DE: _("From Ukrainian into German"),
+		# Translators: The name of an exercise: a German word is played and typed
+		Exercise.WORD_BY_EAR: _("Dictation, by ear"),
 		# Translators: The name of an exercise: a German noun is played, it is typed with its article
 		Exercise.ARTICLE_BY_EAR: _("Nouns with the article, by ear"),
 		# Translators: The name of an exercise: a Ukrainian word is spoken, a German noun is typed with its article
 		Exercise.ARTICLE_TRANSLATION: _("Nouns with the article, from Ukrainian"),
+		# Translators: The name of an exercise: a German noun is played, its plural is typed
+		Exercise.PLURAL: _("Plural of nouns"),
 	}[exercise]
 
 
@@ -62,6 +68,12 @@ def getAnswerLabel(exercise: Exercise) -> str:
 	if exercise.withArticle:
 		# Translators: The label of the field where a German noun is typed with its article
 		return _("&Answer, article and noun:")
+	if exercise is Exercise.MISSING_LETTERS:
+		# Translators: The label of the field where a German word shown with gaps is typed
+		return _("&Answer, the whole word:")
+	if exercise is Exercise.PLURAL:
+		# Translators: The label of the field where the plural of a German noun is typed
+		return _("&Answer in the plural:")
 	# Translators: The label of the field where a German word is typed
 	return _("&Answer in German:")
 
@@ -80,19 +92,29 @@ def getIntroduction(exercise: Exercise, count: int) -> str:
 	return f"{words} {keys}"
 
 
-def getQuestion(session: Session) -> str:
-	"""Get the text of the current question, it never contains the answer.
+def getQuestion(session: Session) -> Message:
+	"""Get the current question, it never contains the answer.
 
 	:param session: the training session
-	:return: the text shown in the window and on a braille display
+	:return: the text shown in the window and on a braille display, and what is spoken:
+		without the German word that is played after it
 	"""
-	word = session.word
-	if session.exercise is Exercise.DE_TO_UK:
-		return word.de
-	if session.exercise is Exercise.ARTICLE_BY_EAR:
+	word, exercise = session.word, session.exercise
+	if exercise is Exercise.DE_TO_UK:
+		return Message("", word.de)
+	if exercise is Exercise.WORD_BY_EAR:
+		# Translators: The question of the exercise in which a German word is only played
+		return Message("", _("Listen and type the word."))
+	if exercise is Exercise.ARTICLE_BY_EAR:
 		# Translators: The question of the exercise in which a German noun is only played
-		return _("Listen and type the noun with its article.")
-	return f"{word.uk[0]} ({word.hint})" if word.hint else word.uk[0]
+		return Message("", _("Listen and type the noun with its article."))
+	translation = f"{word.uk[0]} ({word.hint})" if word.hint else word.uk[0]
+	if exercise is Exercise.MISSING_LETTERS:
+		spelled = spell(session.wordWithGaps)
+		return Message(f"{translation}. {spelled.speech}", f"{translation}. {spelled.braille}")
+	if exercise is Exercise.PLURAL:
+		return Message(f"{translation}.", f"{translation}. {word.full}")
+	return Message(translation, translation)
 
 
 def getLetterName(letter: str) -> str:
@@ -110,6 +132,8 @@ def getLetterName(letter: str) -> str:
 		"ü": _("u umlaut"),
 		# Translators: The name of the German letter ß
 		"ß": _("eszett"),
+		# Translators: A letter that is not shown in a German word, spoken when the word is spelled
+		GAP: _("gap"),
 		# Translators: The name of the space character in the explanation of a mistake
 		" ": _("space"),
 		# Translators: The name of the hyphen character in the explanation of a mistake
@@ -138,9 +162,10 @@ def spell(text: str) -> Message:
 	return Message(", ".join(names), text)
 
 
-def getHint(revealed: str, isWhole: bool) -> Message:
+def getHint(exercise: Exercise, revealed: str, isWhole: bool) -> Message:
 	"""Get the message with a hint.
 
+	:param exercise: the exercise
 	:param revealed: the revealed beginning of the answer
 	:param isWhole: whether it is the whole answer
 	:return: the message
@@ -148,6 +173,9 @@ def getHint(revealed: str, isWhole: bool) -> Message:
 	if isWhole:
 		# Translators: A hint that reveals the whole answer
 		template = _("The whole answer: {text}")
+	elif exercise is Exercise.MISSING_LETTERS:
+		# Translators: A hint, {text} is the German word in which one more gap is filled
+		template = _("One more gap is filled: {text}")
 	else:
 		# Translators: A hint, {text} is the beginning of the answer
 		template = _("Begins with: {text}")
@@ -191,6 +219,18 @@ def _explainArticle(article: ArticleMatch) -> str:
 	return _("Wrong article: {right} is needed instead of {typed}.").format(right=right, typed=article.typed)
 
 
+def getRightAnswer(exercise: Exercise, word: Word) -> str:
+	"""Get the right answer told to the user.
+
+	:param exercise: the exercise
+	:param word: the word in question
+	:return: all main translations or the German word with its article
+	"""
+	if exercise is Exercise.DE_TO_UK:
+		return ", ".join(word.uk)
+	return word.fullPlural if exercise is Exercise.PLURAL else word.full
+
+
 def _getVerdict(outcome: Outcome) -> str:
 	if outcome.typedRight:
 		# Translators: The answer is right
@@ -223,7 +263,7 @@ def getFeedback(exercise: Exercise, outcome: Outcome, isAnswerPlayed: bool) -> M
 	:return: the message
 	"""
 	word, match, article = outcome.word, outcome.match, outcome.article
-	rightAnswer = ", ".join(word.uk) if exercise is Exercise.DE_TO_UK else word.full
+	rightAnswer = getRightAnswer(exercise, word)
 	# Translators: The right answer after a mistake; the answer itself follows
 	rightLabel = _("The right answer:")
 	if outcome.isEmpty:
@@ -237,14 +277,14 @@ def getFeedback(exercise: Exercise, outcome: Outcome, isAnswerPlayed: bool) -> M
 		if match.capitalMissing:
 			# Translators: A remark to a right answer typed without the capital letter
 			parts.append(_("But German nouns begin with a capital letter."))
-		if match.edits and match.expected not in (word.de, word.uk[0]):
+		if match.edits and match.expected != exercise.getAnswer(word):
 			# Translators: Precedes the mistakes in one of several accepted words
 			parts.append(_("It seems you mean {word}.").format(word=match.expected))
 		if article is not None and not article.right and (exercise.withArticle or article.typed):
 			parts.append(_explainArticle(article))
 		parts += [_explainEdit(edit, name) for edit in match.edits]
 		# The answer is the last part: it may be played instead of being spoken
-		if match.right and exercise is not Exercise.DE_TO_UK and match.expected != word.de:
+		if match.right and exercise.withSynonyms and match.expected != word.de:
 			# Translators: A remark when a synonym of the word being learned is typed; the word itself follows
 			parts += [_("It is a synonym, the word being learned:"), rightAnswer if withAnswer else ""]
 		elif not outcome.typedRight:

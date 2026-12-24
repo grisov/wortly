@@ -68,6 +68,9 @@ class TrainerTestCase(AddonTestCase):
 		return self.do(self.trainer.proceed)
 
 
+ARZT_WITH_PLURAL = makeWord("arzt", "Arzt", "лікар", article=("der",), plural="Ärzte", pluralAlso=("Ärztes",))
+
+
 class TestAnswerIsNotRevealed(TrainerTestCase):
 	def everythingBeforeTheAnswer(self, exercise, word):
 		"""Everything told or shown before the answer in lower case, and separately the played words."""
@@ -98,6 +101,28 @@ class TestAnswerIsNotRevealed(TrainerTestCase):
 		self.assertNotIn("der arzt", text)
 		self.assertNotIn("лікар", text)
 		self.assertEqual(played, ["Arzt"] * 3)
+
+	def test_missing_letters(self):
+		for _number in range(20):
+			text, played = self.everythingBeforeTheAnswer(Exercise.MISSING_LETTERS, ARZT)
+			self.assertIn("лікар. a", text)
+			self.assertIn("_", self.view.question)
+			self.assertNotIn("arzt", text)
+			self.assertNotIn("a, r, z, t", text)
+			self.assertEqual(played, [])
+
+	def test_dictation(self):
+		text, played = self.everythingBeforeTheAnswer(Exercise.WORD_BY_EAR, FIEBER)
+		self.assertNotIn("fieber", text)
+		self.assertNotIn("температура", text)
+		self.assertNotRegex(text, r"\bdas\b")
+		self.assertEqual(played, ["Fieber"] * 3)
+
+	def test_plural(self):
+		text, played = self.everythingBeforeTheAnswer(Exercise.PLURAL, ARZT_WITH_PLURAL)
+		self.assertIn("лікар. der arzt", text)
+		self.assertNotIn("ärzt", text)
+		self.assertEqual(played, ["der Arzt"] * 3)
 
 	def test_article_by_ear(self):
 		text, played = self.everythingBeforeTheAnswer(Exercise.ARTICLE_BY_EAR, FIEBER)
@@ -222,6 +247,38 @@ class TestFeedback(TrainerTestCase):
 			self.answer("дктор")[0],
 			"Wrong. It seems you mean доктор. Missing letter: о, letter 2. The right answer: лікар, доктор",
 		)
+
+	def test_word_with_gaps_is_spelled(self):
+		with patch.object(module("session"), "chooseGaps", lambda _text: (1, 2)):
+			self.start(Exercise.MISSING_LETTERS, KOEPFE)
+			self.assertEqual(self.view.question, "голови. K__fe")
+			expected = ("голови. capital k, gap, gap, f, e", "голови. K__fe", [])
+			self.assertEqual(self.do(self.trainer.repeatQuestion), expected)
+			speech, braille, _played = self.do(self.trainer.hint)
+			self.assertEqual(speech, "One more gap is filled: capital k, o umlaut, gap, f, e")
+			self.assertEqual(braille, "One more gap is filled: Kö_fe")
+			self.assertEqual(self.answer("Köpfe"), ("Right.", "Right.", ["die Köpfe"]))
+
+	def test_plural(self):
+		for answer, expected in (
+			("Ärzte", "Right."),
+			("die Ärzte", "Right."),
+			("Ärztes", "Right."),
+			("der Ärzte", "Right. Wrong article: die is needed instead of der."),
+			("Arzte", "Wrong. Forgotten umlaut: Ä instead of a, letter 1. The right answer: die Ärzte"),
+			("", "The right answer: die Ärzte"),
+		):
+			self.start(Exercise.PLURAL, ARZT_WITH_PLURAL)
+			_speech, braille, played = self.answer(answer)
+			self.assertEqual((braille.replace("ä", "Ä"), played), (expected, ["die Ärzte"]))
+		self.assertEqual(self.do(self.trainer.spellAnswer)[1], "die Ärzte")
+		self.assertEqual(self.do(self.trainer.pronounce)[2], ["die Ärzte"])
+		# The translation is spoken before the singular is played
+		self.assertEqual(self.do(self.trainer.proceed), ("лікар.", "лікар. der Arzt", ["der Arzt"]))
+
+	def test_dictation_does_not_offer_a_synonym(self):
+		self.start(Exercise.WORD_BY_EAR, ARZT)
+		self.assertEqual(self.answer("Arzt"), ("Right.", "Right.", ["der Arzt"]))
 
 	def test_rare_translation_is_not_told(self):
 		word = makeWord("w", "Freund", "друг", "приятель", article=("der",), ukAlso=("товариш",))

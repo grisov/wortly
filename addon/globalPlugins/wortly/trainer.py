@@ -25,6 +25,7 @@ from .messages import (
 	getHint,
 	getIntroduction,
 	getQuestion,
+	getRightAnswer,
 	getSessionProgress,
 	spell,
 )
@@ -117,7 +118,7 @@ class Trainer:
 
 	def start(self) -> None:
 		"""Show the first question at once and ask it after NVDA has announced the window."""
-		self._view.showQuestion(getQuestion(self._session))
+		self._view.showQuestion(getQuestion(self._session).braille)
 		self._callAfterFocus(
 			lambda: self._ask(getIntroduction(self._session.exercise, self._session.remaining)),
 		)
@@ -166,7 +167,7 @@ class Trainer:
 		else:
 			self._changeVoice()
 			# At once, so the text typed while NVDA is announcing the focus is not erased
-			self._view.showQuestion(getQuestion(self._session))
+			self._view.showQuestion(getQuestion(self._session).braille)
 			if isFocusMoving:
 				self._callAfterFocus(self._askNext)
 			else:
@@ -193,9 +194,9 @@ class Trainer:
 		"""Play the German word, unless it gives away the answer."""
 		self._interrupt()
 		if self._session.outcome is not None:
-			self._play(RecordingKind.ARTICLE)
+			self._playAnswer()
 		elif self._session.exercise.byEar:
-			self._play(RecordingKind.WORD)
+			self._playQuestion()
 		else:
 			# Translators: Spoken when the user asks to pronounce the German word too early
 			self._say(_("The pronunciation is available after the answer is checked."))
@@ -204,7 +205,7 @@ class Trainer:
 		"""Reveal the next letter of the answer."""
 		self._interrupt()
 		if self._session.outcome is None:
-			self._say(getHint(*self._session.hint()))
+			self._say(getHint(self._session.exercise, *self._session.hint()))
 		else:
 			# Translators: Spoken when the user asks for a hint after the answer is checked
 			self._say(_("The answer is already checked."))
@@ -216,8 +217,8 @@ class Trainer:
 			# Translators: Spoken when the user asks to spell the right answer too early
 			self._say(_("The right answer can be spelled after your answer is checked."))
 			return
-		word = self._session.word
-		self._say(spell(word.uk[0] if self._session.exercise is Exercise.DE_TO_UK else word.full))
+		word, exercise = self._session.word, self._session.exercise
+		self._say(spell(word.uk[0] if exercise is Exercise.DE_TO_UK else getRightAnswer(exercise, word)))
 
 	def reportProgress(self) -> None:
 		"""Tell how the session goes."""
@@ -239,7 +240,7 @@ class Trainer:
 			feedback = Message(f"{warning} {feedback.speech}", f"{warning} {feedback.braille}")
 		self._view.showResult(feedback.braille)
 		self._view.setChecked(True)
-		self._say(feedback, (lambda: self._play(RecordingKind.ARTICLE)) if isAnswerPlayed else None)
+		self._say(feedback, self._playAnswer if isAnswerPlayed else None)
 
 	def _ask(self, introduction: str = "") -> None:
 		"""Ask the current question.
@@ -247,11 +248,8 @@ class Trainer:
 		:param introduction: the text spoken before the question
 		"""
 		question = getQuestion(self._session)
-		shown = f"{introduction} {question}".strip()
-		if self._session.exercise.byEar:
-			self._say(Message(introduction, shown), lambda: self._play(RecordingKind.WORD))
-		else:
-			self._say(shown)
+		message = Message(*(f"{introduction} {text}".strip() for text in question))
+		self._say(message, self._playQuestion if self._session.exercise.byEar else None)
 
 	def _say(self, message: Message | str, then: Callable[[], None] | None = None) -> None:
 		"""Present a message in speech and braille.
@@ -280,17 +278,31 @@ class Trainer:
 				speech.speak([message.speech])
 			onSpoken()
 
+	def _playQuestion(self) -> None:
+		"""Play the German word of the question, the article only if it is not a part of the answer."""
+		isPlural = self._session.exercise is Exercise.PLURAL
+		self._play(RecordingKind.ARTICLE if isPlural else RecordingKind.WORD)
+
+	def _playAnswer(self) -> None:
+		"""Play the German word after the answer is checked."""
+		isPlural = self._session.exercise is Exercise.PLURAL
+		self._play(RecordingKind.PLURAL if isPlural else RecordingKind.ARTICLE)
+
 	def _play(self, kind: RecordingKind) -> None:
 		"""Play the current German word.
 
-		:param kind: the word alone or with its article, if it has one
+		:param kind: the word alone, with its article, if it has one, or in the plural
 		"""
 		word = self._session.word
 		if not word.article:
 			kind = RecordingKind.WORD
 		chosen: str = getOption("recordingVoice")
 		voice = self._turn if chosen == ALTERNATE_VOICES else RecordingVoice(chosen)
-		text = word.full if kind is RecordingKind.ARTICLE else word.de
+		text = {
+			RecordingKind.WORD: word.de,
+			RecordingKind.ARTICLE: word.full,
+			RecordingKind.PLURAL: word.fullPlural,
+		}[kind]
 		try:
 			files = findRecordings(getRecordingsFolder(), self._session.setId, word.id, kind, voice)
 		except (OSError, ValueError):

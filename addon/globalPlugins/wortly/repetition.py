@@ -23,10 +23,15 @@ EXTRA_LIMIT = 20
 class Skill(StrEnum):
 	"""What is learned about a word; the progress is separate for each skill. The values are saved."""
 
-	UK_TO_DE = "uk2de"
 	DE_TO_UK = "de2uk"
+	MISSING_LETTERS = "missingLetters"
+	UK_TO_DE = "uk2de"
+	# Any word typed as it is heard
+	WORD_BY_EAR = "wordByEar"
+	# The article of a noun and the noun typed together with it
 	ARTICLE = "article"
 	DICTATION = "dictation"
+	PLURAL = "plural"
 
 
 @dataclass(frozen=True)

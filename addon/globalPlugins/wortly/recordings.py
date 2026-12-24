@@ -21,10 +21,11 @@ MAX_SECONDS = 30
 
 
 class RecordingKind(StrEnum):
-	"""What is recorded: the word alone or with its article."""
+	"""What is recorded: the word alone, with its article or in the plural."""
 
 	WORD = "word"
 	ARTICLE = "article"
+	PLURAL = "plural"
 
 
 class RecordingVoice(StrEnum):
@@ -88,7 +89,7 @@ def findRecordings(
 	:param folder: the folder with recordings of all sets
 	:param setId: the word set
 	:param wordId: the word
-	:param kind: the word alone or with its article
+	:param kind: what is to be played
 	:param voice: the preferred voice; the other recordings follow in the order of the description,
 		because another voice is better than none, even if only one kind of the recordings lacks the preferred one
 	:return: the files that may be played, the best one first; some of them may be missing or broken

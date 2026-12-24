@@ -103,7 +103,7 @@ class TestWindows(WindowTestCase):
 		self.assertEqual(
 			[type(control).__name__ for control in controls(dialog)], ["Choice", "Choice", "Button", "Button"],
 		)
-		self.assertEqual(dialog.exerciseChoice.GetCount(), 4)
+		self.assertEqual(dialog.exerciseChoice.GetCount(), 7)
 		self.assertIs(dialog.GetDefaultItem(), dialog.startButton)
 		self.assertEqual(dialog.GetEscapeId(), wx.ID_CLOSE)
 		self.manager.open()
@@ -117,9 +117,9 @@ class TestWindows(WindowTestCase):
 		dialog = self.window
 		self.assertEqual((dialog.wordSetChoice.GetSelection(), dialog.exerciseChoice.GetSelection()), (0, 0))
 		dialog.Close()
-		self.startTraining(Exercise.DE_TO_UK)
+		self.startTraining(Exercise.MISSING_LETTERS)
 		self.window.Close()
-		self.assertEqual((options["wordSet"], options["exercise"]), ("a1/arzt", "de2uk"))
+		self.assertEqual((options["wordSet"], options["exercise"]), ("a1/arzt", "missingLetters"))
 		self.manager.open()
 		dialog = self.window
 		self.assertTrue(dialog.wordSetChoice.GetStringSelection().startswith("У лікаря, A1, 25 words"))
@@ -139,8 +139,8 @@ class TestWindows(WindowTestCase):
 		texts = dialog.wordSetChoice.GetStrings()
 		self.assertEqual([text for text in texts if "repeat" in text], ["У лікаря, A1, 25 words, to repeat: 1"])
 		self.assertEqual(texts[selected], "У лікаря, A1, 25 words, to repeat: 1")
-		for index, expected in ((1, 0), (0, 1)):
-			dialog.exerciseChoice.SetSelection(index)
+		for exercise, expected in ((Exercise.DE_TO_UK, 0), (Exercise.UK_TO_DE, 1)):
+			dialog.exerciseChoice.SetSelection(list(Exercise).index(exercise))
 			dialog.exerciseChoice.ProcessEvent(wx.CommandEvent(wx.wxEVT_CHOICE, dialog.exerciseChoice.GetId()))
 			self.assertEqual(sum("repeat" in text for text in dialog.wordSetChoice.GetStrings()), expected)
 			self.assertEqual(dialog.wordSetChoice.GetSelection(), selected)

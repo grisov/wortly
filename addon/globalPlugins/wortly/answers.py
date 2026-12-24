@@ -239,11 +239,46 @@ def checkGerman(answer: str, word: Word, synonyms: bool = True) -> tuple[Match, 
 	:return: the results for the word and for the article;
 		the article is that of the typed synonym, if it is one, and None for a word without an article
 	"""
-	article, typed = splitArticle(clean(answer), word)
 	articles = {word.de: word.article}
 	if synonyms:
-		articles = {synonym.de: synonym.article for synonym in word.deAlso} | articles
-	accepted = {clean(text).lower(): text for text in (word.de, *articles)}
+		articles |= {synonym.de: synonym.article for synonym in word.deAlso if synonym.de != word.de}
+	return _checkForms(answer, word, articles)
+
+
+def checkPlural(answer: str, word: Word) -> tuple[Match, ArticleMatch | None]:
+	"""Check the plural of a noun typed with or without its article.
+
+	:param answer: the typed answer
+	:param word: the noun in question, it must have a plural
+	:return: the results for the word and for the article
+	"""
+	forms = (word.plural or "", *word.pluralAlso)
+	match, article = _checkForms(answer, word, dict.fromkeys(forms, ("die",)))
+	if (
+		match.right
+		and match.expected == word.de
+		and article is not None
+		and article.flaw is ArticleFlaw.WRONG
+	):
+		# The singular typed back, e.g. "der Enkel": only the article tells it from the plural "die Enkel"
+		match = Match(False, match.expected)
+	return match, article
+
+
+def _checkForms(
+	answer: str,
+	word: Word,
+	articles: dict[str, tuple[str, ...]],
+) -> tuple[Match, ArticleMatch | None]:
+	"""Check an answer that may be typed with an article.
+
+	:param answer: the typed answer
+	:param word: the word in question
+	:param articles: the accepted words with their right articles, the main one is the first
+	:return: the results for the word and for the article
+	"""
+	article, typed = splitArticle(clean(answer), word)
+	accepted = {clean(text).lower(): text for text in articles}
 	match = _matchBest(typed.lower(), accepted)
 	if word.isNoun and not article and not match.right:
 		# The whole rest must be right: the answer may be another word that merely begins like an article

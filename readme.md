@@ -21,18 +21,23 @@ The words of level A1 are grouped by situation, not by category: words of one ca
 * Irregular verbs, levels A1-A2: the preterite with a; ei - ie and ie - o; a - u and a - ie; the most important and special ones.
 
 ## Exercises
-* From Ukrainian into German: NVDA speaks the Ukrainian translation, you type the German word. A noun may be typed with its article; a wrong article is mentioned, but the word still counts as right.
+The exercises go from the easiest to the hardest.
+
 * From German into Ukrainian, by ear: the German word is played, you type any of its Ukrainian translations. Rarer translations are accepted too, although the right answer does not list them.
+* Missing letters: NVDA speaks the Ukrainian translation and spells the German word with gaps instead of some letters, you type the whole word. The window and a braille display show the gaps as "_". A hint fills the next gap.
+* From Ukrainian into German: NVDA speaks the Ukrainian translation, you type the German word. A noun may be typed with its article; a wrong article is mentioned, but the word still counts as right.
+* Dictation, by ear: any German word is played, you type it. A synonym is not accepted.
 * Nouns with the article, by ear: a noun is played without its article, you type both, for example "der Arzt".
 * Nouns with the article, from Ukrainian: the same answer, but the question is the Ukrainian translation. A synonym is accepted too, with its own article.
+* Plural of nouns: NVDA speaks the translation, then the noun is played with its article, for example "der Arzt"; you type the plural, "Ärzte" or "die Ärzte". The plural itself is always said by a German voice of Windows or by NVDA. Nouns without a plural are not asked. A wrong article is only a remark, but if the plural looks like the singular, as in "die Enkel", it is a mistake: "der Enkel" is the singular.
 
-Nouns used only in the plural, such as "Eltern", are not asked in the last two exercises: their article is always "die". In these exercises the article and the word are judged and repeated separately. These two exercises share the same progress: a word learned in one of them is also learned in the other.
+Nouns used only in the plural, such as "Eltern", are not asked in the exercises with articles and in the plural of nouns. In the two exercises with articles the article and the word are judged and repeated separately. They share the same progress: a word learned in one of them is also learned in the other.
 
 ## Keys of the training window
 * Enter: check the answer, then go to the next word.
 * F2: repeat the question.
 * F3: pronunciation. Before the answer is checked it works only if the question itself is a German word.
-* F4: hint, one more letter each time. In the exercises with articles the first hint is the article.
+* F4: hint, one more letter each time. In the exercises with articles the first hint is the article, in missing letters a hint fills the next gap.
 * F5: spell the right answer after your answer is checked.
 * F6: progress of the training.
 * Escape: close the window. All checked answers are already saved.
@@ -47,7 +52,7 @@ The same actions are available as buttons. The window also has read-only fields 
 * If you do not know the answer, leave the field empty and press Enter: the right answer is shown and counts as a mistake.
 
 ## Repetition
-Each word has separate progress in translation into German, in translation into Ukrainian, and in the exercises with articles, where the article and the word have their own progress. A right answer moves the next repetition to 1, 3, 7, 14 and then 30 days later. After a mistake the word comes back in the same training after about three other words, until you answer it right, and then the next day. An answer given with a hint does not increase the interval.
+Each word has separate progress in translation into German, in translation into Ukrainian, in missing letters, in dictation, in the plural, and in the exercises with articles, where the article and the word have their own progress. A right answer moves the next repetition to 1, 3, 7, 14 and then 30 days later. After a mistake the word comes back in the same training after about three other words, until you answer it right, and then the next day. An answer given with a hint does not increase the interval.
 
 If the hints revealed the whole answer before you typed it, it counts as a mistake even when it is typed right: the add-on says so, and the word comes back in the same training. In the exercises with articles this applies to the article and to the word separately. The first hint there is the whole article, so after it the article counts as a mistake.
 

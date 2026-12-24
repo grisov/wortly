@@ -128,6 +128,39 @@ msgstr "Іменники з артиклем, на слух"
 msgid "Nouns with the article, from Ukrainian"
 msgstr "Іменники з артиклем, з української"
 
+#. Translators: The name of an exercise: a Ukrainian word and the German one with gaps instead of some letters
+msgid "Missing letters"
+msgstr "Пропущені літери"
+
+#. Translators: The name of an exercise: a German word is played and typed
+msgid "Dictation, by ear"
+msgstr "Диктант, на слух"
+
+#. Translators: The name of an exercise: a German noun is played, its plural is typed
+msgid "Plural of nouns"
+msgstr "Множина іменників"
+
+#. Translators: The label of the field where a German word shown with gaps is typed
+msgid "&Answer, the whole word:"
+msgstr "&Відповідь, слово повністю:"
+
+#. Translators: The label of the field where the plural of a German noun is typed
+msgid "&Answer in the plural:"
+msgstr "&Відповідь у множині:"
+
+#. Translators: The question of the exercise in which a German word is only played
+msgid "Listen and type the word."
+msgstr "Прослухайте і введіть слово."
+
+#. Translators: A hint, {text} is the German word in which one more gap is filled
+#, python-brace-format
+msgid "One more gap is filled: {text}"
+msgstr "Заповнено ще один пропуск: {text}"
+
+#. Translators: A letter that is not shown in a German word, spoken when the word is spelled
+msgid "gap"
+msgstr "пропуск"
+
 #. Translators: The label of the field where the Ukrainian translation of a German word is typed
 msgid "&Answer in Ukrainian:"
 msgstr "&Відповідь українською:"
@@ -399,5 +432,5 @@ msgstr "Вивчайте німецькі слова за допомогою к�
 
 #. Brief changelog for this version
 #. Translators: what's new content for the add-on version to be shown in the add-on store
-msgid "The first development version: four exercises with spaced repetition and 19 word sets."
-msgstr "Перша версія для розробки: чотири вправи з інтервальним повторенням і 19 наборів слів."
+msgid "The first development version: seven exercises with spaced repetition and 19 word sets."
+msgstr "Перша версія для розробки: сім вправ з інтервальним повторенням і 19 наборів слів."

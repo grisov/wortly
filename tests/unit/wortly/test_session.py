@@ -6,8 +6,9 @@
 """The flow of a training session."""
 
 import unittest
+from unittest.mock import patch
 
-from wortlySupport import module
+from wortlySupport import WORDS_DIR, module
 from wortlySupport.case import ARZT, FIEBER, HELFEN, JOGHURT, KOEPFE, STRASSE, WORDS, Clock, makeWord
 
 Session, Exercise = module("session").Session, module("session").Exercise
@@ -86,7 +87,70 @@ class TestSession(unittest.TestCase):
 	def test_nouns_used_only_in_the_plural_have_no_article_to_learn(self):
 		eltern = makeWord("eltern", "Eltern", "батьки", article=("die",), plural="Eltern", pluralOnly=True)
 		for exercise in Exercise:
-			self.assertEqual(exercise.getWords([eltern]), [] if exercise.withArticle else [eltern])
+			self.assertEqual(exercise.getWords([eltern]), [] if exercise.withArticle or exercise is Exercise.PLURAL else [eltern])
+
+	def test_only_nouns_with_a_plural(self):
+		milch = makeWord("milch", "Milch", "молоко", article=("die",))
+		arzt = makeWord("arzt", "Arzt", "лікар", article=("der",), plural="Ärzte")
+		self.assertEqual(Exercise.PLURAL.getWords([milch, arzt, HELFEN]), [arzt])
+
+	def test_every_exercise_has_its_skill(self):
+		"""Only the two exercises with articles share their skills."""
+		skills = [exercise.skills for exercise in Exercise if exercise is not Exercise.ARTICLE_TRANSLATION]
+		self.assertEqual(sorted(skill for group in skills for skill in group), sorted(Skill))
+		self.assertEqual(Exercise.ARTICLE_TRANSLATION.skills, Exercise.ARTICLE_BY_EAR.skills)
+
+	def test_gaps(self):
+		for text, count in (("Krankenhaus", 4), ("neu", 1), ("Ei", 1), ("E-Mail", 2), ("Guten Tag", 3)):
+			for _number in range(50):
+				gaps = module("session").chooseGaps(text)
+				self.assertEqual(len(gaps), count, text)
+				self.assertEqual(list(gaps), sorted(set(gaps)))
+				self.assertTrue(all(index and text[index].isalpha() and text[index - 1].isalpha() for index in gaps))
+
+	def test_every_bundled_word_has_gaps(self):
+		for wordSet in module("wordsets").loadWordSets(WORDS_DIR)[0]:
+			for word in wordSet.words:
+				self.assertTrue(module("session").chooseGaps(word.de), word.de)
+
+	def test_word_with_gaps(self):
+		with patch.object(module("session"), "chooseGaps", side_effect=[(1, 3), (2,)]):
+			session = self.start(Exercise.MISSING_LETTERS, ARZT)
+			self.assertEqual([session.wordWithGaps] * 2, ["A_z_", session.wordWithGaps])
+			self.assertEqual([session.hint() for _number in range(3)], [("Arz_", False), ("Arzt", True), ("Arzt", True)])
+			# The hints do not change the question
+			self.assertEqual(session.wordWithGaps, "A_z_")
+			outcome = session.check("Arzt")
+			self.assertEqual((outcome.right, outcome.revealed), (False, (Skill.MISSING_LETTERS,)))
+			self.assertTrue(session.next())
+			self.assertEqual(session.wordWithGaps, "Ar_t")
+			self.assertFalse(session.check("Doktor").right)
+
+	def test_dictation_of_any_word(self):
+		self.assertTrue(self.start(Exercise.WORD_BY_EAR, HELFEN).check("helfen").right)
+		self.assertTrue(self.start(Exercise.WORD_BY_EAR, ARZT).check("der Arzt").right)
+		self.assertFalse(self.start(Exercise.WORD_BY_EAR, ARZT).check("Doktor").right)
+		self.assertEqual((self.box(ARZT, Skill.WORD_BY_EAR), self.box(ARZT, Skill.DICTATION)), (0, None))
+
+	def test_plural(self):
+		balkon = makeWord("b", "Balkon", "балкон", article=("der",), plural="Balkone", pluralAlso=("Balkons",))
+		for answer, right in (
+			("Balkone", True), ("die Balkone", True), ("Balkons", True), ("der Balkone", True), ("Balkon", False), ("", False),
+		):
+			self.assertEqual(self.start(Exercise.PLURAL, balkon).check(answer).right, right, answer)
+		session = self.start(Exercise.PLURAL, balkon)
+		self.assertEqual((session.hint(), session.hint()), (("B", False), ("Ba", False)))
+
+	def test_plural_equal_to_the_singular(self):
+		enkel = makeWord("e", "Enkel", "онук", article=("der",), plural="Enkel")
+		for answer, right in (("der Enkel", False), ("das enkel", False), ("Enkel", True), ("die Enkel", True)):
+			self.progress = Progress()
+			outcome = self.start(Exercise.PLURAL, enkel).check(answer)
+			self.assertEqual((outcome.right, self.box(enkel, Skill.PLURAL)), (right, int(right)), answer)
+		arzt = makeWord("arzt", "Arzt", "лікар", article=("der",), plural="Ärzte")
+		outcome = self.start(Exercise.PLURAL, arzt).check("der Ärzte")
+		self.assertTrue(outcome.right)
+		self.assertFalse(outcome.article.right)
 
 	def test_hint_letter_by_letter(self):
 		session = self.start(Exercise.UK_TO_DE, ARZT)

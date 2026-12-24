@@ -88,6 +88,11 @@ class Word:
 		"""The word with its article, e.g. "der Arzt"; every variant if there is more than one article."""
 		return _addArticle(self.article, self.de)
 
+	@property
+	def fullPlural(self) -> str:
+		"""The main plural form with its article, e.g. "die Ärzte"; empty if there is no plural."""
+		return f"die {self.plural}" if self.plural else ""
+
 
 @dataclass(frozen=True)
 class WordSet:
