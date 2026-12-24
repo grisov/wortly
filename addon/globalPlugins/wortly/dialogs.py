@@ -6,7 +6,7 @@
 """The windows of the add-on: the choice of an exercise, the training and its summary."""
 
 from collections.abc import Callable, Sequence
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any, cast, override
 
@@ -28,11 +28,14 @@ from .messages import (
 	getDailyLabel,
 	getExerciseName,
 	getHardWords,
+	getOverview,
+	getSetStatistics,
 	getLeftCount,
 	getSummary,
 	getWordTitle,
 	spell,
 )
+from .overview import HARD_WORDS_DAYS, Overview, readHistory
 from .recordings import RecordingKind, RecordingVoice
 from .repetition import Progress, countDueQuestions, selectExtraQuestions, selectQuestions
 from .session import Session
@@ -94,6 +97,7 @@ class StartDialog(wx.Dialog):
 		onDaily: Callable[[WordSet], None],
 		onStart: Callable[[WordSet, Exercise], None],
 		onBrowse: Callable[[WordSet, Exercise], None],
+		onStatistics: Callable[[WordSet, Exercise], None],
 		onClosed: Callable[[], None],
 	) -> None:
 		"""Create the dialog.
@@ -106,6 +110,7 @@ class StartDialog(wx.Dialog):
 		:param onDaily: called with the chosen set to start today's training; the dialog stays open
 		:param onStart: called with the chosen set and exercise; the dialog stays open
 		:param onBrowse: called with the same to show the words of the set; the dialog stays open
+		:param onStatistics: called with the same to show the statistics; the dialog stays open
 		:param onClosed: called when the user closes the dialog
 		"""
 		super().__init__(parent, title=ADDON_SUMMARY, style=DIALOG_STYLE)
@@ -151,6 +156,12 @@ class StartDialog(wx.Dialog):
 		# Translators: The button that shows the words of the chosen set
 		self.browseButton: wx.Button = buttons.addButton(self, label=_("&Get to know the words"))
 		self.browseButton.Bind(wx.EVT_BUTTON, self.onBrowseButton)
+		# Translators: The button that shows the statistics of learning
+		self.statisticsButton: wx.Button = buttons.addButton(self, label=_("St&atistics"))
+		self.statisticsButton.Bind(
+			wx.EVT_BUTTON,
+			lambda event: onStatistics(self._getWordSet(), self._getExercise()),
+		)
 		closeButton: wx.Button = buttons.addButton(self, id=wx.ID_CLOSE)
 		closeButton.Bind(wx.EVT_BUTTON, lambda event: self.Close())
 		self.SetEscapeId(wx.ID_CLOSE)
@@ -575,6 +586,73 @@ class WordsDialog(ActionDialog):
 		self.Destroy()
 
 
+class StatisticsDialog(wx.Dialog):
+	"""How many words are learned, the recent answers and the hardest words."""
+
+	def __init__(
+		self,
+		parent: wx.Window | None,
+		overview: Overview,
+		onPractise: Callable[[], None],
+		onClosed: Callable[[], None],
+	) -> None:
+		"""Create the dialog.
+
+		:param parent: the parent window
+		:param overview: the statistics
+		:param onPractise: called to practise the hardest words, instead of onClosed
+		:param onClosed: called when the user closes the dialog
+		"""
+		# Translators: The title of the window with the statistics of learning
+		super().__init__(parent, title=_("Statistics"), style=DIALOG_STYLE)
+		self._onClosed = onClosed
+		mainSizer = wx.BoxSizer(wx.VERTICAL)
+		helper = guiHelper.BoxSizerHelper(self, orientation=wx.VERTICAL)
+		# NVDA reads this text when the dialog is opened
+		helper.addItem(wx.StaticText(self, label=getOverview(overview)))
+		self.setsList = helper.addLabeledControl(
+			# Translators: The label of the list of word sets in the statistics
+			_("&Word sets:"),
+			wx.ListBox,
+			choices=[getSetStatistics(wordSet.title["uk"], count) for wordSet, count in overview.sets],
+		)
+		self.setsList.SetSelection(0)
+		if overview.hardest:
+			self.hardWordsList = helper.addLabeledControl(
+				# Translators: The label of the list of words with the largest number of mistakes
+				_("&Hard words of the last 30 days:"),
+				wx.ListBox,
+				choices=getHardWords(overview.hardest),
+			)
+			self.hardWordsList.SetSelection(0)
+		buttons = helper.addDialogDismissButtons(guiHelper.ButtonHelper(wx.HORIZONTAL))
+		if overview.hardest:
+			# Translators: The button that starts the training with the hardest words
+			self.practiseButton: wx.Button = buttons.addButton(self, label=_("&Practise the hard words"))
+			self.practiseButton.Bind(wx.EVT_BUTTON, lambda event: self._practise(onPractise))
+		closeButton: wx.Button = buttons.addButton(self, id=wx.ID_CLOSE)
+		closeButton.Bind(wx.EVT_BUTTON, lambda event: self.Close())
+		closeButton.SetDefault()
+		self.SetEscapeId(wx.ID_CLOSE)
+		self.Bind(wx.EVT_CLOSE, self.onClose)
+		mainSizer.Add(helper.sizer, border=guiHelper.BORDER_FOR_DIALOGS, flag=wx.ALL)
+		self.SetSizerAndFit(mainSizer)
+		self.CentreOnScreen()
+		self.setsList.SetFocus()
+
+	def _practise(self, onPractise: Callable[[], None]) -> None:
+		onPractise()
+		self.Destroy()
+
+	def onClose(self, event: wx.CloseEvent) -> None:
+		"""Destroy the dialog.
+
+		:param event: the closing event
+		"""
+		self._onClosed()
+		self.Destroy()
+
+
 class SummaryDialog(wx.Dialog):
 	"""The result of the finished training."""
 
@@ -603,7 +681,7 @@ class SummaryDialog(wx.Dialog):
 		helper = guiHelper.BoxSizerHelper(self, orientation=wx.VERTICAL)
 		# NVDA reads this text when the dialog is opened
 		helper.addItem(wx.StaticText(self, label=f"{getSummary(session)} {remark}".strip()))
-		hardWords = getHardWords(session)
+		hardWords = getHardWords(session.hardQuestions)
 		if hardWords:
 			self.hardWordsList = helper.addLabeledControl(
 				# Translators: The label of the list of words with mistakes
@@ -714,6 +792,7 @@ class WindowManager:
 				self._onDaily,
 				self._onStart,
 				self._browse,
+				self._showStatistics,
 				self._forgetWindow,
 			),
 		)
@@ -842,20 +921,49 @@ class WindowManager:
 		options["wordSet"], options["exercise"] = wordSet.id, exercise.value
 
 	def _browse(self, wordSet: WordSet, exercise: Exercise) -> None:
-		"""Replace the start dialog with the window with words, after which it opens again with the same choice."""
-		startDialog = self._window
+		"""Show the words of a set."""
 		self._rememberChoice(wordSet, exercise)
-
-		def onClosed() -> None:
-			self._window = None
-			if not self._isTerminated:
-				self.open()
-
-		self._show(
-			WordsDialog(getMainFrame(), wordSet, self._storage.load(), self._createSpeaker(), onClosed),
+		self._showBeforeStart(
+			WordsDialog(getMainFrame(), wordSet, self._storage.load(), self._createSpeaker(), self._reopen),
 		)
+
+	def _showStatistics(self, wordSet: WordSet, exercise: Exercise) -> None:
+		"""Show the statistics of all sets."""
+		self._rememberChoice(wordSet, exercise)
+		progress, today = self._storage.load(), date.today()
+		try:
+			since = today - timedelta(days=HARD_WORDS_DAYS - 1)
+			history = list(readHistory(self._storage.historyFile, since))
+		except OSError:
+			log.error("Unable to read the history of answers", exc_info=True)
+			history = []
+		overview = Overview.create(progress, self._wordSets, history, today)
+
+		def practise() -> None:
+			questions = [question for question, _count in overview.hardest]
+			# Translators: The title of the window of the training with the hardest words
+			title = _("Hard words")
+			self._startTraining(
+				questions,
+				progress,
+				lambda session: self._showSummary(session, None, progress, title=title),
+				title=title,
+			)
+
+		self._showBeforeStart(StatisticsDialog(getMainFrame(), overview, practise, self._reopen))
+
+	def _showBeforeStart(self, window: wx.Dialog) -> None:
+		"""Replace the start dialog with a window after which it opens again with the same choice."""
+		startDialog = self._window
+		self._show(window)
 		if startDialog:
 			startDialog.Destroy()
+
+	def _reopen(self) -> None:
+		"""Open the start dialog again when another window is closed."""
+		self._window = None
+		if not self._isTerminated:
+			self.open()
 
 	def _createSpeaker(self) -> Speaker:
 		if self._audio is None:
@@ -888,20 +996,22 @@ class WindowManager:
 		progress: Progress,
 		showSummary: Callable[[Session], None],
 		exercise: Exercise | None = None,
+		title: str = "",
 	) -> None:
 		"""Show the training window.
 
 		:param questions: the questions to ask
 		:param progress: the progress updated by the answers
 		:param showSummary: called when all questions are answered
-		:param exercise: the only exercise, None for today's training
+		:param exercise: the only exercise, None if it may change with every question
+		:param title: the title of the window if there is no only exercise, today's training by default
 		"""
 		session = Session(questions, progress)
 		speaker = self._createSpeaker()
 		window = TrainingDialog(
 			getMainFrame(),
 			# Translators: The title of the window of today's training
-			getExerciseName(exercise) if exercise else _("Today's training"),
+			title or (getExerciseName(exercise) if exercise else _("Today's training")),
 			lambda view: Trainer(session, view, speaker, self._storage, progress, exercise),
 			lambda: showSummary(session),
 			self._forgetWindow,
@@ -916,6 +1026,7 @@ class WindowManager:
 		progress: Progress,
 		remark: str = "",
 		onContinue: Callable[[], None] | None = None,
+		title: str = "",
 	) -> None:
 		questions = [question for question, _count in session.hardQuestions]
 
@@ -923,8 +1034,9 @@ class WindowManager:
 			self._startTraining(
 				questions,
 				progress,
-				lambda finished: self._showSummary(finished, exercise, progress, remark, onContinue),
+				lambda finished: self._showSummary(finished, exercise, progress, remark, onContinue, title),
 				exercise,
+				title,
 			)
 
 		self._show(

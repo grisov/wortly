@@ -110,6 +110,11 @@ class Storage:
 			return False
 		return True
 
+	@property
+	def historyFile(self) -> Path:
+		"""The file with the history of answers, it may not exist yet."""
+		return self._folder / HISTORY_FILE
+
 	def addToHistory(self, outcome: Outcome) -> None:
 		"""Append an answer to the history, one line for each skill.
 
@@ -134,7 +139,7 @@ class Storage:
 		]
 		try:
 			self._folder.mkdir(parents=True, exist_ok=True)
-			with (self._folder / HISTORY_FILE).open("a", encoding="utf-8", newline="\n") as file:
+			with self.historyFile.open("a", encoding="utf-8", newline="\n") as file:
 				file.writelines(json.dumps(record, ensure_ascii=False) + "\n" for record in records)
 		except (OSError, ValueError):
 			# ValueError: the answer has a character that can't be encoded

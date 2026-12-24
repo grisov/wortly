@@ -750,3 +750,63 @@ msgstr "Почати сьогоднішнє тренування Wortly"
 #. Translators: The label of a number in the settings panel
 msgid "The largest number of &questions in today's training:"
 msgstr "Найбільша кількість запитань у сьогоднішньому &тренуванні:"
+
+#. Translators: The button that shows the statistics of learning
+msgid "St&atistics"
+msgstr "С&татистика"
+
+#. Translators: The title of the window with the statistics of learning
+msgid "Statistics"
+msgstr "Статистика"
+
+#. Translators: The label of the list of word sets in the statistics
+msgid "&Word sets:"
+msgstr "&Набори слів:"
+
+#. Translators: The label of the list of words with the largest number of mistakes
+msgid "&Hard words of the last 30 days:"
+msgstr "&Складні слова за останні 30 днів:"
+
+#. Translators: The button that starts the training with the hardest words
+msgid "&Practise the hard words"
+msgstr "&Повторити складні слова"
+
+#. Translators: The title of the window of the training with the hardest words
+msgid "Hard words"
+msgstr "Складні слова"
+
+#. Translators: The first line of the statistics
+#, python-brace-format
+msgid "Words started: {started} of {total}. Learned: {learned}."
+msgstr "Розпочато слів: {started} з {total}. Вивчено: {learned}."
+
+#. Translators: The period in the statistics of answers
+msgid "Today"
+msgstr "Сьогодні"
+
+#. Translators: The period in the statistics of answers
+msgid "Last 7 days"
+msgstr "За останні 7 днів"
+
+#. Translators: A line of the statistics, {period} is e.g. "Today"
+#, python-brace-format
+msgid "{period}: no answers."
+msgstr "{period}: відповідей немає."
+
+#. Translators: A line of the statistics, {period} is e.g. "Today"
+#, python-brace-format
+msgid "{period}: {count} answer, {percentage}% right."
+msgid_plural "{period}: {count} answers, {percentage}% right."
+msgstr[0] "{period}: {count} відповідь, правильних {percentage}%."
+msgstr[1] "{period}: {count} відповіді, правильних {percentage}%."
+msgstr[2] "{period}: {count} відповідей, правильних {percentage}%."
+
+#. Translators: A word set in the statistics
+#, python-brace-format
+msgid "{title}: not started, {total} words"
+msgstr "{title}: не розпочато, слів: {total}"
+
+#. Translators: A word set in the statistics
+#, python-brace-format
+msgid "{title}: started {started} of {total}, learned {learned}"
+msgstr "{title}: розпочато {started} з {total}, вивчено {learned}"

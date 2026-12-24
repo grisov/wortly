@@ -5,7 +5,7 @@
 
 """The texts told to the user during the training and about the words."""
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from datetime import date
 from typing import NamedTuple
 
@@ -15,6 +15,7 @@ from logHandler import log
 from .answers import ArticleFlaw, ArticleMatch, Edit, Flaw, PartMatch
 from .conjugation import PERSONS, Part, Tense
 from .exercises import GAP, Exercise, Question
+from .overview import Answers, Overview, WordCount
 from .repetition import INTERVALS, Progress, Skill
 from .session import Outcome, Session
 from .wordsets import Word
@@ -468,10 +469,10 @@ def getLeftCount(count: int) -> str:
 	return template.format(count=count)
 
 
-def getHardWords(session: Session) -> list[str]:
+def getHardWords(questions: Iterable[tuple[Question, int]]) -> list[str]:
 	"""Describe the words with mistakes.
 
-	:param session: the training session
+	:param questions: the questions and the numbers of mistakes, the hardest first
 	:return: the hardest words first
 	"""
 
@@ -481,7 +482,7 @@ def getHardWords(session: Session) -> list[str]:
 		german = question.fullAnswer if question.exercise.withVerbs else question.word.full
 		return text.format(german=german, word=question.word.uk[0], count=count)
 
-	return [describe(question, count) for question, count in session.hardQuestions]
+	return [describe(question, count) for question, count in questions]
 
 
 def getWordTitle(word: Word) -> str:
@@ -580,3 +581,51 @@ def describeProgress(progress: Progress, setId: str, word: Word, today: date) ->
 		return _("Progress: not started yet")
 	# Translators: Precedes the lines with the progress of a word in each exercise
 	return "\n".join([_("Progress:"), *lines])
+
+
+def getOverview(overview: Overview) -> str:
+	"""Summarize the statistics in a few short sentences.
+
+	:param overview: the statistics
+	:return: the translated text, each fact on its own line
+	"""
+	words = overview.words
+	# Translators: The first line of the statistics
+	template = _("Words started: {started} of {total}. Learned: {learned}.")
+	return "\n".join(
+		[
+			template.format(started=words.started, total=words.total, learned=words.learned),
+			# Translators: The period in the statistics of answers
+			_describeAnswers(_("Today"), overview.today),
+			# Translators: The period in the statistics of answers
+			_describeAnswers(_("Last 7 days"), overview.week),
+		],
+	)
+
+
+def _describeAnswers(period: str, answers: Answers) -> str:
+	if not answers.total:
+		# Translators: A line of the statistics, {period} is e.g. "Today"
+		return _("{period}: no answers.").format(period=period)
+	template = ngettext(
+		# Translators: A line of the statistics, {period} is e.g. "Today"
+		"{period}: {count} answer, {percentage}% right.",
+		"{period}: {count} answers, {percentage}% right.",
+		answers.total,
+	)
+	return template.format(period=period, count=answers.total, percentage=answers.percentage)
+
+
+def getSetStatistics(title: str, count: WordCount) -> str:
+	"""Tell how many words of a set are learned.
+
+	:param title: the title of the word set
+	:param count: the numbers of words
+	:return: the translated text for a list
+	"""
+	if not count.started:
+		# Translators: A word set in the statistics
+		return _("{title}: not started, {total} words").format(title=title, total=count.total)
+	# Translators: A word set in the statistics
+	template = _("{title}: started {started} of {total}, learned {learned}")
+	return template.format(title=title, started=count.started, total=count.total, learned=count.learned)

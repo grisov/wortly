@@ -36,6 +36,11 @@ The button "Get to know the words" in the start dialog opens the words of the ch
 * F6: pronunciation of the example, always by a German voice of Windows or by NVDA.
 * Escape: return to the start dialog.
 
+## Statistics
+The button "Statistics" in the start dialog opens a window that first tells how many words you have started and learned, and how many answers you gave today and in the last 7 days with the share of right ones. A word is learned when its translation from Ukrainian into German is at level 4 or 5. A word that is in several sets is counted once in the total. A verb that was asked only in the conjugation is not counted as started.
+
+Then there are two lists: the word sets with the same numbers for each, and up to 20 words in which you made the most mistakes in the last 30 days. The button "Practise the hard words" starts a training with them: each word is asked in the exercise that was the hardest one for it. Escape returns to the start dialog.
+
 ## Word sets
 The words of level A1 are grouped by situation, not by category: words of one category, for example only colours or only fruit, are easily confused when they are learned together. The irregular verbs are grouped by the pattern in which their vowel changes, so the pattern itself is learned too.
 

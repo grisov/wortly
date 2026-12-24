@@ -224,7 +224,7 @@ class TestFeedback(TrainerTestCase):
 					["du gingst"],
 				),
 			)
-		self.assertEqual(messages.getHardWords(self.session), ["du gingst - йти, 1 mistake"])
+		self.assertEqual(messages.getHardWords(self.session.hardQuestions), ["du gingst - йти, 1 mistake"])
 		self.do(self.trainer.proceed)
 		self.assertTrue(self.answer("du ging")[0].startswith("Wrong. Pronoun: er/sie/es is needed instead of du. The right"))
 

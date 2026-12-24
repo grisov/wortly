@@ -12,7 +12,7 @@ from dataclasses import replace
 from datetime import timedelta
 from unittest.mock import patch
 
-from wortlySupport import REAL_CONFIGOBJ, REAL_WX, delayed, dialogAnswers, dialogs, finishSpeaking, module, options, pump, refreshed, runDelayed, spoken
+from wortlySupport import REAL_CONFIGOBJ, REAL_WX, delayed, dialogAnswers, dialogs, errors, finishSpeaking, module, options, pump, refreshed, runDelayed, spoken
 from wortlySupport.case import AddonTestCase, FakeAudio
 
 if REAL_WX:
@@ -58,7 +58,7 @@ class WindowTestCase(AddonTestCase):
 		self.enterContext(patch.object(windows.TrainingDialog, "FindFocus", lambda dialog: self.focus, create=True))
 		self.enterContext(patch.object(wx.TextCtrl, "SetFocus", setFocus, create=True))
 		self.enterContext(patch.object(wx.Button, "SetLabel", setLabel, create=True))
-		for name in ("StartDialog", "WordsDialog", "TrainingDialog", "SummaryDialog"):
+		for name in ("StartDialog", "WordsDialog", "StatisticsDialog", "TrainingDialog", "SummaryDialog"):
 			dialogClass = getattr(windows, name)
 			self.enterContext(patch.object(dialogClass, "Show", lambda dialog: self.shown.append(dialog), create=True))
 			self.enterContext(patch.object(dialogClass, "Raise", lambda dialog: None, create=True))
@@ -104,7 +104,7 @@ class TestWindows(WindowTestCase):
 		self.manager.open()
 		dialog = self.window
 		self.assertEqual(
-			[type(control).__name__ for control in controls(dialog)], ["Button", "Choice", "Choice", "Button", "Button", "Button"],
+			[type(control).__name__ for control in controls(dialog)], ["Button", "Choice", "Choice", *["Button"] * 4],
 		)
 		self.assertEqual(dialog.exerciseChoice.GetCount(), 12)
 		# A focused button is the default one itself, Start is pressed with Enter in the lists
@@ -316,6 +316,53 @@ class TestWindows(WindowTestCase):
 		self.assertEqual(self.window._trainer._session.question.setId, "a1/reisen")
 		self.manager.startDaily()
 		self.assertEqual(len(self.shown), 1)
+
+	def showStatistics(self):
+		options["wordSet"] = "a1/arzt"
+		self.manager.open()
+		self.click(self.window.statisticsButton)
+		self.assertIsInstance(self.window, windows.StatisticsDialog)
+		return self.window
+
+	def test_statistics_at_the_beginning(self):
+		dialog = self.showStatistics()
+		self.assertEqual([type(control).__name__ for control in controls(dialog)], ["ListBox", "Button"])
+		text = dialog.GetChildren()[0].GetLabel()
+		self.assertRegex(text, r"^Words started: 0 of 4\d\d. Learned: 0.\nToday: no answers.\nLast 7 days: no answers.$")
+		self.assertEqual(dialog.setsList.GetCount(), 19)
+		self.assertEqual(dialog.setsList.GetStringSelection(), "Знайомство: not started, 24 words")
+		dialog.Close()
+		self.assertIsInstance(self.window, windows.StartDialog)
+		self.assertEqual(self.window._getWordSet().id, "a1/arzt")
+
+	def test_statistics_and_the_hard_words(self):
+		self.startTraining(Exercise.UK_TO_DE, newWords=1)
+		for answer in ("x", "x", "Arzt"):
+			self.window.answerField.SetValue(answer)
+			self.press(wx.WXK_RETURN)
+			self.press(wx.WXK_RETURN)
+		self.window.Close()
+		dialog = self.showStatistics()
+		text = dialog.GetChildren()[0].GetLabel()
+		self.assertIn("Words started: 1 of", text)
+		self.assertIn("Today: 3 answers, 33% right.", text)
+		self.assertIn("У лікаря: started 1 of 25, learned 0", dialog.setsList.GetStrings())
+		self.assertEqual(dialog.hardWordsList.GetStrings(), ["der Arzt - лікар, 2 mistakes"])
+		self.click(dialog.practiseButton)
+		self.assertIsInstance(self.window, windows.TrainingDialog)
+		self.assertEqual(self.window.GetTitle(), "Hard words")
+		runDelayed()
+		self.assertIn("Into German. лікар", spoken[-1][0])
+		self.press(wx.WXK_RETURN)
+		self.press(wx.WXK_RETURN)
+		self.answerRight()
+		self.click(self.window.practiseButton)
+		self.assertEqual(self.window.GetTitle(), "Hard words")
+
+	def test_statistics_with_an_unreadable_history(self):
+		(self.folder / "history.jsonl").mkdir()
+		self.assertIn("Today: no answers.", self.showStatistics().GetChildren()[0].GetLabel())
+		self.assertEqual(len(errors), 1)
 
 	def browse(self, setId="a1/arzt"):
 		options["wordSet"] = setId
@@ -531,6 +578,10 @@ class TestWindows(WindowTestCase):
 					self.window._closeWith(self.window._onFinished)
 				self.assertTrue(self.window.practiseButton and self.window.continueButton)
 				self.assertUniqueAccessKeys(close)
+				self.window.Close()
+				self.assertTrue(self.showStatistics().practiseButton)
+				self.assertUniqueAccessKeys(close)
+				self.window.Close()
 				self.window.Close()
 
 	def test_keys_left_to_windows(self):
