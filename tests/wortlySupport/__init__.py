@@ -39,7 +39,20 @@ dialogs: list[str] = []
 dialogAnswers: list[int] = []
 players: list[Any] = []
 errors: list[str] = []
-options: dict[str, Any] = {}
+
+
+class _Options(dict[str, Any]):
+	"""The section of the add-on: like in NVDA, a value is checked when it is read, an absent one is the default."""
+
+	def __getitem__(self, name: str) -> Any:
+		if not REAL_CONFIGOBJ:
+			return super().__getitem__(name)
+		spec = module("configuration").confspec[name]
+		validator = sys.modules["config"].conf.validator
+		return validator.check(spec, super().__getitem__(name)) if name in self else validator.get_default_value(spec)
+
+
+options: dict[str, Any] = _Options()
 # Parameters of the stand-ins: the speech mode, whether the synthesizer supports callbacks, whether NVDA may write
 state = types.SimpleNamespace(speechMode=2, callbacks=True, canWrite=True)
 configDir = tempfile.TemporaryDirectory(prefix="wortly-tests-")
@@ -190,6 +203,7 @@ class _MessageDialog:
 
 class _Conf(dict[str, Any]):
 	spec: dict[str, Any] = {}
+	validator: Any = None
 
 
 def _isInstalled(name: str) -> bool:
@@ -202,6 +216,8 @@ def _isInstalled(name: str) -> bool:
 
 REAL_WX = _isInstalled("wx")
 REAL_COM = _isInstalled("comtypes")
+# It is a part of NVDA, but not of Python
+REAL_CONFIGOBJ = importlib.util.find_spec("configobj") is not None
 
 
 def _installWindowsStandIns() -> None:
@@ -278,6 +294,13 @@ def _installNvda() -> None:
 	"""Replace the modules of NVDA used by the add-on."""
 	addon = types.SimpleNamespace(name=PACKAGE, manifest={"summary": "Wortly"})
 	_module("addonHandler", initTranslation=lambda: None, AddonError=RuntimeError, getCodeAddon=lambda: addon)
+	if REAL_CONFIGOBJ:
+		from configobj.validate import Validator
+
+		_Conf.validator = Validator()
+	else:
+		validate = _module("configobj.validate", ValidateError=type("ValidateError", (Exception,), {}))
+		_module("configobj", validate=validate)
 	_module("config", conf=_Conf({PACKAGE: options, "audio": {"outputDevice": "default"}}))
 	_module(
 		"NVDAState",

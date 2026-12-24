@@ -27,6 +27,18 @@ class RecordingKind(StrEnum):
 	ARTICLE = "article"
 
 
+class RecordingVoice(StrEnum):
+	"""Whose voice is recorded, the values are used in the description file."""
+
+	FEMALE = "female"
+	MALE = "male"
+
+	@property
+	def other(self) -> "RecordingVoice":
+		"""The voice that takes turns with this one."""
+		return RecordingVoice.MALE if self is RecordingVoice.FEMALE else RecordingVoice.FEMALE
+
+
 @dataclass(frozen=True)
 class Wave:
 	"""PCM 16-bit audio in memory."""
@@ -64,13 +76,21 @@ def _isPlainName(name: object) -> bool:
 	)
 
 
-def findRecordings(folder: Path, setId: str, wordId: str, kind: RecordingKind) -> list[Path]:
+def findRecordings(
+	folder: Path,
+	setId: str,
+	wordId: str,
+	kind: RecordingKind,
+	voice: RecordingVoice,
+) -> list[Path]:
 	"""Find the recordings of a word.
 
 	:param folder: the folder with recordings of all sets
 	:param setId: the word set
 	:param wordId: the word
 	:param kind: the word alone or with its article
+	:param voice: the preferred voice; the other recordings follow in the order of the description,
+		because another voice is better than none, even if only one kind of the recordings lacks the preferred one
 	:return: the files that may be played, the best one first; some of them may be missing or broken
 	:raises OSError: if the description can't be read, except when it does not exist
 	:raises ValueError: if the description is not valid
@@ -85,6 +105,8 @@ def findRecordings(folder: Path, setId: str, wordId: str, kind: RecordingKind) -
 		if data["format"] != FORMAT or data["set"] != setId:
 			raise ValueError("another format or set")
 		candidates = data["files"].get(wordId, {}).get(kind.value, [])
+		# The sorting is stable: the order of the description is kept within each group
+		candidates = sorted(candidates, key=lambda candidate: candidate.get("voice") != voice.value)
 		names: list[object] = [candidate["file"] for candidate in candidates]
 	except (KeyError, TypeError, AttributeError, ValueError) as error:
 		raise ValueError(f"{setFolder / DESCRIPTION_FILE} is not valid: {error!r}") from error

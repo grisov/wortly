@@ -15,7 +15,7 @@ from wortlySupport import FakePlayer, module, players, pump, queued
 from wortlySupport.case import AddonTestCase
 
 audio, recordings = module("audio"), module("recordings")
-Kind = recordings.RecordingKind
+Kind, Voice = recordings.RecordingKind, recordings.RecordingVoice
 
 
 def writeWave(file, data=b"\1\0" * 100, channels=1, width=2, rate=22050):
@@ -35,8 +35,8 @@ class TestRecordings(AddonTestCase):
 		data = {"format": 1, "set": "a1/arzt", "version": 1, "files": files, **changes}
 		(self.setFolder / "audio.json").write_text(json.dumps(data), encoding="utf-8")
 
-	def find(self, wordId="arzt", kind=Kind.WORD):
-		return recordings.findRecordings(self.folder, "a1/arzt", wordId, kind)
+	def find(self, wordId="arzt", kind=Kind.WORD, voice=Voice.FEMALE):
+		return recordings.findRecordings(self.folder, "a1/arzt", wordId, kind, voice)
 
 	def test_order_is_kept(self):
 		self.describe("b.wav", "a.wav")
@@ -46,7 +46,14 @@ class TestRecordings(AddonTestCase):
 
 	def test_no_recordings(self):
 		self.assertEqual(self.find(), [])
-		self.assertEqual(recordings.findRecordings(self.folder / "no", "a1/arzt", "arzt", Kind.WORD), [])
+		self.folder = self.folder / "no"
+		self.assertEqual(self.find(), [])
+
+	def test_preferred_voice_goes_first(self):
+		candidates = [{"file": "x.wav"}, {"file": "f.wav", "voice": "female"}, {"file": "m.wav", "voice": "male"}]
+		self.describe(files={"arzt": {"word": candidates}})
+		self.assertEqual([file.name for file in self.find()], ["f.wav", "x.wav", "m.wav"])
+		self.assertEqual([file.name for file in self.find(voice=Voice.MALE)], ["m.wav", "x.wav", "f.wav"])
 
 	def test_names_cannot_leave_the_folder(self):
 		bad = ("../x.wav", "..\\x.wav", "C:\\x.wav", "C:x.wav", "/x.wav", "\\\\host\\x.wav", "x/y.wav", "..", "", ". .", 5, None)

@@ -5,9 +5,10 @@
 
 """What the user hears and reads during the training."""
 
+import unittest
 from unittest.mock import patch
 
-from wortlySupport import CallbackCommand, LangChangeCommand, brailled, finishSpeaking, module, runDelayed, spoken, state
+from wortlySupport import REAL_CONFIGOBJ, CallbackCommand, LangChangeCommand, brailled, finishSpeaking, module, options, runDelayed, spoken, state
 from wortlySupport.case import ARZT, FIEBER, HELFEN, KOEPFE, PRAXIS, AddonTestCase, FakeAudio
 
 trainerModule, messages = module("trainer"), module("messages")
@@ -43,7 +44,7 @@ class TrainerTestCase(AddonTestCase):
 		self.view, self.audio, self.progress = FakeView(), FakeAudio(), Progress()
 		self.session = Session("a1/arzt", exercise, words, self.progress)
 		storage = Storage(self.folder / "wortly")
-		self.trainer = trainerModule.Trainer(self.session, self.view, self.audio, storage, self.progress)
+		self.trainer = trainerModule.Trainer(self.session, self.view, self.audio, storage, self.progress, {})
 		self.trainer.start()
 		runDelayed()
 		if finish:
@@ -280,6 +281,45 @@ class TestFlow(TrainerTestCase):
 		self.assertEqual(self.audio.played, [])
 		self.trainer.close()
 
+	def test_next_question_is_not_played_by_the_old_feedback(self):
+		for isFocusMoving in (True, False):
+			self.start(Exercise.ARTICLE_TRANSLATION, ARZT, FIEBER)
+			self.view.answer = "der Arzt"
+			self.trainer.proceed()
+			callback = spoken[-1][-1]
+			self.assertIsInstance(callback, CallbackCommand)
+			# The feedback is still being spoken
+			self.trainer.proceed(isFocusMoving)
+			self.assertEqual(self.view.question, "температура (підвищена)")
+			finishSpeaking()
+			callback.run()
+			runDelayed()
+			finishSpeaking()
+			callback.run()
+			self.assertEqual(self.audio.played, [])
+
+	def test_old_message_does_not_play_over_a_delayed_check_or_the_summary(self):
+		self.start(Exercise.ARTICLE_BY_EAR, ARZT, finish=False)
+		introduction = spoken[-1][-1]
+		self.view.answer = "der Arzt"
+		self.trainer.proceed(isFocusMoving=True)
+		finishSpeaking()
+		introduction.run()
+		self.assertEqual(self.audio.played, [])
+		runDelayed()
+		feedback = spoken[-1][-1]
+		self.trainer.proceed(isFocusMoving=True)
+		self.assertTrue(self.view.isFinished)
+		finishSpeaking()
+		feedback.run()
+		self.assertEqual(self.audio.played, [])
+
+	@unittest.skipUnless(REAL_CONFIGOBJ, "needs configobj")
+	def test_german_audio_with_wrong_options(self):
+		options.update(recordingVoice="Male", voice=["a", "b"], recordingsFolder=["a", "b"])
+		self.start(Exercise.DE_TO_UK, ARZT)
+		self.assertEqual(self.audio.played, ["Arzt"])
+
 	def test_no_audio_after_the_window_is_closed(self):
 		self.start(Exercise.ARTICLE_BY_EAR, ARZT, finish=False)
 		callback = spoken[-1][-1]
@@ -300,3 +340,40 @@ class TestFlow(TrainerTestCase):
 		before, text, after = spoken[-1]
 		self.assertIsInstance(before, LangChangeCommand)
 		self.assertEqual((before.value, text, after.value), ("de", "Arzt", None))
+
+
+class TestVoicesOfRecordings(TrainerTestCase):
+	def voicesOfQuestions(self, count):
+		"""The voices asked for in several questions, each with a repetition and the checked answer."""
+		found = []
+
+		def find(_folder, _setId, wordId, _kind, voice):
+			found.append((wordId, voice.value))
+			return []
+
+		with patch.object(trainerModule, "findRecordings", find):
+			self.start(Exercise.DE_TO_UK, ARZT, HELFEN)
+			questions = []
+			for _number in range(count):
+				self.do(self.trainer.repeatQuestion)
+				self.answer("wrong")
+				self.do(self.trainer.pronounce)
+				self.assertEqual(len(set(found)), 1, found)
+				questions.append(found[0])
+				found.clear()
+				self.do(self.trainer.proceed)
+		return questions
+
+	def test_voices_take_turns(self):
+		questions = self.voicesOfQuestions(6)
+		self.assertNotEqual(questions[0][1], questions[1][1])
+		for wordId in ("arzt", "helfen"):
+			voices = [voice for word, voice in questions if word == wordId]
+			self.assertGreater(len(voices), 1)
+			for previous, current in zip(voices, voices[1:], strict=False):
+				self.assertNotEqual(previous, current, questions)
+
+	def test_chosen_voice(self):
+		for voice in ("female", "male"):
+			options["recordingVoice"] = voice
+			self.assertEqual({used for _word, used in self.voicesOfQuestions(4)}, {voice})

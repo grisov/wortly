@@ -308,6 +308,22 @@ msgstr[0] "{german} - {word}, {count} помилка"
 msgstr[1] "{german} - {word}, {count} помилки"
 msgstr[2] "{german} - {word}, {count} помилок"
 
+#. Translators: An item in the list of voices of the recordings: the female and the male voice take turns
+msgid "Alternate"
+msgstr "Чергувати"
+
+#. Translators: An item in the list of voices of the recordings
+msgid "Female"
+msgstr "Жіночий"
+
+#. Translators: An item in the list of voices of the recordings
+msgid "Male"
+msgstr "Чоловічий"
+
+#. Translators: The label of the list of voices of the recordings in the settings panel
+msgid "V&oice of the recordings:"
+msgstr "Голос зап&исів:"
+
 #. Translators: The first item in the list of German voices: the add-on chooses the voice itself
 msgid "Automatic"
 msgstr "Автоматично"

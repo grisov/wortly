@@ -11,6 +11,8 @@ from typing import Any, cast
 
 import addonHandler
 import config
+from configobj.validate import ValidateError
+from logHandler import log
 from NVDAState import WritePaths
 
 # The manifest of the add-on has no type annotations
@@ -22,10 +24,15 @@ ADDON_SUMMARY: str = _addon.manifest["summary"]
 MIN_NEW_WORDS = 1
 MAX_NEW_WORDS = 20
 
+# The value of the option "recordingVoice" when the voices take turns, the other values are RecordingVoice
+ALTERNATE_VOICES = "alternate"
+
 # The options of the add-on in the NVDA configuration
 confspec: dict[str, str] = {
 	# The identifier of the German voice, empty to choose it automatically
 	"voice": 'string(default="")',
+	# The voice of the recordings
+	"recordingVoice": f'option("{ALTERNATE_VOICES}", "female", "male", default="{ALTERNATE_VOICES}")',
 	# The folder with recordings, empty for the default one, so a portable copy of NVDA can be moved
 	"recordingsFolder": 'string(default="")',
 	# The largest number of new words in a session
@@ -44,11 +51,26 @@ def getNvdaConfig(section: str) -> MutableMapping[str, Any]:
 
 
 def getAddonConfig() -> MutableMapping[str, Any]:
-	"""Get the options of the add-on in the current configuration profile.
+	"""Get the options of the add-on in the current configuration profile, to change them.
+	They are read with getOption().
 
 	:return: the options of the add-on
 	"""
 	return getNvdaConfig(ADDON_NAME)
+
+
+def getOption(name: str) -> Any:
+	"""Get an option of the add-on in the current configuration profile.
+	NVDA checks a value only when it is read, so a wrong one in a file edited by hand raises an error here.
+
+	:param name: the name of the option, a key of confspec
+	:return: the value, the default one if the saved one is not valid
+	"""
+	try:
+		return getAddonConfig()[name]
+	except ValidateError as error:
+		log.warning(f"The default value of the option {name} is used: {error}")
+		return cast(Any, config.conf).validator.get_default_value(confspec[name])
 
 
 def getDataFolder() -> Path:
@@ -72,5 +94,5 @@ def getRecordingsFolder() -> Path:
 
 	:return: the chosen folder or the default one, it may not exist
 	"""
-	folder: str = getAddonConfig()["recordingsFolder"]
+	folder: str = getOption("recordingsFolder")
 	return Path(folder) if folder else getDefaultRecordingsFolder()

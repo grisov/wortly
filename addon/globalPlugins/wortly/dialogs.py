@@ -19,8 +19,9 @@ from gui.message import DialogType, MessageDialog, ReturnCode
 from logHandler import log
 
 from .audio import GermanAudio
-from .configuration import ADDON_SUMMARY, getAddonConfig, getDataFolder
+from .configuration import ADDON_SUMMARY, getDataFolder, getOption
 from .messages import getAnswerLabel, getExerciseName, getHardWords, getSummary
+from .recordings import RecordingVoice
 from .repetition import Progress, selectExtraWords, selectWords
 from .session import Exercise, Session
 from .storage import Storage
@@ -389,6 +390,8 @@ class WindowManager:
 		self._window: wx.Dialog | None = None
 		self._audio: GermanAudio | None = None
 		self._storage = Storage(getDataFolder())
+		# The voices of the recordings continue to take turns in the next training
+		self._lastVoices: dict[tuple[str, str], RecordingVoice] = {}
 
 	def open(self) -> None:
 		"""Open the start dialog or bring the window that is already open to the front."""
@@ -447,7 +450,7 @@ class WindowManager:
 			)
 			return
 		progress = self._storage.load()
-		newLimit: int = getAddonConfig()["newWords"]
+		newLimit: int = getOption("newWords")
 		chosen = selectWords(progress, wordSet.id, words, exercise.skills, date.today(), newLimit)
 		if not chosen:
 			with MessageDialog(
@@ -485,7 +488,7 @@ class WindowManager:
 		window = TrainingDialog(
 			getMainFrame(),
 			exercise,
-			lambda view: Trainer(session, view, audio, self._storage, progress),
+			lambda view: Trainer(session, view, audio, self._storage, progress, self._lastVoices),
 			lambda: self._showSummary(session, progress),
 			self._forgetWindow,
 		)

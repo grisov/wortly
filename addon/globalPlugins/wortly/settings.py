@@ -17,12 +17,15 @@ from logHandler import log
 
 from .configuration import (
 	ADDON_SUMMARY,
+	ALTERNATE_VOICES,
 	MAX_NEW_WORDS,
 	MIN_NEW_WORDS,
 	getAddonConfig,
 	getDefaultRecordingsFolder,
+	getOption,
 	getRecordingsFolder,
 )
+from .recordings import RecordingVoice
 from .voice import getGermanVoices
 
 try:
@@ -45,10 +48,28 @@ class WortlySettingsPanel(SettingsPanel):
 		"""
 		# BoxSizerHelper works with any window, NVDA annotates its parent as a dialog
 		helper = guiHelper.BoxSizerHelper(cast(wx.Dialog, self), sizer=sizer)
+		recordingVoices = {
+			# Translators: An item in the list of voices of the recordings: the female and the male voice take turns
+			ALTERNATE_VOICES: _("Alternate"),
+			# Translators: An item in the list of voices of the recordings
+			RecordingVoice.FEMALE.value: _("Female"),
+			# Translators: An item in the list of voices of the recordings
+			RecordingVoice.MALE.value: _("Male"),
+		}
+		self._recordingVoiceIds = list(recordingVoices)
+		self.recordingVoiceChoice = helper.addLabeledControl(
+			# Translators: The label of the list of voices of the recordings in the settings panel
+			_("V&oice of the recordings:"),
+			wx.Choice,
+			choices=list(recordingVoices.values()),
+		)
+		self.recordingVoiceChoice.SetSelection(
+			self._recordingVoiceIds.index(getOption("recordingVoice")),
+		)
 		# Translators: The first item in the list of German voices: the add-on chooses the voice itself
 		voices = [("", _("Automatic"))]
 		voices += getGermanVoices()
-		savedVoice: str = getAddonConfig()["voice"]
+		savedVoice: str = getOption("voice")
 		if savedVoice not in [voiceId for voiceId, _name in voices]:
 			# Translators: The chosen German voice that is not installed now
 			voices.append((savedVoice, _("The chosen voice is not installed")))
@@ -76,7 +97,7 @@ class WortlySettingsPanel(SettingsPanel):
 			nvdaControls.SelectOnFocusSpinCtrl,
 			min=MIN_NEW_WORDS,
 			max=MAX_NEW_WORDS,
-			initial=getAddonConfig()["newWords"],
+			initial=getOption("newWords"),
 		)
 
 	def onBrowseButton(self, event: wx.CommandEvent) -> None:
@@ -98,6 +119,7 @@ class WortlySettingsPanel(SettingsPanel):
 		"""Save the options."""
 		folder: str = self.folderField.GetValue().strip()
 		options = getAddonConfig()
+		options["recordingVoice"] = self._recordingVoiceIds[self.recordingVoiceChoice.GetSelection()]
 		options["voice"] = self._voiceIds[self.voiceChoice.GetSelection()]
 		options["recordingsFolder"] = "" if Path(folder) == getDefaultRecordingsFolder() else folder
 		options["newWords"] = self.newWordsField.GetValue()

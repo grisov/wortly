@@ -5,10 +5,11 @@
 
 """The windows with the real wxPython, never shown on the screen, and the settings panel."""
 
+import re
 import unittest
 from unittest.mock import patch
 
-from wortlySupport import REAL_WX, delayed, dialogAnswers, dialogs, finishSpeaking, module, options, pump, runDelayed, spoken
+from wortlySupport import REAL_CONFIGOBJ, REAL_WX, delayed, dialogAnswers, dialogs, finishSpeaking, module, options, pump, runDelayed, spoken
 from wortlySupport.case import AddonTestCase, FakeAudio
 
 if REAL_WX:
@@ -149,6 +150,30 @@ class TestWindows(WindowTestCase):
 		self.click(summary.practiseButton)
 		self.assertIsInstance(self.window, windows.TrainingDialog)
 
+	def test_voices_continue_when_the_mistakes_are_practised(self):
+		trainer, voices = module("trainer"), []
+
+		def find(_folder, _setId, _wordId, _kind, voice):
+			voices.append(voice)
+			return []
+
+		with patch.object(trainer, "findRecordings", find):
+			self.startTraining(Exercise.DE_TO_UK, newWords=1)
+			trained = self.window
+			self.press(wx.WXK_RETURN)
+			self.press(wx.WXK_RETURN)
+			trained.answerField.SetValue(trained._trainer._session.word.uk[0])
+			self.press(wx.WXK_RETURN)
+			self.press(wx.WXK_RETURN)
+			last = voices[-1]
+			voices.clear()
+			# A new training that begins by chance would repeat the last voice
+			with patch.object(trainer.random, "choice", lambda _voices: last.other):
+				self.click(self.window.practiseButton)
+			runDelayed()
+			finishSpeaking()
+		self.assertEqual(voices, [last.other])
+
 	def test_keys_left_to_windows(self):
 		self.startTraining()
 		self.assertTrue(self.press(wx.WXK_F4, modifiers=True))
@@ -277,7 +302,9 @@ class TestWindows(WindowTestCase):
 
 	def finishAll(self):
 		"""Learn all words of the set today."""
-		self.startTraining(newWords=100)
+		# More than the option allows
+		with patch.object(windows, "getOption", lambda name: 100):
+			self.startTraining()
 		while isinstance(self.window, windows.TrainingDialog):
 			trainer = self.window._trainer
 			self.window.answerField.SetValue(trainer._session.word.de)
@@ -321,12 +348,47 @@ class TestSettings(WindowTestCase):
 		self.assertEqual(panel.voiceChoice.GetStrings(), ["Automatic", "Hedda", "Katja"])
 		self.assertEqual(panel.newWordsField.GetValue(), 7)
 		panel.voiceChoice.SetSelection(2)
+		self.assertEqual(panel.recordingVoiceChoice.GetSelection(), 0)
+		panel.recordingVoiceChoice.SetSelection(2)
 		panel.newWordsField.SetValue(12)
 		panel.onSave()
-		self.assertEqual(options, {"voice": "id2", "recordingsFolder": "", "newWords": 12})
+		self.assertEqual(options, {"voice": "id2", "recordingVoice": "male", "recordingsFolder": "", "newWords": 12})
 		panel.folderField.SetValue(str(self.folder))
 		panel.onSave()
 		self.assertEqual(configuration.getRecordingsFolder(), self.folder)
+
+	def test_saved_recording_voice_is_loaded(self):
+		for index, voice in enumerate(("alternate", "female", "male")):
+			options["recordingVoice"] = voice
+			panel = self.createPanel()
+			self.assertEqual(panel.recordingVoiceChoice.GetSelection(), index)
+			panel.onSave()
+			self.assertEqual(dict(options)["recordingVoice"], voice)
+
+	@unittest.skipUnless(REAL_CONFIGOBJ, "needs configobj")
+	def test_panel_with_wrong_options(self):
+		options.update(recordingVoice="Male", newWords="many", voice=["a", "b"])
+		panel = self.createPanel()
+		self.assertEqual(panel.recordingVoiceChoice.GetSelection(), 0)
+		self.assertEqual(panel.voiceChoice.GetSelection(), 0)
+		self.assertEqual(panel.newWordsField.GetValue(), 7)
+		panel.onSave()
+		self.assertEqual(options, {"voice": "", "recordingVoice": "alternate", "recordingsFolder": "", "newWords": 7})
+
+	def test_access_keys_are_unique(self):
+		"""Also with those of the settings dialog of NVDA: its list of categories and the button Apply."""
+		def findKeys(labels):
+			return [label[label.index("&") + 1].lower() for label in labels if "&" in label]
+
+		labels = [child.GetLabel() for child in self.createPanel().GetChildren() if isinstance(child, (wx.StaticText, wx.Button))]
+		self.assertEqual(len(findKeys(labels)), 5)
+		file = module("wordsets").Path(__file__).parents[3] / "addon/locale/uk/LC_MESSAGES/nvda.po"
+		translations = dict(re.findall(r'^msgid "(.+)"\nmsgstr "(.+)"$', file.read_text(encoding="utf-8"), re.MULTILINE))
+		for keys in (
+			findKeys([*labels, "&Categories:", "&Apply"]),
+			findKeys([*(translations[label] for label in labels), "&Категорії:", "За&стосувати"]),
+		):
+			self.assertEqual(len(set(keys)), len(keys), keys)
 
 	def test_missing_voice_is_kept(self):
 		options["voice"] = "gone"
@@ -337,5 +399,5 @@ class TestSettings(WindowTestCase):
 
 	def test_every_field_has_a_label(self):
 		panel = self.createPanel()
-		for control in (panel.voiceChoice, panel.folderField, panel.newWordsField):
+		for control in (panel.recordingVoiceChoice, panel.voiceChoice, panel.folderField, panel.newWordsField):
 			self.assertIsInstance(control.GetPrevSibling(), wx.StaticText)

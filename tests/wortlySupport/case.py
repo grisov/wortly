@@ -88,7 +88,7 @@ class AddonTestCase(unittest.TestCase):
 		for record in records:
 			record.clear()
 		options.clear()
-		options.update(voice="", recordingsFolder="", newWords=7)
+		options.update(voice="", recordingVoice="alternate", recordingsFolder="", newWords=7)
 		state.speechMode, state.callbacks, state.canWrite = 2, True, True
 		self.folder = Path(tempfile.mkdtemp(prefix="wortly-test-"))
 		self.addCleanup(shutil.rmtree, self.folder, ignore_errors=True)

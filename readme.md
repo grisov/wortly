@@ -55,6 +55,7 @@ The words are played from recordings, if you have them, otherwise with a German 
 ## Settings
 The panel "Wortly - German vocabulary trainer" in the NVDA settings has these options:
 
+* Voice of the recordings: the female and the male voice take turns by default, or choose one of them. If a word is not recorded with this voice, another recording is played.
 * German voice for the words without recordings.
 * Folder with recordings of words: by default `wortly\audio` in the NVDA user configuration.
 * The largest number of new words in a training: from 1 to 20, 7 by default.
