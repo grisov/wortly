@@ -30,7 +30,7 @@ Requirements:
 Run the following commands from the root of the repository:
 
 1. `uv sync` - install the development dependencies;
-2. `uv run prek run --all-files` - run all code checks: linting and formatting with ruff, type checking with pyright and other checks;
+2. `uv run prek run --all-files` - run all code checks: linting and formatting with ruff, type checking with ty and other checks;
 3. `uv run python -m unittest discover -s tests -v` - run the unit tests;
 4. `uv run scons` - build the add-on, the created `.nvda-addon` file is placed in the root of the repository;
 5. `uv run scons pot` - generate the `.pot` file with all translatable strings of the add-on (optional).

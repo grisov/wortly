@@ -23,6 +23,7 @@ from .utils import (
 # Map legacy tools to their modern template equivalents (e.g. pre-commit -> prek)
 REPLACED_PACKAGES: dict[str, str] = {
 	"pre-commit": "prek",
+	"pyright": "ty",
 }
 
 logger: logging.Logger = logging.getLogger("syncAddon")
@@ -469,6 +470,11 @@ def mergePyprojectToml(
 		mergedDictData: dict[str, Any] = deepMergeDicts(
 			cast(dict[str, Any], projTomlData), cast(dict[str, Any], tplTomlData),
 		)
+		# Remove the pyright configuration
+		toolMetadata: Any = mergedDictData.get("tool")
+		if isinstance(toolMetadata, MutableMapping) and "pyright" in toolMetadata:
+			del toolMetadata["pyright"]
+			logger.debug("Removed obsolete [tool.pyright] section")
 		# Force requires-python synchronization from the template
 		if "project" in tplTomlData and "requires-python" in tplTomlData["project"]:
 			if "project" in mergedDictData:
@@ -584,10 +590,6 @@ def mergePyprojectToml(
 				makeMultilineArray(toolSection["ruff"], "builtins")
 				makeMultilineArray(toolSection["ruff"], "include")
 				makeMultilineArray(toolSection["ruff"], "exclude")
-			if "pyright" in toolSection:
-				makeMultilineArray(toolSection["pyright"], "include")
-				makeMultilineArray(toolSection["pyright"], "exclude")
-				makeMultilineArray(toolSection["pyright"], "extraPaths")
 
 		# Automatic control and injection of [tool.setuptools] ---
 		if "tool" not in finalDoc:
