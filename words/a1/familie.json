@@ -1,0 +1,643 @@
+{
+	"format": 1,
+	"id": "a1/familie",
+	"version": 1,
+	"level": "A1",
+	"title": {
+		"uk": "Сім’я",
+		"de": "Die Familie"
+	},
+	"words": [
+		{
+			"id": "familie",
+			"type": "noun",
+			"de": "Familie",
+			"article": [
+				"die"
+			],
+			"plural": "Familien",
+			"uk": [
+				"сім’я",
+				"родина"
+			],
+			"example": {
+				"de": "Meine Familie ist groß.",
+				"uk": "Моя сім’я велика."
+			}
+		},
+		{
+			"id": "mutter",
+			"type": "noun",
+			"de": "Mutter",
+			"article": [
+				"die"
+			],
+			"plural": "Mütter",
+			"uk": [
+				"мати",
+				"мама"
+			],
+			"deAlso": [
+				{
+					"de": "Mama",
+					"article": [
+						"die"
+					]
+				}
+			],
+			"hint": "жінка, яка має дитину",
+			"example": {
+				"de": "Meine Mutter heißt Olha.",
+				"uk": "Мою матір звати Ольга."
+			}
+		},
+		{
+			"id": "vater",
+			"type": "noun",
+			"de": "Vater",
+			"article": [
+				"der"
+			],
+			"plural": "Väter",
+			"uk": [
+				"батько",
+				"тато"
+			],
+			"deAlso": [
+				{
+					"de": "Papa",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Sein Vater arbeitet viel.",
+				"uk": "Його батько багато працює."
+			}
+		},
+		{
+			"id": "eltern",
+			"type": "noun",
+			"de": "Eltern",
+			"article": [
+				"die"
+			],
+			"plural": "Eltern",
+			"pluralOnly": true,
+			"uk": [
+				"батьки"
+			],
+			"hint": "мати й тато, лише множина",
+			"example": {
+				"de": "Meine Eltern leben in Lwiw.",
+				"uk": "Мої батьки живуть у Львові."
+			}
+		},
+		{
+			"id": "kind",
+			"type": "noun",
+			"de": "Kind",
+			"article": [
+				"das"
+			],
+			"plural": "Kinder",
+			"uk": [
+				"дитина"
+			],
+			"example": {
+				"de": "Das Kind schläft schon.",
+				"uk": "Дитина вже спить."
+			}
+		},
+		{
+			"id": "sohn",
+			"type": "noun",
+			"de": "Sohn",
+			"article": [
+				"der"
+			],
+			"plural": "Söhne",
+			"uk": [
+				"син"
+			],
+			"example": {
+				"de": "Unser Sohn ist zehn.",
+				"uk": "Нашому синові десять років."
+			}
+		},
+		{
+			"id": "tochter",
+			"type": "noun",
+			"de": "Tochter",
+			"article": [
+				"die"
+			],
+			"plural": "Töchter",
+			"uk": [
+				"дочка",
+				"донька"
+			],
+			"example": {
+				"de": "Ihre Tochter lernt Deutsch.",
+				"uk": "Її дочка вчить німецьку."
+			}
+		},
+		{
+			"id": "bruder",
+			"type": "noun",
+			"de": "Bruder",
+			"article": [
+				"der"
+			],
+			"plural": "Brüder",
+			"uk": [
+				"брат"
+			],
+			"example": {
+				"de": "Ich habe einen Bruder.",
+				"uk": "У мене є брат."
+			}
+		},
+		{
+			"id": "schwester",
+			"type": "noun",
+			"de": "Schwester",
+			"article": [
+				"die"
+			],
+			"plural": "Schwestern",
+			"uk": [
+				"сестра"
+			],
+			"example": {
+				"de": "Meine Schwester ist älter als ich.",
+				"uk": "Моя сестра старша за мене."
+			}
+		},
+		{
+			"id": "geschwister",
+			"type": "noun",
+			"de": "Geschwister",
+			"article": [
+				"die"
+			],
+			"plural": "Geschwister",
+			"pluralOnly": true,
+			"uk": [
+				"брати і сестри",
+				"брати й сестри",
+				"брати та сестри"
+			],
+			"hint": "лише множина",
+			"example": {
+				"de": "Hast du Geschwister?",
+				"uk": "У тебе є брати чи сестри?"
+			}
+		},
+		{
+			"id": "grossmutter",
+			"type": "noun",
+			"de": "Großmutter",
+			"article": [
+				"die"
+			],
+			"plural": "Großmütter",
+			"uk": [
+				"бабуся",
+				"баба"
+			],
+			"deAlso": [
+				{
+					"de": "Oma",
+					"article": [
+						"die"
+					]
+				}
+			],
+			"example": {
+				"de": "Die Großmutter bäckt einen Kuchen.",
+				"uk": "Бабуся пече пиріг."
+			}
+		},
+		{
+			"id": "grossvater",
+			"type": "noun",
+			"de": "Großvater",
+			"article": [
+				"der"
+			],
+			"plural": "Großväter",
+			"uk": [
+				"дідусь",
+				"дід"
+			],
+			"deAlso": [
+				{
+					"de": "Opa",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Mein Großvater liest gern.",
+				"uk": "Мій дідусь любить читати."
+			}
+		},
+		{
+			"id": "enkel",
+			"type": "noun",
+			"de": "Enkel",
+			"article": [
+				"der"
+			],
+			"plural": "Enkel",
+			"uk": [
+				"онук",
+				"внук"
+			],
+			"example": {
+				"de": "Der Enkel besucht seine Oma.",
+				"uk": "Онук відвідує свою бабусю."
+			}
+		},
+		{
+			"id": "tante",
+			"type": "noun",
+			"de": "Tante",
+			"article": [
+				"die"
+			],
+			"plural": "Tanten",
+			"uk": [
+				"тітка",
+				"тітонька",
+				"тьотя"
+			],
+			"example": {
+				"de": "Meine Tante kommt am Sonntag.",
+				"uk": "Моя тітка приїде в неділю."
+			}
+		},
+		{
+			"id": "onkel",
+			"type": "noun",
+			"de": "Onkel",
+			"article": [
+				"der"
+			],
+			"plural": "Onkel",
+			"uk": [
+				"дядько",
+				"дядя"
+			],
+			"example": {
+				"de": "Mein Onkel hat ein Auto.",
+				"uk": "У мого дядька є машина."
+			}
+		},
+		{
+			"id": "mann",
+			"type": "noun",
+			"de": "Mann",
+			"article": [
+				"der"
+			],
+			"plural": "Männer",
+			"uk": [
+				"чоловік"
+			],
+			"deAlso": [
+				{
+					"de": "Ehemann",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Ihr Mann kocht gut.",
+				"uk": "Її чоловік добре готує."
+			}
+		},
+		{
+			"id": "frau",
+			"type": "noun",
+			"de": "Frau",
+			"article": [
+				"die"
+			],
+			"plural": "Frauen",
+			"uk": [
+				"жінка",
+				"дружина",
+				"пані"
+			],
+			"example": {
+				"de": "Seine Frau ist Lehrerin.",
+				"uk": "Його дружина вчителька."
+			}
+		},
+		{
+			"id": "hochzeit",
+			"type": "noun",
+			"de": "Hochzeit",
+			"article": [
+				"die"
+			],
+			"plural": "Hochzeiten",
+			"uk": [
+				"весілля"
+			],
+			"example": {
+				"de": "Die Hochzeit ist im Mai.",
+				"uk": "Весілля в травні."
+			}
+		},
+		{
+			"id": "baby",
+			"type": "noun",
+			"de": "Baby",
+			"article": [
+				"das"
+			],
+			"plural": "Babys",
+			"uk": [
+				"немовля",
+				"малюк"
+			],
+			"deAlso": [
+				{
+					"de": "Säugling",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Das Baby weint.",
+				"uk": "Немовля плаче."
+			}
+		},
+		{
+			"id": "lieben",
+			"type": "verb",
+			"de": "lieben",
+			"uk": [
+				"любити",
+				"кохати"
+			],
+			"forms": {
+				"present3": "liebt",
+				"preterite": "liebte",
+				"participle": "geliebt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"liebe"
+					],
+					[
+						"liebst"
+					],
+					[
+						"liebt"
+					],
+					[
+						"lieben"
+					],
+					[
+						"liebt"
+					],
+					[
+						"lieben"
+					]
+				],
+				"preterite": [
+					[
+						"liebte"
+					],
+					[
+						"liebtest"
+					],
+					[
+						"liebte"
+					],
+					[
+						"liebten"
+					],
+					[
+						"liebtet"
+					],
+					[
+						"liebten"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich liebe meine Kinder.",
+				"uk": "Я люблю своїх дітей."
+			}
+		},
+		{
+			"id": "besuchen",
+			"type": "verb",
+			"de": "besuchen",
+			"uk": [
+				"відвідувати",
+				"відвідати",
+				"навідувати"
+			],
+			"ukAlso": [
+				"навідати",
+				"провідати",
+				"провідувати"
+			],
+			"forms": {
+				"present3": "besucht",
+				"preterite": "besuchte",
+				"participle": "besucht",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"besuche"
+					],
+					[
+						"besuchst"
+					],
+					[
+						"besucht"
+					],
+					[
+						"besuchen"
+					],
+					[
+						"besucht"
+					],
+					[
+						"besuchen"
+					]
+				],
+				"preterite": [
+					[
+						"besuchte"
+					],
+					[
+						"besuchtest"
+					],
+					[
+						"besuchte"
+					],
+					[
+						"besuchten"
+					],
+					[
+						"besuchtet"
+					],
+					[
+						"besuchten"
+					]
+				]
+			},
+			"example": {
+				"de": "Wir besuchen die Großeltern.",
+				"uk": "Ми відвідуємо бабусю й дідуся."
+			}
+		},
+		{
+			"id": "feiern",
+			"type": "verb",
+			"de": "feiern",
+			"uk": [
+				"святкувати",
+				"відсвяткувати",
+				"відзначати"
+			],
+			"forms": {
+				"present3": "feiert",
+				"preterite": "feierte",
+				"participle": "gefeiert",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"feiere",
+						"feire"
+					],
+					[
+						"feierst"
+					],
+					[
+						"feiert"
+					],
+					[
+						"feiern"
+					],
+					[
+						"feiert"
+					],
+					[
+						"feiern"
+					]
+				],
+				"preterite": [
+					[
+						"feierte"
+					],
+					[
+						"feiertest"
+					],
+					[
+						"feierte"
+					],
+					[
+						"feierten"
+					],
+					[
+						"feiertet"
+					],
+					[
+						"feierten"
+					]
+				]
+			},
+			"example": {
+				"de": "Heute feiern wir zusammen.",
+				"uk": "Сьогодні ми святкуємо разом."
+			}
+		},
+		{
+			"id": "verheiratet",
+			"type": "adjective",
+			"de": "verheiratet",
+			"uk": [
+				"одружений"
+			],
+			"ukAlso": [
+				"одружена",
+				"заміжня",
+				"одружені",
+				"одружене"
+			],
+			"example": {
+				"de": "Sind Sie verheiratet?",
+				"uk": "Ви одружені?"
+			}
+		},
+		{
+			"id": "ledig",
+			"type": "adjective",
+			"de": "ledig",
+			"uk": [
+				"неодружений"
+			],
+			"ukAlso": [
+				"неодружена",
+				"незаміжня",
+				"неодружені",
+				"неодружене"
+			],
+			"deAlso": [
+				{
+					"de": "unverheiratet"
+				}
+			],
+			"example": {
+				"de": "Mein Bruder ist noch ledig.",
+				"uk": "Мій брат ще неодружений."
+			}
+		},
+		{
+			"id": "grosseltern",
+			"type": "noun",
+			"de": "Großeltern",
+			"article": [
+				"die"
+			],
+			"plural": "Großeltern",
+			"pluralOnly": true,
+			"uk": [
+				"бабуся і дідусь",
+				"дідусь і бабуся",
+				"бабуся й дідусь"
+			],
+			"ukAlso": [
+				"дідусь й бабуся",
+				"бабуся та дідусь",
+				"дідусь та бабуся",
+				"дід і баба",
+				"баба і дід"
+			],
+			"hint": "лише множина",
+			"example": {
+				"de": "Die Großeltern leben im Dorf.",
+				"uk": "Бабуся й дідусь живуть у селі."
+			}
+		}
+	]
+}

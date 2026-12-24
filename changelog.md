@@ -2,7 +2,8 @@
 
 ### Added
 
-- The first development version with the word set "At the doctor" (25 words).
+- The first development version with 19 word sets, 444 entries in total: 15 everyday situations of level A1 and irregular verbs of levels A1-A2 in four groups.
+- The start dialog remembers the last word set and exercise and tells how many words of each set are to be repeated today.
 - Four exercises: from Ukrainian into German, from German into Ukrainian by ear, nouns with the article by ear and from Ukrainian.
 - Explanations of mistakes: a forgotten umlaut, missing, extra, wrong or swapped letters, a letter of another keyboard layout, a wrong or missing article.
 - Spaced repetition with separate progress for each direction of translation, for the articles and for the dictation of nouns, stored in the NVDA user configuration.

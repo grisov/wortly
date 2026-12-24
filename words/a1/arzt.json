@@ -1,7 +1,7 @@
 {
 	"format": 1,
 	"id": "a1/arzt",
-	"version": 1,
+	"version": 2,
 	"level": "A1",
 	"title": {
 		"uk": "У лікаря",
@@ -46,10 +46,6 @@
 				"жінка-лікар",
 				"докторка"
 			],
-			"example": {
-				"de": "Die Ärztin ist sehr nett.",
-				"uk": "Лікарка дуже привітна."
-			},
 			"deAlso": [
 				{
 					"de": "Doktorin",
@@ -57,7 +53,11 @@
 						"die"
 					]
 				}
-			]
+			],
+			"example": {
+				"de": "Die Ärztin ist sehr nett.",
+				"uk": "Лікарка дуже привітна."
+			}
 		},
 		{
 			"id": "praxis",
@@ -70,14 +70,12 @@
 			"uk": [
 				"кабінет лікаря",
 				"лікарська практика",
-				"лікарський кабінет",
+				"лікарський кабінет"
+			],
+			"ukAlso": [
 				"практика",
 				"медичний кабінет"
 			],
-			"example": {
-				"de": "Die Praxis ist heute geschlossen.",
-				"uk": "Кабінет лікаря сьогодні зачинено."
-			},
 			"deAlso": [
 				{
 					"de": "Arztpraxis",
@@ -86,7 +84,11 @@
 					]
 				}
 			],
-			"hint": "місце, де працює і приймає лікар"
+			"hint": "місце, де працює і приймає лікар",
+			"example": {
+				"de": "Die Praxis ist heute geschlossen.",
+				"uk": "Кабінет лікаря сьогодні зачинено."
+			}
 		},
 		{
 			"id": "termin",
@@ -99,7 +101,9 @@
 			"uk": [
 				"запис на прийом",
 				"призначений час",
-				"зустріч",
+				"зустріч"
+			],
+			"ukAlso": [
 				"запис",
 				"запис до лікаря",
 				"прийом",
@@ -107,10 +111,6 @@
 				"візит",
 				"запис на прийом до лікаря"
 			],
-			"example": {
-				"de": "Ich habe einen Termin beim Arzt.",
-				"uk": "У мене запис на прийом до лікаря."
-			},
 			"deAlso": [
 				{
 					"de": "Arzttermin",
@@ -118,7 +118,11 @@
 						"der"
 					]
 				}
-			]
+			],
+			"example": {
+				"de": "Ich habe einen Termin beim Arzt.",
+				"uk": "У мене запис на прийом до лікаря."
+			}
 		},
 		{
 			"id": "krankenhaus",
@@ -131,7 +135,9 @@
 			"uk": [
 				"лікарня",
 				"клініка",
-				"шпиталь",
+				"шпиталь"
+			],
+			"ukAlso": [
 				"госпіталь"
 			],
 			"deAlso": [
@@ -186,7 +192,9 @@
 			"uk": [
 				"ліки",
 				"медикамент",
-				"лікарський засіб",
+				"лікарський засіб"
+			],
+			"ukAlso": [
 				"препарат"
 			],
 			"deAlso": [
@@ -215,11 +223,11 @@
 					]
 				}
 			],
+			"hint": "однина",
 			"example": {
 				"de": "Dieses Medikament hilft gegen Schmerzen.",
 				"uk": "Ці ліки допомагають від болю."
-			},
-			"hint": "однина"
+			}
 		},
 		{
 			"id": "tablette",
@@ -289,16 +297,13 @@
 			"uk": [
 				"температура",
 				"гарячка",
-				"жар",
+				"жар"
+			],
+			"ukAlso": [
 				"лихоманка",
 				"висока температура",
 				"підвищена температура"
 			],
-			"hint": "підвищена температура тіла",
-			"example": {
-				"de": "Das Kind hat Fieber.",
-				"uk": "У дитини температура."
-			},
 			"deAlso": [
 				{
 					"de": "Temperatur",
@@ -306,7 +311,12 @@
 						"die"
 					]
 				}
-			]
+			],
+			"hint": "підвищена температура тіла",
+			"example": {
+				"de": "Das Kind hat Fieber.",
+				"uk": "У дитини температура."
+			}
 		},
 		{
 			"id": "husten",
@@ -385,10 +395,6 @@
 				"горло",
 				"шия"
 			],
-			"example": {
-				"de": "Mein Hals tut weh.",
-				"uk": "У мене болить горло."
-			},
 			"deAlso": [
 				{
 					"de": "Kehle",
@@ -397,7 +403,11 @@
 					]
 				}
 			],
-			"hint": "слово означає також шию"
+			"hint": "слово означає також шию",
+			"example": {
+				"de": "Mein Hals tut weh.",
+				"uk": "У мене болить горло."
+			}
 		},
 		{
 			"id": "zahn",
@@ -439,7 +449,9 @@
 			"uk": [
 				"допомагати",
 				"допомогти",
-				"помагати",
+				"помагати"
+			],
+			"ukAlso": [
 				"помогти"
 			],
 			"forms": {
@@ -447,6 +459,48 @@
 				"preterite": "half",
 				"participle": "geholfen",
 				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"helfe"
+					],
+					[
+						"hilfst"
+					],
+					[
+						"hilft"
+					],
+					[
+						"helfen"
+					],
+					[
+						"helft"
+					],
+					[
+						"helfen"
+					]
+				],
+				"preterite": [
+					[
+						"half"
+					],
+					[
+						"halfst"
+					],
+					[
+						"half"
+					],
+					[
+						"halfen"
+					],
+					[
+						"halft"
+					],
+					[
+						"halfen"
+					]
+				]
 			},
 			"example": {
 				"de": "Können Sie mir helfen?",
@@ -460,7 +514,9 @@
 			"uk": [
 				"обстежувати",
 				"оглядати",
-				"обстежити",
+				"обстежити"
+			],
+			"ukAlso": [
 				"оглянути",
 				"досліджувати",
 				"дослідити"
@@ -470,6 +526,48 @@
 				"preterite": "untersuchte",
 				"participle": "untersucht",
 				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"untersuche"
+					],
+					[
+						"untersuchst"
+					],
+					[
+						"untersucht"
+					],
+					[
+						"untersuchen"
+					],
+					[
+						"untersucht"
+					],
+					[
+						"untersuchen"
+					]
+				],
+				"preterite": [
+					[
+						"untersuchte"
+					],
+					[
+						"untersuchtest"
+					],
+					[
+						"untersuchte"
+					],
+					[
+						"untersuchten"
+					],
+					[
+						"untersuchtet"
+					],
+					[
+						"untersuchten"
+					]
+				]
 			},
 			"example": {
 				"de": "Die Ärztin untersucht das Kind.",
@@ -483,8 +581,15 @@
 			"uk": [
 				"потребувати",
 				"мати потребу",
-				"потрібно",
+				"потрібно"
+			],
+			"ukAlso": [
 				"треба"
+			],
+			"deAlso": [
+				{
+					"de": "benötigen"
+				}
 			],
 			"forms": {
 				"present3": "braucht",
@@ -492,11 +597,48 @@
 				"participle": "gebraucht",
 				"auxiliary": "haben"
 			},
-			"deAlso": [
-				{
-					"de": "benötigen"
-				}
-			],
+			"conjugation": {
+				"present": [
+					[
+						"brauche"
+					],
+					[
+						"brauchst"
+					],
+					[
+						"braucht"
+					],
+					[
+						"brauchen"
+					],
+					[
+						"braucht"
+					],
+					[
+						"brauchen"
+					]
+				],
+				"preterite": [
+					[
+						"brauchte"
+					],
+					[
+						"brauchtest"
+					],
+					[
+						"brauchte"
+					],
+					[
+						"brauchten"
+					],
+					[
+						"brauchtet"
+					],
+					[
+						"brauchten"
+					]
+				]
+			},
 			"example": {
 				"de": "Ich brauche Hilfe.",
 				"uk": "Мені потрібна допомога."
@@ -509,7 +651,9 @@
 			"uk": [
 				"чекати",
 				"очікувати",
-				"зачекати",
+				"зачекати"
+			],
+			"ukAlso": [
 				"почекати",
 				"ждати"
 			],
@@ -518,6 +662,48 @@
 				"preterite": "wartete",
 				"participle": "gewartet",
 				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"warte"
+					],
+					[
+						"wartest"
+					],
+					[
+						"wartet"
+					],
+					[
+						"warten"
+					],
+					[
+						"wartet"
+					],
+					[
+						"warten"
+					]
+				],
+				"preterite": [
+					[
+						"wartete"
+					],
+					[
+						"wartetest"
+					],
+					[
+						"wartete"
+					],
+					[
+						"warteten"
+					],
+					[
+						"wartetet"
+					],
+					[
+						"warteten"
+					]
+				]
 			},
 			"example": {
 				"de": "Bitte warten Sie hier.",
@@ -529,20 +715,22 @@
 			"type": "adjective",
 			"de": "krank",
 			"uk": [
-				"хворий",
+				"хворий"
+			],
+			"ukAlso": [
 				"хвора",
 				"хворе",
 				"хворі"
 			],
-			"example": {
-				"de": "Ich bin krank.",
-				"uk": "Я хворію."
-			},
 			"deAlso": [
 				{
 					"de": "erkrankt"
 				}
-			]
+			],
+			"example": {
+				"de": "Ich bin krank.",
+				"uk": "Я хворію."
+			}
 		},
 		{
 			"id": "gesund",
@@ -550,10 +738,12 @@
 			"de": "gesund",
 			"uk": [
 				"здоровий",
+				"корисний"
+			],
+			"ukAlso": [
 				"здорова",
 				"здорове",
 				"здорові",
-				"корисний",
 				"корисна",
 				"корисне",
 				"корисні"
@@ -569,19 +759,23 @@
 			"de": "müde",
 			"uk": [
 				"втомлений",
+				"стомлений",
+				"утомлений"
+			],
+			"ukAlso": [
+				"зморений",
 				"втомлена",
 				"втомлене",
 				"втомлені",
-				"стомлений",
 				"стомлена",
 				"стомлене",
 				"стомлені",
-				"утомлений",
 				"утомлена",
 				"утомлене",
 				"утомлені",
-				"зморений",
-				"зморена"
+				"зморена",
+				"зморене",
+				"зморені"
 			],
 			"example": {
 				"de": "Ich bin sehr müde.",

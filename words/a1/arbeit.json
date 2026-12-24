@@ -1,0 +1,740 @@
+{
+	"format": 1,
+	"id": "a1/arbeit",
+	"version": 1,
+	"level": "A1",
+	"title": {
+		"uk": "Робота",
+		"de": "Die Arbeit"
+	},
+	"words": [
+		{
+			"id": "arbeit",
+			"type": "noun",
+			"de": "Arbeit",
+			"article": [
+				"die"
+			],
+			"plural": "Arbeiten",
+			"uk": [
+				"робота",
+				"праця"
+			],
+			"deAlso": [
+				{
+					"de": "Job",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Die Arbeit macht Spaß.",
+				"uk": "Робота приносить задоволення."
+			}
+		},
+		{
+			"id": "kollege",
+			"type": "noun",
+			"de": "Kollege",
+			"article": [
+				"der"
+			],
+			"plural": "Kollegen",
+			"uk": [
+				"колега"
+			],
+			"hint": "чоловік",
+			"example": {
+				"de": "Mein Kollege ist krank.",
+				"uk": "Мій колега хворий."
+			}
+		},
+		{
+			"id": "kollegin",
+			"type": "noun",
+			"de": "Kollegin",
+			"article": [
+				"die"
+			],
+			"plural": "Kolleginnen",
+			"uk": [
+				"колега",
+				"колежанка"
+			],
+			"hint": "жінка",
+			"example": {
+				"de": "Meine Kollegin hilft mir.",
+				"uk": "Моя колега мені допомагає."
+			}
+		},
+		{
+			"id": "chef",
+			"type": "noun",
+			"de": "Chef",
+			"article": [
+				"der"
+			],
+			"plural": "Chefs",
+			"uk": [
+				"начальник",
+				"керівник",
+				"шеф"
+			],
+			"deAlso": [
+				{
+					"de": "Leiter",
+					"article": [
+						"der"
+					]
+				},
+				{
+					"de": "Vorgesetzte",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Der Chef ist im Büro.",
+				"uk": "Начальник в офісі."
+			}
+		},
+		{
+			"id": "firma",
+			"type": "noun",
+			"de": "Firma",
+			"article": [
+				"die"
+			],
+			"plural": "Firmen",
+			"uk": [
+				"фірма",
+				"компанія",
+				"підприємство"
+			],
+			"deAlso": [
+				{
+					"de": "Unternehmen",
+					"article": [
+						"das"
+					]
+				}
+			],
+			"example": {
+				"de": "Die Firma ist groß.",
+				"uk": "Фірма велика."
+			}
+		},
+		{
+			"id": "buero",
+			"type": "noun",
+			"de": "Büro",
+			"article": [
+				"das"
+			],
+			"plural": "Büros",
+			"uk": [
+				"офіс",
+				"бюро",
+				"контора"
+			],
+			"ukAlso": [
+				"кабінет"
+			],
+			"example": {
+				"de": "Ich arbeite im Büro.",
+				"uk": "Я працюю в офісі."
+			}
+		},
+		{
+			"id": "gehalt",
+			"type": "noun",
+			"de": "Gehalt",
+			"article": [
+				"das"
+			],
+			"plural": "Gehälter",
+			"uk": [
+				"зарплата",
+				"заробітна плата",
+				"платня"
+			],
+			"deAlso": [
+				{
+					"de": "Lohn",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Das Gehalt kommt am Monatsende.",
+				"uk": "Зарплата приходить наприкінці місяця."
+			}
+		},
+		{
+			"id": "vertrag",
+			"type": "noun",
+			"de": "Vertrag",
+			"article": [
+				"der"
+			],
+			"plural": "Verträge",
+			"uk": [
+				"договір",
+				"контракт"
+			],
+			"example": {
+				"de": "Bitte unterschreiben Sie den Vertrag.",
+				"uk": "Будь ласка, підпишіть договір."
+			}
+		},
+		{
+			"id": "bewerbung",
+			"type": "noun",
+			"de": "Bewerbung",
+			"article": [
+				"die"
+			],
+			"plural": "Bewerbungen",
+			"uk": [
+				"заява на роботу",
+				"заявка на роботу",
+				"заявка"
+			],
+			"example": {
+				"de": "Ich schreibe eine Bewerbung.",
+				"uk": "Я пишу заяву на роботу."
+			}
+		},
+		{
+			"id": "pause",
+			"type": "noun",
+			"de": "Pause",
+			"article": [
+				"die"
+			],
+			"plural": "Pausen",
+			"uk": [
+				"перерва",
+				"пауза"
+			],
+			"example": {
+				"de": "Wir machen eine Pause.",
+				"uk": "Ми робимо перерву."
+			}
+		},
+		{
+			"id": "stelle",
+			"type": "noun",
+			"de": "Stelle",
+			"article": [
+				"die"
+			],
+			"plural": "Stellen",
+			"uk": [
+				"посада",
+				"вакансія",
+				"місце роботи"
+			],
+			"ukAlso": [
+				"робоче місце"
+			],
+			"deAlso": [
+				{
+					"de": "Arbeitsplatz",
+					"article": [
+						"der"
+					]
+				},
+				{
+					"de": "Posten",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Die Stelle ist noch frei.",
+				"uk": "Посада ще вільна."
+			}
+		},
+		{
+			"id": "verkaeufer",
+			"type": "noun",
+			"de": "Verkäufer",
+			"article": [
+				"der"
+			],
+			"plural": "Verkäufer",
+			"uk": [
+				"продавець"
+			],
+			"example": {
+				"de": "Der Verkäufer ist höflich.",
+				"uk": "Продавець ввічливий."
+			}
+		},
+		{
+			"id": "lehrer",
+			"type": "noun",
+			"de": "Lehrer",
+			"article": [
+				"der"
+			],
+			"plural": "Lehrer",
+			"uk": [
+				"учитель",
+				"вчитель",
+				"викладач"
+			],
+			"example": {
+				"de": "Der Lehrer erklärt die Regel.",
+				"uk": "Учитель пояснює правило."
+			}
+		},
+		{
+			"id": "fahrer",
+			"type": "noun",
+			"de": "Fahrer",
+			"article": [
+				"der"
+			],
+			"plural": "Fahrer",
+			"uk": [
+				"водій",
+				"шофер"
+			],
+			"example": {
+				"de": "Der Fahrer wartet draußen.",
+				"uk": "Водій чекає надворі."
+			}
+		},
+		{
+			"id": "koch",
+			"type": "noun",
+			"de": "Koch",
+			"article": [
+				"der"
+			],
+			"plural": "Köche",
+			"uk": [
+				"кухар"
+			],
+			"example": {
+				"de": "Der Koch arbeitet abends.",
+				"uk": "Кухар працює вечорами."
+			}
+		},
+		{
+			"id": "arbeiten",
+			"type": "verb",
+			"de": "arbeiten",
+			"uk": [
+				"працювати"
+			],
+			"forms": {
+				"present3": "arbeitet",
+				"preterite": "arbeitete",
+				"participle": "gearbeitet",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"arbeite"
+					],
+					[
+						"arbeitest"
+					],
+					[
+						"arbeitet"
+					],
+					[
+						"arbeiten"
+					],
+					[
+						"arbeitet"
+					],
+					[
+						"arbeiten"
+					]
+				],
+				"preterite": [
+					[
+						"arbeitete"
+					],
+					[
+						"arbeitetest"
+					],
+					[
+						"arbeitete"
+					],
+					[
+						"arbeiteten"
+					],
+					[
+						"arbeitetet"
+					],
+					[
+						"arbeiteten"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich arbeite von acht bis fünf.",
+				"uk": "Я працюю з восьмої до п’ятої."
+			}
+		},
+		{
+			"id": "verdienen",
+			"type": "verb",
+			"de": "verdienen",
+			"uk": [
+				"заробляти",
+				"заробити",
+				"заслуговувати"
+			],
+			"forms": {
+				"present3": "verdient",
+				"preterite": "verdiente",
+				"participle": "verdient",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"verdiene"
+					],
+					[
+						"verdienst"
+					],
+					[
+						"verdient"
+					],
+					[
+						"verdienen"
+					],
+					[
+						"verdient"
+					],
+					[
+						"verdienen"
+					]
+				],
+				"preterite": [
+					[
+						"verdiente"
+					],
+					[
+						"verdientest"
+					],
+					[
+						"verdiente"
+					],
+					[
+						"verdienten"
+					],
+					[
+						"verdientet"
+					],
+					[
+						"verdienten"
+					]
+				]
+			},
+			"example": {
+				"de": "Sie verdient gut.",
+				"uk": "Вона добре заробляє."
+			}
+		},
+		{
+			"id": "telefonieren",
+			"type": "verb",
+			"de": "telefonieren",
+			"uk": [
+				"розмовляти по телефону",
+				"говорити по телефону",
+				"телефонувати"
+			],
+			"ukAlso": [
+				"розмовляти телефоном",
+				"говорити телефоном",
+				"дзвонити"
+			],
+			"forms": {
+				"present3": "telefoniert",
+				"preterite": "telefonierte",
+				"participle": "telefoniert",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"telefoniere"
+					],
+					[
+						"telefonierst"
+					],
+					[
+						"telefoniert"
+					],
+					[
+						"telefonieren"
+					],
+					[
+						"telefoniert"
+					],
+					[
+						"telefonieren"
+					]
+				],
+				"preterite": [
+					[
+						"telefonierte"
+					],
+					[
+						"telefoniertest"
+					],
+					[
+						"telefonierte"
+					],
+					[
+						"telefonierten"
+					],
+					[
+						"telefoniertet"
+					],
+					[
+						"telefonierten"
+					]
+				]
+			},
+			"example": {
+				"de": "Er telefoniert gerade.",
+				"uk": "Він саме розмовляє по телефону."
+			}
+		},
+		{
+			"id": "helfen",
+			"type": "verb",
+			"de": "helfen",
+			"uk": [
+				"допомагати",
+				"допомогти",
+				"помагати"
+			],
+			"ukAlso": [
+				"помогти"
+			],
+			"forms": {
+				"present3": "hilft",
+				"preterite": "half",
+				"participle": "geholfen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"helfe"
+					],
+					[
+						"hilfst"
+					],
+					[
+						"hilft"
+					],
+					[
+						"helfen"
+					],
+					[
+						"helft"
+					],
+					[
+						"helfen"
+					]
+				],
+				"preterite": [
+					[
+						"half"
+					],
+					[
+						"halfst"
+					],
+					[
+						"half"
+					],
+					[
+						"halfen"
+					],
+					[
+						"halft"
+					],
+					[
+						"halfen"
+					]
+				]
+			},
+			"example": {
+				"de": "Kannst du mir helfen?",
+				"uk": "Можеш мені допомогти?"
+			}
+		},
+		{
+			"id": "kuendigen",
+			"type": "verb",
+			"de": "kündigen",
+			"uk": [
+				"звільнятися",
+				"звільнитися",
+				"розірвати договір"
+			],
+			"ukAlso": [
+				"звільняти",
+				"звільнити",
+				"звільнятись",
+				"звільнитись"
+			],
+			"forms": {
+				"present3": "kündigt",
+				"preterite": "kündigte",
+				"participle": "gekündigt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"kündige"
+					],
+					[
+						"kündigst"
+					],
+					[
+						"kündigt"
+					],
+					[
+						"kündigen"
+					],
+					[
+						"kündigt"
+					],
+					[
+						"kündigen"
+					]
+				],
+				"preterite": [
+					[
+						"kündigte"
+					],
+					[
+						"kündigtest"
+					],
+					[
+						"kündigte"
+					],
+					[
+						"kündigten"
+					],
+					[
+						"kündigtet"
+					],
+					[
+						"kündigten"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich möchte kündigen.",
+				"uk": "Я хочу звільнитися."
+			}
+		},
+		{
+			"id": "arbeitslos",
+			"type": "adjective",
+			"de": "arbeitslos",
+			"uk": [
+				"безробітний"
+			],
+			"ukAlso": [
+				"безробітна",
+				"безробітні",
+				"безробітне"
+			],
+			"example": {
+				"de": "Er ist seit Mai arbeitslos.",
+				"uk": "Він безробітний із травня."
+			}
+		},
+		{
+			"id": "fertig",
+			"type": "adjective",
+			"de": "fertig",
+			"uk": [
+				"готовий"
+			],
+			"ukAlso": [
+				"готова",
+				"готове",
+				"готові"
+			],
+			"deAlso": [
+				{
+					"de": "bereit"
+				}
+			],
+			"example": {
+				"de": "Ich bin gleich fertig.",
+				"uk": "Я майже готовий."
+			}
+		},
+		{
+			"id": "wichtig",
+			"type": "adjective",
+			"de": "wichtig",
+			"uk": [
+				"важливий"
+			],
+			"ukAlso": [
+				"важлива",
+				"важливе",
+				"важливі"
+			],
+			"example": {
+				"de": "Der Termin ist wichtig.",
+				"uk": "Ця зустріч важлива."
+			}
+		},
+		{
+			"id": "selbststaendig",
+			"type": "adjective",
+			"de": "selbstständig",
+			"uk": [
+				"самостійний",
+				"незалежний",
+				"самозайнятий"
+			],
+			"ukAlso": [
+				"самостійна",
+				"самостійно",
+				"самостійне",
+				"самостійні",
+				"незалежна",
+				"незалежне",
+				"незалежні",
+				"самозайнята",
+				"самозайняте",
+				"самозайняті"
+			],
+			"deAlso": [
+				{
+					"de": "selbständig"
+				}
+			],
+			"example": {
+				"de": "Sie arbeitet selbstständig.",
+				"uk": "Вона працює самостійно."
+			}
+		}
+	]
+}

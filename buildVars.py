@@ -25,7 +25,7 @@ addon_info = AddonInfo(
 	addon_version="0.0.1",
 	# Brief changelog for this version
 	# Translators: what's new content for the add-on version to be shown in the add-on store
-	addon_changelog=_("""The first development version: four exercises with spaced repetition and the word set "At the doctor"."""),
+	addon_changelog=_("""The first development version: four exercises with spaced repetition and 19 word sets."""),
 	# Author(s)
 	addon_author="Oleksandr Gryshchenko <grisov.nvaccess@mailgw.com>",
 	# URL for the add-on documentation support

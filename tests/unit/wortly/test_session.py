@@ -83,6 +83,11 @@ class TestSession(unittest.TestCase):
 		self.assertNotIn(HELFEN, Exercise.ARTICLE_BY_EAR.getWords(WORDS))
 		self.assertIn(HELFEN, Exercise.UK_TO_DE.getWords(WORDS))
 
+	def test_nouns_used_only_in_the_plural_have_no_article_to_learn(self):
+		eltern = makeWord("eltern", "Eltern", "батьки", article=("die",), plural="Eltern", pluralOnly=True)
+		for exercise in Exercise:
+			self.assertEqual(exercise.getWords([eltern]), [] if exercise.withArticle else [eltern])
+
 	def test_hint_letter_by_letter(self):
 		session = self.start(Exercise.UK_TO_DE, ARZT)
 		hints = [session.hint() for _number in range(5)]

@@ -1,0 +1,618 @@
+{
+	"format": 1,
+	"id": "a1/einkaufen",
+	"version": 1,
+	"level": "A1",
+	"title": {
+		"uk": "У магазині",
+		"de": "Einkaufen"
+	},
+	"words": [
+		{
+			"id": "geschaeft",
+			"type": "noun",
+			"de": "Geschäft",
+			"article": [
+				"das"
+			],
+			"plural": "Geschäfte",
+			"uk": [
+				"магазин",
+				"крамниця",
+				"бізнес"
+			],
+			"deAlso": [
+				{
+					"de": "Laden",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Das Geschäft ist geschlossen.",
+				"uk": "Магазин зачинений."
+			}
+		},
+		{
+			"id": "supermarkt",
+			"type": "noun",
+			"de": "Supermarkt",
+			"article": [
+				"der"
+			],
+			"plural": "Supermärkte",
+			"uk": [
+				"супермаркет"
+			],
+			"example": {
+				"de": "Der Supermarkt ist um die Ecke.",
+				"uk": "Супермаркет за рогом."
+			}
+		},
+		{
+			"id": "kasse",
+			"type": "noun",
+			"de": "Kasse",
+			"article": [
+				"die"
+			],
+			"plural": "Kassen",
+			"uk": [
+				"каса"
+			],
+			"example": {
+				"de": "Bitte zahlen Sie an der Kasse.",
+				"uk": "Будь ласка, платіть на касі."
+			}
+		},
+		{
+			"id": "preis",
+			"type": "noun",
+			"de": "Preis",
+			"article": [
+				"der"
+			],
+			"plural": "Preise",
+			"uk": [
+				"ціна"
+			],
+			"example": {
+				"de": "Der Preis ist gut.",
+				"uk": "Ціна добра."
+			}
+		},
+		{
+			"id": "geld",
+			"type": "noun",
+			"de": "Geld",
+			"article": [
+				"das"
+			],
+			"plural": "Gelder",
+			"uk": [
+				"гроші"
+			],
+			"hint": "в німецькій однина",
+			"example": {
+				"de": "Ich habe kein Geld dabei.",
+				"uk": "У мене немає з собою грошей."
+			}
+		},
+		{
+			"id": "tuete",
+			"type": "noun",
+			"de": "Tüte",
+			"article": [
+				"die"
+			],
+			"plural": "Tüten",
+			"uk": [
+				"пакет",
+				"кульок"
+			],
+			"deAlso": [
+				{
+					"de": "Beutel",
+					"article": [
+						"der"
+					]
+				},
+				{
+					"de": "Plastiktüte",
+					"article": [
+						"die"
+					]
+				}
+			],
+			"hint": "для покупок",
+			"example": {
+				"de": "Brauchen Sie eine Tüte?",
+				"uk": "Вам потрібен пакет?"
+			}
+		},
+		{
+			"id": "brot",
+			"type": "noun",
+			"de": "Brot",
+			"article": [
+				"das"
+			],
+			"plural": "Brote",
+			"uk": [
+				"хліб"
+			],
+			"example": {
+				"de": "Das Brot ist frisch.",
+				"uk": "Хліб свіжий."
+			}
+		},
+		{
+			"id": "broetchen",
+			"type": "noun",
+			"de": "Brötchen",
+			"article": [
+				"das"
+			],
+			"plural": "Brötchen",
+			"uk": [
+				"булочка"
+			],
+			"deAlso": [
+				{
+					"de": "Semmel",
+					"article": [
+						"die"
+					]
+				}
+			],
+			"example": {
+				"de": "Ich möchte vier Brötchen.",
+				"uk": "Я хотів би чотири булочки."
+			}
+		},
+		{
+			"id": "butter",
+			"type": "noun",
+			"de": "Butter",
+			"article": [
+				"die"
+			],
+			"plural": null,
+			"uk": [
+				"масло"
+			],
+			"hint": "вершкове",
+			"example": {
+				"de": "Die Butter ist im Kühlschrank.",
+				"uk": "Масло в холодильнику."
+			}
+		},
+		{
+			"id": "kaese",
+			"type": "noun",
+			"de": "Käse",
+			"article": [
+				"der"
+			],
+			"plural": "Käse",
+			"uk": [
+				"сир"
+			],
+			"hint": "твердий",
+			"example": {
+				"de": "Der Käse kommt aus Holland.",
+				"uk": "Сир із Голландії."
+			}
+		},
+		{
+			"id": "ei",
+			"type": "noun",
+			"de": "Ei",
+			"article": [
+				"das"
+			],
+			"plural": "Eier",
+			"uk": [
+				"яйце"
+			],
+			"example": {
+				"de": "Ein Ei kostet dreißig Cent.",
+				"uk": "Одне яйце коштує тридцять центів."
+			}
+		},
+		{
+			"id": "fleisch",
+			"type": "noun",
+			"de": "Fleisch",
+			"article": [
+				"das"
+			],
+			"plural": null,
+			"uk": [
+				"м’ясо"
+			],
+			"example": {
+				"de": "Ich esse kein Fleisch.",
+				"uk": "Я не їм м’яса."
+			}
+		},
+		{
+			"id": "obst",
+			"type": "noun",
+			"de": "Obst",
+			"article": [
+				"das"
+			],
+			"plural": null,
+			"uk": [
+				"фрукти"
+			],
+			"hint": "в німецькій однина",
+			"example": {
+				"de": "Obst ist gesund.",
+				"uk": "Фрукти корисні."
+			}
+		},
+		{
+			"id": "gemuese",
+			"type": "noun",
+			"de": "Gemüse",
+			"article": [
+				"das"
+			],
+			"plural": "Gemüse",
+			"uk": [
+				"овочі"
+			],
+			"hint": "в німецькій однина",
+			"example": {
+				"de": "Das Gemüse ist frisch.",
+				"uk": "Овочі свіжі."
+			}
+		},
+		{
+			"id": "apfel",
+			"type": "noun",
+			"de": "Apfel",
+			"article": [
+				"der"
+			],
+			"plural": "Äpfel",
+			"uk": [
+				"яблуко"
+			],
+			"example": {
+				"de": "Der Apfel ist süß.",
+				"uk": "Яблуко солодке."
+			}
+		},
+		{
+			"id": "kartoffel",
+			"type": "noun",
+			"de": "Kartoffel",
+			"article": [
+				"die"
+			],
+			"plural": "Kartoffeln",
+			"uk": [
+				"картопля",
+				"картоплина"
+			],
+			"example": {
+				"de": "Eine Kartoffel ist noch da.",
+				"uk": "Одна картоплина ще є."
+			}
+		},
+		{
+			"id": "zucker",
+			"type": "noun",
+			"de": "Zucker",
+			"article": [
+				"der"
+			],
+			"plural": null,
+			"uk": [
+				"цукор"
+			],
+			"example": {
+				"de": "Mit Zucker, bitte.",
+				"uk": "З цукром, будь ласка."
+			}
+		},
+		{
+			"id": "kaufen",
+			"type": "verb",
+			"de": "kaufen",
+			"uk": [
+				"купувати",
+				"купити"
+			],
+			"forms": {
+				"present3": "kauft",
+				"preterite": "kaufte",
+				"participle": "gekauft",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"kaufe"
+					],
+					[
+						"kaufst"
+					],
+					[
+						"kauft"
+					],
+					[
+						"kaufen"
+					],
+					[
+						"kauft"
+					],
+					[
+						"kaufen"
+					]
+				],
+				"preterite": [
+					[
+						"kaufte"
+					],
+					[
+						"kauftest"
+					],
+					[
+						"kaufte"
+					],
+					[
+						"kauften"
+					],
+					[
+						"kauftet"
+					],
+					[
+						"kauften"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich kaufe heute Brot.",
+				"uk": "Я куплю сьогодні хліб."
+			}
+		},
+		{
+			"id": "kosten",
+			"type": "verb",
+			"de": "kosten",
+			"uk": [
+				"коштувати"
+			],
+			"forms": {
+				"present3": "kostet",
+				"preterite": "kostete",
+				"participle": "gekostet",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"koste"
+					],
+					[
+						"kostest"
+					],
+					[
+						"kostet"
+					],
+					[
+						"kosten"
+					],
+					[
+						"kostet"
+					],
+					[
+						"kosten"
+					]
+				],
+				"preterite": [
+					[
+						"kostete"
+					],
+					[
+						"kostetest"
+					],
+					[
+						"kostete"
+					],
+					[
+						"kosteten"
+					],
+					[
+						"kostetet"
+					],
+					[
+						"kosteten"
+					]
+				]
+			},
+			"example": {
+				"de": "Was kostet das?",
+				"uk": "Скільки це коштує?"
+			}
+		},
+		{
+			"id": "bezahlen",
+			"type": "verb",
+			"de": "bezahlen",
+			"uk": [
+				"платити",
+				"заплатити",
+				"сплачувати"
+			],
+			"ukAlso": [
+				"оплачувати",
+				"сплатити",
+				"оплатити"
+			],
+			"deAlso": [
+				{
+					"de": "zahlen"
+				}
+			],
+			"forms": {
+				"present3": "bezahlt",
+				"preterite": "bezahlte",
+				"participle": "bezahlt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"bezahle"
+					],
+					[
+						"bezahlst"
+					],
+					[
+						"bezahlt"
+					],
+					[
+						"bezahlen"
+					],
+					[
+						"bezahlt"
+					],
+					[
+						"bezahlen"
+					]
+				],
+				"preterite": [
+					[
+						"bezahlte"
+					],
+					[
+						"bezahltest"
+					],
+					[
+						"bezahlte"
+					],
+					[
+						"bezahlten"
+					],
+					[
+						"bezahltet"
+					],
+					[
+						"bezahlten"
+					]
+				]
+			},
+			"example": {
+				"de": "Kann ich mit Karte bezahlen?",
+				"uk": "Можна заплатити карткою?"
+			}
+		},
+		{
+			"id": "billig",
+			"type": "adjective",
+			"de": "billig",
+			"uk": [
+				"дешевий"
+			],
+			"ukAlso": [
+				"дешева",
+				"дешеве",
+				"дешеві"
+			],
+			"deAlso": [
+				{
+					"de": "günstig"
+				},
+				{
+					"de": "preiswert"
+				}
+			],
+			"example": {
+				"de": "Die Äpfel sind billig.",
+				"uk": "Яблука дешеві."
+			}
+		},
+		{
+			"id": "teuer",
+			"type": "adjective",
+			"de": "teuer",
+			"uk": [
+				"дорогий"
+			],
+			"ukAlso": [
+				"дорога",
+				"дороге",
+				"дорогі"
+			],
+			"example": {
+				"de": "Das ist zu teuer.",
+				"uk": "Це занадто дорого."
+			}
+		},
+		{
+			"id": "frisch",
+			"type": "adjective",
+			"de": "frisch",
+			"uk": [
+				"свіжий"
+			],
+			"ukAlso": [
+				"свіжа",
+				"свіже",
+				"свіжі"
+			],
+			"example": {
+				"de": "Ist der Fisch frisch?",
+				"uk": "Риба свіжа?"
+			}
+		},
+		{
+			"id": "offen",
+			"type": "adjective",
+			"de": "offen",
+			"uk": [
+				"відчинений",
+				"відкритий"
+			],
+			"ukAlso": [
+				"відчинена",
+				"відчинене",
+				"відкрита",
+				"відчинені",
+				"відкрите",
+				"відкриті"
+			],
+			"deAlso": [
+				{
+					"de": "geöffnet"
+				}
+			],
+			"example": {
+				"de": "Der Laden ist noch offen.",
+				"uk": "Магазин ще відчинений."
+			}
+		},
+		{
+			"id": "milch",
+			"type": "noun",
+			"de": "Milch",
+			"article": [
+				"die"
+			],
+			"plural": null,
+			"uk": [
+				"молоко"
+			],
+			"example": {
+				"de": "Die Milch ist alle.",
+				"uk": "Молоко закінчилося."
+			}
+		}
+	]
+}

@@ -1,0 +1,554 @@
+{
+	"format": 1,
+	"id": "a1/wohnung",
+	"version": 1,
+	"level": "A1",
+	"title": {
+		"uk": "Дім і квартира",
+		"de": "Die Wohnung"
+	},
+	"words": [
+		{
+			"id": "wohnung",
+			"type": "noun",
+			"de": "Wohnung",
+			"article": [
+				"die"
+			],
+			"plural": "Wohnungen",
+			"uk": [
+				"квартира",
+				"помешкання"
+			],
+			"example": {
+				"de": "Die Wohnung ist hell.",
+				"uk": "Квартира світла."
+			}
+		},
+		{
+			"id": "haus",
+			"type": "noun",
+			"de": "Haus",
+			"article": [
+				"das"
+			],
+			"plural": "Häuser",
+			"uk": [
+				"будинок",
+				"дім"
+			],
+			"example": {
+				"de": "Das Haus ist sehr alt.",
+				"uk": "Будинок дуже старий."
+			}
+		},
+		{
+			"id": "zimmer",
+			"type": "noun",
+			"de": "Zimmer",
+			"article": [
+				"das"
+			],
+			"plural": "Zimmer",
+			"uk": [
+				"кімната",
+				"покій"
+			],
+			"deAlso": [
+				{
+					"de": "Raum",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Mein Zimmer ist klein.",
+				"uk": "Моя кімната маленька."
+			}
+		},
+		{
+			"id": "kueche",
+			"type": "noun",
+			"de": "Küche",
+			"article": [
+				"die"
+			],
+			"plural": "Küchen",
+			"uk": [
+				"кухня"
+			],
+			"example": {
+				"de": "Wir essen in der Küche.",
+				"uk": "Ми їмо на кухні."
+			}
+		},
+		{
+			"id": "bad",
+			"type": "noun",
+			"de": "Bad",
+			"article": [
+				"das"
+			],
+			"plural": "Bäder",
+			"uk": [
+				"ванна кімната",
+				"ванна"
+			],
+			"deAlso": [
+				{
+					"de": "Badezimmer",
+					"article": [
+						"das"
+					]
+				}
+			],
+			"example": {
+				"de": "Das Bad ist frei.",
+				"uk": "Ванна кімната вільна."
+			}
+		},
+		{
+			"id": "schlafzimmer",
+			"type": "noun",
+			"de": "Schlafzimmer",
+			"article": [
+				"das"
+			],
+			"plural": "Schlafzimmer",
+			"uk": [
+				"спальня"
+			],
+			"example": {
+				"de": "Das Schlafzimmer ist ruhig.",
+				"uk": "Спальня тиха."
+			}
+		},
+		{
+			"id": "balkon",
+			"type": "noun",
+			"de": "Balkon",
+			"article": [
+				"der"
+			],
+			"plural": "Balkone",
+			"pluralAlso": [
+				"Balkons"
+			],
+			"uk": [
+				"балкон"
+			],
+			"example": {
+				"de": "Die Blumen stehen auf dem Balkon.",
+				"uk": "Квіти стоять на балконі."
+			}
+		},
+		{
+			"id": "tuer",
+			"type": "noun",
+			"de": "Tür",
+			"article": [
+				"die"
+			],
+			"plural": "Türen",
+			"uk": [
+				"двері"
+			],
+			"example": {
+				"de": "Mach bitte die Tür zu.",
+				"uk": "Зачини, будь ласка, двері."
+			}
+		},
+		{
+			"id": "fenster",
+			"type": "noun",
+			"de": "Fenster",
+			"article": [
+				"das"
+			],
+			"plural": "Fenster",
+			"uk": [
+				"вікно"
+			],
+			"example": {
+				"de": "Das Fenster ist offen.",
+				"uk": "Вікно відчинене."
+			}
+		},
+		{
+			"id": "schluessel",
+			"type": "noun",
+			"de": "Schlüssel",
+			"article": [
+				"der"
+			],
+			"plural": "Schlüssel",
+			"uk": [
+				"ключ"
+			],
+			"example": {
+				"de": "Wo ist mein Schlüssel?",
+				"uk": "Де мій ключ?"
+			}
+		},
+		{
+			"id": "tisch",
+			"type": "noun",
+			"de": "Tisch",
+			"article": [
+				"der"
+			],
+			"plural": "Tische",
+			"uk": [
+				"стіл"
+			],
+			"example": {
+				"de": "Das Buch liegt auf dem Tisch.",
+				"uk": "Книжка лежить на столі."
+			}
+		},
+		{
+			"id": "stuhl",
+			"type": "noun",
+			"de": "Stuhl",
+			"article": [
+				"der"
+			],
+			"plural": "Stühle",
+			"uk": [
+				"стілець"
+			],
+			"example": {
+				"de": "Der Stuhl ist bequem.",
+				"uk": "Стілець зручний."
+			}
+		},
+		{
+			"id": "bett",
+			"type": "noun",
+			"de": "Bett",
+			"article": [
+				"das"
+			],
+			"plural": "Betten",
+			"uk": [
+				"ліжко"
+			],
+			"example": {
+				"de": "Ich gehe ins Bett.",
+				"uk": "Я йду спати."
+			}
+		},
+		{
+			"id": "schrank",
+			"type": "noun",
+			"de": "Schrank",
+			"article": [
+				"der"
+			],
+			"plural": "Schränke",
+			"uk": [
+				"шафа"
+			],
+			"example": {
+				"de": "Die Jacke hängt im Schrank.",
+				"uk": "Куртка висить у шафі."
+			}
+		},
+		{
+			"id": "lampe",
+			"type": "noun",
+			"de": "Lampe",
+			"article": [
+				"die"
+			],
+			"plural": "Lampen",
+			"uk": [
+				"лампа",
+				"світильник"
+			],
+			"deAlso": [
+				{
+					"de": "Leuchte",
+					"article": [
+						"die"
+					]
+				}
+			],
+			"example": {
+				"de": "Die Lampe ist kaputt.",
+				"uk": "Лампа зламана."
+			}
+		},
+		{
+			"id": "kuehlschrank",
+			"type": "noun",
+			"de": "Kühlschrank",
+			"article": [
+				"der"
+			],
+			"plural": "Kühlschränke",
+			"uk": [
+				"холодильник"
+			],
+			"example": {
+				"de": "Die Milch ist im Kühlschrank.",
+				"uk": "Молоко в холодильнику."
+			}
+		},
+		{
+			"id": "miete",
+			"type": "noun",
+			"de": "Miete",
+			"article": [
+				"die"
+			],
+			"plural": "Mieten",
+			"uk": [
+				"орендна плата",
+				"квартплата",
+				"плата за оренду"
+			],
+			"ukAlso": [
+				"оренда",
+				"плата за квартиру"
+			],
+			"example": {
+				"de": "Die Miete ist hoch.",
+				"uk": "Орендна плата висока."
+			}
+		},
+		{
+			"id": "nachbar",
+			"type": "noun",
+			"de": "Nachbar",
+			"article": [
+				"der"
+			],
+			"plural": "Nachbarn",
+			"uk": [
+				"сусід"
+			],
+			"example": {
+				"de": "Der Nachbar ist freundlich.",
+				"uk": "Сусід привітний."
+			}
+		},
+		{
+			"id": "mieten",
+			"type": "verb",
+			"de": "mieten",
+			"uk": [
+				"орендувати",
+				"винаймати",
+				"наймати"
+			],
+			"ukAlso": [
+				"знімати",
+				"винайняти",
+				"найняти",
+				"зняти"
+			],
+			"forms": {
+				"present3": "mietet",
+				"preterite": "mietete",
+				"participle": "gemietet",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"miete"
+					],
+					[
+						"mietest"
+					],
+					[
+						"mietet"
+					],
+					[
+						"mieten"
+					],
+					[
+						"mietet"
+					],
+					[
+						"mieten"
+					]
+				],
+				"preterite": [
+					[
+						"mietete"
+					],
+					[
+						"mietetest"
+					],
+					[
+						"mietete"
+					],
+					[
+						"mieteten"
+					],
+					[
+						"mietetet"
+					],
+					[
+						"mieteten"
+					]
+				]
+			},
+			"example": {
+				"de": "Wir mieten eine Wohnung.",
+				"uk": "Ми орендуємо квартиру."
+			}
+		},
+		{
+			"id": "putzen",
+			"type": "verb",
+			"de": "putzen",
+			"uk": [
+				"чистити",
+				"прибирати",
+				"мити"
+			],
+			"ukAlso": [
+				"почистити",
+				"прибрати",
+				"помити"
+			],
+			"forms": {
+				"present3": "putzt",
+				"preterite": "putzte",
+				"participle": "geputzt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"putze"
+					],
+					[
+						"putzt"
+					],
+					[
+						"putzt"
+					],
+					[
+						"putzen"
+					],
+					[
+						"putzt"
+					],
+					[
+						"putzen"
+					]
+				],
+				"preterite": [
+					[
+						"putzte"
+					],
+					[
+						"putztest"
+					],
+					[
+						"putzte"
+					],
+					[
+						"putzten"
+					],
+					[
+						"putztet"
+					],
+					[
+						"putzten"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich putze das Bad.",
+				"uk": "Я чищу ванну кімнату."
+			}
+		},
+		{
+			"id": "gross",
+			"type": "adjective",
+			"de": "groß",
+			"uk": [
+				"великий"
+			],
+			"ukAlso": [
+				"велика",
+				"велике",
+				"великі"
+			],
+			"example": {
+				"de": "Die Küche ist groß.",
+				"uk": "Кухня велика."
+			}
+		},
+		{
+			"id": "klein",
+			"type": "adjective",
+			"de": "klein",
+			"uk": [
+				"маленький",
+				"малий"
+			],
+			"ukAlso": [
+				"маленька",
+				"маленьке",
+				"маленькі",
+				"мала",
+				"мале",
+				"малі"
+			],
+			"example": {
+				"de": "Der Balkon ist klein.",
+				"uk": "Балкон маленький."
+			}
+		},
+		{
+			"id": "hell",
+			"type": "adjective",
+			"de": "hell",
+			"uk": [
+				"світлий"
+			],
+			"ukAlso": [
+				"світла",
+				"світле",
+				"світлі"
+			],
+			"example": {
+				"de": "Das Zimmer ist hell.",
+				"uk": "Кімната світла."
+			}
+		},
+		{
+			"id": "ruhig",
+			"type": "adjective",
+			"de": "ruhig",
+			"uk": [
+				"спокійний",
+				"тихий"
+			],
+			"ukAlso": [
+				"спокійна",
+				"тиха",
+				"тихе",
+				"спокійне",
+				"спокійні",
+				"тихі"
+			],
+			"deAlso": [
+				{
+					"de": "still"
+				}
+			],
+			"example": {
+				"de": "Die Straße ist ruhig.",
+				"uk": "Вулиця спокійна."
+			}
+		}
+	]
+}

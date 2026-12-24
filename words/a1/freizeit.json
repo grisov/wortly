@@ -1,0 +1,826 @@
+{
+	"format": 1,
+	"id": "a1/freizeit",
+	"version": 1,
+	"level": "A1",
+	"title": {
+		"uk": "Вільний час",
+		"de": "Die Freizeit"
+	},
+	"words": [
+		{
+			"id": "freizeit",
+			"type": "noun",
+			"de": "Freizeit",
+			"article": [
+				"die"
+			],
+			"plural": null,
+			"uk": [
+				"вільний час",
+				"дозвілля"
+			],
+			"example": {
+				"de": "In der Freizeit lese ich.",
+				"uk": "У вільний час я читаю."
+			}
+		},
+		{
+			"id": "hobby",
+			"type": "noun",
+			"de": "Hobby",
+			"article": [
+				"das"
+			],
+			"plural": "Hobbys",
+			"uk": [
+				"хобі",
+				"захоплення"
+			],
+			"example": {
+				"de": "Mein Hobby ist Musik.",
+				"uk": "Моє хобі - музика."
+			}
+		},
+		{
+			"id": "musik",
+			"type": "noun",
+			"de": "Musik",
+			"article": [
+				"die"
+			],
+			"plural": null,
+			"uk": [
+				"музика"
+			],
+			"example": {
+				"de": "Die Musik ist zu laut.",
+				"uk": "Музика занадто гучна."
+			}
+		},
+		{
+			"id": "lied",
+			"type": "noun",
+			"de": "Lied",
+			"article": [
+				"das"
+			],
+			"plural": "Lieder",
+			"uk": [
+				"пісня"
+			],
+			"deAlso": [
+				{
+					"de": "Song",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Das Lied gefällt mir.",
+				"uk": "Ця пісня мені подобається."
+			}
+		},
+		{
+			"id": "film",
+			"type": "noun",
+			"de": "Film",
+			"article": [
+				"der"
+			],
+			"plural": "Filme",
+			"uk": [
+				"фільм",
+				"кіно"
+			],
+			"example": {
+				"de": "Der Film war langweilig.",
+				"uk": "Фільм був нудний."
+			}
+		},
+		{
+			"id": "kino",
+			"type": "noun",
+			"de": "Kino",
+			"article": [
+				"das"
+			],
+			"plural": "Kinos",
+			"uk": [
+				"кінотеатр",
+				"кіно"
+			],
+			"example": {
+				"de": "Wir gehen ins Kino.",
+				"uk": "Ми йдемо в кіно."
+			}
+		},
+		{
+			"id": "konzert",
+			"type": "noun",
+			"de": "Konzert",
+			"article": [
+				"das"
+			],
+			"plural": "Konzerte",
+			"uk": [
+				"концерт"
+			],
+			"example": {
+				"de": "Das Konzert beginnt gleich.",
+				"uk": "Концерт зараз почнеться."
+			}
+		},
+		{
+			"id": "sport",
+			"type": "noun",
+			"de": "Sport",
+			"article": [
+				"der"
+			],
+			"plural": null,
+			"uk": [
+				"спорт"
+			],
+			"example": {
+				"de": "Sport ist gesund.",
+				"uk": "Спорт корисний для здоров’я."
+			}
+		},
+		{
+			"id": "ball",
+			"type": "noun",
+			"de": "Ball",
+			"article": [
+				"der"
+			],
+			"plural": "Bälle",
+			"uk": [
+				"м’яч"
+			],
+			"example": {
+				"de": "Der Ball ist rund.",
+				"uk": "М’яч круглий."
+			}
+		},
+		{
+			"id": "spiel",
+			"type": "noun",
+			"de": "Spiel",
+			"article": [
+				"das"
+			],
+			"plural": "Spiele",
+			"uk": [
+				"гра",
+				"матч"
+			],
+			"example": {
+				"de": "Das Spiel ist aus.",
+				"uk": "Гру закінчено."
+			}
+		},
+		{
+			"id": "garten",
+			"type": "noun",
+			"de": "Garten",
+			"article": [
+				"der"
+			],
+			"plural": "Gärten",
+			"uk": [
+				"сад",
+				"город"
+			],
+			"example": {
+				"de": "Die Kinder spielen im Garten.",
+				"uk": "Діти граються в саду."
+			}
+		},
+		{
+			"id": "ausflug",
+			"type": "noun",
+			"de": "Ausflug",
+			"article": [
+				"der"
+			],
+			"plural": "Ausflüge",
+			"uk": [
+				"екскурсія",
+				"прогулянка",
+				"вилазка"
+			],
+			"ukAlso": [
+				"поїздка"
+			],
+			"hint": "коротка поїздка для відпочинку",
+			"example": {
+				"de": "Der Ausflug war toll.",
+				"uk": "Екскурсія була чудова."
+			}
+		},
+		{
+			"id": "schwimmbad",
+			"type": "noun",
+			"de": "Schwimmbad",
+			"article": [
+				"das"
+			],
+			"plural": "Schwimmbäder",
+			"uk": [
+				"басейн"
+			],
+			"deAlso": [
+				{
+					"de": "Freibad",
+					"article": [
+						"das"
+					]
+				},
+				{
+					"de": "Hallenbad",
+					"article": [
+						"das"
+					]
+				},
+				{
+					"de": "Pool",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Das Schwimmbad ist heute zu.",
+				"uk": "Басейн сьогодні зачинений."
+			}
+		},
+		{
+			"id": "einladung",
+			"type": "noun",
+			"de": "Einladung",
+			"article": [
+				"die"
+			],
+			"plural": "Einladungen",
+			"uk": [
+				"запрошення"
+			],
+			"example": {
+				"de": "Danke für die Einladung!",
+				"uk": "Дякую за запрошення!"
+			}
+		},
+		{
+			"id": "spielen",
+			"type": "verb",
+			"de": "spielen",
+			"uk": [
+				"грати",
+				"гратися",
+				"пограти"
+			],
+			"ukAlso": [
+				"гратись"
+			],
+			"forms": {
+				"present3": "spielt",
+				"preterite": "spielte",
+				"participle": "gespielt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"spiele"
+					],
+					[
+						"spielst"
+					],
+					[
+						"spielt"
+					],
+					[
+						"spielen"
+					],
+					[
+						"spielt"
+					],
+					[
+						"spielen"
+					]
+				],
+				"preterite": [
+					[
+						"spielte"
+					],
+					[
+						"spieltest"
+					],
+					[
+						"spielte"
+					],
+					[
+						"spielten"
+					],
+					[
+						"spieltet"
+					],
+					[
+						"spielten"
+					]
+				]
+			},
+			"example": {
+				"de": "Er spielt Gitarre.",
+				"uk": "Він грає на гітарі."
+			}
+		},
+		{
+			"id": "schwimmen",
+			"type": "verb",
+			"de": "schwimmen",
+			"uk": [
+				"плавати",
+				"пливти",
+				"плисти"
+			],
+			"forms": {
+				"present3": "schwimmt",
+				"preterite": "schwamm",
+				"participle": "geschwommen",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"schwimme"
+					],
+					[
+						"schwimmst"
+					],
+					[
+						"schwimmt"
+					],
+					[
+						"schwimmen"
+					],
+					[
+						"schwimmt"
+					],
+					[
+						"schwimmen"
+					]
+				],
+				"preterite": [
+					[
+						"schwamm"
+					],
+					[
+						"schwammst"
+					],
+					[
+						"schwamm"
+					],
+					[
+						"schwammen"
+					],
+					[
+						"schwammt"
+					],
+					[
+						"schwammen"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich schwimme jeden Tag.",
+				"uk": "Я плаваю щодня."
+			}
+		},
+		{
+			"id": "singen",
+			"type": "verb",
+			"de": "singen",
+			"uk": [
+				"співати",
+				"заспівати"
+			],
+			"forms": {
+				"present3": "singt",
+				"preterite": "sang",
+				"participle": "gesungen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"singe"
+					],
+					[
+						"singst"
+					],
+					[
+						"singt"
+					],
+					[
+						"singen"
+					],
+					[
+						"singt"
+					],
+					[
+						"singen"
+					]
+				],
+				"preterite": [
+					[
+						"sang"
+					],
+					[
+						"sangst"
+					],
+					[
+						"sang"
+					],
+					[
+						"sangen"
+					],
+					[
+						"sangt"
+					],
+					[
+						"sangen"
+					]
+				]
+			},
+			"example": {
+				"de": "Sie singt im Chor.",
+				"uk": "Вона співає в хорі."
+			}
+		},
+		{
+			"id": "tanzen",
+			"type": "verb",
+			"de": "tanzen",
+			"uk": [
+				"танцювати"
+			],
+			"forms": {
+				"present3": "tanzt",
+				"preterite": "tanzte",
+				"participle": "getanzt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"tanze"
+					],
+					[
+						"tanzt"
+					],
+					[
+						"tanzt"
+					],
+					[
+						"tanzen"
+					],
+					[
+						"tanzt"
+					],
+					[
+						"tanzen"
+					]
+				],
+				"preterite": [
+					[
+						"tanzte"
+					],
+					[
+						"tanztest"
+					],
+					[
+						"tanzte"
+					],
+					[
+						"tanzten"
+					],
+					[
+						"tanztet"
+					],
+					[
+						"tanzten"
+					]
+				]
+			},
+			"example": {
+				"de": "Wir tanzen gern.",
+				"uk": "Ми любимо танцювати."
+			}
+		},
+		{
+			"id": "wandern",
+			"type": "verb",
+			"de": "wandern",
+			"uk": [
+				"ходити в похід",
+				"ходити в походи",
+				"мандрувати пішки"
+			],
+			"ukAlso": [
+				"мандрувати",
+				"йти в похід",
+				"піти в похід"
+			],
+			"hint": "пішки на природі",
+			"forms": {
+				"present3": "wandert",
+				"preterite": "wanderte",
+				"participle": "gewandert",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"wandere",
+						"wandre"
+					],
+					[
+						"wanderst"
+					],
+					[
+						"wandert"
+					],
+					[
+						"wandern"
+					],
+					[
+						"wandert"
+					],
+					[
+						"wandern"
+					]
+				],
+				"preterite": [
+					[
+						"wanderte"
+					],
+					[
+						"wandertest"
+					],
+					[
+						"wanderte"
+					],
+					[
+						"wanderten"
+					],
+					[
+						"wandertet"
+					],
+					[
+						"wanderten"
+					]
+				]
+			},
+			"example": {
+				"de": "Am Sonntag wandern wir.",
+				"uk": "У неділю ми йдемо в похід."
+			}
+		},
+		{
+			"id": "kochen",
+			"type": "verb",
+			"de": "kochen",
+			"uk": [
+				"готувати їжу",
+				"готувати",
+				"варити"
+			],
+			"ukAlso": [
+				"куховарити",
+				"приготувати",
+				"зварити",
+				"кипіти"
+			],
+			"forms": {
+				"present3": "kocht",
+				"preterite": "kochte",
+				"participle": "gekocht",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"koche"
+					],
+					[
+						"kochst"
+					],
+					[
+						"kocht"
+					],
+					[
+						"kochen"
+					],
+					[
+						"kocht"
+					],
+					[
+						"kochen"
+					]
+				],
+				"preterite": [
+					[
+						"kochte"
+					],
+					[
+						"kochtest"
+					],
+					[
+						"kochte"
+					],
+					[
+						"kochten"
+					],
+					[
+						"kochtet"
+					],
+					[
+						"kochten"
+					]
+				]
+			},
+			"example": {
+				"de": "Heute koche ich.",
+				"uk": "Сьогодні готую я."
+			}
+		},
+		{
+			"id": "treffen",
+			"type": "verb",
+			"de": "treffen",
+			"uk": [
+				"зустрічатися",
+				"зустрічати",
+				"зустріти"
+			],
+			"ukAlso": [
+				"зустрітися",
+				"зустрічатись",
+				"зустрітись"
+			],
+			"forms": {
+				"present3": "trifft",
+				"preterite": "traf",
+				"participle": "getroffen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"treffe"
+					],
+					[
+						"triffst"
+					],
+					[
+						"trifft"
+					],
+					[
+						"treffen"
+					],
+					[
+						"trefft"
+					],
+					[
+						"treffen"
+					]
+				],
+				"preterite": [
+					[
+						"traf"
+					],
+					[
+						"trafst"
+					],
+					[
+						"traf"
+					],
+					[
+						"trafen"
+					],
+					[
+						"traft"
+					],
+					[
+						"trafen"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich treffe meine Freunde.",
+				"uk": "Я зустрічаюся з друзями."
+			}
+		},
+		{
+			"id": "einladen",
+			"type": "verb",
+			"de": "einladen",
+			"uk": [
+				"запрошувати",
+				"запросити"
+			],
+			"forms": {
+				"present3": "lädt ein",
+				"preterite": "lud ein",
+				"participle": "eingeladen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"lade ein"
+					],
+					[
+						"lädst ein"
+					],
+					[
+						"lädt ein"
+					],
+					[
+						"laden ein"
+					],
+					[
+						"ladet ein"
+					],
+					[
+						"laden ein"
+					]
+				],
+				"preterite": [
+					[
+						"lud ein"
+					],
+					[
+						"ludest ein",
+						"ludst ein"
+					],
+					[
+						"lud ein"
+					],
+					[
+						"luden ein"
+					],
+					[
+						"ludet ein"
+					],
+					[
+						"luden ein"
+					]
+				]
+			},
+			"example": {
+				"de": "Wir laden euch ein.",
+				"uk": "Ми вас запрошуємо."
+			}
+		},
+		{
+			"id": "interessant",
+			"type": "adjective",
+			"de": "interessant",
+			"uk": [
+				"цікавий"
+			],
+			"ukAlso": [
+				"цікава",
+				"цікаве",
+				"цікаво",
+				"цікаві"
+			],
+			"example": {
+				"de": "Das Buch ist interessant.",
+				"uk": "Книга цікава."
+			}
+		},
+		{
+			"id": "langweilig",
+			"type": "adjective",
+			"de": "langweilig",
+			"uk": [
+				"нудний"
+			],
+			"ukAlso": [
+				"нудна",
+				"нудне",
+				"нудно",
+				"нудні"
+			],
+			"example": {
+				"de": "Der Abend war langweilig.",
+				"uk": "Вечір був нудний."
+			}
+		}
+	]
+}

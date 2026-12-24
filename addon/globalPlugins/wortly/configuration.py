@@ -35,6 +35,9 @@ confspec: dict[str, str] = {
 	"recordingVoice": f'option("{ALTERNATE_VOICES}", "female", "male", default="{ALTERNATE_VOICES}")',
 	# The folder with recordings, empty for the default one, so a portable copy of NVDA can be moved
 	"recordingsFolder": 'string(default="")',
+	# The word set and the exercise chosen last time
+	"wordSet": 'string(default="")',
+	"exercise": 'string(default="")',
 	# The largest number of new words in a session
 	"newWords": f"integer(default=7,min={MIN_NEW_WORDS},max={MAX_NEW_WORDS})",
 }

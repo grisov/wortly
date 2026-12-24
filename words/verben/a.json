@@ -1,0 +1,1275 @@
+{
+	"format": 1,
+	"id": "verben/a",
+	"version": 1,
+	"level": "A1-A2",
+	"title": {
+		"uk": "Неправильні дієслова: претерит з a",
+		"de": "Verben: Präteritum mit a"
+	},
+	"words": [
+		{
+			"id": "nehmen",
+			"type": "verb",
+			"de": "nehmen",
+			"uk": [
+				"брати",
+				"взяти"
+			],
+			"forms": {
+				"present3": "nimmt",
+				"preterite": "nahm",
+				"participle": "genommen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"nehme"
+					],
+					[
+						"nimmst"
+					],
+					[
+						"nimmt"
+					],
+					[
+						"nehmen"
+					],
+					[
+						"nehmt"
+					],
+					[
+						"nehmen"
+					]
+				],
+				"preterite": [
+					[
+						"nahm"
+					],
+					[
+						"nahmst"
+					],
+					[
+						"nahm"
+					],
+					[
+						"nahmen"
+					],
+					[
+						"nahmt"
+					],
+					[
+						"nahmen"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich nehme einen Apfel.",
+				"uk": "Я беру яблуко."
+			}
+		},
+		{
+			"id": "geben",
+			"type": "verb",
+			"de": "geben",
+			"uk": [
+				"давати",
+				"дати"
+			],
+			"forms": {
+				"present3": "gibt",
+				"preterite": "gab",
+				"participle": "gegeben",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"gebe"
+					],
+					[
+						"gibst"
+					],
+					[
+						"gibt"
+					],
+					[
+						"geben"
+					],
+					[
+						"gebt"
+					],
+					[
+						"geben"
+					]
+				],
+				"preterite": [
+					[
+						"gab"
+					],
+					[
+						"gabst"
+					],
+					[
+						"gab"
+					],
+					[
+						"gaben"
+					],
+					[
+						"gabt"
+					],
+					[
+						"gaben"
+					]
+				]
+			},
+			"example": {
+				"de": "Gib mir bitte das Salz.",
+				"uk": "Дай мені, будь ласка, сіль."
+			}
+		},
+		{
+			"id": "sehen",
+			"type": "verb",
+			"de": "sehen",
+			"uk": [
+				"бачити",
+				"побачити",
+				"дивитися"
+			],
+			"ukAlso": [
+				"дивитись"
+			],
+			"forms": {
+				"present3": "sieht",
+				"preterite": "sah",
+				"participle": "gesehen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"sehe"
+					],
+					[
+						"siehst"
+					],
+					[
+						"sieht"
+					],
+					[
+						"sehen"
+					],
+					[
+						"seht"
+					],
+					[
+						"sehen"
+					]
+				],
+				"preterite": [
+					[
+						"sah"
+					],
+					[
+						"sahst"
+					],
+					[
+						"sah"
+					],
+					[
+						"sahen"
+					],
+					[
+						"saht"
+					],
+					[
+						"sahen"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich sehe dich nicht.",
+				"uk": "Я тебе не бачу."
+			}
+		},
+		{
+			"id": "essen",
+			"type": "verb",
+			"de": "essen",
+			"uk": [
+				"їсти",
+				"з’їсти",
+				"поїсти"
+			],
+			"forms": {
+				"present3": "isst",
+				"preterite": "aß",
+				"participle": "gegessen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"esse"
+					],
+					[
+						"isst"
+					],
+					[
+						"isst"
+					],
+					[
+						"essen"
+					],
+					[
+						"esst"
+					],
+					[
+						"essen"
+					]
+				],
+				"preterite": [
+					[
+						"aß"
+					],
+					[
+						"aßest",
+						"aßt"
+					],
+					[
+						"aß"
+					],
+					[
+						"aßen"
+					],
+					[
+						"aßt"
+					],
+					[
+						"aßen"
+					]
+				]
+			},
+			"example": {
+				"de": "Wir essen um eins.",
+				"uk": "Ми їмо о першій."
+			}
+		},
+		{
+			"id": "lesen",
+			"type": "verb",
+			"de": "lesen",
+			"uk": [
+				"читати",
+				"прочитати"
+			],
+			"forms": {
+				"present3": "liest",
+				"preterite": "las",
+				"participle": "gelesen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"lese"
+					],
+					[
+						"liest"
+					],
+					[
+						"liest"
+					],
+					[
+						"lesen"
+					],
+					[
+						"lest"
+					],
+					[
+						"lesen"
+					]
+				],
+				"preterite": [
+					[
+						"las"
+					],
+					[
+						"lasest",
+						"last"
+					],
+					[
+						"las"
+					],
+					[
+						"lasen"
+					],
+					[
+						"last"
+					],
+					[
+						"lasen"
+					]
+				]
+			},
+			"example": {
+				"de": "Er liest die Zeitung.",
+				"uk": "Він читає газету."
+			}
+		},
+		{
+			"id": "vergessen",
+			"type": "verb",
+			"de": "vergessen",
+			"uk": [
+				"забувати",
+				"забути"
+			],
+			"forms": {
+				"present3": "vergisst",
+				"preterite": "vergaß",
+				"participle": "vergessen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"vergesse"
+					],
+					[
+						"vergisst"
+					],
+					[
+						"vergisst"
+					],
+					[
+						"vergessen"
+					],
+					[
+						"vergesst"
+					],
+					[
+						"vergessen"
+					]
+				],
+				"preterite": [
+					[
+						"vergaß"
+					],
+					[
+						"vergaßest",
+						"vergaßt"
+					],
+					[
+						"vergaß"
+					],
+					[
+						"vergaßen"
+					],
+					[
+						"vergaßt"
+					],
+					[
+						"vergaßen"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich habe es vergessen.",
+				"uk": "Я це забув."
+			}
+		},
+		{
+			"id": "sprechen",
+			"type": "verb",
+			"de": "sprechen",
+			"uk": [
+				"розмовляти",
+				"говорити"
+			],
+			"deAlso": [
+				{
+					"de": "reden"
+				}
+			],
+			"forms": {
+				"present3": "spricht",
+				"preterite": "sprach",
+				"participle": "gesprochen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"spreche"
+					],
+					[
+						"sprichst"
+					],
+					[
+						"spricht"
+					],
+					[
+						"sprechen"
+					],
+					[
+						"sprecht"
+					],
+					[
+						"sprechen"
+					]
+				],
+				"preterite": [
+					[
+						"sprach"
+					],
+					[
+						"sprachst"
+					],
+					[
+						"sprach"
+					],
+					[
+						"sprachen"
+					],
+					[
+						"spracht"
+					],
+					[
+						"sprachen"
+					]
+				]
+			},
+			"example": {
+				"de": "Sie spricht leise.",
+				"uk": "Вона говорить тихо."
+			}
+		},
+		{
+			"id": "helfen",
+			"type": "verb",
+			"de": "helfen",
+			"uk": [
+				"допомагати",
+				"допомогти",
+				"помагати"
+			],
+			"ukAlso": [
+				"помогти"
+			],
+			"forms": {
+				"present3": "hilft",
+				"preterite": "half",
+				"participle": "geholfen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"helfe"
+					],
+					[
+						"hilfst"
+					],
+					[
+						"hilft"
+					],
+					[
+						"helfen"
+					],
+					[
+						"helft"
+					],
+					[
+						"helfen"
+					]
+				],
+				"preterite": [
+					[
+						"half"
+					],
+					[
+						"halfst"
+					],
+					[
+						"half"
+					],
+					[
+						"halfen"
+					],
+					[
+						"halft"
+					],
+					[
+						"halfen"
+					]
+				]
+			},
+			"example": {
+				"de": "Er hilft seiner Mutter.",
+				"uk": "Він допомагає матері."
+			}
+		},
+		{
+			"id": "treffen",
+			"type": "verb",
+			"de": "treffen",
+			"uk": [
+				"зустрічатися",
+				"зустрічати",
+				"зустріти"
+			],
+			"ukAlso": [
+				"зустрітися",
+				"зустрічатись",
+				"зустрітись"
+			],
+			"forms": {
+				"present3": "trifft",
+				"preterite": "traf",
+				"participle": "getroffen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"treffe"
+					],
+					[
+						"triffst"
+					],
+					[
+						"trifft"
+					],
+					[
+						"treffen"
+					],
+					[
+						"trefft"
+					],
+					[
+						"treffen"
+					]
+				],
+				"preterite": [
+					[
+						"traf"
+					],
+					[
+						"trafst"
+					],
+					[
+						"traf"
+					],
+					[
+						"trafen"
+					],
+					[
+						"traft"
+					],
+					[
+						"trafen"
+					]
+				]
+			},
+			"example": {
+				"de": "Wir treffen uns um fünf.",
+				"uk": "Ми зустрічаємося о п’ятій."
+			}
+		},
+		{
+			"id": "werfen",
+			"type": "verb",
+			"de": "werfen",
+			"uk": [
+				"кидати",
+				"кинути"
+			],
+			"forms": {
+				"present3": "wirft",
+				"preterite": "warf",
+				"participle": "geworfen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"werfe"
+					],
+					[
+						"wirfst"
+					],
+					[
+						"wirft"
+					],
+					[
+						"werfen"
+					],
+					[
+						"werft"
+					],
+					[
+						"werfen"
+					]
+				],
+				"preterite": [
+					[
+						"warf"
+					],
+					[
+						"warfst"
+					],
+					[
+						"warf"
+					],
+					[
+						"warfen"
+					],
+					[
+						"warft"
+					],
+					[
+						"warfen"
+					]
+				]
+			},
+			"example": {
+				"de": "Das Kind wirft den Ball.",
+				"uk": "Дитина кидає м’яч."
+			}
+		},
+		{
+			"id": "sterben",
+			"type": "verb",
+			"de": "sterben",
+			"uk": [
+				"помирати",
+				"померти",
+				"вмирати"
+			],
+			"ukAlso": [
+				"вмерти",
+				"умерти"
+			],
+			"forms": {
+				"present3": "stirbt",
+				"preterite": "starb",
+				"participle": "gestorben",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"sterbe"
+					],
+					[
+						"stirbst"
+					],
+					[
+						"stirbt"
+					],
+					[
+						"sterben"
+					],
+					[
+						"sterbt"
+					],
+					[
+						"sterben"
+					]
+				],
+				"preterite": [
+					[
+						"starb"
+					],
+					[
+						"starbst"
+					],
+					[
+						"starb"
+					],
+					[
+						"starben"
+					],
+					[
+						"starbt"
+					],
+					[
+						"starben"
+					]
+				]
+			},
+			"example": {
+				"de": "Er ist 1990 gestorben.",
+				"uk": "Він помер у 1990 році."
+			}
+		},
+		{
+			"id": "finden",
+			"type": "verb",
+			"de": "finden",
+			"uk": [
+				"знаходити",
+				"знайти",
+				"вважати"
+			],
+			"forms": {
+				"present3": "findet",
+				"preterite": "fand",
+				"participle": "gefunden",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"finde"
+					],
+					[
+						"findest"
+					],
+					[
+						"findet"
+					],
+					[
+						"finden"
+					],
+					[
+						"findet"
+					],
+					[
+						"finden"
+					]
+				],
+				"preterite": [
+					[
+						"fand"
+					],
+					[
+						"fandest",
+						"fandst"
+					],
+					[
+						"fand"
+					],
+					[
+						"fanden"
+					],
+					[
+						"fandet"
+					],
+					[
+						"fanden"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich finde meine Brille nicht.",
+				"uk": "Я не знаходжу своїх окулярів."
+			}
+		},
+		{
+			"id": "trinken",
+			"type": "verb",
+			"de": "trinken",
+			"uk": [
+				"пити",
+				"випити",
+				"попити"
+			],
+			"forms": {
+				"present3": "trinkt",
+				"preterite": "trank",
+				"participle": "getrunken",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"trinke"
+					],
+					[
+						"trinkst"
+					],
+					[
+						"trinkt"
+					],
+					[
+						"trinken"
+					],
+					[
+						"trinkt"
+					],
+					[
+						"trinken"
+					]
+				],
+				"preterite": [
+					[
+						"trank"
+					],
+					[
+						"trankst"
+					],
+					[
+						"trank"
+					],
+					[
+						"tranken"
+					],
+					[
+						"trankt"
+					],
+					[
+						"tranken"
+					]
+				]
+			},
+			"example": {
+				"de": "Er trinkt Milch.",
+				"uk": "Він п’є молоко."
+			}
+		},
+		{
+			"id": "singen",
+			"type": "verb",
+			"de": "singen",
+			"uk": [
+				"співати",
+				"заспівати"
+			],
+			"forms": {
+				"present3": "singt",
+				"preterite": "sang",
+				"participle": "gesungen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"singe"
+					],
+					[
+						"singst"
+					],
+					[
+						"singt"
+					],
+					[
+						"singen"
+					],
+					[
+						"singt"
+					],
+					[
+						"singen"
+					]
+				],
+				"preterite": [
+					[
+						"sang"
+					],
+					[
+						"sangst"
+					],
+					[
+						"sang"
+					],
+					[
+						"sangen"
+					],
+					[
+						"sangt"
+					],
+					[
+						"sangen"
+					]
+				]
+			},
+			"example": {
+				"de": "Die Kinder singen.",
+				"uk": "Діти співають."
+			}
+		},
+		{
+			"id": "springen",
+			"type": "verb",
+			"de": "springen",
+			"uk": [
+				"стрибати",
+				"стрибнути",
+				"скакати"
+			],
+			"forms": {
+				"present3": "springt",
+				"preterite": "sprang",
+				"participle": "gesprungen",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"springe"
+					],
+					[
+						"springst"
+					],
+					[
+						"springt"
+					],
+					[
+						"springen"
+					],
+					[
+						"springt"
+					],
+					[
+						"springen"
+					]
+				],
+				"preterite": [
+					[
+						"sprang"
+					],
+					[
+						"sprangst"
+					],
+					[
+						"sprang"
+					],
+					[
+						"sprangen"
+					],
+					[
+						"sprangt"
+					],
+					[
+						"sprangen"
+					]
+				]
+			},
+			"example": {
+				"de": "Die Katze springt vom Tisch.",
+				"uk": "Кішка стрибає зі столу."
+			}
+		},
+		{
+			"id": "beginnen",
+			"type": "verb",
+			"de": "beginnen",
+			"uk": [
+				"починати",
+				"почати",
+				"починатися"
+			],
+			"ukAlso": [
+				"розпочинати",
+				"починатись"
+			],
+			"deAlso": [
+				{
+					"de": "anfangen"
+				}
+			],
+			"forms": {
+				"present3": "beginnt",
+				"preterite": "begann",
+				"participle": "begonnen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"beginne"
+					],
+					[
+						"beginnst"
+					],
+					[
+						"beginnt"
+					],
+					[
+						"beginnen"
+					],
+					[
+						"beginnt"
+					],
+					[
+						"beginnen"
+					]
+				],
+				"preterite": [
+					[
+						"begann"
+					],
+					[
+						"begannst"
+					],
+					[
+						"begann"
+					],
+					[
+						"begannen"
+					],
+					[
+						"begannt"
+					],
+					[
+						"begannen"
+					]
+				]
+			},
+			"example": {
+				"de": "Wir beginnen jetzt.",
+				"uk": "Ми зараз починаємо."
+			}
+		},
+		{
+			"id": "schwimmen",
+			"type": "verb",
+			"de": "schwimmen",
+			"uk": [
+				"плавати",
+				"пливти",
+				"плисти"
+			],
+			"forms": {
+				"present3": "schwimmt",
+				"preterite": "schwamm",
+				"participle": "geschwommen",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"schwimme"
+					],
+					[
+						"schwimmst"
+					],
+					[
+						"schwimmt"
+					],
+					[
+						"schwimmen"
+					],
+					[
+						"schwimmt"
+					],
+					[
+						"schwimmen"
+					]
+				],
+				"preterite": [
+					[
+						"schwamm"
+					],
+					[
+						"schwammst"
+					],
+					[
+						"schwamm"
+					],
+					[
+						"schwammen"
+					],
+					[
+						"schwammt"
+					],
+					[
+						"schwammen"
+					]
+				]
+			},
+			"example": {
+				"de": "Er schwimmt im See.",
+				"uk": "Він плаває в озері."
+			}
+		},
+		{
+			"id": "bitten",
+			"type": "verb",
+			"de": "bitten",
+			"uk": [
+				"просити",
+				"попросити"
+			],
+			"forms": {
+				"present3": "bittet",
+				"preterite": "bat",
+				"participle": "gebeten",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"bitte"
+					],
+					[
+						"bittest"
+					],
+					[
+						"bittet"
+					],
+					[
+						"bitten"
+					],
+					[
+						"bittet"
+					],
+					[
+						"bitten"
+					]
+				],
+				"preterite": [
+					[
+						"bat"
+					],
+					[
+						"batest",
+						"batst"
+					],
+					[
+						"bat"
+					],
+					[
+						"baten"
+					],
+					[
+						"batet"
+					],
+					[
+						"baten"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich bitte um Hilfe.",
+				"uk": "Я прошу про допомогу."
+			}
+		},
+		{
+			"id": "sitzen",
+			"type": "verb",
+			"de": "sitzen",
+			"uk": [
+				"сидіти"
+			],
+			"forms": {
+				"present3": "sitzt",
+				"preterite": "saß",
+				"participle": "gesessen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"sitze"
+					],
+					[
+						"sitzt"
+					],
+					[
+						"sitzt"
+					],
+					[
+						"sitzen"
+					],
+					[
+						"sitzt"
+					],
+					[
+						"sitzen"
+					]
+				],
+				"preterite": [
+					[
+						"saß"
+					],
+					[
+						"saßest",
+						"saßt"
+					],
+					[
+						"saß"
+					],
+					[
+						"saßen"
+					],
+					[
+						"saßt"
+					],
+					[
+						"saßen"
+					]
+				]
+			},
+			"example": {
+				"de": "Sie sitzt am Fenster.",
+				"uk": "Вона сидить біля вікна."
+			}
+		},
+		{
+			"id": "liegen",
+			"type": "verb",
+			"de": "liegen",
+			"uk": [
+				"лежати"
+			],
+			"forms": {
+				"present3": "liegt",
+				"preterite": "lag",
+				"participle": "gelegen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"liege"
+					],
+					[
+						"liegst"
+					],
+					[
+						"liegt"
+					],
+					[
+						"liegen"
+					],
+					[
+						"liegt"
+					],
+					[
+						"liegen"
+					]
+				],
+				"preterite": [
+					[
+						"lag"
+					],
+					[
+						"lagst"
+					],
+					[
+						"lag"
+					],
+					[
+						"lagen"
+					],
+					[
+						"lagt"
+					],
+					[
+						"lagen"
+					]
+				]
+			},
+			"example": {
+				"de": "Das Buch liegt hier.",
+				"uk": "Книжка лежить тут."
+			}
+		}
+	]
+}

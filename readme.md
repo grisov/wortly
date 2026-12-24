@@ -7,20 +7,26 @@
 
 Wortly helps blind and visually impaired people learn German words with NVDA. The add-on speaks a word in Ukrainian or plays it in German, and you type the answer. Learning is based on flashcards and spaced repetition: the words you get wrong come back more often, and the words you know well come back less often.
 
-This is an early development version with one word set, "At the doctor".
+This is an early development version with 19 word sets, 444 entries in total.
 
 ## Getting started
 Open the NVDA menu, Tools, Wortly. You can also assign a gesture to the command "Open Wortly" in the NVDA Input gestures dialog, category "Wortly - German vocabulary trainer".
 
-Choose a word set and an exercise, then press Start. The training window opens with the focus in the answer field. Type the answer and press Enter to check it, then press Enter again to go to the next word.
+Choose a word set and an exercise, then press Start. The add-on remembers your last choice. The list of word sets also tells how many words are to be repeated today in the chosen exercise; to find a set, press the first letter of its title, several times if needed. The training window opens with the focus in the answer field. Type the answer and press Enter to check it, then press Enter again to go to the next word.
+
+## Word sets
+The words of level A1 are grouped by situation, not by category: words of one category, for example only colours or only fruit, are easily confused when they are learned together. The irregular verbs are grouped by the pattern in which their vowel changes, so the pattern itself is learned too.
+
+* Level A1: getting to know each other, the family, the home, shopping, at the restaurant, in the city, transport and travel, time and the daily routine, work, learning, weather and clothes, free time, at an office and a bank, telephone and computer, at the doctor.
+* Irregular verbs, levels A1-A2: the preterite with a; ei - ie and ie - o; a - u and a - ie; the most important and special ones.
 
 ## Exercises
 * From Ukrainian into German: NVDA speaks the Ukrainian translation, you type the German word. A noun may be typed with its article; a wrong article is mentioned, but the word still counts as right.
-* From German into Ukrainian, by ear: the German word is played, you type any of its Ukrainian translations.
+* From German into Ukrainian, by ear: the German word is played, you type any of its Ukrainian translations. Rarer translations are accepted too, although the right answer does not list them.
 * Nouns with the article, by ear: a noun is played without its article, you type both, for example "der Arzt".
 * Nouns with the article, from Ukrainian: the same answer, but the question is the Ukrainian translation. A synonym is accepted too, with its own article.
 
-In the last two exercises the article and the word are judged and repeated separately. These two exercises share the same progress: a word learned in one of them is also learned in the other.
+Nouns used only in the plural, such as "Eltern", are not asked in the last two exercises: their article is always "die". In these exercises the article and the word are judged and repeated separately. These two exercises share the same progress: a word learned in one of them is also learned in the other.
 
 ## Keys of the training window
 * Enter: check the answer, then go to the next word.

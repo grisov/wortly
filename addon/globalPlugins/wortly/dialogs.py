@@ -19,10 +19,10 @@ from gui.message import DialogType, MessageDialog, ReturnCode
 from logHandler import log
 
 from .audio import GermanAudio
-from .configuration import ADDON_SUMMARY, getDataFolder, getOption
+from .configuration import ADDON_SUMMARY, getAddonConfig, getDataFolder, getOption
 from .messages import getAnswerLabel, getExerciseName, getHardWords, getSummary
 from .recordings import RecordingVoice
-from .repetition import Progress, selectExtraWords, selectWords
+from .repetition import Progress, countDueWords, selectExtraWords, selectWords
 from .session import Exercise, Session
 from .storage import Storage
 from .trainer import Trainer
@@ -51,11 +51,16 @@ def getMainFrame() -> Any:
 	return cast(Any, gui).mainFrame
 
 
-def _describeWordSet(wordSet: WordSet) -> str:
+def _describeWordSet(wordSet: WordSet, dueCount: int) -> str:
 	count = len(wordSet.words)
-	# Translators: A word set in the list, e.g. "A1. At the doctor, 25 words"
-	text = ngettext("{level}. {title}, {count} word", "{level}. {title}, {count} words", count)
-	return text.format(level=wordSet.level, title=wordSet.title["uk"], count=count)
+	# Translators: A word set in the list, e.g. "At the doctor, A1, 25 words".
+	# The title is the first, so it can be found by pressing its first letter
+	text = ngettext("{title}, {level}, {count} word", "{title}, {level}, {count} words", count)
+	text = text.format(level=wordSet.level, title=wordSet.title["uk"], count=count)
+	if dueCount:
+		# Translators: Added to a word set in the list if some of its words are to be repeated today
+		text += ", " + _("to repeat: {count}").format(count=dueCount)
+	return text
 
 
 class StartDialog(wx.Dialog):
@@ -65,6 +70,8 @@ class StartDialog(wx.Dialog):
 		self,
 		parent: wx.Window | None,
 		wordSets: Sequence[WordSet],
+		lastChoice: tuple[str, str],
+		countDue: Callable[[WordSet, Exercise], int],
 		onStart: Callable[[WordSet, Exercise], None],
 		onClosed: Callable[[], None],
 	) -> None:
@@ -72,11 +79,14 @@ class StartDialog(wx.Dialog):
 
 		:param parent: the parent window
 		:param wordSets: the word sets, at least one
+		:param lastChoice: the id of the word set and the value of the exercise to select, if they exist
+		:param countDue: counts the words of a set to be repeated today in an exercise
 		:param onStart: called with the chosen set and exercise; the dialog stays open
 		:param onClosed: called when the user closes the dialog
 		"""
 		super().__init__(parent, title=ADDON_SUMMARY, style=DIALOG_STYLE)
 		self._wordSets = wordSets
+		self._countDue = countDue
 		self._onStart = onStart
 		self._onClosed = onClosed
 		mainSizer = wx.BoxSizer(wx.VERTICAL)
@@ -85,16 +95,21 @@ class StartDialog(wx.Dialog):
 			# Translators: The label of the list of word sets
 			_("&Word set:"),
 			wx.Choice,
-			choices=[_describeWordSet(wordSet) for wordSet in wordSets],
+			choices=[_describeWordSet(wordSet, 0) for wordSet in wordSets],
 		)
-		self.wordSetChoice.SetSelection(0)
+		lastSetId, lastExercise = lastChoice
+		setIds = [wordSet.id for wordSet in wordSets]
+		self.wordSetChoice.SetSelection(setIds.index(lastSetId) if lastSetId in setIds else 0)
 		self.exerciseChoice = helper.addLabeledControl(
 			# Translators: The label of the list of exercises
 			_("&Exercise:"),
 			wx.Choice,
 			choices=[getExerciseName(exercise) for exercise in Exercise],
 		)
-		self.exerciseChoice.SetSelection(0)
+		exercises = [exercise.value for exercise in Exercise]
+		self.exerciseChoice.SetSelection(exercises.index(lastExercise) if lastExercise in exercises else 0)
+		self.exerciseChoice.Bind(wx.EVT_CHOICE, self.onExerciseChoice)
+		self._showDueCounts()
 		buttons = helper.addDialogDismissButtons(guiHelper.ButtonHelper(wx.HORIZONTAL))
 		# Translators: The button that starts the training
 		self.startButton: wx.Button = buttons.addButton(self, label=_("&Start"))
@@ -109,15 +124,29 @@ class StartDialog(wx.Dialog):
 		self.CentreOnScreen()
 		self.wordSetChoice.SetFocus()
 
+	def _getExercise(self) -> Exercise:
+		return list(Exercise)[self.exerciseChoice.GetSelection()]
+
+	def _showDueCounts(self) -> None:
+		"""Tell in the list of word sets how many words are to be repeated today in the chosen exercise."""
+		for index, wordSet in enumerate(self._wordSets):
+			text = _describeWordSet(wordSet, self._countDue(wordSet, self._getExercise()))
+			if text != self.wordSetChoice.GetString(index):
+				self.wordSetChoice.SetString(index, text)
+
+	def onExerciseChoice(self, event: wx.CommandEvent) -> None:
+		"""Update the list of word sets for another exercise.
+
+		:param event: the event of the list of exercises
+		"""
+		self._showDueCounts()
+
 	def onStartButton(self, event: wx.CommandEvent) -> None:
 		"""Start the training.
 
 		:param event: the event of the button
 		"""
-		self._onStart(
-			self._wordSets[self.wordSetChoice.GetSelection()],
-			list(Exercise)[self.exerciseChoice.GetSelection()],
-		)
+		self._onStart(self._wordSets[self.wordSetChoice.GetSelection()], self._getExercise())
 
 	def onClose(self, event: wx.CloseEvent) -> None:
 		"""Destroy the dialog.
@@ -411,7 +440,16 @@ class WindowManager:
 				ADDON_SUMMARY,
 			)
 			return
-		self._show(StartDialog(getMainFrame(), wordSets, self._onStart, self._forgetWindow))
+		progress = self._storage.load()
+
+		def countDue(wordSet: WordSet, exercise: Exercise) -> int:
+			words = exercise.getWords(wordSet.words)
+			return countDueWords(progress, wordSet.id, words, exercise.skills, date.today())
+
+		lastChoice = getOption("wordSet"), getOption("exercise")
+		self._show(
+			StartDialog(getMainFrame(), wordSets, lastChoice, countDue, self._onStart, self._forgetWindow),
+		)
 
 	def terminate(self) -> None:
 		"""Close the window and stop the audio."""
@@ -470,6 +508,8 @@ class WindowManager:
 				if dialog.ShowModal() != ReturnCode.OK:
 					return
 			chosen = selectExtraWords(progress, wordSet.id, words, exercise.skills)
+		options = getAddonConfig()
+		options["wordSet"], options["exercise"] = wordSet.id, exercise.value
 		self._startTraining(wordSet.id, exercise, chosen, progress)
 		if startDialog:
 			startDialog.Destroy()

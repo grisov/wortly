@@ -1,0 +1,757 @@
+{
+	"format": 1,
+	"id": "a1/lernen",
+	"version": 1,
+	"level": "A1",
+	"title": {
+		"uk": "Навчання",
+		"de": "Lernen"
+	},
+	"words": [
+		{
+			"id": "schule",
+			"type": "noun",
+			"de": "Schule",
+			"article": [
+				"die"
+			],
+			"plural": "Schulen",
+			"uk": [
+				"школа"
+			],
+			"example": {
+				"de": "Die Schule beginnt um acht.",
+				"uk": "Школа починається о восьмій."
+			}
+		},
+		{
+			"id": "kurs",
+			"type": "noun",
+			"de": "Kurs",
+			"article": [
+				"der"
+			],
+			"plural": "Kurse",
+			"uk": [
+				"курс"
+			],
+			"example": {
+				"de": "Der Kurs ist kostenlos.",
+				"uk": "Курс безкоштовний."
+			}
+		},
+		{
+			"id": "unterricht",
+			"type": "noun",
+			"de": "Unterricht",
+			"article": [
+				"der"
+			],
+			"plural": null,
+			"uk": [
+				"заняття",
+				"урок",
+				"навчання"
+			],
+			"ukAlso": [
+				"уроки"
+			],
+			"example": {
+				"de": "Der Unterricht dauert drei Stunden.",
+				"uk": "Заняття триває три години."
+			}
+		},
+		{
+			"id": "schueler",
+			"type": "noun",
+			"de": "Schüler",
+			"article": [
+				"der"
+			],
+			"plural": "Schüler",
+			"uk": [
+				"учень",
+				"школяр"
+			],
+			"example": {
+				"de": "Der Schüler liest laut.",
+				"uk": "Учень читає вголос."
+			}
+		},
+		{
+			"id": "lehrerin",
+			"type": "noun",
+			"de": "Lehrerin",
+			"article": [
+				"die"
+			],
+			"plural": "Lehrerinnen",
+			"uk": [
+				"учителька",
+				"вчителька",
+				"викладачка"
+			],
+			"example": {
+				"de": "Die Lehrerin spricht langsam.",
+				"uk": "Учителька говорить повільно."
+			}
+		},
+		{
+			"id": "buch",
+			"type": "noun",
+			"de": "Buch",
+			"article": [
+				"das"
+			],
+			"plural": "Bücher",
+			"uk": [
+				"книга",
+				"книжка"
+			],
+			"example": {
+				"de": "Das Buch ist interessant.",
+				"uk": "Книга цікава."
+			}
+		},
+		{
+			"id": "heft",
+			"type": "noun",
+			"de": "Heft",
+			"article": [
+				"das"
+			],
+			"plural": "Hefte",
+			"uk": [
+				"зошит"
+			],
+			"example": {
+				"de": "Schreib das ins Heft.",
+				"uk": "Запиши це в зошит."
+			}
+		},
+		{
+			"id": "stift",
+			"type": "noun",
+			"de": "Stift",
+			"article": [
+				"der"
+			],
+			"plural": "Stifte",
+			"uk": [
+				"ручка",
+				"олівець"
+			],
+			"deAlso": [
+				{
+					"de": "Kugelschreiber",
+					"article": [
+						"der"
+					]
+				},
+				{
+					"de": "Kuli",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"hint": "те, чим пишуть",
+			"example": {
+				"de": "Hast du einen Stift?",
+				"uk": "У тебе є ручка?"
+			}
+		},
+		{
+			"id": "papier",
+			"type": "noun",
+			"de": "Papier",
+			"article": [
+				"das"
+			],
+			"plural": "Papiere",
+			"uk": [
+				"папір"
+			],
+			"example": {
+				"de": "Ich brauche Papier.",
+				"uk": "Мені потрібен папір."
+			}
+		},
+		{
+			"id": "wort",
+			"type": "noun",
+			"de": "Wort",
+			"article": [
+				"das"
+			],
+			"plural": "Wörter",
+			"pluralAlso": [
+				"Worte"
+			],
+			"uk": [
+				"слово"
+			],
+			"example": {
+				"de": "Wie schreibt man das Wort?",
+				"uk": "Як пишеться це слово?"
+			}
+		},
+		{
+			"id": "satz",
+			"type": "noun",
+			"de": "Satz",
+			"article": [
+				"der"
+			],
+			"plural": "Sätze",
+			"uk": [
+				"речення"
+			],
+			"example": {
+				"de": "Der Satz ist zu lang.",
+				"uk": "Речення задовге."
+			}
+		},
+		{
+			"id": "fehler",
+			"type": "noun",
+			"de": "Fehler",
+			"article": [
+				"der"
+			],
+			"plural": "Fehler",
+			"uk": [
+				"помилка"
+			],
+			"example": {
+				"de": "Jeder macht Fehler.",
+				"uk": "Усі роблять помилки."
+			}
+		},
+		{
+			"id": "uebung",
+			"type": "noun",
+			"de": "Übung",
+			"article": [
+				"die"
+			],
+			"plural": "Übungen",
+			"uk": [
+				"вправа"
+			],
+			"example": {
+				"de": "Die Übung ist leicht.",
+				"uk": "Вправа легка."
+			}
+		},
+		{
+			"id": "pruefung",
+			"type": "noun",
+			"de": "Prüfung",
+			"article": [
+				"die"
+			],
+			"plural": "Prüfungen",
+			"uk": [
+				"іспит",
+				"екзамен"
+			],
+			"deAlso": [
+				{
+					"de": "Examen",
+					"article": [
+						"das"
+					]
+				}
+			],
+			"example": {
+				"de": "Die Prüfung ist morgen.",
+				"uk": "Іспит завтра."
+			}
+		},
+		{
+			"id": "hausaufgabe",
+			"type": "noun",
+			"de": "Hausaufgabe",
+			"article": [
+				"die"
+			],
+			"plural": "Hausaufgaben",
+			"uk": [
+				"домашнє завдання",
+				"домашня робота"
+			],
+			"example": {
+				"de": "Die Hausaufgabe ist schwer.",
+				"uk": "Домашнє завдання складне."
+			}
+		},
+		{
+			"id": "lernen",
+			"type": "verb",
+			"de": "lernen",
+			"uk": [
+				"вчитися",
+				"вчити",
+				"навчатися"
+			],
+			"ukAlso": [
+				"учити",
+				"учитися",
+				"вивчати",
+				"вивчити",
+				"навчитися",
+				"вчитись",
+				"навчатись",
+				"учитись",
+				"навчитись"
+			],
+			"forms": {
+				"present3": "lernt",
+				"preterite": "lernte",
+				"participle": "gelernt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"lerne"
+					],
+					[
+						"lernst"
+					],
+					[
+						"lernt"
+					],
+					[
+						"lernen"
+					],
+					[
+						"lernt"
+					],
+					[
+						"lernen"
+					]
+				],
+				"preterite": [
+					[
+						"lernte"
+					],
+					[
+						"lerntest"
+					],
+					[
+						"lernte"
+					],
+					[
+						"lernten"
+					],
+					[
+						"lerntet"
+					],
+					[
+						"lernten"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich lerne Deutsch.",
+				"uk": "Я вчу німецьку."
+			}
+		},
+		{
+			"id": "lesen",
+			"type": "verb",
+			"de": "lesen",
+			"uk": [
+				"читати",
+				"прочитати"
+			],
+			"forms": {
+				"present3": "liest",
+				"preterite": "las",
+				"participle": "gelesen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"lese"
+					],
+					[
+						"liest"
+					],
+					[
+						"liest"
+					],
+					[
+						"lesen"
+					],
+					[
+						"lest"
+					],
+					[
+						"lesen"
+					]
+				],
+				"preterite": [
+					[
+						"las"
+					],
+					[
+						"lasest",
+						"last"
+					],
+					[
+						"las"
+					],
+					[
+						"lasen"
+					],
+					[
+						"last"
+					],
+					[
+						"lasen"
+					]
+				]
+			},
+			"example": {
+				"de": "Sie liest ein Buch.",
+				"uk": "Вона читає книгу."
+			}
+		},
+		{
+			"id": "schreiben",
+			"type": "verb",
+			"de": "schreiben",
+			"uk": [
+				"писати",
+				"написати"
+			],
+			"forms": {
+				"present3": "schreibt",
+				"preterite": "schrieb",
+				"participle": "geschrieben",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"schreibe"
+					],
+					[
+						"schreibst"
+					],
+					[
+						"schreibt"
+					],
+					[
+						"schreiben"
+					],
+					[
+						"schreibt"
+					],
+					[
+						"schreiben"
+					]
+				],
+				"preterite": [
+					[
+						"schrieb"
+					],
+					[
+						"schriebst"
+					],
+					[
+						"schrieb"
+					],
+					[
+						"schrieben"
+					],
+					[
+						"schriebt"
+					],
+					[
+						"schrieben"
+					]
+				]
+			},
+			"example": {
+				"de": "Schreib mir bitte!",
+				"uk": "Напиши мені, будь ласка!"
+			}
+		},
+		{
+			"id": "hoeren",
+			"type": "verb",
+			"de": "hören",
+			"uk": [
+				"чути",
+				"слухати",
+				"почути"
+			],
+			"ukAlso": [
+				"послухати"
+			],
+			"forms": {
+				"present3": "hört",
+				"preterite": "hörte",
+				"participle": "gehört",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"höre"
+					],
+					[
+						"hörst"
+					],
+					[
+						"hört"
+					],
+					[
+						"hören"
+					],
+					[
+						"hört"
+					],
+					[
+						"hören"
+					]
+				],
+				"preterite": [
+					[
+						"hörte"
+					],
+					[
+						"hörtest"
+					],
+					[
+						"hörte"
+					],
+					[
+						"hörten"
+					],
+					[
+						"hörtet"
+					],
+					[
+						"hörten"
+					]
+				]
+			},
+			"example": {
+				"de": "Hören Sie mich?",
+				"uk": "Ви мене чуєте?"
+			}
+		},
+		{
+			"id": "wiederholen",
+			"type": "verb",
+			"de": "wiederholen",
+			"uk": [
+				"повторювати",
+				"повторити"
+			],
+			"forms": {
+				"present3": "wiederholt",
+				"preterite": "wiederholte",
+				"participle": "wiederholt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"wiederhole"
+					],
+					[
+						"wiederholst"
+					],
+					[
+						"wiederholt"
+					],
+					[
+						"wiederholen"
+					],
+					[
+						"wiederholt"
+					],
+					[
+						"wiederholen"
+					]
+				],
+				"preterite": [
+					[
+						"wiederholte"
+					],
+					[
+						"wiederholtest"
+					],
+					[
+						"wiederholte"
+					],
+					[
+						"wiederholten"
+					],
+					[
+						"wiederholtet"
+					],
+					[
+						"wiederholten"
+					]
+				]
+			},
+			"example": {
+				"de": "Bitte wiederholen Sie das.",
+				"uk": "Повторіть це, будь ласка."
+			}
+		},
+		{
+			"id": "vergessen",
+			"type": "verb",
+			"de": "vergessen",
+			"uk": [
+				"забувати",
+				"забути"
+			],
+			"forms": {
+				"present3": "vergisst",
+				"preterite": "vergaß",
+				"participle": "vergessen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"vergesse"
+					],
+					[
+						"vergisst"
+					],
+					[
+						"vergisst"
+					],
+					[
+						"vergessen"
+					],
+					[
+						"vergesst"
+					],
+					[
+						"vergessen"
+					]
+				],
+				"preterite": [
+					[
+						"vergaß"
+					],
+					[
+						"vergaßest",
+						"vergaßt"
+					],
+					[
+						"vergaß"
+					],
+					[
+						"vergaßen"
+					],
+					[
+						"vergaßt"
+					],
+					[
+						"vergaßen"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich vergesse das Wort immer.",
+				"uk": "Я завжди забуваю це слово."
+			}
+		},
+		{
+			"id": "leicht",
+			"type": "adjective",
+			"de": "leicht",
+			"uk": [
+				"легкий",
+				"простий"
+			],
+			"ukAlso": [
+				"легка",
+				"легке",
+				"легко",
+				"просто",
+				"легкі",
+				"проста",
+				"просте",
+				"прості"
+			],
+			"deAlso": [
+				{
+					"de": "einfach"
+				}
+			],
+			"example": {
+				"de": "Die Aufgabe ist leicht.",
+				"uk": "Завдання легке."
+			}
+		},
+		{
+			"id": "schwer",
+			"type": "adjective",
+			"de": "schwer",
+			"uk": [
+				"важкий",
+				"складний",
+				"тяжкий"
+			],
+			"ukAlso": [
+				"важка",
+				"складна",
+				"важко",
+				"складно",
+				"важке",
+				"важкі",
+				"складне",
+				"складні",
+				"тяжка",
+				"тяжке",
+				"тяжкі"
+			],
+			"deAlso": [
+				{
+					"de": "schwierig"
+				}
+			],
+			"example": {
+				"de": "Deutsch ist nicht schwer.",
+				"uk": "Німецька мова нескладна."
+			}
+		},
+		{
+			"id": "richtig",
+			"type": "adjective",
+			"de": "richtig",
+			"uk": [
+				"правильний"
+			],
+			"ukAlso": [
+				"правильна",
+				"правильно",
+				"правильне",
+				"правильні"
+			],
+			"deAlso": [
+				{
+					"de": "korrekt"
+				}
+			],
+			"example": {
+				"de": "Die Antwort ist richtig.",
+				"uk": "Відповідь правильна."
+			}
+		}
+	]
+}

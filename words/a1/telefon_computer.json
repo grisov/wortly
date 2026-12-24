@@ -1,0 +1,890 @@
+{
+	"format": 1,
+	"id": "a1/telefon_computer",
+	"version": 1,
+	"level": "A1",
+	"title": {
+		"uk": "Телефон і комп’ютер",
+		"de": "Telefon und Computer"
+	},
+	"words": [
+		{
+			"id": "telefon",
+			"type": "noun",
+			"de": "Telefon",
+			"article": [
+				"das"
+			],
+			"plural": "Telefone",
+			"uk": [
+				"телефон"
+			],
+			"example": {
+				"de": "Das Telefon klingelt.",
+				"uk": "Телефон дзвонить."
+			}
+		},
+		{
+			"id": "handy",
+			"type": "noun",
+			"de": "Handy",
+			"article": [
+				"das"
+			],
+			"plural": "Handys",
+			"uk": [
+				"мобільний телефон",
+				"мобільний",
+				"мобілка"
+			],
+			"ukAlso": [
+				"телефон",
+				"смартфон"
+			],
+			"deAlso": [
+				{
+					"de": "Mobiltelefon",
+					"article": [
+						"das"
+					]
+				},
+				{
+					"de": "Smartphone",
+					"article": [
+						"das"
+					]
+				}
+			],
+			"example": {
+				"de": "Mein Handy ist leer.",
+				"uk": "Мій мобільний розрядився."
+			}
+		},
+		{
+			"id": "computer",
+			"type": "noun",
+			"de": "Computer",
+			"article": [
+				"der"
+			],
+			"plural": "Computer",
+			"uk": [
+				"комп’ютер"
+			],
+			"deAlso": [
+				{
+					"de": "Rechner",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Der Computer ist langsam.",
+				"uk": "Комп’ютер повільний."
+			}
+		},
+		{
+			"id": "tastatur",
+			"type": "noun",
+			"de": "Tastatur",
+			"article": [
+				"die"
+			],
+			"plural": "Tastaturen",
+			"uk": [
+				"клавіатура"
+			],
+			"example": {
+				"de": "Die Tastatur ist neu.",
+				"uk": "Клавіатура нова."
+			}
+		},
+		{
+			"id": "taste",
+			"type": "noun",
+			"de": "Taste",
+			"article": [
+				"die"
+			],
+			"plural": "Tasten",
+			"uk": [
+				"клавіша",
+				"кнопка"
+			],
+			"example": {
+				"de": "Drücken Sie eine Taste.",
+				"uk": "Натисніть будь-яку клавішу."
+			}
+		},
+		{
+			"id": "bildschirm",
+			"type": "noun",
+			"de": "Bildschirm",
+			"article": [
+				"der"
+			],
+			"plural": "Bildschirme",
+			"uk": [
+				"екран",
+				"монітор"
+			],
+			"deAlso": [
+				{
+					"de": "Monitor",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Der Bildschirm bleibt dunkel.",
+				"uk": "Екран лишається темним."
+			}
+		},
+		{
+			"id": "kopfhoerer",
+			"type": "noun",
+			"de": "Kopfhörer",
+			"article": [
+				"der"
+			],
+			"plural": "Kopfhörer",
+			"uk": [
+				"навушники",
+				"навушник"
+			],
+			"hint": "в німецькій однина",
+			"example": {
+				"de": "Mein Kopfhörer ist kaputt.",
+				"uk": "Мої навушники зламалися."
+			}
+		},
+		{
+			"id": "datei",
+			"type": "noun",
+			"de": "Datei",
+			"article": [
+				"die"
+			],
+			"plural": "Dateien",
+			"uk": [
+				"файл"
+			],
+			"example": {
+				"de": "Öffne bitte die Datei.",
+				"uk": "Відкрий, будь ласка, файл."
+			}
+		},
+		{
+			"id": "ordner",
+			"type": "noun",
+			"de": "Ordner",
+			"article": [
+				"der"
+			],
+			"plural": "Ordner",
+			"uk": [
+				"папка",
+				"тека"
+			],
+			"deAlso": [
+				{
+					"de": "Verzeichnis",
+					"article": [
+						"das"
+					]
+				}
+			],
+			"hint": "на комп’ютері",
+			"example": {
+				"de": "Die Datei liegt im Ordner.",
+				"uk": "Файл лежить у папці."
+			}
+		},
+		{
+			"id": "programm",
+			"type": "noun",
+			"de": "Programm",
+			"article": [
+				"das"
+			],
+			"plural": "Programme",
+			"uk": [
+				"програма"
+			],
+			"example": {
+				"de": "Das Programm startet nicht.",
+				"uk": "Програма не запускається."
+			}
+		},
+		{
+			"id": "passwort",
+			"type": "noun",
+			"de": "Passwort",
+			"article": [
+				"das"
+			],
+			"plural": "Passwörter",
+			"uk": [
+				"пароль"
+			],
+			"deAlso": [
+				{
+					"de": "Kennwort",
+					"article": [
+						"das"
+					]
+				}
+			],
+			"example": {
+				"de": "Das Passwort ist falsch.",
+				"uk": "Пароль неправильний."
+			}
+		},
+		{
+			"id": "nachricht",
+			"type": "noun",
+			"de": "Nachricht",
+			"article": [
+				"die"
+			],
+			"plural": "Nachrichten",
+			"uk": [
+				"повідомлення",
+				"новина",
+				"звістка"
+			],
+			"deAlso": [
+				{
+					"de": "Mitteilung",
+					"article": [
+						"die"
+					]
+				}
+			],
+			"example": {
+				"de": "Ich habe eine Nachricht bekommen.",
+				"uk": "Я отримав повідомлення."
+			}
+		},
+		{
+			"id": "internet",
+			"type": "noun",
+			"de": "Internet",
+			"article": [
+				"das"
+			],
+			"plural": null,
+			"uk": [
+				"інтернет"
+			],
+			"deAlso": [
+				{
+					"de": "Netz",
+					"article": [
+						"das"
+					]
+				}
+			],
+			"example": {
+				"de": "Das Internet ist heute langsam.",
+				"uk": "Інтернет сьогодні повільний."
+			}
+		},
+		{
+			"id": "anruf",
+			"type": "noun",
+			"de": "Anruf",
+			"article": [
+				"der"
+			],
+			"plural": "Anrufe",
+			"uk": [
+				"дзвінок",
+				"телефонний дзвінок",
+				"виклик"
+			],
+			"hint": "телефонний",
+			"example": {
+				"de": "Danke für Ihren Anruf.",
+				"uk": "Дякую за ваш дзвінок."
+			}
+		},
+		{
+			"id": "stimme",
+			"type": "noun",
+			"de": "Stimme",
+			"article": [
+				"die"
+			],
+			"plural": "Stimmen",
+			"uk": [
+				"голос"
+			],
+			"example": {
+				"de": "Ihre Stimme ist angenehm.",
+				"uk": "Її голос приємний."
+			}
+		},
+		{
+			"id": "anrufen",
+			"type": "verb",
+			"de": "anrufen",
+			"uk": [
+				"телефонувати",
+				"зателефонувати",
+				"дзвонити"
+			],
+			"ukAlso": [
+				"подзвонити"
+			],
+			"deAlso": [
+				{
+					"de": "telefonieren"
+				}
+			],
+			"forms": {
+				"present3": "ruft an",
+				"preterite": "rief an",
+				"participle": "angerufen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"rufe an"
+					],
+					[
+						"rufst an"
+					],
+					[
+						"ruft an"
+					],
+					[
+						"rufen an"
+					],
+					[
+						"ruft an"
+					],
+					[
+						"rufen an"
+					]
+				],
+				"preterite": [
+					[
+						"rief an"
+					],
+					[
+						"riefst an"
+					],
+					[
+						"rief an"
+					],
+					[
+						"riefen an"
+					],
+					[
+						"rieft an"
+					],
+					[
+						"riefen an"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich rufe dich morgen an.",
+				"uk": "Я зателефоную тобі завтра."
+			}
+		},
+		{
+			"id": "druecken",
+			"type": "verb",
+			"de": "drücken",
+			"uk": [
+				"натискати",
+				"натиснути",
+				"тиснути"
+			],
+			"forms": {
+				"present3": "drückt",
+				"preterite": "drückte",
+				"participle": "gedrückt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"drücke"
+					],
+					[
+						"drückst"
+					],
+					[
+						"drückt"
+					],
+					[
+						"drücken"
+					],
+					[
+						"drückt"
+					],
+					[
+						"drücken"
+					]
+				],
+				"preterite": [
+					[
+						"drückte"
+					],
+					[
+						"drücktest"
+					],
+					[
+						"drückte"
+					],
+					[
+						"drückten"
+					],
+					[
+						"drücktet"
+					],
+					[
+						"drückten"
+					]
+				]
+			},
+			"example": {
+				"de": "Drücken Sie die Taste F2.",
+				"uk": "Натисніть клавішу F2."
+			}
+		},
+		{
+			"id": "oeffnen",
+			"type": "verb",
+			"de": "öffnen",
+			"uk": [
+				"відкривати",
+				"відкрити",
+				"відчиняти"
+			],
+			"ukAlso": [
+				"відчинити"
+			],
+			"deAlso": [
+				{
+					"de": "aufmachen"
+				}
+			],
+			"forms": {
+				"present3": "öffnet",
+				"preterite": "öffnete",
+				"participle": "geöffnet",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"öffne"
+					],
+					[
+						"öffnest"
+					],
+					[
+						"öffnet"
+					],
+					[
+						"öffnen"
+					],
+					[
+						"öffnet"
+					],
+					[
+						"öffnen"
+					]
+				],
+				"preterite": [
+					[
+						"öffnete"
+					],
+					[
+						"öffnetest"
+					],
+					[
+						"öffnete"
+					],
+					[
+						"öffneten"
+					],
+					[
+						"öffnetet"
+					],
+					[
+						"öffneten"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich öffne die Datei.",
+				"uk": "Я відкриваю файл."
+			}
+		},
+		{
+			"id": "schliessen",
+			"type": "verb",
+			"de": "schließen",
+			"uk": [
+				"закривати",
+				"закрити",
+				"зачиняти"
+			],
+			"ukAlso": [
+				"зачинити"
+			],
+			"deAlso": [
+				{
+					"de": "zumachen"
+				}
+			],
+			"forms": {
+				"present3": "schließt",
+				"preterite": "schloss",
+				"participle": "geschlossen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"schließe"
+					],
+					[
+						"schließt"
+					],
+					[
+						"schließt"
+					],
+					[
+						"schließen"
+					],
+					[
+						"schließt"
+					],
+					[
+						"schließen"
+					]
+				],
+				"preterite": [
+					[
+						"schloss"
+					],
+					[
+						"schlossest",
+						"schlosst"
+					],
+					[
+						"schloss"
+					],
+					[
+						"schlossen"
+					],
+					[
+						"schlosst"
+					],
+					[
+						"schlossen"
+					]
+				]
+			},
+			"example": {
+				"de": "Schließen Sie das Fenster.",
+				"uk": "Закрийте вікно."
+			}
+		},
+		{
+			"id": "speichern",
+			"type": "verb",
+			"de": "speichern",
+			"uk": [
+				"зберігати",
+				"зберегти"
+			],
+			"forms": {
+				"present3": "speichert",
+				"preterite": "speicherte",
+				"participle": "gespeichert",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"speichere",
+						"speichre"
+					],
+					[
+						"speicherst"
+					],
+					[
+						"speichert"
+					],
+					[
+						"speichern"
+					],
+					[
+						"speichert"
+					],
+					[
+						"speichern"
+					]
+				],
+				"preterite": [
+					[
+						"speicherte"
+					],
+					[
+						"speichertest"
+					],
+					[
+						"speicherte"
+					],
+					[
+						"speicherten"
+					],
+					[
+						"speichertet"
+					],
+					[
+						"speicherten"
+					]
+				]
+			},
+			"example": {
+				"de": "Vergiss nicht zu speichern!",
+				"uk": "Не забудь зберегти!"
+			}
+		},
+		{
+			"id": "loeschen",
+			"type": "verb",
+			"de": "löschen",
+			"uk": [
+				"видаляти",
+				"видалити",
+				"стирати"
+			],
+			"ukAlso": [
+				"стерти"
+			],
+			"deAlso": [
+				{
+					"de": "entfernen"
+				}
+			],
+			"forms": {
+				"present3": "löscht",
+				"preterite": "löschte",
+				"participle": "gelöscht",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"lösche"
+					],
+					[
+						"löschst"
+					],
+					[
+						"löscht"
+					],
+					[
+						"löschen"
+					],
+					[
+						"löscht"
+					],
+					[
+						"löschen"
+					]
+				],
+				"preterite": [
+					[
+						"löschte"
+					],
+					[
+						"löschtest"
+					],
+					[
+						"löschte"
+					],
+					[
+						"löschten"
+					],
+					[
+						"löschtet"
+					],
+					[
+						"löschten"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich lösche die Nachricht.",
+				"uk": "Я видаляю повідомлення."
+			}
+		},
+		{
+			"id": "herunterladen",
+			"type": "verb",
+			"de": "herunterladen",
+			"uk": [
+				"завантажувати",
+				"завантажити",
+				"скачувати"
+			],
+			"ukAlso": [
+				"скачати"
+			],
+			"deAlso": [
+				{
+					"de": "downloaden"
+				},
+				{
+					"de": "runterladen"
+				}
+			],
+			"hint": "з інтернету",
+			"forms": {
+				"present3": "lädt herunter",
+				"preterite": "lud herunter",
+				"participle": "heruntergeladen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"lade herunter"
+					],
+					[
+						"lädst herunter"
+					],
+					[
+						"lädt herunter"
+					],
+					[
+						"laden herunter"
+					],
+					[
+						"ladet herunter"
+					],
+					[
+						"laden herunter"
+					]
+				],
+				"preterite": [
+					[
+						"lud herunter"
+					],
+					[
+						"ludest herunter",
+						"ludst herunter"
+					],
+					[
+						"lud herunter"
+					],
+					[
+						"luden herunter"
+					],
+					[
+						"ludet herunter"
+					],
+					[
+						"luden herunter"
+					]
+				]
+			},
+			"example": {
+				"de": "Er lädt das Programm herunter.",
+				"uk": "Він завантажує програму."
+			}
+		},
+		{
+			"id": "kaputt",
+			"type": "adjective",
+			"de": "kaputt",
+			"uk": [
+				"зламаний",
+				"зіпсований",
+				"поламаний"
+			],
+			"ukAlso": [
+				"зламана",
+				"зламане",
+				"зламані",
+				"зіпсована",
+				"зіпсоване",
+				"зіпсовані",
+				"поламана",
+				"поламане",
+				"поламані"
+			],
+			"deAlso": [
+				{
+					"de": "defekt"
+				}
+			],
+			"example": {
+				"de": "Der Computer ist kaputt.",
+				"uk": "Комп’ютер зламаний."
+			}
+		},
+		{
+			"id": "langsam",
+			"type": "adjective",
+			"de": "langsam",
+			"uk": [
+				"повільний"
+			],
+			"ukAlso": [
+				"повільна",
+				"повільно",
+				"повільне",
+				"повільні"
+			],
+			"example": {
+				"de": "Das Internet ist langsam.",
+				"uk": "Інтернет повільний."
+			}
+		},
+		{
+			"id": "e-mail",
+			"type": "noun",
+			"de": "E-Mail",
+			"article": [
+				"die"
+			],
+			"plural": "E-Mails",
+			"uk": [
+				"електронний лист",
+				"електронна пошта",
+				"імейл"
+			],
+			"ukAlso": [
+				"емейл",
+				"мейл",
+				"електронне повідомлення"
+			],
+			"deAlso": [
+				{
+					"de": "Mail",
+					"article": [
+						"die"
+					]
+				}
+			],
+			"example": {
+				"de": "Ich schreibe eine E-Mail.",
+				"uk": "Я пишу електронного листа."
+			}
+		}
+	]
+}

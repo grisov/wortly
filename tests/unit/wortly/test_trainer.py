@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import patch
 
 from wortlySupport import REAL_CONFIGOBJ, CallbackCommand, LangChangeCommand, brailled, finishSpeaking, module, options, runDelayed, spoken, state
-from wortlySupport.case import ARZT, FIEBER, HELFEN, KOEPFE, PRAXIS, AddonTestCase, FakeAudio
+from wortlySupport.case import ARZT, FIEBER, HELFEN, KOEPFE, PRAXIS, AddonTestCase, FakeAudio, makeWord
 
 trainerModule, messages = module("trainer"), module("messages")
 Session, Exercise = module("session").Session, module("session").Exercise
@@ -222,6 +222,16 @@ class TestFeedback(TrainerTestCase):
 			self.answer("дктор")[0],
 			"Wrong. It seems you mean доктор. Missing letter: о, letter 2. The right answer: лікар, доктор",
 		)
+
+	def test_rare_translation_is_not_told(self):
+		word = makeWord("w", "Freund", "друг", "приятель", article=("der",), ukAlso=("товариш",))
+		for answer, expected in (
+			("товариш", "Right."),
+			("стіл", "Wrong. The right answer: друг, приятель"),
+			("товарш", "Wrong. It seems you mean товариш. Missing letter: и, letter 6. The right answer: друг, приятель"),
+		):
+			self.start(Exercise.DE_TO_UK, word)
+			self.assertEqual(self.answer(answer)[1], expected)
 
 	def test_spelling_and_pronunciation_after_the_answer(self):
 		self.start(Exercise.UK_TO_DE, KOEPFE)

@@ -123,6 +123,41 @@ class Progress:
 		return progress, valid
 
 
+def _getDueDate(
+	progress: Progress,
+	setId: str,
+	word: Word,
+	skills: Sequence[Skill],
+	today: date,
+) -> date | None:
+	"""Get the day when a word is to be repeated, None for a new word."""
+	cards = [progress.cards.get((setId, word.id, skill)) for skill in skills]
+	if not any(cards):
+		return None
+	# A skill that was never judged is due together with the others
+	return min(card.due if card else today for card in cards)
+
+
+def countDueWords(
+	progress: Progress,
+	setId: str,
+	words: Iterable[Word],
+	skills: Sequence[Skill],
+	today: date,
+) -> int:
+	"""Count the words to be repeated today, without the new ones.
+
+	:param progress: the progress of all words
+	:param setId: the word set
+	:param words: the words suitable for the exercise
+	:param skills: the skills trained by the exercise
+	:param today: the current day
+	:return: the number of words
+	"""
+	dates = (_getDueDate(progress, setId, word, skills, today) for word in words)
+	return sum(due is not None and due <= today for due in dates)
+
+
 def selectWords(
 	progress: Progress,
 	setId: str,
@@ -147,13 +182,11 @@ def selectWords(
 	new: list[Word] = []
 	dates: dict[str, date] = {}
 	for word in words:
-		cards = [progress.cards.get((setId, word.id, skill)) for skill in skills]
-		if not any(cards):
+		dueDate = _getDueDate(progress, setId, word, skills, today)
+		if dueDate is None:
 			new.append(word)
-			continue
-		# A skill that was never judged is due together with the others
-		dates[word.id] = min(card.due if card else today for card in cards)
-		if dates[word.id] <= today:
+		elif dueDate <= today:
+			dates[word.id] = dueDate
 			due.append(word)
 	shuffle(due)
 	due.sort(key=lambda word: dates[word.id])

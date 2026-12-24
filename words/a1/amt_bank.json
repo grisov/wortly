@@ -1,0 +1,759 @@
+{
+	"format": 1,
+	"id": "a1/amt_bank",
+	"version": 1,
+	"level": "A1",
+	"title": {
+		"uk": "В установі та банку",
+		"de": "Amt und Bank"
+	},
+	"words": [
+		{
+			"id": "amt",
+			"type": "noun",
+			"de": "Amt",
+			"article": [
+				"das"
+			],
+			"plural": "Ämter",
+			"uk": [
+				"установа",
+				"відомство",
+				"управління"
+			],
+			"deAlso": [
+				{
+					"de": "Behörde",
+					"article": [
+						"die"
+					]
+				}
+			],
+			"example": {
+				"de": "Das Amt öffnet um acht.",
+				"uk": "Установа відчиняється о восьмій."
+			}
+		},
+		{
+			"id": "formular",
+			"type": "noun",
+			"de": "Formular",
+			"article": [
+				"das"
+			],
+			"plural": "Formulare",
+			"uk": [
+				"бланк",
+				"формуляр",
+				"анкета"
+			],
+			"example": {
+				"de": "Füllen Sie bitte das Formular aus.",
+				"uk": "Заповніть, будь ласка, бланк."
+			}
+		},
+		{
+			"id": "antrag",
+			"type": "noun",
+			"de": "Antrag",
+			"article": [
+				"der"
+			],
+			"plural": "Anträge",
+			"uk": [
+				"заява",
+				"клопотання"
+			],
+			"example": {
+				"de": "Ich möchte einen Antrag stellen.",
+				"uk": "Я хочу подати заяву."
+			}
+		},
+		{
+			"id": "unterschrift",
+			"type": "noun",
+			"de": "Unterschrift",
+			"article": [
+				"die"
+			],
+			"plural": "Unterschriften",
+			"uk": [
+				"підпис"
+			],
+			"example": {
+				"de": "Hier fehlt die Unterschrift.",
+				"uk": "Тут бракує підпису."
+			}
+		},
+		{
+			"id": "ausweis",
+			"type": "noun",
+			"de": "Ausweis",
+			"article": [
+				"der"
+			],
+			"plural": "Ausweise",
+			"uk": [
+				"посвідчення особи",
+				"посвідчення",
+				"документ"
+			],
+			"deAlso": [
+				{
+					"de": "Personalausweis",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Ihren Ausweis, bitte.",
+				"uk": "Ваше посвідчення, будь ласка."
+			}
+		},
+		{
+			"id": "dokument",
+			"type": "noun",
+			"de": "Dokument",
+			"article": [
+				"das"
+			],
+			"plural": "Dokumente",
+			"uk": [
+				"документ"
+			],
+			"example": {
+				"de": "Das Dokument ist wichtig.",
+				"uk": "Документ важливий."
+			}
+		},
+		{
+			"id": "kopie",
+			"type": "noun",
+			"de": "Kopie",
+			"article": [
+				"die"
+			],
+			"plural": "Kopien",
+			"uk": [
+				"копія",
+				"ксерокопія"
+			],
+			"example": {
+				"de": "Ich brauche eine Kopie.",
+				"uk": "Мені потрібна копія."
+			}
+		},
+		{
+			"id": "nummer",
+			"type": "noun",
+			"de": "Nummer",
+			"article": [
+				"die"
+			],
+			"plural": "Nummern",
+			"uk": [
+				"номер"
+			],
+			"example": {
+				"de": "Welche Nummer haben Sie?",
+				"uk": "Який у вас номер?"
+			}
+		},
+		{
+			"id": "bank",
+			"type": "noun",
+			"de": "Bank",
+			"article": [
+				"die"
+			],
+			"plural": "Banken",
+			"uk": [
+				"банк"
+			],
+			"ukAlso": [
+				"лавка"
+			],
+			"hint": "фінансова установа",
+			"example": {
+				"de": "Die Bank ist geschlossen.",
+				"uk": "Банк зачинений."
+			}
+		},
+		{
+			"id": "konto",
+			"type": "noun",
+			"de": "Konto",
+			"article": [
+				"das"
+			],
+			"plural": "Konten",
+			"pluralAlso": [
+				"Kontos"
+			],
+			"uk": [
+				"рахунок",
+				"банківський рахунок"
+			],
+			"hint": "у банку",
+			"example": {
+				"de": "Ich habe ein Konto bei der Bank.",
+				"uk": "У мене є рахунок у банку."
+			}
+		},
+		{
+			"id": "karte",
+			"type": "noun",
+			"de": "Karte",
+			"article": [
+				"die"
+			],
+			"plural": "Karten",
+			"uk": [
+				"картка",
+				"карта"
+			],
+			"example": {
+				"de": "Die Karte ist gesperrt.",
+				"uk": "Картку заблоковано."
+			}
+		},
+		{
+			"id": "post",
+			"type": "noun",
+			"de": "Post",
+			"article": [
+				"die"
+			],
+			"plural": null,
+			"uk": [
+				"пошта"
+			],
+			"example": {
+				"de": "Die Post ist um die Ecke.",
+				"uk": "Пошта за рогом."
+			}
+		},
+		{
+			"id": "brief",
+			"type": "noun",
+			"de": "Brief",
+			"article": [
+				"der"
+			],
+			"plural": "Briefe",
+			"uk": [
+				"лист"
+			],
+			"hint": "поштовий",
+			"example": {
+				"de": "Der Brief ist vom Amt.",
+				"uk": "Цей лист з установи."
+			}
+		},
+		{
+			"id": "paket",
+			"type": "noun",
+			"de": "Paket",
+			"article": [
+				"das"
+			],
+			"plural": "Pakete",
+			"uk": [
+				"посилка",
+				"пакунок",
+				"пакет"
+			],
+			"example": {
+				"de": "Das Paket ist angekommen.",
+				"uk": "Посилка прибула."
+			}
+		},
+		{
+			"id": "briefmarke",
+			"type": "noun",
+			"de": "Briefmarke",
+			"article": [
+				"die"
+			],
+			"plural": "Briefmarken",
+			"uk": [
+				"поштова марка",
+				"марка"
+			],
+			"example": {
+				"de": "Eine Briefmarke, bitte.",
+				"uk": "Одну марку, будь ласка."
+			}
+		},
+		{
+			"id": "problem",
+			"type": "noun",
+			"de": "Problem",
+			"article": [
+				"das"
+			],
+			"plural": "Probleme",
+			"uk": [
+				"проблема"
+			],
+			"example": {
+				"de": "Es gibt ein Problem.",
+				"uk": "Є проблема."
+			}
+		},
+		{
+			"id": "ausfuellen",
+			"type": "verb",
+			"de": "ausfüllen",
+			"uk": [
+				"заповнювати",
+				"заповнити"
+			],
+			"forms": {
+				"present3": "füllt aus",
+				"preterite": "füllte aus",
+				"participle": "ausgefüllt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"fülle aus"
+					],
+					[
+						"füllst aus"
+					],
+					[
+						"füllt aus"
+					],
+					[
+						"füllen aus"
+					],
+					[
+						"füllt aus"
+					],
+					[
+						"füllen aus"
+					]
+				],
+				"preterite": [
+					[
+						"füllte aus"
+					],
+					[
+						"fülltest aus"
+					],
+					[
+						"füllte aus"
+					],
+					[
+						"füllten aus"
+					],
+					[
+						"fülltet aus"
+					],
+					[
+						"füllten aus"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich fülle das Formular aus.",
+				"uk": "Я заповнюю бланк."
+			}
+		},
+		{
+			"id": "unterschreiben",
+			"type": "verb",
+			"de": "unterschreiben",
+			"uk": [
+				"підписувати",
+				"підписати",
+				"підписуватися"
+			],
+			"ukAlso": [
+				"підписуватись"
+			],
+			"forms": {
+				"present3": "unterschreibt",
+				"preterite": "unterschrieb",
+				"participle": "unterschrieben",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"unterschreibe"
+					],
+					[
+						"unterschreibst"
+					],
+					[
+						"unterschreibt"
+					],
+					[
+						"unterschreiben"
+					],
+					[
+						"unterschreibt"
+					],
+					[
+						"unterschreiben"
+					]
+				],
+				"preterite": [
+					[
+						"unterschrieb"
+					],
+					[
+						"unterschriebst"
+					],
+					[
+						"unterschrieb"
+					],
+					[
+						"unterschrieben"
+					],
+					[
+						"unterschriebt"
+					],
+					[
+						"unterschrieben"
+					]
+				]
+			},
+			"example": {
+				"de": "Bitte unterschreiben Sie hier.",
+				"uk": "Підпишіть, будь ласка, тут."
+			}
+		},
+		{
+			"id": "anmelden",
+			"type": "verb",
+			"de": "anmelden",
+			"uk": [
+				"реєструвати",
+				"зареєструвати",
+				"записувати"
+			],
+			"ukAlso": [
+				"записати",
+				"реєструватися",
+				"зареєструватися",
+				"реєструватись",
+				"зареєструватись"
+			],
+			"forms": {
+				"present3": "meldet an",
+				"preterite": "meldete an",
+				"participle": "angemeldet",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"melde an"
+					],
+					[
+						"meldest an"
+					],
+					[
+						"meldet an"
+					],
+					[
+						"melden an"
+					],
+					[
+						"meldet an"
+					],
+					[
+						"melden an"
+					]
+				],
+				"preterite": [
+					[
+						"meldete an"
+					],
+					[
+						"meldetest an"
+					],
+					[
+						"meldete an"
+					],
+					[
+						"meldeten an"
+					],
+					[
+						"meldetet an"
+					],
+					[
+						"meldeten an"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich möchte mein Kind anmelden.",
+				"uk": "Я хочу записати свою дитину."
+			}
+		},
+		{
+			"id": "schicken",
+			"type": "verb",
+			"de": "schicken",
+			"uk": [
+				"надсилати",
+				"надіслати",
+				"посилати"
+			],
+			"ukAlso": [
+				"відправляти",
+				"відправити",
+				"послати"
+			],
+			"deAlso": [
+				{
+					"de": "senden"
+				}
+			],
+			"forms": {
+				"present3": "schickt",
+				"preterite": "schickte",
+				"participle": "geschickt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"schicke"
+					],
+					[
+						"schickst"
+					],
+					[
+						"schickt"
+					],
+					[
+						"schicken"
+					],
+					[
+						"schickt"
+					],
+					[
+						"schicken"
+					]
+				],
+				"preterite": [
+					[
+						"schickte"
+					],
+					[
+						"schicktest"
+					],
+					[
+						"schickte"
+					],
+					[
+						"schickten"
+					],
+					[
+						"schicktet"
+					],
+					[
+						"schickten"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich schicke ein Paket.",
+				"uk": "Я надсилаю посилку."
+			}
+		},
+		{
+			"id": "bekommen",
+			"type": "verb",
+			"de": "bekommen",
+			"uk": [
+				"отримувати",
+				"отримати",
+				"одержувати"
+			],
+			"ukAlso": [
+				"одержати"
+			],
+			"deAlso": [
+				{
+					"de": "erhalten"
+				},
+				{
+					"de": "kriegen"
+				}
+			],
+			"forms": {
+				"present3": "bekommt",
+				"preterite": "bekam",
+				"participle": "bekommen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"bekomme"
+					],
+					[
+						"bekommst"
+					],
+					[
+						"bekommt"
+					],
+					[
+						"bekommen"
+					],
+					[
+						"bekommt"
+					],
+					[
+						"bekommen"
+					]
+				],
+				"preterite": [
+					[
+						"bekam"
+					],
+					[
+						"bekamst"
+					],
+					[
+						"bekam"
+					],
+					[
+						"bekamen"
+					],
+					[
+						"bekamt"
+					],
+					[
+						"bekamen"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich bekomme einen Brief.",
+				"uk": "Я отримую лист."
+			}
+		},
+		{
+			"id": "erklaeren",
+			"type": "verb",
+			"de": "erklären",
+			"uk": [
+				"пояснювати",
+				"пояснити"
+			],
+			"forms": {
+				"present3": "erklärt",
+				"preterite": "erklärte",
+				"participle": "erklärt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"erkläre"
+					],
+					[
+						"erklärst"
+					],
+					[
+						"erklärt"
+					],
+					[
+						"erklären"
+					],
+					[
+						"erklärt"
+					],
+					[
+						"erklären"
+					]
+				],
+				"preterite": [
+					[
+						"erklärte"
+					],
+					[
+						"erklärtest"
+					],
+					[
+						"erklärte"
+					],
+					[
+						"erklärten"
+					],
+					[
+						"erklärtet"
+					],
+					[
+						"erklärten"
+					]
+				]
+			},
+			"example": {
+				"de": "Können Sie das erklären?",
+				"uk": "Ви можете це пояснити?"
+			}
+		},
+		{
+			"id": "gueltig",
+			"type": "adjective",
+			"de": "gültig",
+			"uk": [
+				"дійсний",
+				"чинний"
+			],
+			"ukAlso": [
+				"дійсна",
+				"чинна",
+				"дійсне",
+				"дійсні",
+				"чинне",
+				"чинні"
+			],
+			"example": {
+				"de": "Der Pass ist noch gültig.",
+				"uk": "Паспорт ще дійсний."
+			}
+		},
+		{
+			"id": "kostenlos",
+			"type": "adjective",
+			"de": "kostenlos",
+			"uk": [
+				"безкоштовний",
+				"безплатний"
+			],
+			"ukAlso": [
+				"безкоштовна",
+				"безкоштовно",
+				"безплатно",
+				"безкоштовне",
+				"безкоштовні",
+				"безплатна",
+				"безплатне",
+				"безплатні"
+			],
+			"deAlso": [
+				{
+					"de": "gratis"
+				},
+				{
+					"de": "umsonst"
+				}
+			],
+			"example": {
+				"de": "Die Kopie ist kostenlos.",
+				"uk": "Копія безкоштовна."
+			}
+		}
+	]
+}

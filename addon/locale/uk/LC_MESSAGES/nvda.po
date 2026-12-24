@@ -18,13 +18,19 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 
-#. Translators: A word set in the list, e.g. "A1. At the doctor, 25 words"
+#. Translators: A word set in the list, e.g. "At the doctor, A1, 25 words".
+#. The title is the first, so it can be found by pressing its first letter
 #, python-brace-format
-msgid "{level}. {title}, {count} word"
-msgid_plural "{level}. {title}, {count} words"
-msgstr[0] "{level}. {title}, {count} слово"
-msgstr[1] "{level}. {title}, {count} слова"
-msgstr[2] "{level}. {title}, {count} слів"
+msgid "{title}, {level}, {count} word"
+msgid_plural "{title}, {level}, {count} words"
+msgstr[0] "{title}, {level}, {count} слово"
+msgstr[1] "{title}, {level}, {count} слова"
+msgstr[2] "{title}, {level}, {count} слів"
+
+#. Translators: Added to a word set in the list if some of its words are to be repeated today
+#, python-brace-format
+msgid "to repeat: {count}"
+msgstr "повторити: {count}"
 
 #. Translators: The label of the list of word sets
 msgid "&Word set:"
@@ -393,7 +399,5 @@ msgstr "Вивчайте німецькі слова за допомогою к�
 
 #. Brief changelog for this version
 #. Translators: what's new content for the add-on version to be shown in the add-on store
-msgid ""
-"The first development version: four exercises with spaced repetition and the "
-"word set \"At the doctor\"."
-msgstr "Перша версія для розробки: чотири вправи з інтервальним повторенням і набір слів «У лікаря»."
+msgid "The first development version: four exercises with spaced repetition and 19 word sets."
+msgstr "Перша версія для розробки: чотири вправи з інтервальним повторенням і 19 наборів слів."

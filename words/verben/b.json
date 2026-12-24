@@ -1,0 +1,1191 @@
+{
+	"format": 1,
+	"id": "verben/b",
+	"version": 1,
+	"level": "A1-A2",
+	"title": {
+		"uk": "Неправильні дієслова: ei - ie та ie - o",
+		"de": "Verben: ei - ie und ie - o"
+	},
+	"words": [
+		{
+			"id": "bleiben",
+			"type": "verb",
+			"de": "bleiben",
+			"uk": [
+				"залишатися",
+				"залишитися",
+				"лишатися"
+			],
+			"ukAlso": [
+				"лишитися",
+				"залишатись",
+				"залишитись",
+				"лишатись",
+				"лишитись"
+			],
+			"forms": {
+				"present3": "bleibt",
+				"preterite": "blieb",
+				"participle": "geblieben",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"bleibe"
+					],
+					[
+						"bleibst"
+					],
+					[
+						"bleibt"
+					],
+					[
+						"bleiben"
+					],
+					[
+						"bleibt"
+					],
+					[
+						"bleiben"
+					]
+				],
+				"preterite": [
+					[
+						"blieb"
+					],
+					[
+						"bliebst"
+					],
+					[
+						"blieb"
+					],
+					[
+						"blieben"
+					],
+					[
+						"bliebt"
+					],
+					[
+						"blieben"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich bleibe zu Hause.",
+				"uk": "Я залишаюся вдома."
+			}
+		},
+		{
+			"id": "schreiben",
+			"type": "verb",
+			"de": "schreiben",
+			"uk": [
+				"писати",
+				"написати"
+			],
+			"forms": {
+				"present3": "schreibt",
+				"preterite": "schrieb",
+				"participle": "geschrieben",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"schreibe"
+					],
+					[
+						"schreibst"
+					],
+					[
+						"schreibt"
+					],
+					[
+						"schreiben"
+					],
+					[
+						"schreibt"
+					],
+					[
+						"schreiben"
+					]
+				],
+				"preterite": [
+					[
+						"schrieb"
+					],
+					[
+						"schriebst"
+					],
+					[
+						"schrieb"
+					],
+					[
+						"schrieben"
+					],
+					[
+						"schriebt"
+					],
+					[
+						"schrieben"
+					]
+				]
+			},
+			"example": {
+				"de": "Er schreibt einen Brief.",
+				"uk": "Він пише лист."
+			}
+		},
+		{
+			"id": "steigen",
+			"type": "verb",
+			"de": "steigen",
+			"uk": [
+				"підніматися",
+				"зростати",
+				"піднятися"
+			],
+			"ukAlso": [
+				"підніматись",
+				"піднятись"
+			],
+			"forms": {
+				"present3": "steigt",
+				"preterite": "stieg",
+				"participle": "gestiegen",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"steige"
+					],
+					[
+						"steigst"
+					],
+					[
+						"steigt"
+					],
+					[
+						"steigen"
+					],
+					[
+						"steigt"
+					],
+					[
+						"steigen"
+					]
+				],
+				"preterite": [
+					[
+						"stieg"
+					],
+					[
+						"stiegst"
+					],
+					[
+						"stieg"
+					],
+					[
+						"stiegen"
+					],
+					[
+						"stiegt"
+					],
+					[
+						"stiegen"
+					]
+				]
+			},
+			"example": {
+				"de": "Die Preise steigen.",
+				"uk": "Ціни зростають."
+			}
+		},
+		{
+			"id": "scheinen",
+			"type": "verb",
+			"de": "scheinen",
+			"uk": [
+				"світити",
+				"сяяти",
+				"здаватися"
+			],
+			"ukAlso": [
+				"здаватись"
+			],
+			"hint": "про сонце",
+			"forms": {
+				"present3": "scheint",
+				"preterite": "schien",
+				"participle": "geschienen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"scheine"
+					],
+					[
+						"scheinst"
+					],
+					[
+						"scheint"
+					],
+					[
+						"scheinen"
+					],
+					[
+						"scheint"
+					],
+					[
+						"scheinen"
+					]
+				],
+				"preterite": [
+					[
+						"schien"
+					],
+					[
+						"schienst"
+					],
+					[
+						"schien"
+					],
+					[
+						"schienen"
+					],
+					[
+						"schient"
+					],
+					[
+						"schienen"
+					]
+				]
+			},
+			"example": {
+				"de": "Die Sonne scheint.",
+				"uk": "Сонце світить."
+			}
+		},
+		{
+			"id": "leihen",
+			"type": "verb",
+			"de": "leihen",
+			"uk": [
+				"позичати",
+				"позичити"
+			],
+			"deAlso": [
+				{
+					"de": "ausleihen"
+				},
+				{
+					"de": "borgen"
+				}
+			],
+			"forms": {
+				"present3": "leiht",
+				"preterite": "lieh",
+				"participle": "geliehen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"leihe"
+					],
+					[
+						"leihst"
+					],
+					[
+						"leiht"
+					],
+					[
+						"leihen"
+					],
+					[
+						"leiht"
+					],
+					[
+						"leihen"
+					]
+				],
+				"preterite": [
+					[
+						"lieh"
+					],
+					[
+						"liehst"
+					],
+					[
+						"lieh"
+					],
+					[
+						"liehen"
+					],
+					[
+						"lieht"
+					],
+					[
+						"liehen"
+					]
+				]
+			},
+			"example": {
+				"de": "Leihst du mir das Buch?",
+				"uk": "Позичиш мені книжку?"
+			}
+		},
+		{
+			"id": "schneiden",
+			"type": "verb",
+			"de": "schneiden",
+			"uk": [
+				"різати",
+				"нарізати",
+				"порізати"
+			],
+			"forms": {
+				"present3": "schneidet",
+				"preterite": "schnitt",
+				"participle": "geschnitten",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"schneide"
+					],
+					[
+						"schneidest"
+					],
+					[
+						"schneidet"
+					],
+					[
+						"schneiden"
+					],
+					[
+						"schneidet"
+					],
+					[
+						"schneiden"
+					]
+				],
+				"preterite": [
+					[
+						"schnitt"
+					],
+					[
+						"schnittest",
+						"schnittst"
+					],
+					[
+						"schnitt"
+					],
+					[
+						"schnitten"
+					],
+					[
+						"schnittet"
+					],
+					[
+						"schnitten"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich schneide das Brot.",
+				"uk": "Я ріжу хліб."
+			}
+		},
+		{
+			"id": "reiten",
+			"type": "verb",
+			"de": "reiten",
+			"uk": [
+				"їздити верхи",
+				"їхати верхи",
+				"їздити на коні"
+			],
+			"forms": {
+				"present3": "reitet",
+				"preterite": "ritt",
+				"participle": "geritten",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"reite"
+					],
+					[
+						"reitest"
+					],
+					[
+						"reitet"
+					],
+					[
+						"reiten"
+					],
+					[
+						"reitet"
+					],
+					[
+						"reiten"
+					]
+				],
+				"preterite": [
+					[
+						"ritt"
+					],
+					[
+						"rittest",
+						"rittst"
+					],
+					[
+						"ritt"
+					],
+					[
+						"ritten"
+					],
+					[
+						"rittet"
+					],
+					[
+						"ritten"
+					]
+				]
+			},
+			"example": {
+				"de": "Sie reitet gern.",
+				"uk": "Вона любить їздити верхи."
+			}
+		},
+		{
+			"id": "streiten",
+			"type": "verb",
+			"de": "streiten",
+			"uk": [
+				"сперечатися",
+				"сваритися"
+			],
+			"ukAlso": [
+				"сперечатись",
+				"сваритись"
+			],
+			"forms": {
+				"present3": "streitet",
+				"preterite": "stritt",
+				"participle": "gestritten",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"streite"
+					],
+					[
+						"streitest"
+					],
+					[
+						"streitet"
+					],
+					[
+						"streiten"
+					],
+					[
+						"streitet"
+					],
+					[
+						"streiten"
+					]
+				],
+				"preterite": [
+					[
+						"stritt"
+					],
+					[
+						"strittest",
+						"strittst"
+					],
+					[
+						"stritt"
+					],
+					[
+						"stritten"
+					],
+					[
+						"strittet"
+					],
+					[
+						"stritten"
+					]
+				]
+			},
+			"example": {
+				"de": "Die Kinder streiten oft.",
+				"uk": "Діти часто сваряться."
+			}
+		},
+		{
+			"id": "greifen",
+			"type": "verb",
+			"de": "greifen",
+			"uk": [
+				"хапати",
+				"хапатися",
+				"братися"
+			],
+			"ukAlso": [
+				"схопити",
+				"тягнутися",
+				"хапатись",
+				"братись",
+				"тягнутись"
+			],
+			"forms": {
+				"present3": "greift",
+				"preterite": "griff",
+				"participle": "gegriffen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"greife"
+					],
+					[
+						"greifst"
+					],
+					[
+						"greift"
+					],
+					[
+						"greifen"
+					],
+					[
+						"greift"
+					],
+					[
+						"greifen"
+					]
+				],
+				"preterite": [
+					[
+						"griff"
+					],
+					[
+						"griffst"
+					],
+					[
+						"griff"
+					],
+					[
+						"griffen"
+					],
+					[
+						"grifft"
+					],
+					[
+						"griffen"
+					]
+				]
+			},
+			"example": {
+				"de": "Er greift nach dem Glas.",
+				"uk": "Він тягнеться до склянки."
+			}
+		},
+		{
+			"id": "fliegen",
+			"type": "verb",
+			"de": "fliegen",
+			"uk": [
+				"літати",
+				"летіти",
+				"полетіти"
+			],
+			"forms": {
+				"present3": "fliegt",
+				"preterite": "flog",
+				"participle": "geflogen",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"fliege"
+					],
+					[
+						"fliegst"
+					],
+					[
+						"fliegt"
+					],
+					[
+						"fliegen"
+					],
+					[
+						"fliegt"
+					],
+					[
+						"fliegen"
+					]
+				],
+				"preterite": [
+					[
+						"flog"
+					],
+					[
+						"flogst"
+					],
+					[
+						"flog"
+					],
+					[
+						"flogen"
+					],
+					[
+						"flogt"
+					],
+					[
+						"flogen"
+					]
+				]
+			},
+			"example": {
+				"de": "Der Vogel fliegt hoch.",
+				"uk": "Птах летить високо."
+			}
+		},
+		{
+			"id": "ziehen",
+			"type": "verb",
+			"de": "ziehen",
+			"uk": [
+				"тягнути",
+				"тягти"
+			],
+			"forms": {
+				"present3": "zieht",
+				"preterite": "zog",
+				"participle": "gezogen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"ziehe"
+					],
+					[
+						"ziehst"
+					],
+					[
+						"zieht"
+					],
+					[
+						"ziehen"
+					],
+					[
+						"zieht"
+					],
+					[
+						"ziehen"
+					]
+				],
+				"preterite": [
+					[
+						"zog"
+					],
+					[
+						"zogst"
+					],
+					[
+						"zog"
+					],
+					[
+						"zogen"
+					],
+					[
+						"zogt"
+					],
+					[
+						"zogen"
+					]
+				]
+			},
+			"example": {
+				"de": "Bitte ziehen!",
+				"uk": "Тягніть, будь ласка!"
+			}
+		},
+		{
+			"id": "verlieren",
+			"type": "verb",
+			"de": "verlieren",
+			"uk": [
+				"втрачати",
+				"втратити",
+				"губити"
+			],
+			"ukAlso": [
+				"загубити",
+				"програвати",
+				"програти"
+			],
+			"forms": {
+				"present3": "verliert",
+				"preterite": "verlor",
+				"participle": "verloren",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"verliere"
+					],
+					[
+						"verlierst"
+					],
+					[
+						"verliert"
+					],
+					[
+						"verlieren"
+					],
+					[
+						"verliert"
+					],
+					[
+						"verlieren"
+					]
+				],
+				"preterite": [
+					[
+						"verlor"
+					],
+					[
+						"verlorst"
+					],
+					[
+						"verlor"
+					],
+					[
+						"verloren"
+					],
+					[
+						"verlort"
+					],
+					[
+						"verloren"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich verliere oft meine Schlüssel.",
+				"uk": "Я часто гублю ключі."
+			}
+		},
+		{
+			"id": "schliessen",
+			"type": "verb",
+			"de": "schließen",
+			"uk": [
+				"закривати",
+				"закрити",
+				"зачиняти"
+			],
+			"ukAlso": [
+				"зачинити"
+			],
+			"deAlso": [
+				{
+					"de": "zumachen"
+				}
+			],
+			"forms": {
+				"present3": "schließt",
+				"preterite": "schloss",
+				"participle": "geschlossen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"schließe"
+					],
+					[
+						"schließt"
+					],
+					[
+						"schließt"
+					],
+					[
+						"schließen"
+					],
+					[
+						"schließt"
+					],
+					[
+						"schließen"
+					]
+				],
+				"preterite": [
+					[
+						"schloss"
+					],
+					[
+						"schlossest",
+						"schlosst"
+					],
+					[
+						"schloss"
+					],
+					[
+						"schlossen"
+					],
+					[
+						"schlosst"
+					],
+					[
+						"schlossen"
+					]
+				]
+			},
+			"example": {
+				"de": "Wir schließen um acht.",
+				"uk": "Ми зачиняємося о восьмій."
+			}
+		},
+		{
+			"id": "bieten",
+			"type": "verb",
+			"de": "bieten",
+			"uk": [
+				"пропонувати",
+				"запропонувати"
+			],
+			"deAlso": [
+				{
+					"de": "anbieten"
+				}
+			],
+			"forms": {
+				"present3": "bietet",
+				"preterite": "bot",
+				"participle": "geboten",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"biete"
+					],
+					[
+						"bietest"
+					],
+					[
+						"bietet"
+					],
+					[
+						"bieten"
+					],
+					[
+						"bietet"
+					],
+					[
+						"bieten"
+					]
+				],
+				"preterite": [
+					[
+						"bot"
+					],
+					[
+						"botest",
+						"botst"
+					],
+					[
+						"bot"
+					],
+					[
+						"boten"
+					],
+					[
+						"botet"
+					],
+					[
+						"boten"
+					]
+				]
+			},
+			"example": {
+				"de": "Die Firma bietet gute Arbeit.",
+				"uk": "Фірма пропонує хорошу роботу."
+			}
+		},
+		{
+			"id": "frieren",
+			"type": "verb",
+			"de": "frieren",
+			"uk": [
+				"мерзнути",
+				"замерзати",
+				"замерзнути"
+			],
+			"ukAlso": [
+				"змерзнути"
+			],
+			"forms": {
+				"present3": "friert",
+				"preterite": "fror",
+				"participle": "gefroren",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"friere"
+					],
+					[
+						"frierst"
+					],
+					[
+						"friert"
+					],
+					[
+						"frieren"
+					],
+					[
+						"friert"
+					],
+					[
+						"frieren"
+					]
+				],
+				"preterite": [
+					[
+						"fror"
+					],
+					[
+						"frorst"
+					],
+					[
+						"fror"
+					],
+					[
+						"froren"
+					],
+					[
+						"frort"
+					],
+					[
+						"froren"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich friere.",
+				"uk": "Я мерзну."
+			}
+		},
+		{
+			"id": "riechen",
+			"type": "verb",
+			"de": "riechen",
+			"uk": [
+				"пахнути",
+				"нюхати",
+				"понюхати"
+			],
+			"ukAlso": [
+				"відчувати запах"
+			],
+			"deAlso": [
+				{
+					"de": "duften"
+				}
+			],
+			"forms": {
+				"present3": "riecht",
+				"preterite": "roch",
+				"participle": "gerochen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"rieche"
+					],
+					[
+						"riechst"
+					],
+					[
+						"riecht"
+					],
+					[
+						"riechen"
+					],
+					[
+						"riecht"
+					],
+					[
+						"riechen"
+					]
+				],
+				"preterite": [
+					[
+						"roch"
+					],
+					[
+						"rochst"
+					],
+					[
+						"roch"
+					],
+					[
+						"rochen"
+					],
+					[
+						"rocht"
+					],
+					[
+						"rochen"
+					]
+				]
+			},
+			"example": {
+				"de": "Das riecht gut.",
+				"uk": "Це добре пахне."
+			}
+		},
+		{
+			"id": "luegen",
+			"type": "verb",
+			"de": "lügen",
+			"uk": [
+				"брехати",
+				"обманювати",
+				"збрехати"
+			],
+			"forms": {
+				"present3": "lügt",
+				"preterite": "log",
+				"participle": "gelogen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"lüge"
+					],
+					[
+						"lügst"
+					],
+					[
+						"lügt"
+					],
+					[
+						"lügen"
+					],
+					[
+						"lügt"
+					],
+					[
+						"lügen"
+					]
+				],
+				"preterite": [
+					[
+						"log"
+					],
+					[
+						"logst"
+					],
+					[
+						"log"
+					],
+					[
+						"logen"
+					],
+					[
+						"logt"
+					],
+					[
+						"logen"
+					]
+				]
+			},
+			"example": {
+				"de": "Er lügt nie.",
+				"uk": "Він ніколи не бреше."
+			}
+		},
+		{
+			"id": "verbieten",
+			"type": "verb",
+			"de": "verbieten",
+			"uk": [
+				"забороняти",
+				"заборонити"
+			],
+			"forms": {
+				"present3": "verbietet",
+				"preterite": "verbot",
+				"participle": "verboten",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"verbiete"
+					],
+					[
+						"verbietest"
+					],
+					[
+						"verbietet"
+					],
+					[
+						"verbieten"
+					],
+					[
+						"verbietet"
+					],
+					[
+						"verbieten"
+					]
+				],
+				"preterite": [
+					[
+						"verbot"
+					],
+					[
+						"verbotest",
+						"verbotst"
+					],
+					[
+						"verbot"
+					],
+					[
+						"verboten"
+					],
+					[
+						"verbotet"
+					],
+					[
+						"verboten"
+					]
+				]
+			},
+			"example": {
+				"de": "Der Arzt verbietet das Rauchen.",
+				"uk": "Лікар забороняє курити."
+			}
+		}
+	]
+}

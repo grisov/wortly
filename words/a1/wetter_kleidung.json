@@ -1,0 +1,497 @@
+{
+	"format": 1,
+	"id": "a1/wetter_kleidung",
+	"version": 1,
+	"level": "A1",
+	"title": {
+		"uk": "Погода й одяг",
+		"de": "Wetter und Kleidung"
+	},
+	"words": [
+		{
+			"id": "wetter",
+			"type": "noun",
+			"de": "Wetter",
+			"article": [
+				"das"
+			],
+			"plural": null,
+			"uk": [
+				"погода"
+			],
+			"example": {
+				"de": "Das Wetter ist schön.",
+				"uk": "Погода гарна."
+			}
+		},
+		{
+			"id": "sonne",
+			"type": "noun",
+			"de": "Sonne",
+			"article": [
+				"die"
+			],
+			"plural": "Sonnen",
+			"uk": [
+				"сонце"
+			],
+			"example": {
+				"de": "Die Sonne scheint.",
+				"uk": "Сонце світить."
+			}
+		},
+		{
+			"id": "regen",
+			"type": "noun",
+			"de": "Regen",
+			"article": [
+				"der"
+			],
+			"plural": null,
+			"uk": [
+				"дощ"
+			],
+			"example": {
+				"de": "Der Regen hört bald auf.",
+				"uk": "Дощ скоро скінчиться."
+			}
+		},
+		{
+			"id": "schnee",
+			"type": "noun",
+			"de": "Schnee",
+			"article": [
+				"der"
+			],
+			"plural": null,
+			"uk": [
+				"сніг"
+			],
+			"example": {
+				"de": "Der Schnee ist weiß.",
+				"uk": "Сніг білий."
+			}
+		},
+		{
+			"id": "wind",
+			"type": "noun",
+			"de": "Wind",
+			"article": [
+				"der"
+			],
+			"plural": "Winde",
+			"uk": [
+				"вітер"
+			],
+			"example": {
+				"de": "Der Wind ist kalt.",
+				"uk": "Вітер холодний."
+			}
+		},
+		{
+			"id": "wolke",
+			"type": "noun",
+			"de": "Wolke",
+			"article": [
+				"die"
+			],
+			"plural": "Wolken",
+			"uk": [
+				"хмара"
+			],
+			"example": {
+				"de": "Am Himmel ist keine Wolke.",
+				"uk": "На небі жодної хмари."
+			}
+		},
+		{
+			"id": "sommer",
+			"type": "noun",
+			"de": "Sommer",
+			"article": [
+				"der"
+			],
+			"plural": "Sommer",
+			"uk": [
+				"літо"
+			],
+			"example": {
+				"de": "Der Sommer war heiß.",
+				"uk": "Літо було спекотне."
+			}
+		},
+		{
+			"id": "winter",
+			"type": "noun",
+			"de": "Winter",
+			"article": [
+				"der"
+			],
+			"plural": "Winter",
+			"uk": [
+				"зима"
+			],
+			"example": {
+				"de": "Der Winter kommt bald.",
+				"uk": "Скоро прийде зима."
+			}
+		},
+		{
+			"id": "fruehling",
+			"type": "noun",
+			"de": "Frühling",
+			"article": [
+				"der"
+			],
+			"plural": "Frühlinge",
+			"uk": [
+				"весна"
+			],
+			"deAlso": [
+				{
+					"de": "Frühjahr",
+					"article": [
+						"das"
+					]
+				}
+			],
+			"example": {
+				"de": "Im Frühling blühen die Bäume.",
+				"uk": "Навесні цвітуть дерева."
+			}
+		},
+		{
+			"id": "herbst",
+			"type": "noun",
+			"de": "Herbst",
+			"article": [
+				"der"
+			],
+			"plural": "Herbste",
+			"uk": [
+				"осінь"
+			],
+			"example": {
+				"de": "Der Herbst ist bunt.",
+				"uk": "Осінь барвиста."
+			}
+		},
+		{
+			"id": "jacke",
+			"type": "noun",
+			"de": "Jacke",
+			"article": [
+				"die"
+			],
+			"plural": "Jacken",
+			"uk": [
+				"куртка"
+			],
+			"example": {
+				"de": "Die Jacke ist warm.",
+				"uk": "Куртка тепла."
+			}
+		},
+		{
+			"id": "mantel",
+			"type": "noun",
+			"de": "Mantel",
+			"article": [
+				"der"
+			],
+			"plural": "Mäntel",
+			"uk": [
+				"пальто"
+			],
+			"example": {
+				"de": "Der Mantel ist zu groß.",
+				"uk": "Пальто завелике."
+			}
+		},
+		{
+			"id": "hose",
+			"type": "noun",
+			"de": "Hose",
+			"article": [
+				"die"
+			],
+			"plural": "Hosen",
+			"uk": [
+				"штани",
+				"брюки"
+			],
+			"hint": "в німецькій однина",
+			"example": {
+				"de": "Die Hose passt gut.",
+				"uk": "Штани добре сидять."
+			}
+		},
+		{
+			"id": "hemd",
+			"type": "noun",
+			"de": "Hemd",
+			"article": [
+				"das"
+			],
+			"plural": "Hemden",
+			"uk": [
+				"сорочка"
+			],
+			"hint": "чоловіча",
+			"example": {
+				"de": "Er trägt ein weißes Hemd.",
+				"uk": "Він носить білу сорочку."
+			}
+		},
+		{
+			"id": "kleid",
+			"type": "noun",
+			"de": "Kleid",
+			"article": [
+				"das"
+			],
+			"plural": "Kleider",
+			"uk": [
+				"сукня",
+				"плаття"
+			],
+			"example": {
+				"de": "Das Kleid ist rot.",
+				"uk": "Сукня червона."
+			}
+		},
+		{
+			"id": "schuh",
+			"type": "noun",
+			"de": "Schuh",
+			"article": [
+				"der"
+			],
+			"plural": "Schuhe",
+			"uk": [
+				"черевик",
+				"туфля",
+				"взуття"
+			],
+			"hint": "однина",
+			"example": {
+				"de": "Der Schuh ist nass.",
+				"uk": "Черевик мокрий."
+			}
+		},
+		{
+			"id": "muetze",
+			"type": "noun",
+			"de": "Mütze",
+			"article": [
+				"die"
+			],
+			"plural": "Mützen",
+			"uk": [
+				"шапка"
+			],
+			"example": {
+				"de": "Setz die Mütze auf!",
+				"uk": "Одягни шапку!"
+			}
+		},
+		{
+			"id": "regenschirm",
+			"type": "noun",
+			"de": "Regenschirm",
+			"article": [
+				"der"
+			],
+			"plural": "Regenschirme",
+			"uk": [
+				"парасолька",
+				"парасоля"
+			],
+			"deAlso": [
+				{
+					"de": "Schirm",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Nimm den Regenschirm mit.",
+				"uk": "Візьми із собою парасольку."
+			}
+		},
+		{
+			"id": "regnen",
+			"type": "verb",
+			"de": "regnen",
+			"uk": [
+				"дощити",
+				"дощить",
+				"іде дощ"
+			],
+			"ukAlso": [
+				"йде дощ",
+				"падає дощ",
+				"іти про дощ",
+				"падати про дощ"
+			],
+			"hint": "дієслово про дощ",
+			"forms": {
+				"present3": "regnet",
+				"preterite": "regnete",
+				"participle": "geregnet",
+				"auxiliary": "haben"
+			},
+			"example": {
+				"de": "Es regnet seit gestern.",
+				"uk": "Дощ іде від учора."
+			}
+		},
+		{
+			"id": "tragen",
+			"type": "verb",
+			"de": "tragen",
+			"uk": [
+				"носити",
+				"нести"
+			],
+			"deAlso": [
+				{
+					"de": "anhaben"
+				}
+			],
+			"hint": "одяг",
+			"forms": {
+				"present3": "trägt",
+				"preterite": "trug",
+				"participle": "getragen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"trage"
+					],
+					[
+						"trägst"
+					],
+					[
+						"trägt"
+					],
+					[
+						"tragen"
+					],
+					[
+						"tragt"
+					],
+					[
+						"tragen"
+					]
+				],
+				"preterite": [
+					[
+						"trug"
+					],
+					[
+						"trugst"
+					],
+					[
+						"trug"
+					],
+					[
+						"trugen"
+					],
+					[
+						"trugt"
+					],
+					[
+						"trugen"
+					]
+				]
+			},
+			"example": {
+				"de": "Sie trägt eine Brille.",
+				"uk": "Вона носить окуляри."
+			}
+		},
+		{
+			"id": "warm",
+			"type": "adjective",
+			"de": "warm",
+			"uk": [
+				"теплий"
+			],
+			"ukAlso": [
+				"тепла",
+				"тепле",
+				"тепло",
+				"теплі"
+			],
+			"example": {
+				"de": "Heute ist es warm.",
+				"uk": "Сьогодні тепло."
+			}
+		},
+		{
+			"id": "kalt",
+			"type": "adjective",
+			"de": "kalt",
+			"uk": [
+				"холодний"
+			],
+			"ukAlso": [
+				"холодна",
+				"холодне",
+				"холодно",
+				"холодні"
+			],
+			"example": {
+				"de": "Mir ist kalt.",
+				"uk": "Мені холодно."
+			}
+		},
+		{
+			"id": "heiss",
+			"type": "adjective",
+			"de": "heiß",
+			"uk": [
+				"гарячий",
+				"спекотний",
+				"жаркий"
+			],
+			"ukAlso": [
+				"гаряча",
+				"спекотна",
+				"спекотно",
+				"гаряче",
+				"гарячі",
+				"спекотне",
+				"спекотні",
+				"жарка",
+				"жарке",
+				"жаркі"
+			],
+			"example": {
+				"de": "Der Sommer ist heiß.",
+				"uk": "Літо спекотне."
+			}
+		},
+		{
+			"id": "nass",
+			"type": "adjective",
+			"de": "nass",
+			"uk": [
+				"мокрий"
+			],
+			"ukAlso": [
+				"мокра",
+				"мокре",
+				"мокрі"
+			],
+			"example": {
+				"de": "Meine Schuhe sind nass.",
+				"uk": "Мої черевики мокрі."
+			}
+		}
+	]
+}

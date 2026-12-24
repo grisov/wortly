@@ -1,0 +1,617 @@
+{
+	"format": 1,
+	"id": "a1/restaurant",
+	"version": 1,
+	"level": "A1",
+	"title": {
+		"uk": "У ресторані",
+		"de": "Im Restaurant"
+	},
+	"words": [
+		{
+			"id": "restaurant",
+			"type": "noun",
+			"de": "Restaurant",
+			"article": [
+				"das"
+			],
+			"plural": "Restaurants",
+			"uk": [
+				"ресторан"
+			],
+			"example": {
+				"de": "Das Restaurant ist voll.",
+				"uk": "Ресторан переповнений."
+			}
+		},
+		{
+			"id": "kellner",
+			"type": "noun",
+			"de": "Kellner",
+			"article": [
+				"der"
+			],
+			"plural": "Kellner",
+			"uk": [
+				"офіціант"
+			],
+			"deAlso": [
+				{
+					"de": "Ober",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Der Kellner bringt die Karte.",
+				"uk": "Офіціант приносить меню."
+			}
+		},
+		{
+			"id": "speisekarte",
+			"type": "noun",
+			"de": "Speisekarte",
+			"article": [
+				"die"
+			],
+			"plural": "Speisekarten",
+			"uk": [
+				"меню"
+			],
+			"deAlso": [
+				{
+					"de": "Karte",
+					"article": [
+						"die"
+					]
+				}
+			],
+			"example": {
+				"de": "Die Speisekarte, bitte.",
+				"uk": "Меню, будь ласка."
+			}
+		},
+		{
+			"id": "rechnung",
+			"type": "noun",
+			"de": "Rechnung",
+			"article": [
+				"die"
+			],
+			"plural": "Rechnungen",
+			"uk": [
+				"рахунок"
+			],
+			"example": {
+				"de": "Die Rechnung, bitte.",
+				"uk": "Рахунок, будь ласка."
+			}
+		},
+		{
+			"id": "fruehstueck",
+			"type": "noun",
+			"de": "Frühstück",
+			"article": [
+				"das"
+			],
+			"plural": "Frühstücke",
+			"uk": [
+				"сніданок"
+			],
+			"example": {
+				"de": "Das Frühstück ist fertig.",
+				"uk": "Сніданок готовий."
+			}
+		},
+		{
+			"id": "mittagessen",
+			"type": "noun",
+			"de": "Mittagessen",
+			"article": [
+				"das"
+			],
+			"plural": "Mittagessen",
+			"uk": [
+				"обід"
+			],
+			"example": {
+				"de": "Das Mittagessen ist um eins.",
+				"uk": "Обід о першій."
+			}
+		},
+		{
+			"id": "abendessen",
+			"type": "noun",
+			"de": "Abendessen",
+			"article": [
+				"das"
+			],
+			"plural": "Abendessen",
+			"uk": [
+				"вечеря"
+			],
+			"deAlso": [
+				{
+					"de": "Abendbrot",
+					"article": [
+						"das"
+					]
+				}
+			],
+			"example": {
+				"de": "Das Abendessen ist lecker.",
+				"uk": "Вечеря смачна."
+			}
+		},
+		{
+			"id": "suppe",
+			"type": "noun",
+			"de": "Suppe",
+			"article": [
+				"die"
+			],
+			"plural": "Suppen",
+			"uk": [
+				"суп"
+			],
+			"example": {
+				"de": "Die Suppe ist heiß.",
+				"uk": "Суп гарячий."
+			}
+		},
+		{
+			"id": "salat",
+			"type": "noun",
+			"de": "Salat",
+			"article": [
+				"der"
+			],
+			"plural": "Salate",
+			"uk": [
+				"салат"
+			],
+			"example": {
+				"de": "Der Salat ist frisch.",
+				"uk": "Салат свіжий."
+			}
+		},
+		{
+			"id": "fisch",
+			"type": "noun",
+			"de": "Fisch",
+			"article": [
+				"der"
+			],
+			"plural": "Fische",
+			"uk": [
+				"риба"
+			],
+			"example": {
+				"de": "Ich nehme den Fisch.",
+				"uk": "Я візьму рибу."
+			}
+		},
+		{
+			"id": "kuchen",
+			"type": "noun",
+			"de": "Kuchen",
+			"article": [
+				"der"
+			],
+			"plural": "Kuchen",
+			"uk": [
+				"пиріг",
+				"тістечко",
+				"торт"
+			],
+			"example": {
+				"de": "Der Kuchen schmeckt gut.",
+				"uk": "Пиріг смачний."
+			}
+		},
+		{
+			"id": "wasser",
+			"type": "noun",
+			"de": "Wasser",
+			"article": [
+				"das"
+			],
+			"plural": null,
+			"uk": [
+				"вода"
+			],
+			"example": {
+				"de": "Ein Glas Wasser, bitte.",
+				"uk": "Склянку води, будь ласка."
+			}
+		},
+		{
+			"id": "kaffee",
+			"type": "noun",
+			"de": "Kaffee",
+			"article": [
+				"der"
+			],
+			"plural": "Kaffees",
+			"uk": [
+				"кава"
+			],
+			"example": {
+				"de": "Der Kaffee ist stark.",
+				"uk": "Кава міцна."
+			}
+		},
+		{
+			"id": "tee",
+			"type": "noun",
+			"de": "Tee",
+			"article": [
+				"der"
+			],
+			"plural": "Tees",
+			"uk": [
+				"чай"
+			],
+			"example": {
+				"de": "Der Tee ist noch heiß.",
+				"uk": "Чай ще гарячий."
+			}
+		},
+		{
+			"id": "glas",
+			"type": "noun",
+			"de": "Glas",
+			"article": [
+				"das"
+			],
+			"plural": "Gläser",
+			"uk": [
+				"склянка",
+				"келих",
+				"стакан"
+			],
+			"ukAlso": [
+				"скло"
+			],
+			"example": {
+				"de": "Das Glas ist leer.",
+				"uk": "Склянка порожня."
+			}
+		},
+		{
+			"id": "teller",
+			"type": "noun",
+			"de": "Teller",
+			"article": [
+				"der"
+			],
+			"plural": "Teller",
+			"uk": [
+				"тарілка"
+			],
+			"example": {
+				"de": "Der Teller ist sauber.",
+				"uk": "Тарілка чиста."
+			}
+		},
+		{
+			"id": "loeffel",
+			"type": "noun",
+			"de": "Löffel",
+			"article": [
+				"der"
+			],
+			"plural": "Löffel",
+			"uk": [
+				"ложка"
+			],
+			"example": {
+				"de": "Ich brauche einen Löffel.",
+				"uk": "Мені потрібна ложка."
+			}
+		},
+		{
+			"id": "messer",
+			"type": "noun",
+			"de": "Messer",
+			"article": [
+				"das"
+			],
+			"plural": "Messer",
+			"uk": [
+				"ніж"
+			],
+			"example": {
+				"de": "Das Messer ist scharf.",
+				"uk": "Ніж гострий."
+			}
+		},
+		{
+			"id": "gabel",
+			"type": "noun",
+			"de": "Gabel",
+			"article": [
+				"die"
+			],
+			"plural": "Gabeln",
+			"uk": [
+				"виделка"
+			],
+			"example": {
+				"de": "Die Gabel liegt links.",
+				"uk": "Виделка лежить ліворуч."
+			}
+		},
+		{
+			"id": "essen",
+			"type": "verb",
+			"de": "essen",
+			"uk": [
+				"їсти",
+				"з’їсти",
+				"поїсти"
+			],
+			"forms": {
+				"present3": "isst",
+				"preterite": "aß",
+				"participle": "gegessen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"esse"
+					],
+					[
+						"isst"
+					],
+					[
+						"isst"
+					],
+					[
+						"essen"
+					],
+					[
+						"esst"
+					],
+					[
+						"essen"
+					]
+				],
+				"preterite": [
+					[
+						"aß"
+					],
+					[
+						"aßest",
+						"aßt"
+					],
+					[
+						"aß"
+					],
+					[
+						"aßen"
+					],
+					[
+						"aßt"
+					],
+					[
+						"aßen"
+					]
+				]
+			},
+			"example": {
+				"de": "Was essen wir heute?",
+				"uk": "Що ми сьогодні їмо?"
+			}
+		},
+		{
+			"id": "trinken",
+			"type": "verb",
+			"de": "trinken",
+			"uk": [
+				"пити",
+				"випити",
+				"попити"
+			],
+			"forms": {
+				"present3": "trinkt",
+				"preterite": "trank",
+				"participle": "getrunken",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"trinke"
+					],
+					[
+						"trinkst"
+					],
+					[
+						"trinkt"
+					],
+					[
+						"trinken"
+					],
+					[
+						"trinkt"
+					],
+					[
+						"trinken"
+					]
+				],
+				"preterite": [
+					[
+						"trank"
+					],
+					[
+						"trankst"
+					],
+					[
+						"trank"
+					],
+					[
+						"tranken"
+					],
+					[
+						"trankt"
+					],
+					[
+						"tranken"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich trinke gern Tee.",
+				"uk": "Я люблю пити чай."
+			}
+		},
+		{
+			"id": "bestellen",
+			"type": "verb",
+			"de": "bestellen",
+			"uk": [
+				"замовляти",
+				"замовити"
+			],
+			"forms": {
+				"present3": "bestellt",
+				"preterite": "bestellte",
+				"participle": "bestellt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"bestelle"
+					],
+					[
+						"bestellst"
+					],
+					[
+						"bestellt"
+					],
+					[
+						"bestellen"
+					],
+					[
+						"bestellt"
+					],
+					[
+						"bestellen"
+					]
+				],
+				"preterite": [
+					[
+						"bestellte"
+					],
+					[
+						"bestelltest"
+					],
+					[
+						"bestellte"
+					],
+					[
+						"bestellten"
+					],
+					[
+						"bestelltet"
+					],
+					[
+						"bestellten"
+					]
+				]
+			},
+			"example": {
+				"de": "Wir möchten bestellen.",
+				"uk": "Ми хотіли б замовити."
+			}
+		},
+		{
+			"id": "schmecken",
+			"type": "verb",
+			"de": "schmecken",
+			"uk": [
+				"смакувати",
+				"бути смачним",
+				"мати смак"
+			],
+			"forms": {
+				"present3": "schmeckt",
+				"preterite": "schmeckte",
+				"participle": "geschmeckt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"schmecke"
+					],
+					[
+						"schmeckst"
+					],
+					[
+						"schmeckt"
+					],
+					[
+						"schmecken"
+					],
+					[
+						"schmeckt"
+					],
+					[
+						"schmecken"
+					]
+				],
+				"preterite": [
+					[
+						"schmeckte"
+					],
+					[
+						"schmecktest"
+					],
+					[
+						"schmeckte"
+					],
+					[
+						"schmeckten"
+					],
+					[
+						"schmecktet"
+					],
+					[
+						"schmeckten"
+					]
+				]
+			},
+			"example": {
+				"de": "Das schmeckt mir sehr.",
+				"uk": "Мені це дуже смакує."
+			}
+		},
+		{
+			"id": "lecker",
+			"type": "adjective",
+			"de": "lecker",
+			"uk": [
+				"смачний"
+			],
+			"ukAlso": [
+				"смачна",
+				"смачне",
+				"смачні"
+			],
+			"deAlso": [
+				{
+					"de": "schmackhaft"
+				}
+			],
+			"example": {
+				"de": "Die Pizza ist lecker.",
+				"uk": "Піца смачна."
+			}
+		}
+	]
+}

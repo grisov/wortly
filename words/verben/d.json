@@ -1,0 +1,1377 @@
+{
+	"format": 1,
+	"id": "verben/d",
+	"version": 1,
+	"level": "A1-A2",
+	"title": {
+		"uk": "Неправильні дієслова: найважливіші та особливі",
+		"de": "Verben: die wichtigsten und besondere"
+	},
+	"words": [
+		{
+			"id": "sein",
+			"type": "verb",
+			"de": "sein",
+			"uk": [
+				"бути"
+			],
+			"forms": {
+				"present3": "ist",
+				"preterite": "war",
+				"participle": "gewesen",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"bin"
+					],
+					[
+						"bist"
+					],
+					[
+						"ist"
+					],
+					[
+						"sind"
+					],
+					[
+						"seid"
+					],
+					[
+						"sind"
+					]
+				],
+				"preterite": [
+					[
+						"war"
+					],
+					[
+						"warst"
+					],
+					[
+						"war"
+					],
+					[
+						"waren"
+					],
+					[
+						"wart"
+					],
+					[
+						"waren"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich bin müde.",
+				"uk": "Я втомлений."
+			}
+		},
+		{
+			"id": "haben",
+			"type": "verb",
+			"de": "haben",
+			"uk": [
+				"мати"
+			],
+			"hint": "володіти чимось",
+			"forms": {
+				"present3": "hat",
+				"preterite": "hatte",
+				"participle": "gehabt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"habe"
+					],
+					[
+						"hast"
+					],
+					[
+						"hat"
+					],
+					[
+						"haben"
+					],
+					[
+						"habt"
+					],
+					[
+						"haben"
+					]
+				],
+				"preterite": [
+					[
+						"hatte"
+					],
+					[
+						"hattest"
+					],
+					[
+						"hatte"
+					],
+					[
+						"hatten"
+					],
+					[
+						"hattet"
+					],
+					[
+						"hatten"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich habe Zeit.",
+				"uk": "Я маю час."
+			}
+		},
+		{
+			"id": "werden",
+			"type": "verb",
+			"de": "werden",
+			"uk": [
+				"ставати",
+				"стати"
+			],
+			"forms": {
+				"present3": "wird",
+				"preterite": "wurde",
+				"participle": "geworden",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"werde"
+					],
+					[
+						"wirst"
+					],
+					[
+						"wird"
+					],
+					[
+						"werden"
+					],
+					[
+						"werdet"
+					],
+					[
+						"werden"
+					]
+				],
+				"preterite": [
+					[
+						"wurde"
+					],
+					[
+						"wurdest"
+					],
+					[
+						"wurde"
+					],
+					[
+						"wurden"
+					],
+					[
+						"wurdet"
+					],
+					[
+						"wurden"
+					]
+				]
+			},
+			"example": {
+				"de": "Er wird Arzt.",
+				"uk": "Він стане лікарем."
+			}
+		},
+		{
+			"id": "gehen",
+			"type": "verb",
+			"de": "gehen",
+			"uk": [
+				"йти",
+				"іти",
+				"ходити"
+			],
+			"ukAlso": [
+				"піти"
+			],
+			"deAlso": [
+				{
+					"de": "laufen"
+				}
+			],
+			"hint": "пішки",
+			"forms": {
+				"present3": "geht",
+				"preterite": "ging",
+				"participle": "gegangen",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"gehe"
+					],
+					[
+						"gehst"
+					],
+					[
+						"geht"
+					],
+					[
+						"gehen"
+					],
+					[
+						"geht"
+					],
+					[
+						"gehen"
+					]
+				],
+				"preterite": [
+					[
+						"ging"
+					],
+					[
+						"gingst"
+					],
+					[
+						"ging"
+					],
+					[
+						"gingen"
+					],
+					[
+						"gingt"
+					],
+					[
+						"gingen"
+					]
+				]
+			},
+			"example": {
+				"de": "Wir gehen ins Kino.",
+				"uk": "Ми йдемо в кіно."
+			}
+		},
+		{
+			"id": "stehen",
+			"type": "verb",
+			"de": "stehen",
+			"uk": [
+				"стояти"
+			],
+			"forms": {
+				"present3": "steht",
+				"preterite": "stand",
+				"participle": "gestanden",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"stehe"
+					],
+					[
+						"stehst"
+					],
+					[
+						"steht"
+					],
+					[
+						"stehen"
+					],
+					[
+						"steht"
+					],
+					[
+						"stehen"
+					]
+				],
+				"preterite": [
+					[
+						"stand"
+					],
+					[
+						"standest",
+						"standst"
+					],
+					[
+						"stand"
+					],
+					[
+						"standen"
+					],
+					[
+						"standet"
+					],
+					[
+						"standen"
+					]
+				]
+			},
+			"example": {
+				"de": "Der Bus steht dort.",
+				"uk": "Автобус стоїть там."
+			}
+		},
+		{
+			"id": "verstehen",
+			"type": "verb",
+			"de": "verstehen",
+			"uk": [
+				"розуміти",
+				"зрозуміти"
+			],
+			"deAlso": [
+				{
+					"de": "begreifen"
+				}
+			],
+			"forms": {
+				"present3": "versteht",
+				"preterite": "verstand",
+				"participle": "verstanden",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"verstehe"
+					],
+					[
+						"verstehst"
+					],
+					[
+						"versteht"
+					],
+					[
+						"verstehen"
+					],
+					[
+						"versteht"
+					],
+					[
+						"verstehen"
+					]
+				],
+				"preterite": [
+					[
+						"verstand"
+					],
+					[
+						"verstandest",
+						"verstandst"
+					],
+					[
+						"verstand"
+					],
+					[
+						"verstanden"
+					],
+					[
+						"verstandet"
+					],
+					[
+						"verstanden"
+					]
+				]
+			},
+			"example": {
+				"de": "Verstehst du das?",
+				"uk": "Ти це розумієш?"
+			}
+		},
+		{
+			"id": "kommen",
+			"type": "verb",
+			"de": "kommen",
+			"uk": [
+				"приходити",
+				"прийти",
+				"приїжджати"
+			],
+			"ukAlso": [
+				"приїхати",
+				"прибувати",
+				"походити"
+			],
+			"forms": {
+				"present3": "kommt",
+				"preterite": "kam",
+				"participle": "gekommen",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"komme"
+					],
+					[
+						"kommst"
+					],
+					[
+						"kommt"
+					],
+					[
+						"kommen"
+					],
+					[
+						"kommt"
+					],
+					[
+						"kommen"
+					]
+				],
+				"preterite": [
+					[
+						"kam"
+					],
+					[
+						"kamst"
+					],
+					[
+						"kam"
+					],
+					[
+						"kamen"
+					],
+					[
+						"kamt"
+					],
+					[
+						"kamen"
+					]
+				]
+			},
+			"example": {
+				"de": "Er kommt heute.",
+				"uk": "Він сьогодні прийде."
+			}
+		},
+		{
+			"id": "bekommen",
+			"type": "verb",
+			"de": "bekommen",
+			"uk": [
+				"отримувати",
+				"отримати",
+				"одержувати"
+			],
+			"ukAlso": [
+				"одержати"
+			],
+			"deAlso": [
+				{
+					"de": "erhalten"
+				},
+				{
+					"de": "kriegen"
+				}
+			],
+			"forms": {
+				"present3": "bekommt",
+				"preterite": "bekam",
+				"participle": "bekommen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"bekomme"
+					],
+					[
+						"bekommst"
+					],
+					[
+						"bekommt"
+					],
+					[
+						"bekommen"
+					],
+					[
+						"bekommt"
+					],
+					[
+						"bekommen"
+					]
+				],
+				"preterite": [
+					[
+						"bekam"
+					],
+					[
+						"bekamst"
+					],
+					[
+						"bekam"
+					],
+					[
+						"bekamen"
+					],
+					[
+						"bekamt"
+					],
+					[
+						"bekamen"
+					]
+				]
+			},
+			"example": {
+				"de": "Sie bekommt Post.",
+				"uk": "Вона отримує пошту."
+			}
+		},
+		{
+			"id": "tun",
+			"type": "verb",
+			"de": "tun",
+			"uk": [
+				"робити",
+				"чинити",
+				"зробити"
+			],
+			"deAlso": [
+				{
+					"de": "machen"
+				}
+			],
+			"forms": {
+				"present3": "tut",
+				"preterite": "tat",
+				"participle": "getan",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"tue",
+						"tu"
+					],
+					[
+						"tust"
+					],
+					[
+						"tut"
+					],
+					[
+						"tun"
+					],
+					[
+						"tut"
+					],
+					[
+						"tun"
+					]
+				],
+				"preterite": [
+					[
+						"tat"
+					],
+					[
+						"tatest",
+						"tatst"
+					],
+					[
+						"tat"
+					],
+					[
+						"taten"
+					],
+					[
+						"tatet"
+					],
+					[
+						"taten"
+					]
+				]
+			},
+			"example": {
+				"de": "Was kann ich für Sie tun?",
+				"uk": "Що я можу для вас зробити?"
+			}
+		},
+		{
+			"id": "bringen",
+			"type": "verb",
+			"de": "bringen",
+			"uk": [
+				"приносити",
+				"принести",
+				"привозити"
+			],
+			"ukAlso": [
+				"привезти",
+				"привести"
+			],
+			"forms": {
+				"present3": "bringt",
+				"preterite": "brachte",
+				"participle": "gebracht",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"bringe"
+					],
+					[
+						"bringst"
+					],
+					[
+						"bringt"
+					],
+					[
+						"bringen"
+					],
+					[
+						"bringt"
+					],
+					[
+						"bringen"
+					]
+				],
+				"preterite": [
+					[
+						"brachte"
+					],
+					[
+						"brachtest"
+					],
+					[
+						"brachte"
+					],
+					[
+						"brachten"
+					],
+					[
+						"brachtet"
+					],
+					[
+						"brachten"
+					]
+				]
+			},
+			"example": {
+				"de": "Bring mir bitte Wasser.",
+				"uk": "Принеси мені, будь ласка, води."
+			}
+		},
+		{
+			"id": "denken",
+			"type": "verb",
+			"de": "denken",
+			"uk": [
+				"думати",
+				"мислити",
+				"подумати"
+			],
+			"forms": {
+				"present3": "denkt",
+				"preterite": "dachte",
+				"participle": "gedacht",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"denke"
+					],
+					[
+						"denkst"
+					],
+					[
+						"denkt"
+					],
+					[
+						"denken"
+					],
+					[
+						"denkt"
+					],
+					[
+						"denken"
+					]
+				],
+				"preterite": [
+					[
+						"dachte"
+					],
+					[
+						"dachtest"
+					],
+					[
+						"dachte"
+					],
+					[
+						"dachten"
+					],
+					[
+						"dachtet"
+					],
+					[
+						"dachten"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich denke an dich.",
+				"uk": "Я думаю про тебе."
+			}
+		},
+		{
+			"id": "kennen",
+			"type": "verb",
+			"de": "kennen",
+			"uk": [
+				"знати",
+				"бути знайомим"
+			],
+			"hint": "людину або місце",
+			"forms": {
+				"present3": "kennt",
+				"preterite": "kannte",
+				"participle": "gekannt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"kenne"
+					],
+					[
+						"kennst"
+					],
+					[
+						"kennt"
+					],
+					[
+						"kennen"
+					],
+					[
+						"kennt"
+					],
+					[
+						"kennen"
+					]
+				],
+				"preterite": [
+					[
+						"kannte"
+					],
+					[
+						"kanntest"
+					],
+					[
+						"kannte"
+					],
+					[
+						"kannten"
+					],
+					[
+						"kanntet"
+					],
+					[
+						"kannten"
+					]
+				]
+			},
+			"example": {
+				"de": "Kennst du ihn?",
+				"uk": "Ти його знаєш?"
+			}
+		},
+		{
+			"id": "wissen",
+			"type": "verb",
+			"de": "wissen",
+			"uk": [
+				"знати"
+			],
+			"hint": "факт",
+			"forms": {
+				"present3": "weiß",
+				"preterite": "wusste",
+				"participle": "gewusst",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"weiß"
+					],
+					[
+						"weißt"
+					],
+					[
+						"weiß"
+					],
+					[
+						"wissen"
+					],
+					[
+						"wisst"
+					],
+					[
+						"wissen"
+					]
+				],
+				"preterite": [
+					[
+						"wusste"
+					],
+					[
+						"wusstest"
+					],
+					[
+						"wusste"
+					],
+					[
+						"wussten"
+					],
+					[
+						"wusstet"
+					],
+					[
+						"wussten"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich weiß es nicht.",
+				"uk": "Я цього не знаю."
+			}
+		},
+		{
+			"id": "nennen",
+			"type": "verb",
+			"de": "nennen",
+			"uk": [
+				"називати",
+				"назвати"
+			],
+			"forms": {
+				"present3": "nennt",
+				"preterite": "nannte",
+				"participle": "genannt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"nenne"
+					],
+					[
+						"nennst"
+					],
+					[
+						"nennt"
+					],
+					[
+						"nennen"
+					],
+					[
+						"nennt"
+					],
+					[
+						"nennen"
+					]
+				],
+				"preterite": [
+					[
+						"nannte"
+					],
+					[
+						"nanntest"
+					],
+					[
+						"nannte"
+					],
+					[
+						"nannten"
+					],
+					[
+						"nanntet"
+					],
+					[
+						"nannten"
+					]
+				]
+			},
+			"example": {
+				"de": "Wir nennen ihn Max.",
+				"uk": "Ми називаємо його Макс."
+			}
+		},
+		{
+			"id": "rennen",
+			"type": "verb",
+			"de": "rennen",
+			"uk": [
+				"бігти",
+				"мчати",
+				"бігати"
+			],
+			"deAlso": [
+				{
+					"de": "laufen"
+				}
+			],
+			"hint": "дуже швидко",
+			"forms": {
+				"present3": "rennt",
+				"preterite": "rannte",
+				"participle": "gerannt",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"renne"
+					],
+					[
+						"rennst"
+					],
+					[
+						"rennt"
+					],
+					[
+						"rennen"
+					],
+					[
+						"rennt"
+					],
+					[
+						"rennen"
+					]
+				],
+				"preterite": [
+					[
+						"rannte"
+					],
+					[
+						"ranntest"
+					],
+					[
+						"rannte"
+					],
+					[
+						"rannten"
+					],
+					[
+						"ranntet"
+					],
+					[
+						"rannten"
+					]
+				]
+			},
+			"example": {
+				"de": "Das Kind rennt zur Tür.",
+				"uk": "Дитина мчить до дверей."
+			}
+		},
+		{
+			"id": "koennen",
+			"type": "verb",
+			"de": "können",
+			"uk": [
+				"могти",
+				"вміти",
+				"уміти"
+			],
+			"ukAlso": [
+				"змогти",
+				"зуміти"
+			],
+			"forms": {
+				"present3": "kann",
+				"preterite": "konnte",
+				"participle": "gekonnt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"kann"
+					],
+					[
+						"kannst"
+					],
+					[
+						"kann"
+					],
+					[
+						"können"
+					],
+					[
+						"könnt"
+					],
+					[
+						"können"
+					]
+				],
+				"preterite": [
+					[
+						"konnte"
+					],
+					[
+						"konntest"
+					],
+					[
+						"konnte"
+					],
+					[
+						"konnten"
+					],
+					[
+						"konntet"
+					],
+					[
+						"konnten"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich kann schwimmen.",
+				"uk": "Я вмію плавати."
+			}
+		},
+		{
+			"id": "muessen",
+			"type": "verb",
+			"de": "müssen",
+			"uk": [
+				"мусити",
+				"бути змушеним",
+				"бути повинним"
+			],
+			"ukAlso": [
+				"треба",
+				"потрібно",
+				"повинен"
+			],
+			"forms": {
+				"present3": "muss",
+				"preterite": "musste",
+				"participle": "gemusst",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"muss"
+					],
+					[
+						"musst"
+					],
+					[
+						"muss"
+					],
+					[
+						"müssen"
+					],
+					[
+						"müsst"
+					],
+					[
+						"müssen"
+					]
+				],
+				"preterite": [
+					[
+						"musste"
+					],
+					[
+						"musstest"
+					],
+					[
+						"musste"
+					],
+					[
+						"mussten"
+					],
+					[
+						"musstet"
+					],
+					[
+						"mussten"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich muss arbeiten.",
+				"uk": "Я мушу працювати."
+			}
+		},
+		{
+			"id": "duerfen",
+			"type": "verb",
+			"de": "dürfen",
+			"uk": [
+				"мати дозвіл",
+				"сміти",
+				"могти"
+			],
+			"ukAlso": [
+				"можна",
+				"мати право"
+			],
+			"hint": "мати право",
+			"forms": {
+				"present3": "darf",
+				"preterite": "durfte",
+				"participle": "gedurft",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"darf"
+					],
+					[
+						"darfst"
+					],
+					[
+						"darf"
+					],
+					[
+						"dürfen"
+					],
+					[
+						"dürft"
+					],
+					[
+						"dürfen"
+					]
+				],
+				"preterite": [
+					[
+						"durfte"
+					],
+					[
+						"durftest"
+					],
+					[
+						"durfte"
+					],
+					[
+						"durften"
+					],
+					[
+						"durftet"
+					],
+					[
+						"durften"
+					]
+				]
+			},
+			"example": {
+				"de": "Darf ich rein?",
+				"uk": "Можна ввійти?"
+			}
+		},
+		{
+			"id": "wollen",
+			"type": "verb",
+			"de": "wollen",
+			"uk": [
+				"хотіти",
+				"бажати",
+				"захотіти"
+			],
+			"hint": "твердий намір",
+			"forms": {
+				"present3": "will",
+				"preterite": "wollte",
+				"participle": "gewollt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"will"
+					],
+					[
+						"willst"
+					],
+					[
+						"will"
+					],
+					[
+						"wollen"
+					],
+					[
+						"wollt"
+					],
+					[
+						"wollen"
+					]
+				],
+				"preterite": [
+					[
+						"wollte"
+					],
+					[
+						"wolltest"
+					],
+					[
+						"wollte"
+					],
+					[
+						"wollten"
+					],
+					[
+						"wolltet"
+					],
+					[
+						"wollten"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich will nach Hause.",
+				"uk": "Я хочу додому."
+			}
+		},
+		{
+			"id": "moegen",
+			"type": "verb",
+			"de": "mögen",
+			"uk": [
+				"любити",
+				"подобатися"
+			],
+			"ukAlso": [
+				"подобатись"
+			],
+			"hint": "відчувати симпатію",
+			"forms": {
+				"present3": "mag",
+				"preterite": "mochte",
+				"participle": "gemocht",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"mag"
+					],
+					[
+						"magst"
+					],
+					[
+						"mag"
+					],
+					[
+						"mögen"
+					],
+					[
+						"mögt"
+					],
+					[
+						"mögen"
+					]
+				],
+				"preterite": [
+					[
+						"mochte"
+					],
+					[
+						"mochtest"
+					],
+					[
+						"mochte"
+					],
+					[
+						"mochten"
+					],
+					[
+						"mochtet"
+					],
+					[
+						"mochten"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich mag Kaffee.",
+				"uk": "Я люблю каву."
+			}
+		},
+		{
+			"id": "sollen",
+			"type": "verb",
+			"de": "sollen",
+			"uk": [
+				"бути повинним",
+				"бути зобов’язаним",
+				"мати"
+			],
+			"ukAlso": [
+				"слід",
+				"мусити"
+			],
+			"hint": "за чиїмось дорученням",
+			"forms": {
+				"present3": "soll",
+				"preterite": "sollte",
+				"participle": "gesollt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"soll"
+					],
+					[
+						"sollst"
+					],
+					[
+						"soll"
+					],
+					[
+						"sollen"
+					],
+					[
+						"sollt"
+					],
+					[
+						"sollen"
+					]
+				],
+				"preterite": [
+					[
+						"sollte"
+					],
+					[
+						"solltest"
+					],
+					[
+						"sollte"
+					],
+					[
+						"sollten"
+					],
+					[
+						"solltet"
+					],
+					[
+						"sollten"
+					]
+				]
+			},
+			"example": {
+				"de": "Du sollst mehr trinken.",
+				"uk": "Тобі слід більше пити."
+			}
+		}
+	]
+}

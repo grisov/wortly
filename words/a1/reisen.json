@@ -1,0 +1,894 @@
+{
+	"format": 1,
+	"id": "a1/reisen",
+	"version": 1,
+	"level": "A1",
+	"title": {
+		"uk": "Транспорт і подорож",
+		"de": "Verkehr und Reisen"
+	},
+	"words": [
+		{
+			"id": "bahnhof",
+			"type": "noun",
+			"de": "Bahnhof",
+			"article": [
+				"der"
+			],
+			"plural": "Bahnhöfe",
+			"uk": [
+				"вокзал",
+				"станція"
+			],
+			"example": {
+				"de": "Der Bahnhof ist groß.",
+				"uk": "Вокзал великий."
+			}
+		},
+		{
+			"id": "zug",
+			"type": "noun",
+			"de": "Zug",
+			"article": [
+				"der"
+			],
+			"plural": "Züge",
+			"uk": [
+				"потяг",
+				"поїзд"
+			],
+			"example": {
+				"de": "Der Zug hat Verspätung.",
+				"uk": "Потяг запізнюється."
+			}
+		},
+		{
+			"id": "bus",
+			"type": "noun",
+			"de": "Bus",
+			"article": [
+				"der"
+			],
+			"plural": "Busse",
+			"uk": [
+				"автобус"
+			],
+			"example": {
+				"de": "Der Bus kommt gleich.",
+				"uk": "Автобус зараз приїде."
+			}
+		},
+		{
+			"id": "strassenbahn",
+			"type": "noun",
+			"de": "Straßenbahn",
+			"article": [
+				"die"
+			],
+			"plural": "Straßenbahnen",
+			"uk": [
+				"трамвай"
+			],
+			"deAlso": [
+				{
+					"de": "Tram",
+					"article": [
+						"die"
+					]
+				}
+			],
+			"example": {
+				"de": "Die Straßenbahn fährt alle zehn Minuten.",
+				"uk": "Трамвай ходить кожні десять хвилин."
+			}
+		},
+		{
+			"id": "haltestelle",
+			"type": "noun",
+			"de": "Haltestelle",
+			"article": [
+				"die"
+			],
+			"plural": "Haltestellen",
+			"uk": [
+				"зупинка"
+			],
+			"example": {
+				"de": "Die Haltestelle ist dort.",
+				"uk": "Зупинка там."
+			}
+		},
+		{
+			"id": "auto",
+			"type": "noun",
+			"de": "Auto",
+			"article": [
+				"das"
+			],
+			"plural": "Autos",
+			"uk": [
+				"автомобіль",
+				"машина",
+				"авто"
+			],
+			"ukAlso": [
+				"автівка"
+			],
+			"deAlso": [
+				{
+					"de": "Wagen",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Das Auto ist neu.",
+				"uk": "Автомобіль новий."
+			}
+		},
+		{
+			"id": "fahrrad",
+			"type": "noun",
+			"de": "Fahrrad",
+			"article": [
+				"das"
+			],
+			"plural": "Fahrräder",
+			"uk": [
+				"велосипед"
+			],
+			"deAlso": [
+				{
+					"de": "Rad",
+					"article": [
+						"das"
+					]
+				}
+			],
+			"example": {
+				"de": "Ich fahre mit dem Fahrrad.",
+				"uk": "Я їду на велосипеді."
+			}
+		},
+		{
+			"id": "flugzeug",
+			"type": "noun",
+			"de": "Flugzeug",
+			"article": [
+				"das"
+			],
+			"plural": "Flugzeuge",
+			"uk": [
+				"літак"
+			],
+			"example": {
+				"de": "Das Flugzeug landet.",
+				"uk": "Літак сідає."
+			}
+		},
+		{
+			"id": "flughafen",
+			"type": "noun",
+			"de": "Flughafen",
+			"article": [
+				"der"
+			],
+			"plural": "Flughäfen",
+			"uk": [
+				"аеропорт",
+				"летовище"
+			],
+			"deAlso": [
+				{
+					"de": "Airport",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Wir fahren zum Flughafen.",
+				"uk": "Ми їдемо в аеропорт."
+			}
+		},
+		{
+			"id": "fahrkarte",
+			"type": "noun",
+			"de": "Fahrkarte",
+			"article": [
+				"die"
+			],
+			"plural": "Fahrkarten",
+			"uk": [
+				"квиток"
+			],
+			"deAlso": [
+				{
+					"de": "Ticket",
+					"article": [
+						"das"
+					]
+				},
+				{
+					"de": "Fahrschein",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Ich brauche eine Fahrkarte.",
+				"uk": "Мені потрібен квиток."
+			}
+		},
+		{
+			"id": "gleis",
+			"type": "noun",
+			"de": "Gleis",
+			"article": [
+				"das"
+			],
+			"plural": "Gleise",
+			"uk": [
+				"колія"
+			],
+			"example": {
+				"de": "Der Zug fährt von Gleis drei.",
+				"uk": "Потяг відправляється з третьої колії."
+			}
+		},
+		{
+			"id": "koffer",
+			"type": "noun",
+			"de": "Koffer",
+			"article": [
+				"der"
+			],
+			"plural": "Koffer",
+			"uk": [
+				"валіза",
+				"чемодан"
+			],
+			"example": {
+				"de": "Mein Koffer ist schwer.",
+				"uk": "Моя валіза важка."
+			}
+		},
+		{
+			"id": "pass",
+			"type": "noun",
+			"de": "Pass",
+			"article": [
+				"der"
+			],
+			"plural": "Pässe",
+			"uk": [
+				"паспорт"
+			],
+			"deAlso": [
+				{
+					"de": "Reisepass",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Zeigen Sie bitte Ihren Pass.",
+				"uk": "Покажіть, будь ласка, ваш паспорт."
+			}
+		},
+		{
+			"id": "hotel",
+			"type": "noun",
+			"de": "Hotel",
+			"article": [
+				"das"
+			],
+			"plural": "Hotels",
+			"uk": [
+				"готель"
+			],
+			"example": {
+				"de": "Das Hotel liegt am Meer.",
+				"uk": "Готель біля моря."
+			}
+		},
+		{
+			"id": "reise",
+			"type": "noun",
+			"de": "Reise",
+			"article": [
+				"die"
+			],
+			"plural": "Reisen",
+			"uk": [
+				"подорож",
+				"поїздка",
+				"мандрівка"
+			],
+			"example": {
+				"de": "Gute Reise!",
+				"uk": "Щасливої подорожі!"
+			}
+		},
+		{
+			"id": "urlaub",
+			"type": "noun",
+			"de": "Urlaub",
+			"article": [
+				"der"
+			],
+			"plural": "Urlaube",
+			"uk": [
+				"відпустка"
+			],
+			"example": {
+				"de": "Wir haben Urlaub.",
+				"uk": "У нас відпустка."
+			}
+		},
+		{
+			"id": "verspaetung",
+			"type": "noun",
+			"de": "Verspätung",
+			"article": [
+				"die"
+			],
+			"plural": "Verspätungen",
+			"uk": [
+				"запізнення",
+				"спізнення",
+				"затримка"
+			],
+			"example": {
+				"de": "Der Bus hat zehn Minuten Verspätung.",
+				"uk": "Автобус запізнюється на десять хвилин."
+			}
+		},
+		{
+			"id": "fahren",
+			"type": "verb",
+			"de": "fahren",
+			"uk": [
+				"їхати",
+				"їздити",
+				"поїхати"
+			],
+			"forms": {
+				"present3": "fährt",
+				"preterite": "fuhr",
+				"participle": "gefahren",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"fahre"
+					],
+					[
+						"fährst"
+					],
+					[
+						"fährt"
+					],
+					[
+						"fahren"
+					],
+					[
+						"fahrt"
+					],
+					[
+						"fahren"
+					]
+				],
+				"preterite": [
+					[
+						"fuhr"
+					],
+					[
+						"fuhrst"
+					],
+					[
+						"fuhr"
+					],
+					[
+						"fuhren"
+					],
+					[
+						"fuhrt"
+					],
+					[
+						"fuhren"
+					]
+				]
+			},
+			"example": {
+				"de": "Wir fahren nach Berlin.",
+				"uk": "Ми їдемо до Берліна."
+			}
+		},
+		{
+			"id": "fliegen",
+			"type": "verb",
+			"de": "fliegen",
+			"uk": [
+				"летіти",
+				"літати",
+				"полетіти"
+			],
+			"forms": {
+				"present3": "fliegt",
+				"preterite": "flog",
+				"participle": "geflogen",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"fliege"
+					],
+					[
+						"fliegst"
+					],
+					[
+						"fliegt"
+					],
+					[
+						"fliegen"
+					],
+					[
+						"fliegt"
+					],
+					[
+						"fliegen"
+					]
+				],
+				"preterite": [
+					[
+						"flog"
+					],
+					[
+						"flogst"
+					],
+					[
+						"flog"
+					],
+					[
+						"flogen"
+					],
+					[
+						"flogt"
+					],
+					[
+						"flogen"
+					]
+				]
+			},
+			"example": {
+				"de": "Sie fliegt nach Wien.",
+				"uk": "Вона летить до Відня."
+			}
+		},
+		{
+			"id": "reisen",
+			"type": "verb",
+			"de": "reisen",
+			"uk": [
+				"подорожувати",
+				"мандрувати"
+			],
+			"forms": {
+				"present3": "reist",
+				"preterite": "reiste",
+				"participle": "gereist",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"reise"
+					],
+					[
+						"reist"
+					],
+					[
+						"reist"
+					],
+					[
+						"reisen"
+					],
+					[
+						"reist"
+					],
+					[
+						"reisen"
+					]
+				],
+				"preterite": [
+					[
+						"reiste"
+					],
+					[
+						"reistest"
+					],
+					[
+						"reiste"
+					],
+					[
+						"reisten"
+					],
+					[
+						"reistet"
+					],
+					[
+						"reisten"
+					]
+				]
+			},
+			"example": {
+				"de": "Er reist gern.",
+				"uk": "Він любить подорожувати."
+			}
+		},
+		{
+			"id": "einsteigen",
+			"type": "verb",
+			"de": "einsteigen",
+			"uk": [
+				"сідати",
+				"сідати в транспорт",
+				"сісти в транспорт"
+			],
+			"ukAlso": [
+				"заходити",
+				"сісти",
+				"зайти",
+				"входити",
+				"увійти"
+			],
+			"hint": "у транспорт",
+			"forms": {
+				"present3": "steigt ein",
+				"preterite": "stieg ein",
+				"participle": "eingestiegen",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"steige ein"
+					],
+					[
+						"steigst ein"
+					],
+					[
+						"steigt ein"
+					],
+					[
+						"steigen ein"
+					],
+					[
+						"steigt ein"
+					],
+					[
+						"steigen ein"
+					]
+				],
+				"preterite": [
+					[
+						"stieg ein"
+					],
+					[
+						"stiegst ein"
+					],
+					[
+						"stieg ein"
+					],
+					[
+						"stiegen ein"
+					],
+					[
+						"stiegt ein"
+					],
+					[
+						"stiegen ein"
+					]
+				]
+			},
+			"example": {
+				"de": "Bitte einsteigen!",
+				"uk": "Будь ласка, заходьте!"
+			}
+		},
+		{
+			"id": "aussteigen",
+			"type": "verb",
+			"de": "aussteigen",
+			"uk": [
+				"виходити",
+				"виходити з транспорту",
+				"вийти з транспорту"
+			],
+			"ukAlso": [
+				"вийти"
+			],
+			"hint": "з транспорту",
+			"forms": {
+				"present3": "steigt aus",
+				"preterite": "stieg aus",
+				"participle": "ausgestiegen",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"steige aus"
+					],
+					[
+						"steigst aus"
+					],
+					[
+						"steigt aus"
+					],
+					[
+						"steigen aus"
+					],
+					[
+						"steigt aus"
+					],
+					[
+						"steigen aus"
+					]
+				],
+				"preterite": [
+					[
+						"stieg aus"
+					],
+					[
+						"stiegst aus"
+					],
+					[
+						"stieg aus"
+					],
+					[
+						"stiegen aus"
+					],
+					[
+						"stiegt aus"
+					],
+					[
+						"stiegen aus"
+					]
+				]
+			},
+			"example": {
+				"de": "Wir steigen hier aus.",
+				"uk": "Ми тут виходимо."
+			}
+		},
+		{
+			"id": "umsteigen",
+			"type": "verb",
+			"de": "umsteigen",
+			"uk": [
+				"пересідати",
+				"пересісти",
+				"робити пересадку"
+			],
+			"ukAlso": [
+				"пересаджуватися",
+				"зробити пересадку",
+				"пересаджуватись"
+			],
+			"forms": {
+				"present3": "steigt um",
+				"preterite": "stieg um",
+				"participle": "umgestiegen",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"steige um"
+					],
+					[
+						"steigst um"
+					],
+					[
+						"steigt um"
+					],
+					[
+						"steigen um"
+					],
+					[
+						"steigt um"
+					],
+					[
+						"steigen um"
+					]
+				],
+				"preterite": [
+					[
+						"stieg um"
+					],
+					[
+						"stiegst um"
+					],
+					[
+						"stieg um"
+					],
+					[
+						"stiegen um"
+					],
+					[
+						"stiegt um"
+					],
+					[
+						"stiegen um"
+					]
+				]
+			},
+			"example": {
+				"de": "Sie müssen in Köln umsteigen.",
+				"uk": "Вам треба пересісти в Кельні."
+			}
+		},
+		{
+			"id": "puenktlich",
+			"type": "adjective",
+			"de": "pünktlich",
+			"uk": [
+				"пунктуальний",
+				"вчасний"
+			],
+			"ukAlso": [
+				"пунктуальна",
+				"вчасно",
+				"пунктуальне",
+				"пунктуальні",
+				"вчасна",
+				"вчасне",
+				"вчасні"
+			],
+			"example": {
+				"de": "Der Zug ist pünktlich.",
+				"uk": "Потяг прибуває вчасно."
+			}
+		},
+		{
+			"id": "ankommen",
+			"type": "verb",
+			"de": "ankommen",
+			"uk": [
+				"прибувати",
+				"прибути",
+				"приїжджати"
+			],
+			"ukAlso": [
+				"приїхати"
+			],
+			"forms": {
+				"present3": "kommt an",
+				"preterite": "kam an",
+				"participle": "angekommen",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"komme an"
+					],
+					[
+						"kommst an"
+					],
+					[
+						"kommt an"
+					],
+					[
+						"kommen an"
+					],
+					[
+						"kommt an"
+					],
+					[
+						"kommen an"
+					]
+				],
+				"preterite": [
+					[
+						"kam an"
+					],
+					[
+						"kamst an"
+					],
+					[
+						"kam an"
+					],
+					[
+						"kamen an"
+					],
+					[
+						"kamt an"
+					],
+					[
+						"kamen an"
+					]
+				]
+			},
+			"example": {
+				"de": "Der Zug kommt um neun an.",
+				"uk": "Потяг прибуває о дев’ятій."
+			}
+		},
+		{
+			"id": "abfahren",
+			"type": "verb",
+			"de": "abfahren",
+			"uk": [
+				"відправлятися",
+				"від’їжджати",
+				"відправитися"
+			],
+			"ukAlso": [
+				"від’їхати",
+				"відправлятись",
+				"відправитись"
+			],
+			"hint": "про транспорт",
+			"forms": {
+				"present3": "fährt ab",
+				"preterite": "fuhr ab",
+				"participle": "abgefahren",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"fahre ab"
+					],
+					[
+						"fährst ab"
+					],
+					[
+						"fährt ab"
+					],
+					[
+						"fahren ab"
+					],
+					[
+						"fahrt ab"
+					],
+					[
+						"fahren ab"
+					]
+				],
+				"preterite": [
+					[
+						"fuhr ab"
+					],
+					[
+						"fuhrst ab"
+					],
+					[
+						"fuhr ab"
+					],
+					[
+						"fuhren ab"
+					],
+					[
+						"fuhrt ab"
+					],
+					[
+						"fuhren ab"
+					]
+				]
+			},
+			"example": {
+				"de": "Der Bus fährt gleich ab.",
+				"uk": "Автобус зараз відправляється."
+			}
+		}
+	]
+}

@@ -1,0 +1,739 @@
+{
+	"format": 1,
+	"id": "a1/tagesablauf",
+	"version": 1,
+	"level": "A1",
+	"title": {
+		"uk": "Час і розпорядок дня",
+		"de": "Zeit und Tagesablauf"
+	},
+	"words": [
+		{
+			"id": "tag",
+			"type": "noun",
+			"de": "Tag",
+			"article": [
+				"der"
+			],
+			"plural": "Tage",
+			"uk": [
+				"день"
+			],
+			"example": {
+				"de": "Der Tag war lang.",
+				"uk": "День був довгий."
+			}
+		},
+		{
+			"id": "woche",
+			"type": "noun",
+			"de": "Woche",
+			"article": [
+				"die"
+			],
+			"plural": "Wochen",
+			"uk": [
+				"тиждень"
+			],
+			"example": {
+				"de": "Die Woche hat sieben Tage.",
+				"uk": "У тижні сім днів."
+			}
+		},
+		{
+			"id": "monat",
+			"type": "noun",
+			"de": "Monat",
+			"article": [
+				"der"
+			],
+			"plural": "Monate",
+			"uk": [
+				"місяць"
+			],
+			"hint": "частина року",
+			"example": {
+				"de": "Ein Monat hat vier Wochen.",
+				"uk": "У місяці чотири тижні."
+			}
+		},
+		{
+			"id": "jahr",
+			"type": "noun",
+			"de": "Jahr",
+			"article": [
+				"das"
+			],
+			"plural": "Jahre",
+			"uk": [
+				"рік"
+			],
+			"example": {
+				"de": "Das Jahr beginnt im Januar.",
+				"uk": "Рік починається в січні."
+			}
+		},
+		{
+			"id": "stunde",
+			"type": "noun",
+			"de": "Stunde",
+			"article": [
+				"die"
+			],
+			"plural": "Stunden",
+			"uk": [
+				"година"
+			],
+			"hint": "60 хвилин",
+			"example": {
+				"de": "Der Kurs dauert eine Stunde.",
+				"uk": "Курс триває годину."
+			}
+		},
+		{
+			"id": "minute",
+			"type": "noun",
+			"de": "Minute",
+			"article": [
+				"die"
+			],
+			"plural": "Minuten",
+			"uk": [
+				"хвилина"
+			],
+			"example": {
+				"de": "Warte eine Minute!",
+				"uk": "Зачекай хвилину!"
+			}
+		},
+		{
+			"id": "uhr",
+			"type": "noun",
+			"de": "Uhr",
+			"article": [
+				"die"
+			],
+			"plural": "Uhren",
+			"uk": [
+				"годинник",
+				"година"
+			],
+			"example": {
+				"de": "Die Uhr geht falsch.",
+				"uk": "Годинник іде неправильно."
+			}
+		},
+		{
+			"id": "morgen",
+			"type": "noun",
+			"de": "Morgen",
+			"article": [
+				"der"
+			],
+			"plural": "Morgen",
+			"uk": [
+				"ранок"
+			],
+			"ukAlso": [
+				"завтра"
+			],
+			"example": {
+				"de": "Der Morgen ist kalt.",
+				"uk": "Ранок холодний."
+			}
+		},
+		{
+			"id": "abend",
+			"type": "noun",
+			"de": "Abend",
+			"article": [
+				"der"
+			],
+			"plural": "Abende",
+			"uk": [
+				"вечір"
+			],
+			"example": {
+				"de": "Am Abend lese ich.",
+				"uk": "Увечері я читаю."
+			}
+		},
+		{
+			"id": "nacht",
+			"type": "noun",
+			"de": "Nacht",
+			"article": [
+				"die"
+			],
+			"plural": "Nächte",
+			"uk": [
+				"ніч"
+			],
+			"example": {
+				"de": "Die Nacht ist dunkel.",
+				"uk": "Ніч темна."
+			}
+		},
+		{
+			"id": "wochenende",
+			"type": "noun",
+			"de": "Wochenende",
+			"article": [
+				"das"
+			],
+			"plural": "Wochenenden",
+			"uk": [
+				"вихідні",
+				"кінець тижня"
+			],
+			"hint": "в німецькій однина",
+			"example": {
+				"de": "Schönes Wochenende!",
+				"uk": "Гарних вихідних!"
+			}
+		},
+		{
+			"id": "schlafen",
+			"type": "verb",
+			"de": "schlafen",
+			"uk": [
+				"спати"
+			],
+			"forms": {
+				"present3": "schläft",
+				"preterite": "schlief",
+				"participle": "geschlafen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"schlafe"
+					],
+					[
+						"schläfst"
+					],
+					[
+						"schläft"
+					],
+					[
+						"schlafen"
+					],
+					[
+						"schlaft"
+					],
+					[
+						"schlafen"
+					]
+				],
+				"preterite": [
+					[
+						"schlief"
+					],
+					[
+						"schliefst"
+					],
+					[
+						"schlief"
+					],
+					[
+						"schliefen"
+					],
+					[
+						"schlieft"
+					],
+					[
+						"schliefen"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich schlafe acht Stunden.",
+				"uk": "Я сплю вісім годин."
+			}
+		},
+		{
+			"id": "aufstehen",
+			"type": "verb",
+			"de": "aufstehen",
+			"uk": [
+				"вставати",
+				"встати",
+				"уставати"
+			],
+			"ukAlso": [
+				"устати",
+				"підніматися",
+				"підніматись"
+			],
+			"forms": {
+				"present3": "steht auf",
+				"preterite": "stand auf",
+				"participle": "aufgestanden",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"stehe auf"
+					],
+					[
+						"stehst auf"
+					],
+					[
+						"steht auf"
+					],
+					[
+						"stehen auf"
+					],
+					[
+						"steht auf"
+					],
+					[
+						"stehen auf"
+					]
+				],
+				"preterite": [
+					[
+						"stand auf"
+					],
+					[
+						"standest auf",
+						"standst auf"
+					],
+					[
+						"stand auf"
+					],
+					[
+						"standen auf"
+					],
+					[
+						"standet auf"
+					],
+					[
+						"standen auf"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich stehe um sieben auf.",
+				"uk": "Я встаю о сьомій."
+			}
+		},
+		{
+			"id": "beginnen",
+			"type": "verb",
+			"de": "beginnen",
+			"uk": [
+				"починатися",
+				"починати",
+				"почати"
+			],
+			"ukAlso": [
+				"розпочинати",
+				"починатись"
+			],
+			"deAlso": [
+				{
+					"de": "anfangen"
+				}
+			],
+			"forms": {
+				"present3": "beginnt",
+				"preterite": "begann",
+				"participle": "begonnen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"beginne"
+					],
+					[
+						"beginnst"
+					],
+					[
+						"beginnt"
+					],
+					[
+						"beginnen"
+					],
+					[
+						"beginnt"
+					],
+					[
+						"beginnen"
+					]
+				],
+				"preterite": [
+					[
+						"begann"
+					],
+					[
+						"begannst"
+					],
+					[
+						"begann"
+					],
+					[
+						"begannen"
+					],
+					[
+						"begannt"
+					],
+					[
+						"begannen"
+					]
+				]
+			},
+			"example": {
+				"de": "Der Film beginnt um acht.",
+				"uk": "Фільм починається о восьмій."
+			}
+		},
+		{
+			"id": "anziehen",
+			"type": "verb",
+			"de": "anziehen",
+			"uk": [
+				"одягати",
+				"одягнути",
+				"вдягати"
+			],
+			"ukAlso": [
+				"вдягнути",
+				"одягти",
+				"одягатися",
+				"одягатись"
+			],
+			"forms": {
+				"present3": "zieht an",
+				"preterite": "zog an",
+				"participle": "angezogen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"ziehe an"
+					],
+					[
+						"ziehst an"
+					],
+					[
+						"zieht an"
+					],
+					[
+						"ziehen an"
+					],
+					[
+						"zieht an"
+					],
+					[
+						"ziehen an"
+					]
+				],
+				"preterite": [
+					[
+						"zog an"
+					],
+					[
+						"zogst an"
+					],
+					[
+						"zog an"
+					],
+					[
+						"zogen an"
+					],
+					[
+						"zogt an"
+					],
+					[
+						"zogen an"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich ziehe die Jacke an.",
+				"uk": "Я одягаю куртку."
+			}
+		},
+		{
+			"id": "duschen",
+			"type": "verb",
+			"de": "duschen",
+			"uk": [
+				"приймати душ",
+				"митися під душем",
+				"прийняти душ"
+			],
+			"ukAlso": [
+				"митись під душем"
+			],
+			"forms": {
+				"present3": "duscht",
+				"preterite": "duschte",
+				"participle": "geduscht",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"dusche"
+					],
+					[
+						"duschst"
+					],
+					[
+						"duscht"
+					],
+					[
+						"duschen"
+					],
+					[
+						"duscht"
+					],
+					[
+						"duschen"
+					]
+				],
+				"preterite": [
+					[
+						"duschte"
+					],
+					[
+						"duschtest"
+					],
+					[
+						"duschte"
+					],
+					[
+						"duschten"
+					],
+					[
+						"duschtet"
+					],
+					[
+						"duschten"
+					]
+				]
+			},
+			"example": {
+				"de": "Er duscht jeden Morgen.",
+				"uk": "Він щоранку приймає душ."
+			}
+		},
+		{
+			"id": "heute",
+			"type": "adverb",
+			"de": "heute",
+			"uk": [
+				"сьогодні"
+			],
+			"example": {
+				"de": "Heute ist Montag.",
+				"uk": "Сьогодні понеділок."
+			}
+		},
+		{
+			"id": "morgen_adv",
+			"type": "adverb",
+			"de": "morgen",
+			"uk": [
+				"завтра"
+			],
+			"ukAlso": [
+				"ранок"
+			],
+			"example": {
+				"de": "Morgen habe ich frei.",
+				"uk": "Завтра в мене вихідний."
+			}
+		},
+		{
+			"id": "gestern",
+			"type": "adverb",
+			"de": "gestern",
+			"uk": [
+				"вчора",
+				"учора"
+			],
+			"example": {
+				"de": "Gestern war es warm.",
+				"uk": "Вчора було тепло."
+			}
+		},
+		{
+			"id": "jetzt",
+			"type": "adverb",
+			"de": "jetzt",
+			"uk": [
+				"зараз",
+				"тепер"
+			],
+			"deAlso": [
+				{
+					"de": "nun"
+				}
+			],
+			"example": {
+				"de": "Ich muss jetzt gehen.",
+				"uk": "Мені зараз треба йти."
+			}
+		},
+		{
+			"id": "immer",
+			"type": "adverb",
+			"de": "immer",
+			"uk": [
+				"завжди",
+				"постійно"
+			],
+			"example": {
+				"de": "Sie kommt immer zu spät.",
+				"uk": "Вона завжди запізнюється."
+			}
+		},
+		{
+			"id": "oft",
+			"type": "adverb",
+			"de": "oft",
+			"uk": [
+				"часто"
+			],
+			"deAlso": [
+				{
+					"de": "häufig"
+				}
+			],
+			"example": {
+				"de": "Ich koche oft selbst.",
+				"uk": "Я часто готую сам."
+			}
+		},
+		{
+			"id": "frueh",
+			"type": "adverb",
+			"de": "früh",
+			"uk": [
+				"рано",
+				"ранній"
+			],
+			"example": {
+				"de": "Es ist noch früh.",
+				"uk": "Ще рано."
+			}
+		},
+		{
+			"id": "spaet",
+			"type": "adverb",
+			"de": "spät",
+			"uk": [
+				"пізно",
+				"пізній"
+			],
+			"example": {
+				"de": "Es ist schon spät.",
+				"uk": "Уже пізно."
+			}
+		},
+		{
+			"id": "mittag",
+			"type": "noun",
+			"de": "Mittag",
+			"article": [
+				"der"
+			],
+			"plural": "Mittage",
+			"uk": [
+				"полудень",
+				"обід"
+			],
+			"hint": "час доби",
+			"example": {
+				"de": "Am Mittag essen wir.",
+				"uk": "Опівдні ми їмо."
+			}
+		},
+		{
+			"id": "nachmittag",
+			"type": "noun",
+			"de": "Nachmittag",
+			"article": [
+				"der"
+			],
+			"plural": "Nachmittage",
+			"uk": [
+				"час після обіду",
+				"пообіддя",
+				"друга половина дня"
+			],
+			"example": {
+				"de": "Am Nachmittag habe ich Zeit.",
+				"uk": "Після обіду я маю час."
+			}
+		},
+		{
+			"id": "fruehstuecken",
+			"type": "verb",
+			"de": "frühstücken",
+			"uk": [
+				"снідати",
+				"поснідати"
+			],
+			"forms": {
+				"present3": "frühstückt",
+				"preterite": "frühstückte",
+				"participle": "gefrühstückt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"frühstücke"
+					],
+					[
+						"frühstückst"
+					],
+					[
+						"frühstückt"
+					],
+					[
+						"frühstücken"
+					],
+					[
+						"frühstückt"
+					],
+					[
+						"frühstücken"
+					]
+				],
+				"preterite": [
+					[
+						"frühstückte"
+					],
+					[
+						"frühstücktest"
+					],
+					[
+						"frühstückte"
+					],
+					[
+						"frühstückten"
+					],
+					[
+						"frühstücktet"
+					],
+					[
+						"frühstückten"
+					]
+				]
+			},
+			"example": {
+				"de": "Wir frühstücken um acht.",
+				"uk": "Ми снідаємо о восьмій."
+			}
+		}
+	]
+}

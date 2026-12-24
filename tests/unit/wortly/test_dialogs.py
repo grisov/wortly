@@ -87,6 +87,7 @@ class WindowTestCase(AddonTestCase):
 
 	def startTraining(self, exercise=Exercise.UK_TO_DE, newWords=2, wait=True):
 		options["newWords"] = newWords
+		options["wordSet"] = "a1/arzt"
 		self.manager.open()
 		self.window.exerciseChoice.SetSelection(list(Exercise).index(exercise))
 		self.click(self.window.startButton)
@@ -110,6 +111,40 @@ class TestWindows(WindowTestCase):
 		dialog.Close()
 		self.manager.open()
 		self.assertEqual(len(self.shown), 2)
+
+	def test_the_last_choice_is_remembered(self):
+		self.manager.open()
+		dialog = self.window
+		self.assertEqual((dialog.wordSetChoice.GetSelection(), dialog.exerciseChoice.GetSelection()), (0, 0))
+		dialog.Close()
+		self.startTraining(Exercise.DE_TO_UK)
+		self.window.Close()
+		self.assertEqual((options["wordSet"], options["exercise"]), ("a1/arzt", "de2uk"))
+		self.manager.open()
+		dialog = self.window
+		self.assertTrue(dialog.wordSetChoice.GetStringSelection().startswith("У лікаря, A1, 25 words"))
+		self.assertEqual(dialog.exerciseChoice.GetSelection(), 1)
+		dialog.Close()
+		options.update(wordSet="removed", exercise="removed")
+		self.manager.open()
+		self.assertEqual((self.window.wordSetChoice.GetSelection(), self.window.exerciseChoice.GetSelection()), (0, 0))
+
+	def test_due_words_are_counted_for_the_exercise(self):
+		self.startTraining()
+		self.press(wx.WXK_RETURN)
+		self.window.Close()
+		self.manager.open()
+		dialog = self.window
+		selected = dialog.wordSetChoice.GetSelection()
+		texts = dialog.wordSetChoice.GetStrings()
+		self.assertEqual([text for text in texts if "repeat" in text], ["У лікаря, A1, 25 words, to repeat: 1"])
+		self.assertEqual(texts[selected], "У лікаря, A1, 25 words, to repeat: 1")
+		for index, expected in ((1, 0), (0, 1)):
+			dialog.exerciseChoice.SetSelection(index)
+			dialog.exerciseChoice.ProcessEvent(wx.CommandEvent(wx.wxEVT_CHOICE, dialog.exerciseChoice.GetId()))
+			self.assertEqual(sum("repeat" in text for text in dialog.wordSetChoice.GetStrings()), expected)
+			self.assertEqual(dialog.wordSetChoice.GetSelection(), selected)
+			self.assertEqual(dialog.wordSetChoice.GetCount(), len(texts))
 
 	def test_training_window(self):
 		self.startTraining()

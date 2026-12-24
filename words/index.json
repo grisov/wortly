@@ -2,8 +2,162 @@
 	"format": 1,
 	"sets": [
 		{
-			"id": "a1/arzt",
+			"id": "a1/kennenlernen",
 			"version": 1,
+			"level": "A1",
+			"title": {
+				"uk": "Знайомство",
+				"de": "Sich kennenlernen"
+			},
+			"file": "a1/kennenlernen.json",
+			"words": 24
+		},
+		{
+			"id": "a1/familie",
+			"version": 1,
+			"level": "A1",
+			"title": {
+				"uk": "Сім’я",
+				"de": "Die Familie"
+			},
+			"file": "a1/familie.json",
+			"words": 25
+		},
+		{
+			"id": "a1/wohnung",
+			"version": 1,
+			"level": "A1",
+			"title": {
+				"uk": "Дім і квартира",
+				"de": "Die Wohnung"
+			},
+			"file": "a1/wohnung.json",
+			"words": 24
+		},
+		{
+			"id": "a1/einkaufen",
+			"version": 1,
+			"level": "A1",
+			"title": {
+				"uk": "У магазині",
+				"de": "Einkaufen"
+			},
+			"file": "a1/einkaufen.json",
+			"words": 25
+		},
+		{
+			"id": "a1/restaurant",
+			"version": 1,
+			"level": "A1",
+			"title": {
+				"uk": "У ресторані",
+				"de": "Im Restaurant"
+			},
+			"file": "a1/restaurant.json",
+			"words": 24
+		},
+		{
+			"id": "a1/stadt",
+			"version": 1,
+			"level": "A1",
+			"title": {
+				"uk": "У місті",
+				"de": "In der Stadt"
+			},
+			"file": "a1/stadt.json",
+			"words": 24
+		},
+		{
+			"id": "a1/reisen",
+			"version": 1,
+			"level": "A1",
+			"title": {
+				"uk": "Транспорт і подорож",
+				"de": "Verkehr und Reisen"
+			},
+			"file": "a1/reisen.json",
+			"words": 26
+		},
+		{
+			"id": "a1/tagesablauf",
+			"version": 1,
+			"level": "A1",
+			"title": {
+				"uk": "Час і розпорядок дня",
+				"de": "Zeit und Tagesablauf"
+			},
+			"file": "a1/tagesablauf.json",
+			"words": 27
+		},
+		{
+			"id": "a1/arbeit",
+			"version": 1,
+			"level": "A1",
+			"title": {
+				"uk": "Робота",
+				"de": "Die Arbeit"
+			},
+			"file": "a1/arbeit.json",
+			"words": 24
+		},
+		{
+			"id": "a1/lernen",
+			"version": 1,
+			"level": "A1",
+			"title": {
+				"uk": "Навчання",
+				"de": "Lernen"
+			},
+			"file": "a1/lernen.json",
+			"words": 24
+		},
+		{
+			"id": "a1/wetter_kleidung",
+			"version": 1,
+			"level": "A1",
+			"title": {
+				"uk": "Погода й одяг",
+				"de": "Wetter und Kleidung"
+			},
+			"file": "a1/wetter_kleidung.json",
+			"words": 24
+		},
+		{
+			"id": "a1/freizeit",
+			"version": 1,
+			"level": "A1",
+			"title": {
+				"uk": "Вільний час",
+				"de": "Die Freizeit"
+			},
+			"file": "a1/freizeit.json",
+			"words": 24
+		},
+		{
+			"id": "a1/amt_bank",
+			"version": 1,
+			"level": "A1",
+			"title": {
+				"uk": "В установі та банку",
+				"de": "Amt und Bank"
+			},
+			"file": "a1/amt_bank.json",
+			"words": 24
+		},
+		{
+			"id": "a1/telefon_computer",
+			"version": 1,
+			"level": "A1",
+			"title": {
+				"uk": "Телефон і комп’ютер",
+				"de": "Telefon und Computer"
+			},
+			"file": "a1/telefon_computer.json",
+			"words": 25
+		},
+		{
+			"id": "a1/arzt",
+			"version": 2,
 			"level": "A1",
 			"title": {
 				"uk": "У лікаря",
@@ -11,6 +165,50 @@
 			},
 			"file": "a1/arzt.json",
 			"words": 25
+		},
+		{
+			"id": "verben/a",
+			"version": 1,
+			"level": "A1-A2",
+			"title": {
+				"uk": "Неправильні дієслова: претерит з a",
+				"de": "Verben: Präteritum mit a"
+			},
+			"file": "verben/a.json",
+			"words": 20
+		},
+		{
+			"id": "verben/b",
+			"version": 1,
+			"level": "A1-A2",
+			"title": {
+				"uk": "Неправильні дієслова: ei - ie та ie - o",
+				"de": "Verben: ei - ie und ie - o"
+			},
+			"file": "verben/b.json",
+			"words": 18
+		},
+		{
+			"id": "verben/c",
+			"version": 1,
+			"level": "A1-A2",
+			"title": {
+				"uk": "Неправильні дієслова: a - u та a - ie",
+				"de": "Verben: a - u und a - ie"
+			},
+			"file": "verben/c.json",
+			"words": 16
+		},
+		{
+			"id": "verben/d",
+			"version": 1,
+			"level": "A1-A2",
+			"title": {
+				"uk": "Неправильні дієслова: найважливіші та особливі",
+				"de": "Verben: die wichtigsten und besondere"
+			},
+			"file": "verben/d.json",
+			"words": 21
 		}
 	]
 }

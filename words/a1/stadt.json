@@ -1,0 +1,586 @@
+{
+	"format": 1,
+	"id": "a1/stadt",
+	"version": 1,
+	"level": "A1",
+	"title": {
+		"uk": "У місті",
+		"de": "In der Stadt"
+	},
+	"words": [
+		{
+			"id": "stadt",
+			"type": "noun",
+			"de": "Stadt",
+			"article": [
+				"die"
+			],
+			"plural": "Städte",
+			"uk": [
+				"місто"
+			],
+			"example": {
+				"de": "Die Stadt ist schön.",
+				"uk": "Місто гарне."
+			}
+		},
+		{
+			"id": "strasse",
+			"type": "noun",
+			"de": "Straße",
+			"article": [
+				"die"
+			],
+			"plural": "Straßen",
+			"uk": [
+				"вулиця",
+				"дорога"
+			],
+			"example": {
+				"de": "Die Straße ist lang.",
+				"uk": "Вулиця довга."
+			}
+		},
+		{
+			"id": "platz",
+			"type": "noun",
+			"de": "Platz",
+			"article": [
+				"der"
+			],
+			"plural": "Plätze",
+			"uk": [
+				"площа",
+				"місце",
+				"майдан"
+			],
+			"example": {
+				"de": "Der Platz ist im Zentrum.",
+				"uk": "Площа в центрі."
+			}
+		},
+		{
+			"id": "bruecke",
+			"type": "noun",
+			"de": "Brücke",
+			"article": [
+				"die"
+			],
+			"plural": "Brücken",
+			"uk": [
+				"міст"
+			],
+			"example": {
+				"de": "Gehen Sie über die Brücke.",
+				"uk": "Ідіть через міст."
+			}
+		},
+		{
+			"id": "ampel",
+			"type": "noun",
+			"de": "Ampel",
+			"article": [
+				"die"
+			],
+			"plural": "Ampeln",
+			"uk": [
+				"світлофор"
+			],
+			"example": {
+				"de": "Die Ampel ist rot.",
+				"uk": "На світлофорі червоне світло."
+			}
+		},
+		{
+			"id": "kreuzung",
+			"type": "noun",
+			"de": "Kreuzung",
+			"article": [
+				"die"
+			],
+			"plural": "Kreuzungen",
+			"uk": [
+				"перехрестя"
+			],
+			"example": {
+				"de": "An der Kreuzung rechts.",
+				"uk": "На перехресті праворуч."
+			}
+		},
+		{
+			"id": "ecke",
+			"type": "noun",
+			"de": "Ecke",
+			"article": [
+				"die"
+			],
+			"plural": "Ecken",
+			"uk": [
+				"ріг",
+				"кут",
+				"куток"
+			],
+			"hint": "місце, де сходяться дві вулиці",
+			"example": {
+				"de": "Die Bank ist an der Ecke.",
+				"uk": "Банк на розі."
+			}
+		},
+		{
+			"id": "zentrum",
+			"type": "noun",
+			"de": "Zentrum",
+			"article": [
+				"das"
+			],
+			"plural": "Zentren",
+			"uk": [
+				"центр"
+			],
+			"deAlso": [
+				{
+					"de": "Mitte",
+					"article": [
+						"die"
+					]
+				},
+				{
+					"de": "Innenstadt",
+					"article": [
+						"die"
+					]
+				},
+				{
+					"de": "Stadtzentrum",
+					"article": [
+						"das"
+					]
+				}
+			],
+			"example": {
+				"de": "Wie komme ich ins Zentrum?",
+				"uk": "Як дістатися до центру?"
+			}
+		},
+		{
+			"id": "rathaus",
+			"type": "noun",
+			"de": "Rathaus",
+			"article": [
+				"das"
+			],
+			"plural": "Rathäuser",
+			"uk": [
+				"ратуша",
+				"мерія"
+			],
+			"example": {
+				"de": "Das Rathaus ist geschlossen.",
+				"uk": "Ратуша зачинена."
+			}
+		},
+		{
+			"id": "kirche",
+			"type": "noun",
+			"de": "Kirche",
+			"article": [
+				"die"
+			],
+			"plural": "Kirchen",
+			"uk": [
+				"церква",
+				"костел"
+			],
+			"example": {
+				"de": "Die Kirche ist sehr alt.",
+				"uk": "Церква дуже стара."
+			}
+		},
+		{
+			"id": "park",
+			"type": "noun",
+			"de": "Park",
+			"article": [
+				"der"
+			],
+			"plural": "Parks",
+			"pluralAlso": [
+				"Parke"
+			],
+			"uk": [
+				"парк"
+			],
+			"example": {
+				"de": "Wir gehen in den Park.",
+				"uk": "Ми йдемо в парк."
+			}
+		},
+		{
+			"id": "museum",
+			"type": "noun",
+			"de": "Museum",
+			"article": [
+				"das"
+			],
+			"plural": "Museen",
+			"uk": [
+				"музей"
+			],
+			"example": {
+				"de": "Das Museum öffnet um zehn.",
+				"uk": "Музей відчиняється о десятій."
+			}
+		},
+		{
+			"id": "stadtplan",
+			"type": "noun",
+			"de": "Stadtplan",
+			"article": [
+				"der"
+			],
+			"plural": "Stadtpläne",
+			"uk": [
+				"план міста",
+				"карта міста",
+				"мапа міста"
+			],
+			"example": {
+				"de": "Haben Sie einen Stadtplan?",
+				"uk": "У вас є план міста?"
+			}
+		},
+		{
+			"id": "weg",
+			"type": "noun",
+			"de": "Weg",
+			"article": [
+				"der"
+			],
+			"plural": "Wege",
+			"uk": [
+				"шлях",
+				"дорога",
+				"стежка"
+			],
+			"example": {
+				"de": "Kennst du den Weg?",
+				"uk": "Ти знаєш шлях?"
+			}
+		},
+		{
+			"id": "ausgang",
+			"type": "noun",
+			"de": "Ausgang",
+			"article": [
+				"der"
+			],
+			"plural": "Ausgänge",
+			"uk": [
+				"вихід"
+			],
+			"example": {
+				"de": "Wo ist der Ausgang?",
+				"uk": "Де вихід?"
+			}
+		},
+		{
+			"id": "eingang",
+			"type": "noun",
+			"de": "Eingang",
+			"article": [
+				"der"
+			],
+			"plural": "Eingänge",
+			"uk": [
+				"вхід"
+			],
+			"example": {
+				"de": "Der Eingang ist links.",
+				"uk": "Вхід ліворуч."
+			}
+		},
+		{
+			"id": "gehen",
+			"type": "verb",
+			"de": "gehen",
+			"uk": [
+				"йти",
+				"іти",
+				"ходити"
+			],
+			"ukAlso": [
+				"піти"
+			],
+			"deAlso": [
+				{
+					"de": "laufen"
+				}
+			],
+			"hint": "пішки",
+			"forms": {
+				"present3": "geht",
+				"preterite": "ging",
+				"participle": "gegangen",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"gehe"
+					],
+					[
+						"gehst"
+					],
+					[
+						"geht"
+					],
+					[
+						"gehen"
+					],
+					[
+						"geht"
+					],
+					[
+						"gehen"
+					]
+				],
+				"preterite": [
+					[
+						"ging"
+					],
+					[
+						"gingst"
+					],
+					[
+						"ging"
+					],
+					[
+						"gingen"
+					],
+					[
+						"gingt"
+					],
+					[
+						"gingen"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich gehe nach Hause.",
+				"uk": "Я йду додому."
+			}
+		},
+		{
+			"id": "suchen",
+			"type": "verb",
+			"de": "suchen",
+			"uk": [
+				"шукати"
+			],
+			"forms": {
+				"present3": "sucht",
+				"preterite": "suchte",
+				"participle": "gesucht",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"suche"
+					],
+					[
+						"suchst"
+					],
+					[
+						"sucht"
+					],
+					[
+						"suchen"
+					],
+					[
+						"sucht"
+					],
+					[
+						"suchen"
+					]
+				],
+				"preterite": [
+					[
+						"suchte"
+					],
+					[
+						"suchtest"
+					],
+					[
+						"suchte"
+					],
+					[
+						"suchten"
+					],
+					[
+						"suchtet"
+					],
+					[
+						"suchten"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich suche die Post.",
+				"uk": "Я шукаю пошту."
+			}
+		},
+		{
+			"id": "finden",
+			"type": "verb",
+			"de": "finden",
+			"uk": [
+				"знаходити",
+				"знайти",
+				"вважати"
+			],
+			"forms": {
+				"present3": "findet",
+				"preterite": "fand",
+				"participle": "gefunden",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"finde"
+					],
+					[
+						"findest"
+					],
+					[
+						"findet"
+					],
+					[
+						"finden"
+					],
+					[
+						"findet"
+					],
+					[
+						"finden"
+					]
+				],
+				"preterite": [
+					[
+						"fand"
+					],
+					[
+						"fandest",
+						"fandst"
+					],
+					[
+						"fand"
+					],
+					[
+						"fanden"
+					],
+					[
+						"fandet"
+					],
+					[
+						"fanden"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich finde den Weg nicht.",
+				"uk": "Я не знаходжу дороги."
+			}
+		},
+		{
+			"id": "links",
+			"type": "adverb",
+			"de": "links",
+			"uk": [
+				"ліворуч",
+				"зліва",
+				"наліво"
+			],
+			"ukAlso": [
+				"вліво"
+			],
+			"example": {
+				"de": "Gehen Sie nach links.",
+				"uk": "Ідіть ліворуч."
+			}
+		},
+		{
+			"id": "rechts",
+			"type": "adverb",
+			"de": "rechts",
+			"uk": [
+				"праворуч",
+				"справа",
+				"направо"
+			],
+			"ukAlso": [
+				"вправо"
+			],
+			"example": {
+				"de": "Die Post ist rechts.",
+				"uk": "Пошта праворуч."
+			}
+		},
+		{
+			"id": "geradeaus",
+			"type": "adverb",
+			"de": "geradeaus",
+			"uk": [
+				"прямо",
+				"просто"
+			],
+			"hint": "рухатися не звертаючи",
+			"example": {
+				"de": "Gehen Sie immer geradeaus.",
+				"uk": "Ідіть весь час прямо."
+			}
+		},
+		{
+			"id": "weit",
+			"type": "adjective",
+			"de": "weit",
+			"uk": [
+				"далеко",
+				"далекий"
+			],
+			"ukAlso": [
+				"далека",
+				"далеке",
+				"далекі"
+			],
+			"example": {
+				"de": "Ist es weit?",
+				"uk": "Це далеко?"
+			}
+		},
+		{
+			"id": "nah",
+			"type": "adjective",
+			"de": "nah",
+			"uk": [
+				"близько",
+				"близький"
+			],
+			"ukAlso": [
+				"близька",
+				"близьке",
+				"близькі"
+			],
+			"deAlso": [
+				{
+					"de": "nahe"
+				}
+			],
+			"example": {
+				"de": "Der Bahnhof ist ganz nah.",
+				"uk": "Вокзал зовсім близько."
+			}
+		}
+	]
+}

@@ -1,0 +1,804 @@
+{
+	"format": 1,
+	"id": "a1/kennenlernen",
+	"version": 1,
+	"level": "A1",
+	"title": {
+		"uk": "Знайомство",
+		"de": "Sich kennenlernen"
+	},
+	"words": [
+		{
+			"id": "name",
+			"type": "noun",
+			"de": "Name",
+			"article": [
+				"der"
+			],
+			"plural": "Namen",
+			"uk": [
+				"ім’я",
+				"назва",
+				"прізвище"
+			],
+			"hint": "загальне слово",
+			"example": {
+				"de": "Mein Name ist Anna.",
+				"uk": "Моє ім’я Анна."
+			}
+		},
+		{
+			"id": "vorname",
+			"type": "noun",
+			"de": "Vorname",
+			"article": [
+				"der"
+			],
+			"plural": "Vornamen",
+			"uk": [
+				"ім’я"
+			],
+			"hint": "без прізвища",
+			"example": {
+				"de": "Wie ist Ihr Vorname?",
+				"uk": "Яке у вас ім’я?"
+			}
+		},
+		{
+			"id": "nachname",
+			"type": "noun",
+			"de": "Nachname",
+			"article": [
+				"der"
+			],
+			"plural": "Nachnamen",
+			"uk": [
+				"прізвище"
+			],
+			"deAlso": [
+				{
+					"de": "Familienname",
+					"article": [
+						"der"
+					]
+				},
+				{
+					"de": "Zuname",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Mein Nachname ist Koval.",
+				"uk": "Моє прізвище Коваль."
+			}
+		},
+		{
+			"id": "adresse",
+			"type": "noun",
+			"de": "Adresse",
+			"article": [
+				"die"
+			],
+			"plural": "Adressen",
+			"uk": [
+				"адреса"
+			],
+			"deAlso": [
+				{
+					"de": "Anschrift",
+					"article": [
+						"die"
+					]
+				}
+			],
+			"example": {
+				"de": "Wie ist deine Adresse?",
+				"uk": "Яка в тебе адреса?"
+			}
+		},
+		{
+			"id": "land",
+			"type": "noun",
+			"de": "Land",
+			"article": [
+				"das"
+			],
+			"plural": "Länder",
+			"uk": [
+				"країна"
+			],
+			"example": {
+				"de": "Aus welchem Land kommen Sie?",
+				"uk": "З якої ви країни?"
+			}
+		},
+		{
+			"id": "sprache",
+			"type": "noun",
+			"de": "Sprache",
+			"article": [
+				"die"
+			],
+			"plural": "Sprachen",
+			"uk": [
+				"мова"
+			],
+			"example": {
+				"de": "Welche Sprachen sprichst du?",
+				"uk": "Якими мовами ти розмовляєш?"
+			}
+		},
+		{
+			"id": "alter",
+			"type": "noun",
+			"de": "Alter",
+			"article": [
+				"das"
+			],
+			"plural": null,
+			"uk": [
+				"вік"
+			],
+			"example": {
+				"de": "Name und Alter, bitte.",
+				"uk": "Ім’я та вік, будь ласка."
+			}
+		},
+		{
+			"id": "beruf",
+			"type": "noun",
+			"de": "Beruf",
+			"article": [
+				"der"
+			],
+			"plural": "Berufe",
+			"uk": [
+				"професія",
+				"фах"
+			],
+			"example": {
+				"de": "Was sind Sie von Beruf?",
+				"uk": "Хто ви за професією?"
+			}
+		},
+		{
+			"id": "geburtstag",
+			"type": "noun",
+			"de": "Geburtstag",
+			"article": [
+				"der"
+			],
+			"plural": "Geburtstage",
+			"uk": [
+				"день народження"
+			],
+			"example": {
+				"de": "Ich habe heute Geburtstag.",
+				"uk": "У мене сьогодні день народження."
+			}
+		},
+		{
+			"id": "freund",
+			"type": "noun",
+			"de": "Freund",
+			"article": [
+				"der"
+			],
+			"plural": "Freunde",
+			"uk": [
+				"друг",
+				"приятель",
+				"хлопець"
+			],
+			"ukAlso": [
+				"товариш"
+			],
+			"example": {
+				"de": "Das ist mein Freund Paul.",
+				"uk": "Це мій друг Пауль."
+			}
+		},
+		{
+			"id": "freundin",
+			"type": "noun",
+			"de": "Freundin",
+			"article": [
+				"die"
+			],
+			"plural": "Freundinnen",
+			"uk": [
+				"подруга",
+				"приятелька",
+				"дівчина"
+			],
+			"example": {
+				"de": "Meine Freundin wohnt in Kyjiw.",
+				"uk": "Моя подруга живе в Києві."
+			}
+		},
+		{
+			"id": "frage",
+			"type": "noun",
+			"de": "Frage",
+			"article": [
+				"die"
+			],
+			"plural": "Fragen",
+			"uk": [
+				"питання",
+				"запитання"
+			],
+			"example": {
+				"de": "Ich habe eine Frage.",
+				"uk": "У мене є питання."
+			}
+		},
+		{
+			"id": "antwort",
+			"type": "noun",
+			"de": "Antwort",
+			"article": [
+				"die"
+			],
+			"plural": "Antworten",
+			"uk": [
+				"відповідь"
+			],
+			"example": {
+				"de": "Danke für die Antwort.",
+				"uk": "Дякую за відповідь."
+			}
+		},
+		{
+			"id": "heissen",
+			"type": "verb",
+			"de": "heißen",
+			"uk": [
+				"називатися",
+				"зватися",
+				"звати"
+			],
+			"ukAlso": [
+				"називатись",
+				"зватись"
+			],
+			"forms": {
+				"present3": "heißt",
+				"preterite": "hieß",
+				"participle": "geheißen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"heiße"
+					],
+					[
+						"heißt"
+					],
+					[
+						"heißt"
+					],
+					[
+						"heißen"
+					],
+					[
+						"heißt"
+					],
+					[
+						"heißen"
+					]
+				],
+				"preterite": [
+					[
+						"hieß"
+					],
+					[
+						"hießest",
+						"hießt"
+					],
+					[
+						"hieß"
+					],
+					[
+						"hießen"
+					],
+					[
+						"hießt"
+					],
+					[
+						"hießen"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich heiße Maria.",
+				"uk": "Мене звати Марія."
+			}
+		},
+		{
+			"id": "kommen",
+			"type": "verb",
+			"de": "kommen",
+			"uk": [
+				"приходити",
+				"прийти",
+				"прибувати"
+			],
+			"ukAlso": [
+				"походити",
+				"приїжджати",
+				"приїхати"
+			],
+			"forms": {
+				"present3": "kommt",
+				"preterite": "kam",
+				"participle": "gekommen",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"komme"
+					],
+					[
+						"kommst"
+					],
+					[
+						"kommt"
+					],
+					[
+						"kommen"
+					],
+					[
+						"kommt"
+					],
+					[
+						"kommen"
+					]
+				],
+				"preterite": [
+					[
+						"kam"
+					],
+					[
+						"kamst"
+					],
+					[
+						"kam"
+					],
+					[
+						"kamen"
+					],
+					[
+						"kamt"
+					],
+					[
+						"kamen"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich komme aus der Ukraine.",
+				"uk": "Я з України."
+			}
+		},
+		{
+			"id": "wohnen",
+			"type": "verb",
+			"de": "wohnen",
+			"uk": [
+				"проживати",
+				"жити",
+				"мешкати"
+			],
+			"deAlso": [
+				{
+					"de": "leben"
+				}
+			],
+			"hint": "мати житло",
+			"forms": {
+				"present3": "wohnt",
+				"preterite": "wohnte",
+				"participle": "gewohnt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"wohne"
+					],
+					[
+						"wohnst"
+					],
+					[
+						"wohnt"
+					],
+					[
+						"wohnen"
+					],
+					[
+						"wohnt"
+					],
+					[
+						"wohnen"
+					]
+				],
+				"preterite": [
+					[
+						"wohnte"
+					],
+					[
+						"wohntest"
+					],
+					[
+						"wohnte"
+					],
+					[
+						"wohnten"
+					],
+					[
+						"wohntet"
+					],
+					[
+						"wohnten"
+					]
+				]
+			},
+			"example": {
+				"de": "Wir wohnen in Berlin.",
+				"uk": "Ми живемо в Берліні."
+			}
+		},
+		{
+			"id": "sprechen",
+			"type": "verb",
+			"de": "sprechen",
+			"uk": [
+				"розмовляти",
+				"говорити"
+			],
+			"deAlso": [
+				{
+					"de": "reden"
+				}
+			],
+			"forms": {
+				"present3": "spricht",
+				"preterite": "sprach",
+				"participle": "gesprochen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"spreche"
+					],
+					[
+						"sprichst"
+					],
+					[
+						"spricht"
+					],
+					[
+						"sprechen"
+					],
+					[
+						"sprecht"
+					],
+					[
+						"sprechen"
+					]
+				],
+				"preterite": [
+					[
+						"sprach"
+					],
+					[
+						"sprachst"
+					],
+					[
+						"sprach"
+					],
+					[
+						"sprachen"
+					],
+					[
+						"spracht"
+					],
+					[
+						"sprachen"
+					]
+				]
+			},
+			"example": {
+				"de": "Sprechen Sie Deutsch?",
+				"uk": "Ви розмовляєте німецькою?"
+			}
+		},
+		{
+			"id": "verstehen",
+			"type": "verb",
+			"de": "verstehen",
+			"uk": [
+				"розуміти",
+				"зрозуміти"
+			],
+			"deAlso": [
+				{
+					"de": "begreifen"
+				}
+			],
+			"forms": {
+				"present3": "versteht",
+				"preterite": "verstand",
+				"participle": "verstanden",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"verstehe"
+					],
+					[
+						"verstehst"
+					],
+					[
+						"versteht"
+					],
+					[
+						"verstehen"
+					],
+					[
+						"versteht"
+					],
+					[
+						"verstehen"
+					]
+				],
+				"preterite": [
+					[
+						"verstand"
+					],
+					[
+						"verstandest",
+						"verstandst"
+					],
+					[
+						"verstand"
+					],
+					[
+						"verstanden"
+					],
+					[
+						"verstandet"
+					],
+					[
+						"verstanden"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich verstehe Sie nicht.",
+				"uk": "Я вас не розумію."
+			}
+		},
+		{
+			"id": "fragen",
+			"type": "verb",
+			"de": "fragen",
+			"uk": [
+				"запитувати",
+				"питати",
+				"запитати"
+			],
+			"ukAlso": [
+				"спитати"
+			],
+			"forms": {
+				"present3": "fragt",
+				"preterite": "fragte",
+				"participle": "gefragt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"frage"
+					],
+					[
+						"fragst"
+					],
+					[
+						"fragt"
+					],
+					[
+						"fragen"
+					],
+					[
+						"fragt"
+					],
+					[
+						"fragen"
+					]
+				],
+				"preterite": [
+					[
+						"fragte"
+					],
+					[
+						"fragtest"
+					],
+					[
+						"fragte"
+					],
+					[
+						"fragten"
+					],
+					[
+						"fragtet"
+					],
+					[
+						"fragten"
+					]
+				]
+			},
+			"example": {
+				"de": "Darf ich etwas fragen?",
+				"uk": "Можна щось запитати?"
+			}
+		},
+		{
+			"id": "antworten",
+			"type": "verb",
+			"de": "antworten",
+			"uk": [
+				"відповідати",
+				"відповісти"
+			],
+			"forms": {
+				"present3": "antwortet",
+				"preterite": "antwortete",
+				"participle": "geantwortet",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"antworte"
+					],
+					[
+						"antwortest"
+					],
+					[
+						"antwortet"
+					],
+					[
+						"antworten"
+					],
+					[
+						"antwortet"
+					],
+					[
+						"antworten"
+					]
+				],
+				"preterite": [
+					[
+						"antwortete"
+					],
+					[
+						"antwortetest"
+					],
+					[
+						"antwortete"
+					],
+					[
+						"antworteten"
+					],
+					[
+						"antwortetet"
+					],
+					[
+						"antworteten"
+					]
+				]
+			},
+			"example": {
+				"de": "Er antwortet schnell.",
+				"uk": "Він швидко відповідає."
+			}
+		},
+		{
+			"id": "neu",
+			"type": "adjective",
+			"de": "neu",
+			"uk": [
+				"новий"
+			],
+			"ukAlso": [
+				"нова",
+				"нове",
+				"нові"
+			],
+			"example": {
+				"de": "Ich bin neu hier.",
+				"uk": "Я тут новенький."
+			}
+		},
+		{
+			"id": "jung",
+			"type": "adjective",
+			"de": "jung",
+			"uk": [
+				"молодий"
+			],
+			"ukAlso": [
+				"молода",
+				"молоде",
+				"молоді"
+			],
+			"example": {
+				"de": "Sie ist noch jung.",
+				"uk": "Вона ще молода."
+			}
+		},
+		{
+			"id": "alt",
+			"type": "adjective",
+			"de": "alt",
+			"uk": [
+				"старий"
+			],
+			"ukAlso": [
+				"стара",
+				"старе",
+				"старі"
+			],
+			"example": {
+				"de": "Wie alt sind Sie?",
+				"uk": "Скільки вам років?"
+			}
+		},
+		{
+			"id": "nett",
+			"type": "adjective",
+			"de": "nett",
+			"uk": [
+				"привітний",
+				"милий",
+				"люб’язний"
+			],
+			"ukAlso": [
+				"приємний",
+				"привітна",
+				"мила",
+				"приємна",
+				"привітне",
+				"привітні",
+				"миле",
+				"милі",
+				"люб’язна",
+				"люб’язне",
+				"люб’язні",
+				"приємне",
+				"приємні"
+			],
+			"deAlso": [
+				{
+					"de": "freundlich"
+				},
+				{
+					"de": "sympathisch"
+				}
+			],
+			"example": {
+				"de": "Die Leute sind sehr nett.",
+				"uk": "Люди дуже привітні."
+			}
+		}
+	]
+}

@@ -94,6 +94,13 @@ class TestSelection(unittest.TestCase):
 	def select(self, newLimit=7, skills=SKILLS):
 		return repetition.selectWords(self.progress, "s", WORDS, skills, TODAY, newLimit, lambda words: None)
 
+	def test_due_words_are_counted_without_new_ones(self):
+		self.setCard(HELFEN, day(-5))
+		self.setCard(FIEBER, TODAY)
+		self.setCard(KOEPFE, day(1))
+		self.assertEqual(repetition.countDueWords(self.progress, "s", WORDS, SKILLS, TODAY), 2)
+		self.assertEqual(repetition.countDueWords(self.progress, "other", WORDS, SKILLS, TODAY), 0)
+
 	def test_due_words_first_then_new_ones(self):
 		self.setCard(HELFEN, day(-5))
 		self.setCard(FIEBER, TODAY)

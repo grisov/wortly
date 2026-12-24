@@ -1,0 +1,1060 @@
+{
+	"format": 1,
+	"id": "verben/c",
+	"version": 1,
+	"level": "A1-A2",
+	"title": {
+		"uk": "Неправильні дієслова: a - u та a - ie",
+		"de": "Verben: a - u und a - ie"
+	},
+	"words": [
+		{
+			"id": "fahren",
+			"type": "verb",
+			"de": "fahren",
+			"uk": [
+				"їхати",
+				"їздити",
+				"поїхати"
+			],
+			"forms": {
+				"present3": "fährt",
+				"preterite": "fuhr",
+				"participle": "gefahren",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"fahre"
+					],
+					[
+						"fährst"
+					],
+					[
+						"fährt"
+					],
+					[
+						"fahren"
+					],
+					[
+						"fahrt"
+					],
+					[
+						"fahren"
+					]
+				],
+				"preterite": [
+					[
+						"fuhr"
+					],
+					[
+						"fuhrst"
+					],
+					[
+						"fuhr"
+					],
+					[
+						"fuhren"
+					],
+					[
+						"fuhrt"
+					],
+					[
+						"fuhren"
+					]
+				]
+			},
+			"example": {
+				"de": "Er fährt nach Hause.",
+				"uk": "Він їде додому."
+			}
+		},
+		{
+			"id": "tragen",
+			"type": "verb",
+			"de": "tragen",
+			"uk": [
+				"носити",
+				"нести"
+			],
+			"forms": {
+				"present3": "trägt",
+				"preterite": "trug",
+				"participle": "getragen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"trage"
+					],
+					[
+						"trägst"
+					],
+					[
+						"trägt"
+					],
+					[
+						"tragen"
+					],
+					[
+						"tragt"
+					],
+					[
+						"tragen"
+					]
+				],
+				"preterite": [
+					[
+						"trug"
+					],
+					[
+						"trugst"
+					],
+					[
+						"trug"
+					],
+					[
+						"trugen"
+					],
+					[
+						"trugt"
+					],
+					[
+						"trugen"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich trage die Tasche.",
+				"uk": "Я несу сумку."
+			}
+		},
+		{
+			"id": "waschen",
+			"type": "verb",
+			"de": "waschen",
+			"uk": [
+				"мити",
+				"прати",
+				"помити"
+			],
+			"ukAlso": [
+				"випрати"
+			],
+			"forms": {
+				"present3": "wäscht",
+				"preterite": "wusch",
+				"participle": "gewaschen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"wasche"
+					],
+					[
+						"wäschst"
+					],
+					[
+						"wäscht"
+					],
+					[
+						"waschen"
+					],
+					[
+						"wascht"
+					],
+					[
+						"waschen"
+					]
+				],
+				"preterite": [
+					[
+						"wusch"
+					],
+					[
+						"wuschst",
+						"wuschest"
+					],
+					[
+						"wusch"
+					],
+					[
+						"wuschen"
+					],
+					[
+						"wuscht"
+					],
+					[
+						"wuschen"
+					]
+				]
+			},
+			"example": {
+				"de": "Sie wäscht das Auto.",
+				"uk": "Вона миє машину."
+			}
+		},
+		{
+			"id": "schlagen",
+			"type": "verb",
+			"de": "schlagen",
+			"uk": [
+				"бити",
+				"вдарити",
+				"ударяти"
+			],
+			"ukAlso": [
+				"ударити",
+				"вдаряти"
+			],
+			"forms": {
+				"present3": "schlägt",
+				"preterite": "schlug",
+				"participle": "geschlagen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"schlage"
+					],
+					[
+						"schlägst"
+					],
+					[
+						"schlägt"
+					],
+					[
+						"schlagen"
+					],
+					[
+						"schlagt"
+					],
+					[
+						"schlagen"
+					]
+				],
+				"preterite": [
+					[
+						"schlug"
+					],
+					[
+						"schlugst"
+					],
+					[
+						"schlug"
+					],
+					[
+						"schlugen"
+					],
+					[
+						"schlugt"
+					],
+					[
+						"schlugen"
+					]
+				]
+			},
+			"example": {
+				"de": "Man schlägt keine Tiere.",
+				"uk": "Тварин не б’ють."
+			}
+		},
+		{
+			"id": "wachsen",
+			"type": "verb",
+			"de": "wachsen",
+			"uk": [
+				"рости",
+				"зростати",
+				"вирости"
+			],
+			"forms": {
+				"present3": "wächst",
+				"preterite": "wuchs",
+				"participle": "gewachsen",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"wachse"
+					],
+					[
+						"wächst"
+					],
+					[
+						"wächst"
+					],
+					[
+						"wachsen"
+					],
+					[
+						"wachst"
+					],
+					[
+						"wachsen"
+					]
+				],
+				"preterite": [
+					[
+						"wuchs"
+					],
+					[
+						"wuchsest",
+						"wuchst"
+					],
+					[
+						"wuchs"
+					],
+					[
+						"wuchsen"
+					],
+					[
+						"wuchst"
+					],
+					[
+						"wuchsen"
+					]
+				]
+			},
+			"example": {
+				"de": "Der Baum wächst schnell.",
+				"uk": "Дерево швидко росте."
+			}
+		},
+		{
+			"id": "einladen",
+			"type": "verb",
+			"de": "einladen",
+			"uk": [
+				"запрошувати",
+				"запросити"
+			],
+			"forms": {
+				"present3": "lädt ein",
+				"preterite": "lud ein",
+				"participle": "eingeladen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"lade ein"
+					],
+					[
+						"lädst ein"
+					],
+					[
+						"lädt ein"
+					],
+					[
+						"laden ein"
+					],
+					[
+						"ladet ein"
+					],
+					[
+						"laden ein"
+					]
+				],
+				"preterite": [
+					[
+						"lud ein"
+					],
+					[
+						"ludest ein",
+						"ludst ein"
+					],
+					[
+						"lud ein"
+					],
+					[
+						"luden ein"
+					],
+					[
+						"ludet ein"
+					],
+					[
+						"luden ein"
+					]
+				]
+			},
+			"example": {
+				"de": "Er lädt uns ein.",
+				"uk": "Він нас запрошує."
+			}
+		},
+		{
+			"id": "schlafen",
+			"type": "verb",
+			"de": "schlafen",
+			"uk": [
+				"спати"
+			],
+			"forms": {
+				"present3": "schläft",
+				"preterite": "schlief",
+				"participle": "geschlafen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"schlafe"
+					],
+					[
+						"schläfst"
+					],
+					[
+						"schläft"
+					],
+					[
+						"schlafen"
+					],
+					[
+						"schlaft"
+					],
+					[
+						"schlafen"
+					]
+				],
+				"preterite": [
+					[
+						"schlief"
+					],
+					[
+						"schliefst"
+					],
+					[
+						"schlief"
+					],
+					[
+						"schliefen"
+					],
+					[
+						"schlieft"
+					],
+					[
+						"schliefen"
+					]
+				]
+			},
+			"example": {
+				"de": "Das Baby schläft.",
+				"uk": "Немовля спить."
+			}
+		},
+		{
+			"id": "lassen",
+			"type": "verb",
+			"de": "lassen",
+			"uk": [
+				"залишати",
+				"лишати",
+				"дозволяти"
+			],
+			"ukAlso": [
+				"залишити",
+				"лишити",
+				"дозволити"
+			],
+			"forms": {
+				"present3": "lässt",
+				"preterite": "ließ",
+				"participle": "gelassen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"lasse"
+					],
+					[
+						"lässt"
+					],
+					[
+						"lässt"
+					],
+					[
+						"lassen"
+					],
+					[
+						"lasst"
+					],
+					[
+						"lassen"
+					]
+				],
+				"preterite": [
+					[
+						"ließ"
+					],
+					[
+						"ließest",
+						"ließt"
+					],
+					[
+						"ließ"
+					],
+					[
+						"ließen"
+					],
+					[
+						"ließt"
+					],
+					[
+						"ließen"
+					]
+				]
+			},
+			"example": {
+				"de": "Lass das Fenster offen.",
+				"uk": "Залиш вікно відчиненим."
+			}
+		},
+		{
+			"id": "fallen",
+			"type": "verb",
+			"de": "fallen",
+			"uk": [
+				"падати",
+				"впасти",
+				"упасти"
+			],
+			"forms": {
+				"present3": "fällt",
+				"preterite": "fiel",
+				"participle": "gefallen",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"falle"
+					],
+					[
+						"fällst"
+					],
+					[
+						"fällt"
+					],
+					[
+						"fallen"
+					],
+					[
+						"fallt"
+					],
+					[
+						"fallen"
+					]
+				],
+				"preterite": [
+					[
+						"fiel"
+					],
+					[
+						"fielst"
+					],
+					[
+						"fiel"
+					],
+					[
+						"fielen"
+					],
+					[
+						"fielt"
+					],
+					[
+						"fielen"
+					]
+				]
+			},
+			"example": {
+				"de": "Das Glas fällt vom Tisch.",
+				"uk": "Склянка падає зі столу."
+			}
+		},
+		{
+			"id": "halten",
+			"type": "verb",
+			"de": "halten",
+			"uk": [
+				"тримати",
+				"зупинятися"
+			],
+			"ukAlso": [
+				"зупинятись"
+			],
+			"forms": {
+				"present3": "hält",
+				"preterite": "hielt",
+				"participle": "gehalten",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"halte"
+					],
+					[
+						"hältst"
+					],
+					[
+						"hält"
+					],
+					[
+						"halten"
+					],
+					[
+						"haltet"
+					],
+					[
+						"halten"
+					]
+				],
+				"preterite": [
+					[
+						"hielt"
+					],
+					[
+						"hieltest",
+						"hieltst"
+					],
+					[
+						"hielt"
+					],
+					[
+						"hielten"
+					],
+					[
+						"hieltet"
+					],
+					[
+						"hielten"
+					]
+				]
+			},
+			"example": {
+				"de": "Halt bitte die Tür!",
+				"uk": "Притримай, будь ласка, двері!"
+			}
+		},
+		{
+			"id": "gefallen",
+			"type": "verb",
+			"de": "gefallen",
+			"uk": [
+				"подобатися",
+				"сподобатися"
+			],
+			"ukAlso": [
+				"подобатись",
+				"сподобатись"
+			],
+			"forms": {
+				"present3": "gefällt",
+				"preterite": "gefiel",
+				"participle": "gefallen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"gefalle"
+					],
+					[
+						"gefällst"
+					],
+					[
+						"gefällt"
+					],
+					[
+						"gefallen"
+					],
+					[
+						"gefallt"
+					],
+					[
+						"gefallen"
+					]
+				],
+				"preterite": [
+					[
+						"gefiel"
+					],
+					[
+						"gefielst"
+					],
+					[
+						"gefiel"
+					],
+					[
+						"gefielen"
+					],
+					[
+						"gefielt"
+					],
+					[
+						"gefielen"
+					]
+				]
+			},
+			"example": {
+				"de": "Das gefällt mir.",
+				"uk": "Це мені подобається."
+			}
+		},
+		{
+			"id": "laufen",
+			"type": "verb",
+			"de": "laufen",
+			"uk": [
+				"бігти",
+				"бігати",
+				"ходити"
+			],
+			"ukAlso": [
+				"йти",
+				"іти"
+			],
+			"deAlso": [
+				{
+					"de": "rennen"
+				},
+				{
+					"de": "joggen"
+				}
+			],
+			"forms": {
+				"present3": "läuft",
+				"preterite": "lief",
+				"participle": "gelaufen",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"laufe"
+					],
+					[
+						"läufst"
+					],
+					[
+						"läuft"
+					],
+					[
+						"laufen"
+					],
+					[
+						"lauft"
+					],
+					[
+						"laufen"
+					]
+				],
+				"preterite": [
+					[
+						"lief"
+					],
+					[
+						"liefst"
+					],
+					[
+						"lief"
+					],
+					[
+						"liefen"
+					],
+					[
+						"lieft"
+					],
+					[
+						"liefen"
+					]
+				]
+			},
+			"example": {
+				"de": "Er läuft jeden Morgen.",
+				"uk": "Він бігає щоранку."
+			}
+		},
+		{
+			"id": "rufen",
+			"type": "verb",
+			"de": "rufen",
+			"uk": [
+				"кликати",
+				"гукати",
+				"покликати"
+			],
+			"ukAlso": [
+				"звати",
+				"викликати"
+			],
+			"forms": {
+				"present3": "ruft",
+				"preterite": "rief",
+				"participle": "gerufen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"rufe"
+					],
+					[
+						"rufst"
+					],
+					[
+						"ruft"
+					],
+					[
+						"rufen"
+					],
+					[
+						"ruft"
+					],
+					[
+						"rufen"
+					]
+				],
+				"preterite": [
+					[
+						"rief"
+					],
+					[
+						"riefst"
+					],
+					[
+						"rief"
+					],
+					[
+						"riefen"
+					],
+					[
+						"rieft"
+					],
+					[
+						"riefen"
+					]
+				]
+			},
+			"example": {
+				"de": "Die Mutter ruft die Kinder.",
+				"uk": "Мати кличе дітей."
+			}
+		},
+		{
+			"id": "fangen",
+			"type": "verb",
+			"de": "fangen",
+			"uk": [
+				"ловити",
+				"спіймати",
+				"зловити"
+			],
+			"ukAlso": [
+				"піймати",
+				"упіймати"
+			],
+			"forms": {
+				"present3": "fängt",
+				"preterite": "fing",
+				"participle": "gefangen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"fange"
+					],
+					[
+						"fängst"
+					],
+					[
+						"fängt"
+					],
+					[
+						"fangen"
+					],
+					[
+						"fangt"
+					],
+					[
+						"fangen"
+					]
+				],
+				"preterite": [
+					[
+						"fing"
+					],
+					[
+						"fingst"
+					],
+					[
+						"fing"
+					],
+					[
+						"fingen"
+					],
+					[
+						"fingt"
+					],
+					[
+						"fingen"
+					]
+				]
+			},
+			"example": {
+				"de": "Die Katze fängt eine Maus.",
+				"uk": "Кішка ловить мишу."
+			}
+		},
+		{
+			"id": "anfangen",
+			"type": "verb",
+			"de": "anfangen",
+			"uk": [
+				"починати",
+				"почати",
+				"починатися"
+			],
+			"ukAlso": [
+				"починатись"
+			],
+			"deAlso": [
+				{
+					"de": "beginnen"
+				}
+			],
+			"forms": {
+				"present3": "fängt an",
+				"preterite": "fing an",
+				"participle": "angefangen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"fange an"
+					],
+					[
+						"fängst an"
+					],
+					[
+						"fängt an"
+					],
+					[
+						"fangen an"
+					],
+					[
+						"fangt an"
+					],
+					[
+						"fangen an"
+					]
+				],
+				"preterite": [
+					[
+						"fing an"
+					],
+					[
+						"fingst an"
+					],
+					[
+						"fing an"
+					],
+					[
+						"fingen an"
+					],
+					[
+						"fingt an"
+					],
+					[
+						"fingen an"
+					]
+				]
+			},
+			"example": {
+				"de": "Der Film fängt gleich an.",
+				"uk": "Фільм зараз почнеться."
+			}
+		},
+		{
+			"id": "raten",
+			"type": "verb",
+			"de": "raten",
+			"uk": [
+				"радити",
+				"порадити",
+				"вгадувати"
+			],
+			"ukAlso": [
+				"вгадати",
+				"відгадувати"
+			],
+			"deAlso": [
+				{
+					"de": "empfehlen"
+				}
+			],
+			"forms": {
+				"present3": "rät",
+				"preterite": "riet",
+				"participle": "geraten",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"rate"
+					],
+					[
+						"rätst"
+					],
+					[
+						"rät"
+					],
+					[
+						"raten"
+					],
+					[
+						"ratet"
+					],
+					[
+						"raten"
+					]
+				],
+				"preterite": [
+					[
+						"riet"
+					],
+					[
+						"rietest",
+						"rietst"
+					],
+					[
+						"riet"
+					],
+					[
+						"rieten"
+					],
+					[
+						"rietet"
+					],
+					[
+						"rieten"
+					]
+				]
+			},
+			"example": {
+				"de": "Was rätst du mir?",
+				"uk": "Що ти мені порадиш?"
+			}
+		}
+	]
+}

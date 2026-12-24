@@ -206,3 +206,10 @@ class TestUkrainian(unittest.TestCase):
 	def test_latin_letter(self):
 		edits = answers.checkUkrainian("лiкар", ARZT).edits
 		self.assertEqual([(e.flaw, e.position, e.expected) for e in edits], [(Flaw.LATIN, 2, "і")])
+
+	def test_rare_translation(self):
+		word = makeWord("w", "Freund", "друг", ukAlso=("товариш",))
+		self.assertTrue(answers.checkUkrainian("Товариш", word).right)
+		self.assertTrue(answers.checkUkrainian("друг, товариш", word).right)
+		self.assertEqual(answers.checkUkrainian("товарш", word).expected, "товариш")
+		self.assertEqual(answers.checkUkrainian("стіл", word).expected, "друг")

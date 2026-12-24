@@ -40,9 +40,44 @@ class TestBundledWords(unittest.TestCase):
 						self.assertTrue(match.right and (article is None or article.right))
 						self.assertEqual((match.expected, article is None), (synonym.de, not word.isNoun))
 					self.assertTrue(word.article or not word.isNoun)
-					texts = (word.de, word.plural or "", *word.uk, *(item.de for item in word.deAlso))
+					texts = (word.de, word.plural or "", *word.uk, *word.ukAlso, *word.pluralAlso)
+					texts += tuple(item.de for item in word.deAlso)
 					self.assertEqual([text for text in texts if text != text.strip()], [])
-					self.assertFalse(any("ы" in text or "—" in text for text in word.uk))
+					self.assertNotRegex(" ".join((*word.uk, *word.ukAlso, word.hint)), "[ыэъё—A-Za-z]")
+					self.assertNotRegex(" ".join((word.de, word.plural or "", *word.pluralAlso)), "[А-яіїєґ]")
+
+	def test_ukrainian_translations(self):
+		answers = module("answers")
+		for wordSet in wordsets.loadWordSets(WORDS_DIR)[0]:
+			for word in wordSet.words:
+				with self.subTest(set=wordSet.id, word=word.id):
+					translations = [answers.cleanUkrainian(text) for text in (*word.uk, *word.ukAlso)]
+					self.assertEqual(len(set(translations)), len(translations), "repeated")
+					for text in (*word.uk, *word.ukAlso):
+						self.assertTrue(answers.checkUkrainian(text, word).right, text)
+
+	def test_grammar(self):
+		for wordSet in wordsets.loadWordSets(WORDS_DIR)[0]:
+			for word in wordSet.words:
+				with self.subTest(set=wordSet.id, word=word.id):
+					self.assertNotIn(word.plural, word.pluralAlso)
+					self.assertEqual(len(set(word.pluralAlso)), len(word.pluralAlso))
+					if word.type != "verb":
+						continue
+					self.assertIn(word.forms["auxiliary"], ("haben", "sein"))
+					for tense, form in (("present", "present3"), ("preterite", "preterite")):
+						if word.conjugation:
+							self.assertEqual(len(word.conjugation[tense]), 6)
+							self.assertEqual(word.conjugation[tense][2][0], word.forms[form])
+
+	def test_saved_progress_stays_valid(self):
+		"""The ids are the keys of the saved progress, so the published ones never change."""
+		ids = (
+			"arzt aerztin praxis termin krankenhaus apotheke medikament tablette rezept schmerz fieber husten erkaeltung "
+			"kopf bauch hals zahn versicherung helfen untersuchen brauchen warten krank gesund muede"
+		)
+		words = next(item.words for item in wordsets.loadWordSets(WORDS_DIR)[0] if item.id == "a1/arzt")
+		self.assertEqual(set(ids.split()) - {word.id for word in words}, set())
 
 
 class TestValidation(AddonTestCase):
@@ -75,6 +110,37 @@ class TestValidation(AddonTestCase):
 		self.assertEqual(errors, [])
 		self.assertEqual([item.full for word in wordSets[0].words for item in word.deAlso], ["der Doktor", "benötigen"])
 
+	def test_optional_keys(self):
+		persons = [["gehe"], ["gehst"], ["geht"], ["gehen"], ["geht"], ["gehen", "gehn"]]
+		verb = {"id": "x", "type": "verb", "de": "gehen", "uk": ["йти"], "ukAlso": ["іти"]}
+		verb |= {"forms": dict.fromkeys(wordsets.VERB_FORMS, "x"), "conjugation": {"present": persons, "preterite": persons}}
+		eltern = {"id": "y", "type": "noun", "de": "Eltern", "article": ["die"], "plural": "Eltern", "pluralOnly": True}
+		park = {"id": "z", "type": "noun", "de": "Park", "article": ["der"], "plural": "Parks", "pluralAlso": ["Parke"]}
+		self.data["words"] = [verb, {**eltern, "uk": ["x"]}, {**park, "uk": ["x"]}]
+		self.index["sets"][0]["words"] = 3
+		wordSets, errors = self.load()
+		self.assertEqual(errors, [])
+		gehen, eltern, park = wordSets[0].words
+		self.assertEqual((gehen.ukAlso, gehen.conjugation["present"][5]), (("іти",), ("gehen", "gehn")))
+		self.assertEqual((eltern.pluralOnly, park.pluralOnly, park.pluralAlso), (True, False, ("Parke",)))
+		self.assertEqual((eltern.conjugation, eltern.ukAlso), ({}, ()))
+
+	def test_broken_conjugation(self):
+		forms = dict.fromkeys(wordsets.VERB_FORMS, "x")
+		persons = [["x"]] * 6
+		for conjugation in (
+			[],
+			{"present": persons},
+			{"present": persons, "preterite": persons[:5]},
+			{"present": persons, "preterite": [*persons[:5], []]},
+			{"present": persons, "preterite": [*persons[:5], "x"]},
+			{"present": persons, "preterite": [*persons[:5], [1]]},
+			{"present": persons, "preterite": {}},
+		):
+			data = copy.deepcopy(self.data)
+			data["words"][0].update(type="verb", article=[], forms=forms, conjugation=conjugation)
+			self.assertEqual(len(self.load(data)[1]), 1, conjugation)
+
 	def test_broken_words(self):
 		for change in (
 			{"id": "../x"},
@@ -90,6 +156,14 @@ class TestValidation(AddonTestCase):
 			{"type": "verb", "article": []},
 			{"type": "verb"},
 			{"example": {"de": "x"}},
+			{"ukAlso": "лікарка"},
+			{"ukAlso": [""]},
+			{"pluralAlso": ["Ärzte"]},
+			{"plural": "Ärzte", "pluralAlso": "x"},
+			{"pluralOnly": 1},
+			{"pluralOnly": True},
+			{"pluralOnly": True, "plural": "Arzt"},
+			{"conjugation": {"present": [["x"]] * 6, "preterite": [["x"]] * 6}},
 			{"deAlso": "Doktor"},
 			{"deAlso": ["Doktor"]},
 			{"deAlso": [{"article": ["der"]}]},

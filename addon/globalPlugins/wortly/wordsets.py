@@ -18,6 +18,9 @@ INDEX_FILE = "index.json"
 WORD_TYPES = ("noun", "verb", "adjective", "adverb", "phrase", "other")
 ARTICLES = ("der", "die", "das")
 VERB_FORMS = ("present3", "preterite", "participle", "auxiliary")
+TENSES = ("present", "preterite")
+# ich, du, er/sie/es, wir, ihr, sie/Sie
+PERSON_COUNT = 6
 # Identifiers are used as folder and file names of the recordings and as keys of the saved progress
 SET_ID = re.compile(r"[a-z0-9_-]+(/[a-z0-9_-]+)*")
 WORD_ID = re.compile(r"[a-z0-9_-]+")
@@ -57,11 +60,22 @@ class Word:
 	# Empty for a word without an article
 	article: tuple[str, ...] = ()
 	plural: str | None = None
+	# Other right plural forms
+	pluralAlso: tuple[str, ...] = ()
+	# Whether the noun is used only in the plural, so its article is always the same
+	pluralOnly: bool = False
+	# Other accepted Ukrainian translations, the user is not told them as the right answer
+	ukAlso: tuple[str, ...] = ()
 	# Accepted German synonyms
 	deAlso: tuple[Synonym, ...] = ()
 	# A clarification in Ukrainian spoken with the question
 	hint: str = ""
 	forms: Mapping[str, str] = field(default_factory=dict[str, str], hash=False)
+	# The accepted forms of a verb by the tense and the number of the person; empty for an impersonal verb
+	conjugation: Mapping[str, tuple[tuple[str, ...], ...]] = field(
+		default_factory=dict[str, tuple[tuple[str, ...], ...]],
+		hash=False,
+	)
 	example: Mapping[str, str] = field(default_factory=dict[str, str], hash=False)
 
 	@property
@@ -104,13 +118,16 @@ def _getText(data: Mapping[str, Any], key: str, where: str, optional: bool = Fal
 	return value
 
 
-def _getTexts(data: Mapping[str, Any], key: str, where: str, optional: bool = False) -> tuple[str, ...]:
-	values = data.get(key, [] if optional else None)
+def _checkTexts(values: object, where: str, optional: bool = False) -> tuple[str, ...]:
 	if not isinstance(values, list) or not (optional or values):
-		raise WordSetError(f"{where}: {key!r} must be a list of texts")
-	for value in values:
-		_check(isinstance(value, str) and bool(value.strip()), f"{where}: {key!r} has an empty or wrong item")
+		raise WordSetError(f"{where} must be a list of texts")
+	for value in cast(list[object], values):
+		_check(isinstance(value, str) and bool(value.strip()), f"{where} has an empty or wrong item")
 	return tuple(cast(list[str], values))
+
+
+def _getTexts(data: Mapping[str, Any], key: str, where: str, optional: bool = False) -> tuple[str, ...]:
+	return _checkTexts(data.get(key, [] if optional else None), f"{where}: {key!r}", optional)
 
 
 def _getTextDict(data: Mapping[str, Any], key: str, names: tuple[str, ...], where: str) -> dict[str, str]:
@@ -142,6 +159,20 @@ def _parseSynonyms(data: object, isNoun: bool, where: str) -> tuple[Synonym, ...
 	return tuple(synonyms)
 
 
+def _parseConjugation(data: object, where: str) -> dict[str, tuple[tuple[str, ...], ...]]:
+	tenses = _getDict(data, f"{where}: 'conjugation'")
+	result: dict[str, tuple[tuple[str, ...], ...]] = {}
+	for tense in TENSES:
+		persons = tenses.get(tense)
+		if not isinstance(persons, list) or len(cast(list[object], persons)) != PERSON_COUNT:
+			raise WordSetError(f"{where}: {tense!r} must have {PERSON_COUNT} persons")
+		result[tense] = tuple(
+			_checkTexts(forms, f"{where}: {tense!r}, person {number}")
+			for number, forms in enumerate(cast(list[object], persons), 1)
+		)
+	return result
+
+
 def parseWord(data: object, where: str) -> Word:
 	"""Validate a word of a set.
 
@@ -159,16 +190,32 @@ def parseWord(data: object, where: str) -> Word:
 	isNoun = wordType == "noun"
 	plural = item.get("plural")
 	_check(plural is None or (isinstance(plural, str) and bool(plural.strip())), f"{where}: wrong plural")
+	pluralAlso = _getTexts(item, "pluralAlso", where, optional=True)
+	_check(isNoun or not (plural or pluralAlso), f"{where}: only a noun has a plural")
+	_check(bool(plural) or not pluralAlso, f"{where}: 'pluralAlso' without a plural")
+	word = _getText(item, "de", where)
+	article = _getArticle(item, isNoun, where)
+	pluralOnly = item.get("pluralOnly", False)
+	_check(isinstance(pluralOnly, bool), f"{where}: 'pluralOnly' must be true or false")
+	_check(
+		not pluralOnly or (plural == word and article == ("die",)),
+		f"{where}: a noun used only in the plural must have the article die and the same plural",
+	)
+	_check(wordType == "verb" or "conjugation" not in item, f"{where}: only a verb has a conjugation")
 	return Word(
 		id=wordId,
 		type=wordType,
-		de=_getText(item, "de", where),
+		de=word,
 		uk=_getTexts(item, "uk", where),
-		article=_getArticle(item, isNoun, where),
+		ukAlso=_getTexts(item, "ukAlso", where, optional=True),
+		article=article,
 		plural=plural,
+		pluralAlso=pluralAlso,
+		pluralOnly=pluralOnly,
 		deAlso=_parseSynonyms(item.get("deAlso", []), isNoun, where),
 		hint=_getText(item, "hint", where, optional=True),
 		forms=_getTextDict(item, "forms", VERB_FORMS, where) if wordType == "verb" else {},
+		conjugation=_parseConjugation(item["conjugation"], where) if "conjugation" in item else {},
 		example=_getTextDict(item, "example", ("de", "uk"), where) if "example" in item else {},
 	)
 

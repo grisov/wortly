@@ -200,7 +200,7 @@ def checkUkrainian(answer: str, word: Word) -> Match:
 	:param word: the word in question
 	:return: the result, for several translations that of the first wrong one
 	"""
-	accepted = {cleanUkrainian(text): text for text in word.uk}
+	accepted = {cleanUkrainian(text): text for text in (*word.uk, *word.ukAlso)}
 	match = _matchBest(cleanUkrainian(answer), accepted)
 	parts = [part for part in map(cleanUkrainian, SEPARATORS.split(answer)) if part]
 	if match.right or not 1 < len(parts) <= len(accepted):

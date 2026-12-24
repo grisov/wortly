@@ -47,9 +47,9 @@ class Exercise(Enum):
 		"""Choose the words suitable for the exercise.
 
 		:param words: the words of a set
-		:return: all words, or only those with an article
+		:return: all words, or only those with an article to learn: every noun used only in the plural has "die"
 		"""
-		return [word for word in words if word.article or not self.withArticle]
+		return [word for word in words if not self.withArticle or (word.article and not word.pluralOnly)]
 
 
 @dataclass(frozen=True)
