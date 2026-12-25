@@ -2,7 +2,8 @@ name: build addon
 
 on:
   push:
-    tags: ["*"]
+    # The tag "audio" belongs to the recordings of words, see tools/publish_recordings.py
+    tags: ["*", "!audio"]
     # To build on main/master branch, uncomment the following line:
     # branches: [ main , master ]
 

@@ -18,7 +18,7 @@ from unit.wortly.test_dialogs import WindowTestCase, controls
 from wortlySupport import dialogs, errors, module, options, state
 from wortlySupport.case import AddonTestCase
 
-updater, releases, windows = module("updater"), module("releases"), module("dialogs")
+updater, releases, windows, background = (module(name) for name in ("updater", "releases", "dialogs", "background"))
 installAddon = sys.modules["addonStore.install"].installAddon
 promptUserForRestart = sys.modules["gui.addonGui"].promptUserForRestart
 RELEASE = releases.Release("0.2.0", "News", "https://github.com/x", 5, None)
@@ -83,13 +83,13 @@ class UpdaterMixin:
 		self.enterContext(patch.object(updater, "getDataFolder", lambda: self.folder / "wortly"))
 		self.timers, FakeThread.threads = [], []
 		self.enterContext(patch.object(updater, "core", types.SimpleNamespace(callLater=self.callLater)))
-		self.enterContext(patch.object(updater.threading, "Thread", FakeThread))
+		self.enterContext(patch.object(background.threading, "Thread", FakeThread))
 		# What is waiting for the main thread
 		self.calls = []
-		self.enterContext(patch.object(updater.wx, "CallAfter", lambda function, *args: self.calls.append((function, args))))
+		self.enterContext(patch.object(background.wx, "CallAfter", lambda function, *args: self.calls.append((function, args))))
 		self.clock = types.SimpleNamespace(now=1_800_000_000.0, passed=1000.0)
 		clock = types.SimpleNamespace(time=lambda: self.clock.now, monotonic=lambda: self.clock.passed)
-		self.enterContext(patch.object(updater, "time", clock))
+		self.enterContext(patch.object(background, "time", clock))
 		self.found, self.package, self.checks = None, makePackage(), 0
 		self.enterContext(patch.object(updater, "findUpdate", self.findUpdate))
 		self.enterContext(patch.object(updater, "download", lambda release, version, isCancelled: self.give(self.package)))
@@ -224,7 +224,7 @@ class TestSchedule(UpdaterMixin, AddonTestCase):
 		self.tick()
 		self.assertEqual(self.timers[-1].delay, 30000)
 		self.windows.isBusy = False
-		for name, owner in (("isModalMessageBoxActive", updater), ("blockingInstancesExist", updater.MessageDialog)):
+		for name, owner in (("isModalMessageBoxActive", background), ("blockingInstancesExist", background.MessageDialog)):
 			with patch.object(owner, name, lambda: True):
 				self.tick()
 				self.assertEqual(self.windows.shown, [])
@@ -330,7 +330,7 @@ class TestSchedule(UpdaterMixin, AddonTestCase):
 			started.set()
 			answer.wait(10)
 
-		with patch.object(updater, "threading", types.SimpleNamespace(Thread=self.realThread)), patch.object(updater, "findUpdate", findUpdate):
+		with patch.object(background, "threading", types.SimpleNamespace(Thread=self.realThread)), patch.object(updater, "findUpdate", findUpdate):
 			self.timers[-1].action()
 			self.assertTrue(started.wait(10))
 			begin = time.perf_counter()

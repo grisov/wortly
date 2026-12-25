@@ -7,7 +7,7 @@
 
 from collections.abc import Callable
 from pathlib import Path
-from typing import cast, override
+from typing import ClassVar, cast, override
 
 import addonHandler
 import wx
@@ -22,6 +22,7 @@ from .configuration import (
 	MAX_NEW_WORDS,
 	MIN_DAILY_LIMIT,
 	MIN_NEW_WORDS,
+	DownloadMode,
 	getAddonConfig,
 	getDefaultRecordingsFolder,
 	getOption,
@@ -41,6 +42,8 @@ class WortlySettingsPanel(SettingsPanel):
 	"""The options of the add-on in the NVDA settings dialog."""
 
 	title: str = ADDON_SUMMARY
+	# Downloads the recordings, set while the add-on works: NVDA creates the panel itself
+	onDownload: ClassVar[Callable[[], None] | None] = None
 
 	@override
 	def makeSettings(self, sizer: wx.BoxSizer) -> None:
@@ -93,6 +96,16 @@ class WortlySettingsPanel(SettingsPanel):
 		# Translators: The button in the settings panel that opens the choice of the folder with recordings
 		browseButton = helper.addItem(wx.Button(self, label=_("&Browse...")))
 		browseButton.Bind(wx.EVT_BUTTON, self.onBrowseButton)
+		self.downloadCheckBox: wx.CheckBox = helper.addItem(
+			# Translators: A check box in the settings panel
+			wx.CheckBox(self, label=_("&Download the recordings of words automatically")),
+		)
+		self.downloadCheckBox.SetValue(getOption("downloadRecordings") == DownloadMode.YES.value)
+		# Translators: The button in the settings panel that downloads the absent and changed recordings at once
+		self.downloadButton: wx.Button = helper.addItem(
+			wx.Button(self, label=_("Download the recordings no&w")),
+		)
+		self.downloadButton.Bind(wx.EVT_BUTTON, self.onDownloadButton)
 		self.newWordsField = helper.addLabeledControl(
 			# Translators: The label of a number in the settings panel
 			_("The largest number of &new words in a training:"),
@@ -114,6 +127,18 @@ class WortlySettingsPanel(SettingsPanel):
 			wx.CheckBox(self, label=_("Check for &updates once a day")),
 		)
 		self.updatesCheckBox.SetValue(getOption("checkUpdates"))
+
+	def onDownloadButton(self, event: wx.CommandEvent) -> None:
+		"""Download the recordings in the background.
+
+		:param event: the event of the button
+		"""
+		self._download()
+
+	@classmethod
+	def _download(cls) -> None:
+		if cls.onDownload is not None:
+			cls.onDownload()
 
 	def onBrowseButton(self, event: wx.CommandEvent) -> None:
 		"""Choose the folder with recordings.
@@ -137,6 +162,13 @@ class WortlySettingsPanel(SettingsPanel):
 		options["recordingVoice"] = self._recordingVoiceIds[self.recordingVoiceChoice.GetSelection()]
 		options["voice"] = self._voiceIds[self.voiceChoice.GetSelection()]
 		options["recordingsFolder"] = "" if Path(folder) == getDefaultRecordingsFolder() else folder
+		isChecked: bool = self.downloadCheckBox.GetValue()
+		isChanged = isChecked != (getOption("downloadRecordings") == DownloadMode.YES.value)
+		if isChanged:
+			# Otherwise it stays the same: the user may have not been asked yet
+			options["downloadRecordings"] = (DownloadMode.YES if isChecked else DownloadMode.NO).value
 		options["newWords"] = self.newWordsField.GetValue()
 		options["dailyLimit"] = self.dailyLimitField.GetValue()
 		options["checkUpdates"] = self.updatesCheckBox.GetValue()
+		if isChanged and isChecked:
+			self._download()

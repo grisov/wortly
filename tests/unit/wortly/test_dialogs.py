@@ -764,7 +764,7 @@ class TestSettings(WindowTestCase):
 		self.assertEqual((panel.dailyLimitField.GetMin(), panel.dailyLimitField.GetMax()), (10, 200))
 		panel.dailyLimitField.SetValue(100)
 		panel.onSave()
-		self.assertEqual(options, {"voice": "id2", "recordingVoice": "male", "recordingsFolder": "", "newWords": 12, "dailyLimit": 100, "checkUpdates": True})
+		self.assertEqual(options, {"voice": "id2", "recordingVoice": "male", "recordingsFolder": "", "downloadRecordings": "ask", "newWords": 12, "dailyLimit": 100, "checkUpdates": True})
 		self.assertIs(controls(panel)[-1], panel.updatesCheckBox)
 		panel.updatesCheckBox.SetValue(False)
 		panel.onSave()
@@ -773,6 +773,19 @@ class TestSettings(WindowTestCase):
 		panel.folderField.SetValue(str(self.folder))
 		panel.onSave()
 		self.assertEqual(configuration.getRecordingsFolder(), self.folder)
+
+	def test_download_of_recordings(self):
+		requests = []
+		self.enterContext(patch.object(module("settings").WortlySettingsPanel, "onDownload", lambda: requests.append(1)))
+		panel = self.createPanel()
+		self.assertFalse(panel.downloadCheckBox.GetValue())
+		self.click(panel.downloadButton)
+		self.assertEqual(len(requests), 1)
+		for isChecked, value, count in ((True, "yes", 2), (True, "yes", 2), (False, "no", 2), (True, "yes", 3)):
+			panel.downloadCheckBox.SetValue(isChecked)
+			panel.onSave()
+			self.assertEqual((options["downloadRecordings"], len(requests)), (value, count))
+		self.assertTrue(self.createPanel().downloadCheckBox.GetValue())
 
 	def test_saved_recording_voice_is_loaded(self):
 		for index, voice in enumerate(("alternate", "female", "male")):
@@ -790,7 +803,7 @@ class TestSettings(WindowTestCase):
 		self.assertEqual(panel.voiceChoice.GetSelection(), 0)
 		self.assertEqual((panel.newWordsField.GetValue(), panel.dailyLimitField.GetValue()), (7, 40))
 		panel.onSave()
-		self.assertEqual(options, {"voice": "", "recordingVoice": "alternate", "recordingsFolder": "", "newWords": 7, "dailyLimit": 40, "checkUpdates": True})
+		self.assertEqual(options, {"voice": "", "recordingVoice": "alternate", "recordingsFolder": "", "downloadRecordings": "ask", "newWords": 7, "dailyLimit": 40, "checkUpdates": True})
 
 	def test_access_keys_are_unique(self):
 		"""Also with those of the settings dialog of NVDA: its list of categories and the button Apply."""
@@ -798,7 +811,7 @@ class TestSettings(WindowTestCase):
 			return [label[label.index("&") + 1].lower() for label in labels if "&" in label]
 
 		labels = [child.GetLabel() for child in self.createPanel().GetChildren() if isinstance(child, (wx.StaticText, wx.Button, wx.CheckBox))]
-		self.assertEqual(len(findKeys(labels)), 7)
+		self.assertEqual(len(findKeys(labels)), 9)
 		file = module("wordsets").Path(__file__).parents[3] / "addon/locale/uk/LC_MESSAGES/nvda.po"
 		translations = dict(re.findall(r'^msgid "(.+)"\nmsgstr "(.+)"$', file.read_text(encoding="utf-8"), re.MULTILINE))
 		for keys in (

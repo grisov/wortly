@@ -71,7 +71,7 @@ def readWave(file: Path) -> Wave:
 	return Wave(data, channels, rate)
 
 
-def _isPlainName(name: object) -> bool:
+def isPlainName(name: object) -> bool:
 	"""Whether it is only a file name: a path could lead outside the folder of the set."""
 	return (
 		isinstance(name, str) and name.strip(". ") != "" and not any(char in name for char in '/\\:*?"<>|\0')
@@ -112,4 +112,4 @@ def findRecordings(
 		names: list[object] = [candidate["file"] for candidate in candidates]
 	except (KeyError, TypeError, AttributeError, ValueError) as error:
 		raise ValueError(f"{setFolder / DESCRIPTION_FILE} is not valid: {error!r}") from error
-	return [setFolder / str(name) for name in names if _isPlainName(name)]
+	return [setFolder / str(name) for name in names if isPlainName(name)]

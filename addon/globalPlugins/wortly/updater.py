@@ -5,11 +5,9 @@
 
 """Offers to update the add-on: checks once a day whether there is a newer version, asks the user and installs it."""
 
-import json
 import os
 import tempfile
 import threading
-import time
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any, cast
@@ -21,10 +19,11 @@ import wx
 from addonStore.install import installAddon
 from gui import guiHelper
 from gui.addonGui import promptUserForRestart
-from gui.message import DisplayableError, MessageDialog, isModalMessageBoxActive
+from gui.message import DisplayableError, MessageDialog
 from logHandler import log
 from NVDAState import shouldWriteToDisk
 
+from .background import DailySchedule, isDialogOpen, runInBackground
 from .configuration import (
 	ADDON_NAME,
 	ADDON_SUMMARY,
@@ -44,9 +43,6 @@ _: Callable[[str], str]
 
 # The time of the last successful check, in the folder of the add-on
 STATE_FILE = "updates.json"
-# In seconds
-CHECK_INTERVAL = 24 * 60 * 60
-RETRY_INTERVAL = 60 * 60
 # In milliseconds: after the start of NVDA, between the looks at the clock,
 # and between the attempts to show the dialog while another window is open
 START_DELAY = 30 * 1000
@@ -132,7 +128,7 @@ class Updater:
 		"""
 		super().__init__()
 		self._windows = windows
-		self._stateFile = getDataFolder() / STATE_FILE
+		self._schedule = DailySchedule(getDataFolder() / STATE_FILE)
 		# Also read in the other thread
 		self._isTerminated = threading.Event()
 		self._isChecking = False
@@ -141,8 +137,6 @@ class Updater:
 		# The found version until it can be offered
 		self._release: Release | None = None
 		self._progressDialog: Any = None
-		# The time by time.monotonic() before which there are no attempts
-		self._nextAttempt: float | None = None
 		self._timer = core.callLater(START_DELAY, self._tick)
 
 	def terminate(self) -> None:
@@ -161,12 +155,13 @@ class Updater:
 			self._release = None
 		elif self._release:
 			self._offer(self._release)
-		elif not self._isChecking and not self._isOffering and self._isTimeToCheck():
+		elif not self._isChecking and not self._isOffering and self._schedule.isDue():
 			self._isChecking = True
-			self._run(
+			runInBackground(
 				lambda: findUpdate(ADDON_VERSION, self._isTerminated.is_set),
 				self._onChecked,
 				self._onCheckFailed,
+				self._isTerminated,
 			)
 		self._timer = core.callLater(WAIT_INTERVAL if self._release else TICK_INTERVAL, self._tick)
 
@@ -175,48 +170,9 @@ class Updater:
 		"""Whether the user wants the updates and this copy of NVDA can install them now."""
 		return bool(getOption("checkUpdates")) and shouldWriteToDisk() and not isAddonPendingRemove()
 
-	def _isTimeToCheck(self) -> bool:
-		if self._nextAttempt is not None and time.monotonic() < self._nextAttempt:
-			return False
-		try:
-			lastCheck = float(json.loads(self._stateFile.read_bytes())["lastCheck"])
-		except (OSError, ValueError, KeyError, TypeError, OverflowError, RecursionError):
-			return True
-		# Not true either for a time in the future
-		return not 0 <= time.time() - lastCheck < CHECK_INTERVAL
-
-	def _run[ResultT](
-		self,
-		work: Callable[[], ResultT],
-		onDone: Callable[[ResultT], None],
-		onError: Callable[[Exception], None],
-	) -> None:
-		"""Do the work in a separate thread, which does not delay the exit of NVDA.
-
-		:param work: uses the network
-		:param onDone: called in the main thread with the result
-		:param onError: called in the main thread if the work failed
-		"""
-
-		def finish[ValueT](action: Callable[[ValueT], None], value: ValueT) -> None:
-			if not self._isTerminated.is_set():
-				action(value)
-
-		def run() -> None:
-			try:
-				result = work()
-			except Exception as error:
-				if not self._isTerminated.is_set():
-					wx.CallAfter(finish, onError, error)
-			else:
-				if not self._isTerminated.is_set():
-					wx.CallAfter(finish, onDone, result)
-
-		threading.Thread(target=run, name="wortly.updates", daemon=True).start()
-
 	def _onChecked(self, release: Release | None) -> None:
 		self._isChecking = False
-		self._saveCheckTime()
+		self._schedule.succeed()
 		# The option may be switched off or the add-on removed during the request
 		if release and self._isAllowed():
 			self._offer(release)
@@ -225,31 +181,14 @@ class Updater:
 				self._timer.Stop()
 				self._timer = core.callLater(WAIT_INTERVAL, self._tick)
 
-	def _saveCheckTime(self) -> None:
-		"""Begin to wait for the next daily check."""
-		self._nextAttempt = None
-		try:
-			self._stateFile.parent.mkdir(parents=True, exist_ok=True)
-			self._stateFile.write_text(json.dumps({"lastCheck": time.time()}), encoding="utf-8")
-		except OSError as error:
-			log.warning(f"Unable to save the time of the check for updates: {error}")
-			self._nextAttempt = time.monotonic() + CHECK_INTERVAL
-
 	def _onCheckFailed(self, error: Exception) -> None:
 		self._isChecking = False
-		self._nextAttempt = time.monotonic() + RETRY_INTERVAL
+		self._schedule.fail()
 		log.warning(f"Unable to check for updates of Wortly: {error!r}")
 
 	def _offer(self, release: Release) -> None:
 		"""Show the dialog, or keep the release until the other windows are closed."""
-		topWindows = cast(list[wx.Window], cast(Any, wx).GetTopLevelWindows())
-		isModalOpen = any(isinstance(window, wx.Dialog) and window.IsModal() for window in topWindows)
-		if (
-			self._windows.isBusy
-			or isModalOpen
-			or isModalMessageBoxActive()
-			or MessageDialog.blockingInstancesExist()
-		):
+		if self._windows.isBusy or isDialogOpen():
 			self._release = release
 			return
 		self._release = None
@@ -264,7 +203,7 @@ class Updater:
 		self._windows.release()
 		self._isOffering = False
 		if not self._isTerminated.is_set():
-			self._saveCheckTime()
+			self._schedule.succeed()
 
 	def _update(self, release: Release) -> None:
 		"""Download the package, the progress is told by NVDA in the usual way."""
@@ -277,10 +216,11 @@ class Updater:
 		)
 		# No training may be started now: NVDA is going to ask about its restart
 		self._windows.occupy(self._progressDialog)
-		self._run(
+		runInBackground(
 			lambda: download(release, ADDON_VERSION, self._isTerminated.is_set),
 			lambda package: self._finish(release, package),
 			self._reportFailure,
+			self._isTerminated,
 		)
 
 	def _closeProgress(self) -> None:

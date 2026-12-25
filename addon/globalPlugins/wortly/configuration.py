@@ -6,6 +6,7 @@
 """The name, the summary, the options and the folders of the add-on."""
 
 from collections.abc import MutableMapping
+from enum import StrEnum
 from pathlib import Path
 from typing import Any, cast
 
@@ -31,6 +32,15 @@ MAX_DAILY_LIMIT = 200
 # The value of the option "recordingVoice" when the voices take turns, the other values are RecordingVoice
 ALTERNATE_VOICES = "alternate"
 
+
+class DownloadMode(StrEnum):
+	"""The values of the option "downloadRecordings": whether the add-on downloads the recordings itself."""
+
+	ASK = "ask"
+	YES = "yes"
+	NO = "no"
+
+
 # The options of the add-on in the NVDA configuration
 confspec: dict[str, str] = {
 	# The identifier of the German voice, empty to choose it automatically
@@ -39,6 +49,8 @@ confspec: dict[str, str] = {
 	"recordingVoice": f'option("{ALTERNATE_VOICES}", "female", "male", default="{ALTERNATE_VOICES}")',
 	# The folder with recordings, empty for the default one, so a portable copy of NVDA can be moved
 	"recordingsFolder": 'string(default="")',
+	# Whether to download the recordings, the user is asked at first
+	"downloadRecordings": 'option("ask", "yes", "no", default="ask")',
 	# The word set and the exercise chosen last time
 	"wordSet": 'string(default="")',
 	"exercise": 'string(default="")',

@@ -851,3 +851,64 @@ msgstr "Не вдалося оновити додаток Wortly."
 #, python-brace-format
 msgid "You can download the new version from this page: {address}"
 msgstr "Нову версію можна завантажити з цієї сторінки: {address}"
+
+#. Translators: A check box in the settings panel
+msgid "&Download the recordings of words automatically"
+msgstr "&Автоматично завантажувати записи слів"
+
+#. Translators: The button in the settings panel that downloads the absent and changed recordings at once
+msgid "Download the recordings no&w"
+msgstr "Завантажити запи&си зараз"
+
+#. Translators: The title of the window that offers to download the recordings of words
+msgid "Recordings of words for Wortly"
+msgstr "Записи слів для Wortly"
+
+#. Translators: The question about the recordings, {size} is e.g. "19 word sets, 58 MB"
+#, python-brace-format
+msgid "Do you want to download the recordings of German words with a female and a male voice? To download: {size}. It is done in the background, and later the add-on will download new and corrected recordings itself."
+msgstr "Завантажити записи німецьких слів жіночим і чоловічим голосом? Обсяг завантаження: {size}. Воно відбувається у фоновому режимі, а нові й виправлені записи додаток надалі завантажуватиме сам."
+
+#. Translators: The button that downloads the recordings of words
+msgid "&Download"
+msgstr "&Завантажити"
+
+#. Translators: The button that refuses the download of the recordings
+msgid "Do &not offer again"
+msgstr "&Більше не пропонувати"
+
+#. Translators: Spoken when the recordings can't be downloaded
+msgid "This copy of NVDA can not save the recordings."
+msgstr "Ця копія NVDA не може зберегти записи."
+
+#. Translators: Spoken instead of the download if another folder is chosen in the settings
+msgid "The recordings are downloaded only into the default folder. Clear the field with the folder, save the settings and try again."
+msgstr "Записи завантажуються лише в типову папку. Очистіть поле з папкою, збережіть налаштування і спробуйте ще раз."
+
+#. Translators: Spoken when the user asks to download the recordings
+msgid "The recordings are being downloaded in the background"
+msgstr "Записи завантажуються у фоновому режимі"
+
+#. Translators: Spoken when the user asks to download the recordings, but there is nothing new
+msgid "All recordings are already downloaded"
+msgstr "Усі записи вже завантажено"
+
+#. Translators: Spoken when the user asks to download the recordings
+msgid "There are no published recordings yet"
+msgstr "Опублікованих записів ще немає"
+
+#. Translators: Spoken after the download asked by the user
+msgid "The recordings of words for Wortly are downloaded"
+msgstr "Записи слів для Wortly завантажено"
+
+#. Translators: Spoken if the download asked by the user failed
+msgid "Not all recordings of words for Wortly could be downloaded. Try again later."
+msgstr "Не всі записи слів для Wortly вдалося завантажити. Спробуйте ще раз пізніше."
+
+#. Translators: How many recordings are to be downloaded, {size} is a number of megabytes
+#, python-brace-format
+msgid "{count} word set, {size} MB"
+msgid_plural "{count} word sets, {size} MB"
+msgstr[0] "{count} набір слів, {size} МБ"
+msgstr[1] "{count} набори слів, {size} МБ"
+msgstr[2] "{count} наборів слів, {size} МБ"

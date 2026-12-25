@@ -41,6 +41,8 @@ dialogs: list[str] = []
 dialogAnswers: list[int] = []
 players: list[Any] = []
 errors: list[str] = []
+# Spoken with ui.message
+messages: list[str] = []
 
 
 class _Options(dict[str, Any]):
@@ -344,6 +346,7 @@ def _installNvda() -> None:
 	_module("api", getFocusObject=lambda: focus)
 	handler = types.SimpleNamespace(message=brailled.append, handleGainFocus=refreshed.append)
 	_module("braille", handler=handler)
+	_module("ui", message=messages.append)
 	_module("nvwave", WavePlayer=FakePlayer)
 	extensions = _module("speech.extensions", pre_speechCanceled=_Action())
 	commands = _module("speech.commands", LangChangeCommand=LangChangeCommand, CallbackCommand=CallbackCommand)

@@ -3,7 +3,7 @@
 # This file is covered by the GNU General Public License.
 # See the file COPYING for more details.
 
-"""Finds a newer version of the add-on on GitHub and downloads it. This module does not depend on NVDA."""
+"""Finds a newer version of the add-on and the recordings of words on GitHub and downloads them. This module does not depend on NVDA."""
 
 import hashlib
 import importlib
@@ -19,11 +19,16 @@ from typing import Any, cast, override
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 
+from .wordsets import SET_ID
+
 REPOSITORY = "grisov/wortly"
 # The page for people, it is told when the update fails
 RELEASES_PAGE = f"https://github.com/{REPOSITORY}/releases"
 # Drafts and pre-releases are not returned by this address
 _LATEST_RELEASE = f"https://api.github.com/repos/{REPOSITORY}/releases/latest"
+# The recordings are always in the same pre-release, its files are replaced when they are changed
+_RECORDINGS_RELEASE = f"https://api.github.com/repos/{REPOSITORY}/releases/tags/audio"
+_ARCHIVE_EXTENSION = ".zip"
 _PACKAGES = f"/{REPOSITORY}/releases/download/"
 _PACKAGE_EXTENSION = ".nvda-addon"
 # GitHub redirects a download to one of its own hosts
@@ -54,6 +59,17 @@ class Release:
 	size: int
 	# The SHA-256 of the package, None if GitHub does not tell it
 	digest: str | None
+
+
+@dataclass(frozen=True)
+class RecordingsArchive:
+	"""A published archive with the recordings of one word set."""
+
+	setId: str
+	url: str
+	size: int
+	# The SHA-256 of the archive, it also tells whether the recordings have been changed
+	digest: str
 
 
 def parseVersion(text: str) -> tuple[int, ...] | None:
@@ -147,13 +163,24 @@ def _findPackage(assets: object) -> tuple[str, int, str | None] | None:
 
 	:return: its address, size and SHA-256; None if there is no suitable package or there are several
 	"""
-	if not isinstance(assets, list):
-		return None
-	items = [cast(dict[str, Any], item) for item in cast(list[object], assets) if isinstance(item, dict)]
+	items = _getAssets(assets)
 	packages = [item for item in items if str(item.get("name")).lower().endswith(_PACKAGE_EXTENSION)]
-	if len(packages) != 1:
-		return None
-	url, size, digest = (packages[0].get(key) for key in ("browser_download_url", "size", "digest"))
+	return _parseAsset(packages[0]) if len(packages) == 1 else None
+
+
+def _getAssets(assets: object) -> list[dict[str, Any]]:
+	"""The descriptions of the files of a release."""
+	if not isinstance(assets, list):
+		return []
+	return [cast(dict[str, Any], item) for item in cast(list[object], assets) if isinstance(item, dict)]
+
+
+def _parseAsset(asset: dict[str, Any]) -> tuple[str, int, str | None] | None:
+	"""Check the description of a file of a release.
+
+	:return: its address, size and SHA-256; None if it can't be downloaded
+	"""
+	url, size, digest = (asset.get(key) for key in ("browser_download_url", "size", "digest"))
 	if not isinstance(url, str) or not _isTrusted(url):
 		return None
 	parts = urlsplit(url)
@@ -167,6 +194,29 @@ def _findPackage(assets: object) -> tuple[str, int, str | None] | None:
 	return str(url), int(size), checksum
 
 
+def _findRelease(url: str, version: str, isCancelled: Callable[[], bool]) -> dict[str, Any] | None:
+	"""Ask GitHub about a release.
+
+	:return: the answer, None if there is no such release
+	:raises OSError: if there is no connection
+	:raises UpdateError: if the answer can't be used
+	"""
+	try:
+		answer = _read(url, version, _MAX_ANSWER, _ANSWER_TIME, isCancelled)
+	except HTTPError as error:
+		error.close()
+		if error.code == 404:
+			return None
+		raise
+	try:
+		data = json.loads(answer)
+	except (ValueError, RecursionError) as error:
+		raise UpdateError("The answer is not JSON") from error
+	if not isinstance(data, dict):
+		raise UpdateError("The answer is not about a release")
+	return cast(dict[str, Any], data)
+
+
 def findUpdate(version: str, isCancelled: Callable[[], bool]) -> Release | None:
 	"""Ask GitHub about the latest release.
 
@@ -176,21 +226,10 @@ def findUpdate(version: str, isCancelled: Callable[[], bool]) -> Release | None:
 	:raises OSError: if there is no connection
 	:raises UpdateError: if the answer can't be used
 	"""
-	try:
-		answer = _read(_LATEST_RELEASE, version, _MAX_ANSWER, _ANSWER_TIME, isCancelled)
-	except HTTPError as error:
-		error.close()
-		if error.code == 404:
-			# There are no releases yet
-			return None
-		raise
-	try:
-		data = json.loads(answer)
-	except (ValueError, RecursionError) as error:
-		raise UpdateError("The answer is not JSON") from error
-	if not isinstance(data, dict):
-		raise UpdateError("The answer is not about a release")
-	release = cast(dict[str, Any], data)
+	release = _findRelease(_LATEST_RELEASE, version, isCancelled)
+	if release is None:
+		# There are no releases yet
+		return None
 	tag, notes = release.get("tag_name"), release.get("body")
 	if not isinstance(tag, str):
 		raise UpdateError("The answer has no version")
@@ -212,9 +251,64 @@ def download(release: Release, version: str, isCancelled: Callable[[], bool]) ->
 	:raises OSError: if there is no connection
 	:raises UpdateError: if the package is not the promised one
 	"""
-	package = _read(release.url, version, release.size, _PACKAGE_TIME, isCancelled)
-	if len(package) != release.size:
-		raise UpdateError(f"The size of the package is {len(package)} instead of {release.size}")
-	if release.digest is not None and hashlib.sha256(package).hexdigest() != release.digest:
-		raise UpdateError("The checksum of the package is wrong")
-	return package
+	return _downloadFile(release.url, release.size, release.digest, version, isCancelled)
+
+
+def _downloadFile(
+	url: str,
+	size: int,
+	digest: str | None,
+	version: str,
+	isCancelled: Callable[[], bool],
+) -> bytes:
+	"""Download a file of a release and check its size and checksum."""
+	data = _read(url, version, size, _PACKAGE_TIME, isCancelled)
+	if len(data) != size:
+		raise UpdateError(f"The size is {len(data)} instead of {size}: {url}")
+	if digest is not None and hashlib.sha256(data).hexdigest() != digest:
+		raise UpdateError(f"The checksum is wrong: {url}")
+	return data
+
+
+def getArchiveName(setId: str) -> str:
+	"""Get the name of the archive with the recordings of a word set.
+
+	:param setId: the word set, e.g. "a1/arzt"
+	:return: the name, e.g. "a1.arzt.zip"; an identifier has no dots, so different sets have different names
+	"""
+	return setId.replace("/", ".") + _ARCHIVE_EXTENSION
+
+
+def findArchives(version: str, isCancelled: Callable[[], bool]) -> list[RecordingsArchive]:
+	"""Ask GitHub about the published recordings.
+
+	:param version: the current version of the add-on
+	:param isCancelled: whether the answer is not needed any more
+	:return: the archives, one for each word set
+	:raises OSError: if there is no connection
+	:raises UpdateError: if the answer can't be used
+	"""
+	release = _findRelease(_RECORDINGS_RELEASE, version, isCancelled) or {}
+	archives: list[RecordingsArchive] = []
+	for asset in _getAssets(release.get("assets")):
+		name, file = asset.get("name"), _parseAsset(asset)
+		if not isinstance(name, str) or not name.endswith(_ARCHIVE_EXTENSION) or file is None:
+			continue
+		setId = name.removesuffix(_ARCHIVE_EXTENSION).replace(".", "/")
+		url, size, digest = file
+		if SET_ID.fullmatch(setId) and digest:
+			archives.append(RecordingsArchive(setId, url, size, digest))
+	return archives
+
+
+def downloadArchive(archive: RecordingsArchive, version: str, isCancelled: Callable[[], bool]) -> bytes:
+	"""Download an archive with recordings and check that it is whole.
+
+	:param archive: the archive
+	:param version: the current version of the add-on
+	:param isCancelled: whether the archive is not needed any more
+	:return: the content of the archive
+	:raises OSError: if there is no connection
+	:raises UpdateError: if the archive is not the promised one
+	"""
+	return _downloadFile(archive.url, archive.size, archive.digest, version, isCancelled)

@@ -131,6 +131,33 @@ class TestDownload(ReleasesTestCase):
 			self.download(PACKAGE)
 
 
+class TestRecordings(ReleasesTestCase):
+	def findArchives(self, assets):
+		self.answer = json.dumps({"tag_name": "audio", "assets": assets}).encode()
+		return releases.findArchives("0.1.0", lambda: False)
+
+	def test_archives(self):
+		found = self.findArchives([makeAsset(name="a1.arzt.zip"), makeAsset(name="a2.new-level.x_1.zip")])
+		self.assertEqual([archive.setId for archive in found], ["a1/arzt", "a2/new-level/x_1"])
+		self.assertEqual(self.requests[0][0], "https://api.github.com/repos/grisov/wortly/releases/tags/audio")
+		self.assertEqual(releases.getArchiveName("a2/new-level/x_1"), "a2.new-level.x_1.zip")
+		self.answer = PACKAGE
+		self.assertEqual(releases.downloadArchive(found[0], "0.1.0", lambda: False), PACKAGE)
+		self.answer = PACKAGE[:-1] + b"x"
+		with self.assertRaises(releases.UpdateError):
+			releases.downloadArchive(found[0], "0.1.0", lambda: False)
+
+	def test_other_files_are_ignored(self):
+		names = ("x.wav", "a1..x.zip", ".zip", "A1.x.zip", "a 1.zip", None, 5)
+		self.assertEqual(self.findArchives([None, *(makeAsset(name=name) for name in names)]), [])
+		for change in ({"digest": None}, {"digest": "md5:1"}, {"size": 0}, {"browser_download_url": "https://evil.org/x"}):
+			self.assertEqual(self.findArchives([makeAsset(name="a1.arzt.zip", **change)]), [], change)
+
+	def test_no_recordings(self):
+		self.answer = HTTPError(URL, 404, "Not Found", Message(), io.BytesIO())
+		self.assertEqual(releases.findArchives("0.1.0", lambda: False), [])
+
+
 class TestRequest(unittest.TestCase):
 	def test_only_the_name_and_the_version_are_sent(self):
 		sent = []

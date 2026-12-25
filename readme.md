@@ -106,14 +106,24 @@ The words of level A1 are grouped by situation, not by category: words of one ca
 * Irregular verbs, levels A1-A2: the preterite with a; ei - ie and ie - o; a - u and a - ie; the most important and special ones.
 
 ## German pronunciation
-The recordings of the word sets are not a part of the add-on: they are a separate folder, which you choose in the settings of the add-on. Without this folder, or if a word is not recorded, a German voice of Windows is used, and if there is none, NVDA speaks the word itself. The synthesizer of NVDA is not changed. The conjugated forms and the examples are never recorded.
+The recordings of the word sets are not a part of the add-on, it downloads them separately. Soon after the start of NVDA a window tells their size and asks whether to download them. It never interrupts a training.
+
+* Download: the recordings are downloaded in the background, and NVDA tells when they are ready. Then the add-on looks for new and corrected recordings once a day and downloads them without questions.
+* Later or Escape: the question is asked again the next day.
+* Do not offer again: the recordings are not downloaded. You can change it in the settings at any time.
+
+The recordings are saved in the folder `wortly\audio` of the NVDA user configuration, after that no Internet connection is needed. If you have put your own files into the folder of a word set, the add-on does not change this folder; to get the published recordings, delete it. The authors and licenses of the recordings are listed in the [description of the recordings][2].
+
+Until the recordings are downloaded, or if a word is not recorded, a German voice of Windows is used, and if there is none, NVDA speaks the word itself. The synthesizer of NVDA is not changed. The conjugated forms and the examples are never recorded.
 
 ## Settings
 The panel "Wortly - German vocabulary trainer" in the NVDA settings has these options:
 
 * Voice of the recordings: the female and the male voice take turns by default, or choose one of them. If a word is not recorded with this voice, another recording is played.
 * German voice for the words without recordings.
-* Folder with recordings of words: by default `wortly\audio` in the NVDA user configuration.
+* Folder with recordings of words: by default `wortly\audio` in the NVDA user configuration. The recordings are downloaded only into the default folder: clear the field to return to it.
+* Download the recordings of words automatically: whether the add-on downloads the recordings and their changes itself.
+* Download the recordings now: a button that downloads the absent and changed recordings at once.
 * The largest number of new words in a training: from 1 to 20, 7 by default. In the conjugation it is the number of new forms.
 * The largest number of questions in today's training: from 10 to 200, 40 by default.
 * Check for updates once a day: on by default, see below.
@@ -124,7 +134,7 @@ Once a day the add-on asks GitHub, where it is published, whether there is a new
 * Update: the new version is downloaded and installed, then NVDA asks whether to restart. If something fails, a message tells the address of the page from which you can download it yourself.
 * Later or Escape: nothing changes, and the update is offered again after the next daily check.
 
-The request contains only the name and the version of the add-on, nothing about you, your NVDA or your progress. As with any site, GitHub sees your IP address. To turn the check off, clear the check box "Check for updates once a day" in the settings.
+The requests, also those about the recordings, contain only the name and the version of the add-on, nothing about you, your NVDA or your progress. As with any site, GitHub sees your IP address. To turn the check off, clear the check box "Check for updates once a day" in the settings.
 
 ## Change log
 The history of changes for each version of the add-on is published on the [Releases page][1] of the add-on repository.
@@ -145,4 +155,13 @@ Run the following commands from the root of the repository:
 4. `uv run scons` - build the add-on, the created `.nvda-addon` file is placed in the root of the repository;
 5. `uv run scons pot` - generate the `.pot` file with all translatable strings of the add-on (optional).
 
+### Recordings of words
+The recordings are kept in the folder `wortly-words` next to this repository and are published in the pre-release `audio`, which always stays the same: only its files are replaced. [GitHub CLI](https://cli.github.com/) is required.
+
+1. `uv run python tools/publish_recordings.py` - check the recordings and list the new and changed sets, nothing is sent;
+2. `uv run python tools/publish_recordings.py --publish` - upload them.
+
+New word sets are found by their files `audio.json`. The tools that create synthetic recordings are in the folder `tools/voices`, their usage is described at the beginning of each file.
+
 [1]: https://github.com/grisov/wortly/releases
+[2]: https://github.com/grisov/wortly/releases/tag/audio
