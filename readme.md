@@ -112,7 +112,7 @@ The recordings of the word sets are not a part of the add-on, it downloads them 
 * Later or Escape: the question is asked again the next day.
 * Do not offer again: the recordings are not downloaded. You can change it in the settings at any time.
 
-The recordings are saved in the folder `wortly\audio` of the NVDA user configuration, after that no Internet connection is needed. If you have put your own files into the folder of a word set, the add-on does not change this folder; to get the published recordings, delete it. The authors and licenses of the recordings are listed in the [description of the recordings][2].
+The recordings are saved in the folder `wortly\audio` of the NVDA user configuration, after that no Internet connection is needed. If you have put your own files into the folder of a word set, the add-on does not change this folder; to get the published recordings, delete it. When the add-on is removed, the downloaded recordings are deleted, but your progress and your own files stay. An update deletes nothing. The authors and licenses of the recordings are listed in the [description of the recordings][2].
 
 Until the recordings are downloaded, or if a word is not recorded, a German voice of Windows is used, and if there is none, NVDA speaks the word itself. The synthesizer of NVDA is not changed. The conjugated forms and the examples are never recorded.
 
