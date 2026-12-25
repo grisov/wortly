@@ -105,6 +105,8 @@ class AddonTestCase(unittest.TestCase):
 			record.clear()
 		options.clear()
 		options.update(voice="", recordingVoice="alternate", recordingsFolder="", downloadRecordings="ask", newWords=7, dailyLimit=40, checkUpdates=True)
-		state.speechMode, state.callbacks, state.canWrite = 2, True, True
+		state.speechMode, state.callbacks, state.canWrite, state.isInstalled = 2, True, True, False
+		module("configuration").getDefaultRecordingsFolder.cache_clear()
+		self.addCleanup(module("configuration").getDefaultRecordingsFolder.cache_clear)
 		self.folder = Path(tempfile.mkdtemp(prefix="wortly-test-"))
 		self.addCleanup(shutil.rmtree, self.folder, ignore_errors=True)

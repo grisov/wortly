@@ -58,7 +58,7 @@ class _Options(dict[str, Any]):
 
 options: dict[str, Any] = _Options()
 # Parameters of the stand-ins: the speech mode, whether the synthesizer supports callbacks, whether NVDA may write
-state = types.SimpleNamespace(speechMode=2, callbacks=True, canWrite=True)
+state = types.SimpleNamespace(speechMode=2, callbacks=True, canWrite=True, isInstalled=False)
 configDir = tempfile.TemporaryDirectory(prefix="wortly-tests-")
 
 
@@ -320,7 +320,7 @@ def _installNvda() -> None:
 	else:
 		validate = _module("configobj.validate", ValidateError=type("ValidateError", (Exception,), {}))
 		_module("configobj", validate=validate)
-	_module("config", conf=_Conf({PACKAGE: options, "audio": {"outputDevice": "default"}}))
+	_module("config", conf=_Conf({PACKAGE: options, "audio": {"outputDevice": "default"}}), isInstalledCopy=lambda: state.isInstalled)
 	_module(
 		"NVDAState",
 		WritePaths=types.SimpleNamespace(configDir=configDir.name),

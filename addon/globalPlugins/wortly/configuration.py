@@ -5,8 +5,10 @@
 
 """The name, the summary, the options and the folders of the add-on."""
 
+import os
 from collections.abc import MutableMapping
 from enum import StrEnum
+from functools import cache
 from pathlib import Path
 from typing import Any, cast
 
@@ -113,11 +115,18 @@ def getDataFolder() -> Path:
 	return Path(WritePaths.configDir) / ADDON_NAME
 
 
+@cache
 def getDefaultRecordingsFolder() -> Path:
 	"""Get the folder with recordings used unless the user chooses another one.
+	NVDA copies its whole configuration for the logon screen, and Windows may synchronize it, so an installed copy
+	keeps these large files, which can be downloaded again, in the local folder of the user.
+	A portable copy leaves nothing on the computer.
 
 	:return: the default folder, it may not exist
 	"""
+	localFolder = os.environ.get("LOCALAPPDATA")
+	if localFolder and config.isInstalledCopy():
+		return Path(localFolder) / ADDON_NAME / "audio"
 	return getDataFolder() / "audio"
 
 

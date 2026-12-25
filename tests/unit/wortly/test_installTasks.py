@@ -7,11 +7,12 @@
 
 import importlib.util
 import json
+import os
 import sys
 import types
 from unittest.mock import patch
 
-from wortlySupport import ADDON_DIR, module
+from wortlySupport import ADDON_DIR, module, state
 from wortlySupport.case import AddonTestCase
 
 path = ADDON_DIR.parents[1] / "installTasks.py"
@@ -56,6 +57,29 @@ class TestUninstall(AddonTestCase):
 		self.assertFalse((self.data / "audio").exists())
 		# Nothing to delete
 		tasks.onUninstall()
+
+	def test_installed_copy(self):
+		"""The recordings are not in the configuration of NVDA, the add-on and the task know the same folder."""
+		configuration = module("configuration")
+		local = self.folder / "Local"
+		(local / "wortly").mkdir(parents=True)
+		(self.data / "audio").rename(local / "wortly/audio")
+		state.isInstalled = True
+		with (
+			patch.dict(os.environ, {"LOCALAPPDATA": str(local)}),
+			patch.object(configuration, "getDataFolder", lambda: self.data),
+		):
+			self.assertEqual(configuration.getRecordingsFolder(), local / "wortly/audio")
+			self.assertEqual(tasks._getRecordingsFolder(self.data), local / "wortly/audio")
+			tasks.onUninstall()
+			self.assertEqual(list(local.iterdir()), [])
+			self.assertEqual(self.files(), self.PROGRESS)
+			for isInstalled, folder in ((False, str(local)), (True, "")):
+				state.isInstalled = isInstalled
+				os.environ["LOCALAPPDATA"] = folder
+				configuration.getDefaultRecordingsFolder.cache_clear()
+				self.assertEqual(configuration.getRecordingsFolder(), self.data / "audio")
+				self.assertEqual(tasks._getRecordingsFolder(self.data), self.data / "audio")
 
 	def test_update_deletes_nothing(self):
 		before = self.files()

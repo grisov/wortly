@@ -11,9 +11,11 @@ The modules of the add-on can't be imported here either.
 """
 
 import json
+import os
 from pathlib import Path
 
 import addonHandler
+import config
 from logHandler import log
 from NVDAState import WritePaths
 
@@ -45,12 +47,20 @@ def _deleteSet(setFolder: Path) -> None:
 	(setFolder / _ORIGIN_FILE).unlink()
 
 
+def _getRecordingsFolder(dataFolder: Path) -> Path:
+	"""The default folder with recordings, the same as in configuration.py."""
+	localFolder = os.environ.get("LOCALAPPDATA")
+	if localFolder and config.isInstalledCopy():
+		return Path(localFolder) / _ADDON_NAME / "audio"
+	return dataFolder / "audio"
+
+
 def deleteRecordings(dataFolder: Path) -> None:
 	"""Delete the downloaded recordings, but not the progress and not the sets put there by the user.
 
 	:param dataFolder: the folder of the add-on in the user configuration of NVDA
 	"""
-	folder = dataFolder / "audio"
+	folder = _getRecordingsFolder(dataFolder)
 	for origin in list(folder.rglob(_ORIGIN_FILE)):
 		try:
 			_deleteSet(origin.parent)
@@ -60,6 +70,7 @@ def deleteRecordings(dataFolder: Path) -> None:
 	for path in sorted(folder.rglob("*"), reverse=True):
 		_deleteEmptyFolder(path)
 	_deleteEmptyFolder(folder)
+	_deleteEmptyFolder(folder.parent)
 	try:
 		# So the recordings are offered at once if the add-on is installed again
 		(dataFolder / _STATE_FILE).unlink(missing_ok=True)

@@ -112,7 +112,7 @@ The recordings of the word sets are not a part of the add-on, it downloads them 
 * Later or Escape: the question is asked again the next day.
 * Do not offer again: the recordings are not downloaded. You can change it in the settings at any time.
 
-The recordings are saved in the folder `wortly\audio` of the NVDA user configuration, after that no Internet connection is needed. If you have put your own files into the folder of a word set, the add-on does not change this folder; to get the published recordings, delete it. When the add-on is removed, the downloaded recordings are deleted, but your progress and your own files stay. An update deletes nothing. The authors and licenses of the recordings are listed in the [description of the recordings][2].
+The recordings are saved in the folder `%LOCALAPPDATA%\wortly\audio`, so NVDA does not copy them to the logon screen together with its settings. A portable copy of NVDA keeps them in the folder `wortly\audio` of its user configuration. After the download no Internet connection is needed for them. If you have put your own files into the folder of a word set, the add-on does not change this folder; to get the published recordings, delete it. When the add-on is removed, the downloaded recordings are deleted, but your progress and your own files stay. An update deletes nothing. The authors and licenses of the recordings are listed in the [description of the recordings][2].
 
 Until the recordings are downloaded, or if a word is not recorded, a German voice of Windows is used, and if there is none, NVDA speaks the word itself. The synthesizer of NVDA is not changed. The conjugated forms and the examples are never recorded.
 
@@ -121,7 +121,7 @@ The panel "Wortly - German vocabulary trainer" in the NVDA settings has these op
 
 * Voice of the recordings: the female and the male voice take turns by default, or choose one of them. If a word is not recorded with this voice, another recording is played.
 * German voice for the words without recordings.
-* Folder with recordings of words: by default `wortly\audio` in the NVDA user configuration. The recordings are downloaded only into the default folder: clear the field to return to it.
+* Folder with recordings of words: by default `%LOCALAPPDATA%\wortly\audio`, in a portable copy `wortly\audio` in the NVDA user configuration. The recordings are downloaded only into the default folder: clear the field to return to it.
 * Download the recordings of words automatically: whether the add-on downloads the recordings and their changes itself.
 * Download the recordings now: a button that downloads the absent and changed recordings at once.
 * The largest number of new words in a training: from 1 to 20, 7 by default. In the conjugation it is the number of new forms.
