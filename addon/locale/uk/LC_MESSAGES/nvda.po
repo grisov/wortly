@@ -889,6 +889,14 @@ msgstr "Записи завантажуються лише в типову па�
 msgid "Downloading the recordings of words. It may take a few minutes."
 msgstr "Завантаження записів слів. Це може тривати кілька хвилин."
 
+#. Translators: The button that closes the window of the download, but does not stop the download
+msgid "&Continue in the background"
+msgstr "&Продовжити у фоні"
+
+#. Translators: Spoken periodically during the download of the recordings
+msgid "Please wait"
+msgstr "Зачекайте, будь ласка"
+
 #. Translators: Spoken when the recordings are downloaded while another window of the add-on is open
 msgid "The recordings are being downloaded in the background"
 msgstr "Записи завантажуються у фоновому режимі"

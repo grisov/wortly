@@ -28,6 +28,8 @@ PACKAGE = "wortly"
 ADDON_DIR = ROOT / "addon" / "globalPlugins" / PACKAGE
 WORDS_DIR = ROOT / "words"
 
+# The options of NVDA for progress bars
+progressBars: dict[str, Any] = {}
 # What the add-on did, inspected by the tests: spoken sequences, braille messages, callbacks waiting for speech
 spoken: list[list[Any]] = []
 brailled: list[str] = []
@@ -43,6 +45,8 @@ players: list[Any] = []
 errors: list[str] = []
 # Spoken with ui.message
 messages: list[str] = []
+# The pitches of the beeps
+beeps: list[int] = []
 
 
 class _Options(dict[str, Any]):
@@ -320,7 +324,7 @@ def _installNvda() -> None:
 	else:
 		validate = _module("configobj.validate", ValidateError=type("ValidateError", (Exception,), {}))
 		_module("configobj", validate=validate)
-	_module("config", conf=_Conf({PACKAGE: options, "audio": {"outputDevice": "default"}}), isInstalledCopy=lambda: state.isInstalled)
+	_module("config", conf=_Conf({PACKAGE: options, "audio": {"outputDevice": "default"}, "presentation": {"progressBarUpdates": progressBars}}), isInstalledCopy=lambda: state.isInstalled)
 	_module(
 		"NVDAState",
 		WritePaths=types.SimpleNamespace(configDir=configDir.name),
@@ -346,6 +350,7 @@ def _installNvda() -> None:
 	_module("api", getFocusObject=lambda: focus)
 	handler = types.SimpleNamespace(message=brailled.append, handleGainFocus=refreshed.append)
 	_module("braille", handler=handler)
+	_module("tones", beep=lambda pitch, length: beeps.append(pitch))
 	_module("ui", message=messages.append)
 	_module("nvwave", WavePlayer=FakePlayer)
 	extensions = _module("speech.extensions", pre_speechCanceled=_Action())

@@ -7,11 +7,10 @@
 
 import threading
 from collections.abc import Callable, Sequence
-from typing import Any, cast
 
 import addonHandler
 import core
-import gui
+import tones
 import ui
 import wx
 from gui import guiHelper
@@ -28,6 +27,7 @@ from .configuration import (
 	getAddonConfig,
 	getDataFolder,
 	getDefaultRecordingsFolder,
+	getNvdaConfig,
 	getOption,
 	getRecordingsFolder,
 	isAddonPendingRemove,
@@ -50,6 +50,10 @@ STATE_FILE = "recordings.json"
 START_DELAY = 45 * 1000
 TICK_INTERVAL = 10 * 60 * 1000
 WAIT_INTERVAL = 30 * 1000
+# Between the signals of the download
+SIGNAL_INTERVAL = 1000
+# Speech instead of the beeps is not so frequent
+_SIGNALS_PER_MESSAGE = 10
 # In pixels
 _TEXT_WIDTH = 500
 
@@ -123,6 +127,81 @@ class DownloadDialog(wx.Dialog):
 		self._onAnswer(mode)
 
 
+class ProgressDialog(wx.Dialog):
+	"""Shows that the recordings are being downloaded.
+
+	The progress window of NVDA can't be closed and blocks the other windows of NVDA, but the signals are the same.
+	"""
+
+	def __init__(self, parent: wx.Window | None, onHide: Callable[[], None]) -> None:
+		"""Create the dialog and start the signals.
+
+		:param parent: the parent window
+		:param onHide: called when the user closes the dialog, the download goes on
+		"""
+		# Translators: The title of the window that offers to download the recordings of words
+		super().__init__(parent, title=_("Recordings of words for Wortly"), style=DIALOG_STYLE)
+		self._onHide = onHide
+		self._signalCount = 0
+		mainSizer = wx.BoxSizer(wx.VERTICAL)
+		helper = guiHelper.BoxSizerHelper(self, orientation=wx.VERTICAL)
+		# Translators: The text of the window shown during the download of the recordings
+		text = _("Downloading the recordings of words. It may take a few minutes.")
+		helper.addItem(wx.StaticText(self, label=text))
+		buttons = helper.addDialogDismissButtons(guiHelper.ButtonHelper(wx.HORIZONTAL))
+		# Translators: The button that closes the window of the download, but does not stop the download
+		label = _("&Continue in the background")
+		self.hideButton: wx.Button = buttons.addButton(self, id=wx.ID_CANCEL, label=label)
+		self.hideButton.Bind(wx.EVT_BUTTON, lambda event: self.Close())
+		self.hideButton.SetDefault()
+		self.SetEscapeId(wx.ID_CANCEL)
+		self.Bind(wx.EVT_CLOSE, self.onClose)
+		mainSizer.Add(helper.sizer, border=guiHelper.BORDER_FOR_DIALOGS, flag=wx.ALL)
+		self.SetSizerAndFit(mainSizer)
+		self.CentreOnScreen()
+		self.hideButton.SetFocus()
+		self._timer = wx.Timer(self)
+		self.Bind(wx.EVT_TIMER, self.onTimer, self._timer)
+		self._timer.Start(SIGNAL_INTERVAL)
+
+	def _getSignals(self) -> str:
+		"""Get the kind of signals chosen in NVDA for progress bars: off, beep, speak or both."""
+		options = getNvdaConfig("presentation")["progressBarUpdates"]
+		isHeard = self.IsActive() or options["reportBackgroundProgressBars"]
+		return str(options["progressBarOutputMode"]) if isHeard else "off"
+
+	def onTimer(self, event: wx.TimerEvent) -> None:
+		"""Signal that the download goes on.
+
+		:param event: the event of the timer
+		"""
+		signals = self._getSignals()
+		self._signalCount += 1
+		if signals in ("beep", "both"):
+			tones.beep(440, 40)
+		if signals in ("speak", "both") and self._signalCount % _SIGNALS_PER_MESSAGE == 0:
+			# Translators: Spoken periodically during the download of the recordings
+			ui.message(_("Please wait"))
+
+	def onClose(self, event: wx.CloseEvent) -> None:
+		"""Hide the dialog, the user does not want to wait.
+
+		:param event: the closing event
+		"""
+		self._destroy()
+		self._onHide()
+
+	def done(self) -> None:
+		"""Destroy the dialog, the download is over."""
+		if self._getSignals() in ("beep", "both"):
+			tones.beep(1760, 40)
+		self._destroy()
+
+	def _destroy(self) -> None:
+		self._timer.Stop()
+		self.Destroy()
+
+
 class RecordingsDownloader:
 	"""Keeps the recordings up to date. The network is used only in a separate thread.
 
@@ -149,7 +228,7 @@ class RecordingsDownloader:
 		self._offered: Sequence[RecordingsArchive] = ()
 		self._message = ""
 		# Shown only while the user waits for the result
-		self._progressDialog: Any = None
+		self._progressDialog: ProgressDialog | None = None
 		self._timer = core.callLater(START_DELAY, self._tick)
 
 	def terminate(self) -> None:
@@ -196,15 +275,13 @@ class RecordingsDownloader:
 				# Translators: Spoken when the recordings are downloaded while another window of the add-on is open
 				ui.message(_("The recordings are being downloaded in the background"))
 			else:
-				# The usual one of NVDA: it beeps or speaks periodically, as chosen in the settings of NVDA
-				self._progressDialog = cast(Any, gui).IndeterminateProgressDialog(
-					getMainFrame(),
-					# Translators: The title of the window that offers to download the recordings of words
-					_("Recordings of words for Wortly"),
-					# Translators: The text of the window shown during the download of the recordings
-					_("Downloading the recordings of words. It may take a few minutes."),
-				)
-				self._windows.occupy(self._progressDialog)
+				self._progressDialog = ProgressDialog(getMainFrame(), self._onProgressHidden)
+				self._windows.show(self._progressDialog)
+
+	def _onProgressHidden(self) -> None:
+		"""The download goes on in the background, its result will be spoken."""
+		self._progressDialog = None
+		self._windows.release()
 
 	def _closeProgress(self) -> None:
 		if self._progressDialog is not None:

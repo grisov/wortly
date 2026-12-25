@@ -108,7 +108,7 @@ The words of level A1 are grouped by situation, not by category: words of one ca
 ## German pronunciation
 The recordings of the word sets are not a part of the add-on, it downloads them separately. Soon after the start of NVDA a window tells their size and asks whether to download them. It never interrupts a training.
 
-* Download: a window is shown until the recordings are ready, and NVDA beeps or speaks periodically, depending on its settings for progress bars. If NVDA or the computer is switched off in this time, nothing is damaged: the rest is downloaded after the next start. Then the add-on looks for new and corrected recordings once a day and downloads them in the background without questions.
+* Download: a window is shown until the recordings are ready, and NVDA beeps or speaks periodically, depending on its settings for progress bars. The button "Continue in the background" or Escape closes the window, but not the download: you can begin a training, and NVDA tells the result later. If NVDA or the computer is switched off in this time, nothing is damaged: the rest is downloaded after the next start. Then the add-on looks for new and corrected recordings once a day and downloads them in the background without questions.
 * Later or Escape: the question is asked again the next day.
 * Do not offer again: the recordings are not downloaded. You can change it in the settings at any time.
 

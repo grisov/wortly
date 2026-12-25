@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from . import (
+	beeps,
 	brailled,
 	delayed,
 	dialogAnswers,
@@ -22,6 +23,7 @@ from . import (
 	module,
 	options,
 	players,
+	progressBars,
 	queued,
 	refreshed,
 	spoken,
@@ -100,10 +102,11 @@ class AddonTestCase(unittest.TestCase):
 	"""Every test begins with the default options, an empty folder and nothing recorded."""
 
 	def setUp(self) -> None:
-		records = (spoken, brailled, waitingCallbacks, queued, delayed, dialogs, dialogAnswers, players, errors, refreshed, messages)
+		records = (spoken, brailled, waitingCallbacks, queued, delayed, dialogs, dialogAnswers, players, errors, refreshed, messages, beeps)
 		for record in records:
 			record.clear()
 		options.clear()
+		progressBars.update(progressBarOutputMode="beep", reportBackgroundProgressBars=False)
 		options.update(voice="", recordingVoice="alternate", recordingsFolder="", downloadRecordings="ask", newWords=7, dailyLimit=40, checkUpdates=True)
 		state.speechMode, state.callbacks, state.canWrite, state.isInstalled = 2, True, True, False
 		module("configuration").getDefaultRecordingsFolder.cache_clear()

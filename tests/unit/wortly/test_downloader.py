@@ -8,15 +8,28 @@
 import re
 import sys
 import types
+import unittest
 from unittest.mock import patch
 
 from unit.wortly.test_dialogs import WindowTestCase
 from unit.wortly.test_updater import FakeProgress, FakeThread, FakeTimer
-from wortlySupport import dialogs, messages, module, options, state
+from wortlySupport import REAL_WX, beeps, dialogs, messages, module, options, progressBars, state
 
 downloader, background, releases = module("downloader"), module("background"), module("releases")
 configuration, windows = module("configuration"), module("dialogs")
 ARCHIVES = [releases.RecordingsArchive(setId, "https://github.com/x", 3_000_000, "x") for setId in ("a1/arzt", "verben/a")]
+
+
+class FakeProgressDialog(FakeProgress):
+	def __init__(self, parent, onHide):
+		super().__init__()
+		self.hide = onHide
+
+	def Show(self):
+		pass
+
+	def Raise(self):
+		pass
 
 
 class TestDownloader(WindowTestCase):
@@ -40,12 +53,11 @@ class TestDownloader(WindowTestCase):
 		self.enterContext(patch.object(downloader, "selectOutdated", self.selectOutdated))
 		self.enterContext(patch.object(downloader, "downloadAll", self.downloadAll))
 		self.progress = []
-		self.enterContext(patch.object(downloader.gui, "IndeterminateProgressDialog", self.createProgress, create=True))
-		self.enterContext(patch.object(FakeProgress, "Raise", lambda progress: None, create=True))
+		self.enterContext(patch.object(downloader, "ProgressDialog", self.createProgress))
 		self.downloader = downloader.RecordingsDownloader(self.manager)
 
 	def createProgress(self, *args):
-		self.progress.append(FakeProgress())
+		self.progress.append(FakeProgressDialog(*args))
 		return self.progress[-1]
 
 	def callLater(self, delay, action):
@@ -159,6 +171,27 @@ class TestDownloader(WindowTestCase):
 		self.work()
 		self.assertEqual(dialogs[-1], "There are no published recordings yet")
 
+	def test_continue_in_the_background(self):
+		self.downloader.downloadNow()
+		self.progress[0].hide()
+		self.assertFalse(self.manager.isBusy)
+		self.startTraining()
+		messages.clear()
+		self.work()
+		self.assertEqual((self.downloads, dialogs, messages), ([ARCHIVES], [], []))
+		self.window.Close()
+		self.tick()
+		self.assertEqual((dialogs, messages), ([], ["The recordings of words for Wortly are downloaded"]))
+
+	def test_progress_is_shown_again(self):
+		self.downloader.downloadNow()
+		self.progress[0].hide()
+		self.downloader.downloadNow()
+		self.assertEqual((len(FakeThread.threads), len(self.progress)), (1, 2))
+		self.work()
+		self.assertTrue(self.progress[1].isDone)
+		self.assertEqual(len(dialogs), 1)
+
 	def test_switching_on_is_quiet_if_there_is_nothing_to_download(self):
 		options["downloadRecordings"] = "yes"
 		self.outdated = []
@@ -256,3 +289,42 @@ class TestDownloader(WindowTestCase):
 		plugin.terminate()
 		self.assertIsNone(panel.onDownload)
 		self.assertTrue(plugin._downloader._isTerminated.is_set())
+
+
+@unittest.skipUnless(REAL_WX, "needs wxPython")
+class TestProgressDialog(WindowTestCase):
+	def setUp(self):
+		super().setUp()
+		self.hidden = []
+		self.isActive = True
+		self.enterContext(patch.object(downloader.ProgressDialog, "IsActive", lambda dialog: self.isActive, create=True))
+		self.dialog = downloader.ProgressDialog(self.parent, lambda: self.hidden.append(1))
+
+	def signal(self, count=1):
+		beeps.clear()
+		messages.clear()
+		for _number in range(count):
+			self.dialog.onTimer(None)
+		return len(beeps), len(messages)
+
+	def test_signals_follow_the_options_of_nvda(self):
+		for mode, expected in (("beep", (20, 0)), ("speak", (0, 2)), ("both", (20, 2)), ("off", (0, 0))):
+			progressBars["progressBarOutputMode"] = mode
+			self.assertEqual(self.signal(20), expected, mode)
+		progressBars["progressBarOutputMode"] = "beep"
+		self.isActive = False
+		self.assertEqual(self.signal(), (0, 0))
+		progressBars["reportBackgroundProgressBars"] = True
+		self.assertEqual(self.signal(), (1, 0))
+
+	def test_hide(self):
+		self.assertEqual(self.dialog.GetEscapeId(), self.dialog.hideButton.GetId())
+		self.assertIs(self.dialog.GetDefaultItem(), self.dialog.hideButton)
+		self.assertTrue(self.dialog._timer.IsRunning())
+		timer = self.dialog._timer
+		self.click(self.dialog.hideButton)
+		self.assertEqual((self.hidden, timer.IsRunning(), beeps), ([1], False, []))
+
+	def test_done(self):
+		self.dialog.done()
+		self.assertEqual((self.hidden, beeps), ([], [1760]))
