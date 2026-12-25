@@ -9,7 +9,13 @@ Usage: python tools/publish_recordings.py [--folder <folder with recordings>] [-
 
 Without --publish nothing is sent: the archives are created and checked, and the changes are listed.
 Only the new and changed archives are uploaded. The word sets are found by their files audio.json, so nothing
-has to be changed here when there are more of them. Requires GitHub CLI (gh) after `gh auth login`.
+has to be changed here when there are more of them.
+
+Do not delete the tag "audio": GitHub builds the add-on for every new tag, so if this one is created again,
+the build may add the add-on to this release and replace its description. Then cancel the build in GitHub Actions
+or delete the add-on from the release and run this tool once more.
+
+Requires GitHub CLI (gh) after `gh auth login`.
 """
 
 import argparse
@@ -27,7 +33,6 @@ REPOSITORY = "grisov/wortly"
 # The add-on looks for the recordings under this tag, see releases.py
 TAG = "audio"
 TITLE = "Recordings of words"
-WORKFLOW = ".github/workflows/build_addon.yml"
 DESCRIPTION_FILE = "audio.json"
 DEFAULT_FOLDER = Path(__file__).resolve().parents[2] / "wortly-words"
 # The same files always give the same archive, so only real changes are uploaded
@@ -146,16 +151,6 @@ def getPublished() -> dict[str, str] | None:
 	return {asset["name"]: asset.get("digest") or "" for asset in json.loads(answer)["assets"]}
 
 
-def checkWorkflow() -> None:
-	"""Check that the new tag will not start the build of the add-on, which would change this release.
-
-	:raises PublishError: if the main branch on GitHub does not exclude the tag
-	"""
-	path = f"repos/{REPOSITORY}/contents/{WORKFLOW}"
-	if f"!{TAG}" not in runGh("api", path, "-H", "Accept: application/vnd.github.raw+json"):
-		raise PublishError(f"First push {WORKFLOW} that ignores the tag {TAG} to the main branch")
-
-
 def publish(archives: dict[str, bytes], notes: str, isNew: bool) -> None:
 	"""Upload the archives and update the description of the release.
 
@@ -174,7 +169,6 @@ def publish(archives: dict[str, bytes], notes: str, isNew: bool) -> None:
 		common = "--repo", REPOSITORY, "--notes-file", str(notesFile), "--title", TITLE
 		# A pre-release is never the latest one, otherwise the add-on would not find its own updates
 		if isNew:
-			checkWorkflow()
 			runGh("release", "create", TAG, *files, *common, "--prerelease", "--latest=false")
 			return
 		if files:

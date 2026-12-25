@@ -30,9 +30,8 @@ class TestPublish(AddonTestCase):
 		self.addSet("a1/arzt")
 		self.addSet("a2/new_level", kind="volunteer", author="Somebody", license="CC BY-SA 4.0", licenseUrl="https://x.org", changes="trimmed")
 		self.commands = []
-		# The files of the release and the workflow in the main branch on GitHub
+		# The files of the release
 		self.published = None
-		self.workflow = 'tags: ["*", "!audio"]'
 		self.enterContext(patch.object(tool, "runGh", self.runGh))
 
 	def addSet(self, setId, **changes):
@@ -46,8 +45,6 @@ class TestPublish(AddonTestCase):
 
 	def runGh(self, *arguments):
 		if arguments[0] == "api":
-			if "contents" in arguments[1]:
-				return self.workflow
 			if self.published is None:
 				raise tool.PublishError("gh api: Not Found (HTTP 404)")
 			return json.dumps({"assets": [{"name": name, "digest": digest} for name, digest in self.published.items()]})
@@ -83,15 +80,6 @@ class TestPublish(AddonTestCase):
 		self.addSet("b1/another")
 		self.run_("--publish")
 		self.assertEqual([Path(item).name for item in self.commands[0] if item.endswith(".zip")], ["a1.arzt.zip", "b1.another.zip"])
-
-	def test_workflow_must_ignore_the_tag(self):
-		self.workflow = 'tags: ["*"]'
-		code, output = self.run_("--publish")
-		self.assertEqual((code, self.commands), (1, []))
-		self.assertIn("First push", output)
-
-	def test_repository_workflow_ignores_the_tag(self):
-		self.assertIn("!audio", (ROOT / tool.WORKFLOW).read_text(encoding="utf-8"))
 
 	def test_errors(self):
 		(self.source / "a1/arzt/x.wav").unlink()
