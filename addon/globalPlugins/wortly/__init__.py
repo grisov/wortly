@@ -69,7 +69,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		self._windows = WindowManager()
 		self._updater = Updater(self._windows)
 		self._downloader = RecordingsDownloader(self._windows)
-		WortlySettingsPanel.onDownload = self._downloader.downloadNow
+		# After the settings dialog is closed, if the download is switched on with its button OK
+		WortlySettingsPanel.onDownload = lambda: wx.CallAfter(self._downloader.downloadNow)
 		NVDASettingsDialog.categoryClasses.append(WortlySettingsPanel)
 		self._trayIcon = getMainFrame().sysTrayIcon
 		self._menuItem: wx.MenuItem = self._trayIcon.toolsMenu.Append(

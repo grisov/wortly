@@ -866,8 +866,8 @@ msgstr "Записи слів для Wortly"
 
 #. Translators: The question about the recordings, {size} is e.g. "19 word sets, 58 MB"
 #, python-brace-format
-msgid "Do you want to download the recordings of German words with a female and a male voice? To download: {size}. It is done in the background, and later the add-on will download new and corrected recordings itself."
-msgstr "Завантажити записи німецьких слів жіночим і чоловічим голосом? Обсяг завантаження: {size}. Воно відбувається у фоновому режимі, а нові й виправлені записи додаток надалі завантажуватиме сам."
+msgid "Do you want to download the recordings of German words with a female and a male voice? To download: {size}. Later the add-on will download new and corrected recordings itself."
+msgstr "Завантажити записи німецьких слів жіночим і чоловічим голосом? Обсяг завантаження: {size}. Нові й виправлені записи додаток надалі завантажуватиме сам."
 
 #. Translators: The button that downloads the recordings of words
 msgid "&Download"
@@ -885,7 +885,11 @@ msgstr "Ця копія NVDA не може зберегти записи."
 msgid "The recordings are downloaded only into the default folder. Clear the field with the folder, save the settings and try again."
 msgstr "Записи завантажуються лише в типову папку. Очистіть поле з папкою, збережіть налаштування і спробуйте ще раз."
 
-#. Translators: Spoken when the user asks to download the recordings
+#. Translators: The text of the window shown during the download of the recordings
+msgid "Downloading the recordings of words. It may take a few minutes."
+msgstr "Завантаження записів слів. Це може тривати кілька хвилин."
+
+#. Translators: Spoken when the recordings are downloaded while another window of the add-on is open
 msgid "The recordings are being downloaded in the background"
 msgstr "Записи завантажуються у фоновому режимі"
 

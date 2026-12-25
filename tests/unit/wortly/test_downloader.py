@@ -11,8 +11,8 @@ import types
 from unittest.mock import patch
 
 from unit.wortly.test_dialogs import WindowTestCase
-from unit.wortly.test_updater import FakeThread, FakeTimer
-from wortlySupport import messages, module, options, state
+from unit.wortly.test_updater import FakeProgress, FakeThread, FakeTimer
+from wortlySupport import dialogs, messages, module, options, state
 
 downloader, background, releases = module("downloader"), module("background"), module("releases")
 configuration, windows = module("configuration"), module("dialogs")
@@ -39,7 +39,14 @@ class TestDownloader(WindowTestCase):
 		self.enterContext(patch.object(downloader, "findArchives", self.findArchives))
 		self.enterContext(patch.object(downloader, "selectOutdated", self.selectOutdated))
 		self.enterContext(patch.object(downloader, "downloadAll", self.downloadAll))
+		self.progress = []
+		self.enterContext(patch.object(downloader.gui, "IndeterminateProgressDialog", self.createProgress, create=True))
+		self.enterContext(patch.object(FakeProgress, "Raise", lambda progress: None, create=True))
 		self.downloader = downloader.RecordingsDownloader(self.manager)
+
+	def createProgress(self, *args):
+		self.progress.append(FakeProgress())
+		return self.progress[-1]
 
 	def callLater(self, delay, action):
 		self.timers.append(FakeTimer(delay, action))
@@ -86,16 +93,20 @@ class TestDownloader(WindowTestCase):
 		self.assertIs(dialog.GetDefaultItem(), dialog.downloadButton)
 		self.assertEqual(self.downloads, [])
 		self.click(dialog.downloadButton)
+		# No training may be started until the end
+		self.assertIs(self.manager._window, self.progress[0])
+		self.assertFalse(self.progress[0].isDone)
 		self.work()
+		self.assertTrue(self.progress[0].isDone)
 		self.assertEqual((options["downloadRecordings"], self.downloads), ("yes", [ARCHIVES]))
-		self.assertEqual(messages, ["The recordings of words for Wortly are downloaded"])
+		self.assertEqual((dialogs, messages), (["The recordings of words for Wortly are downloaded"], []))
 		self.assertFalse(self.manager.isBusy)
 		# Later the changes are downloaded without any questions and messages
 		self.tick(hours=23)
 		self.assertEqual(self.checks, 2)
 		self.outdated = ARCHIVES[:1]
 		self.tick(hours=2)
-		self.assertEqual((self.downloads[1:], len(messages), len(self.shown)), ([ARCHIVES[:1]], 1, 1))
+		self.assertEqual((self.downloads[1:], len(dialogs), len(self.shown), len(self.progress)), ([ARCHIVES[:1]], 1, 1, 1))
 
 	def test_later_and_never(self):
 		self.tick()
@@ -136,21 +147,22 @@ class TestDownloader(WindowTestCase):
 		options["downloadRecordings"] = "no"
 		self.downloader.downloadNow()
 		self.downloader.downloadNow()
-		self.assertEqual(len(FakeThread.threads), 1)
+		self.assertEqual((len(FakeThread.threads), len(self.progress)), (1, 1))
 		self.work()
 		self.assertEqual((self.downloads, options["downloadRecordings"]), ([ARCHIVES], "no"))
-		self.assertEqual(messages[2:], ["The recordings of words for Wortly are downloaded"])
+		self.assertEqual(dialogs, ["The recordings of words for Wortly are downloaded"])
 		self.downloader.downloadNow()
 		self.work()
-		self.assertEqual(messages[-1], "All recordings are already downloaded")
+		self.assertEqual(dialogs[-1], "All recordings are already downloaded")
 		self.published = []
 		self.downloader.downloadNow()
 		self.work()
-		self.assertEqual(messages[-1], "There are no published recordings yet")
+		self.assertEqual(dialogs[-1], "There are no published recordings yet")
 
 	def test_result_waits_for_the_training(self):
-		self.downloader.downloadNow()
 		self.startTraining()
+		self.downloader.downloadNow()
+		self.assertEqual((messages, self.progress), (["The recordings are being downloaded in the background"], []))
 		messages.clear()
 		self.work()
 		self.tick()
@@ -170,7 +182,8 @@ class TestDownloader(WindowTestCase):
 		self.assertEqual(self.checks, 2)
 		self.downloader.downloadNow()
 		self.work()
-		self.assertIn("Not all recordings", messages[-1])
+		self.assertIn("Not all recordings", dialogs[-1])
+		self.assertTrue(self.progress[-1].isDone)
 
 	def test_terminate(self):
 		self.tick()
@@ -185,6 +198,24 @@ class TestDownloader(WindowTestCase):
 		self.work()
 		self.assertEqual((self.shown, self.downloads), ([], []))
 
+	def test_interrupted_download_continues_after_the_restart(self):
+		self.outdated = []
+		self.tick()
+		self.outdated = ARCHIVES
+		options["downloadRecordings"] = "yes"
+		self.downloader.downloadNow()
+		# The check is over, the download has begun
+		FakeThread.threads.pop().run()
+		function, args = self.calls.pop()
+		function(*args)
+		self.downloader.terminate()
+		self.assertTrue(self.progress[-1].isDone)
+		FakeThread.threads.clear()
+		self.downloader = downloader.RecordingsDownloader(self.manager)
+		self.timers = self.timers[-1:]
+		self.tick()
+		self.assertEqual((self.downloads, len(self.progress)), ([ARCHIVES], 1))
+
 	def test_access_keys(self):
 		self.tick()
 		labels = [child.GetLabel() for child in self.window.GetChildren() if "&" in child.GetLabel()]
@@ -196,7 +227,10 @@ class TestDownloader(WindowTestCase):
 	def test_plugin_connects_the_settings(self):
 		panel = module("settings").WortlySettingsPanel
 		plugin = sys.modules["wortly"].GlobalPlugin()
-		self.assertEqual(panel.onDownload, plugin._downloader.downloadNow)
+		with patch.object(plugin._downloader, "downloadNow") as download:
+			panel.onDownload()
+			self.work()
+		download.assert_called_once_with()
 		plugin.terminate()
 		self.assertIsNone(panel.onDownload)
 		self.assertTrue(plugin._downloader._isTerminated.is_set())

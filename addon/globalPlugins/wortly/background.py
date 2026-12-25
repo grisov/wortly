@@ -94,6 +94,14 @@ class DailySchedule:
 			log.warning(f"Unable to save the time of the check: {error}")
 			self._nextAttempt = time.monotonic() + CHECK_INTERVAL
 
+	def forget(self) -> None:
+		"""Make it due again, also after a restart of NVDA: something has begun and may be interrupted."""
+		self._nextAttempt = None
+		try:
+			self._file.unlink(missing_ok=True)
+		except OSError as error:
+			log.warning(f"Unable to delete the time of the check: {error}")
+
 	def fail(self) -> None:
 		"""Try again later."""
 		self._nextAttempt = time.monotonic() + RETRY_INTERVAL

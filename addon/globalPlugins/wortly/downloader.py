@@ -7,18 +7,22 @@
 
 import threading
 from collections.abc import Callable, Sequence
+from typing import Any, cast
 
 import addonHandler
 import core
+import gui
 import ui
 import wx
 from gui import guiHelper
+from gui.message import MessageDialog
 from logHandler import log
 from NVDAState import shouldWriteToDisk
 
 from .archives import downloadAll, selectOutdated
 from .background import DailySchedule, isDialogOpen, runInBackground
 from .configuration import (
+	ADDON_SUMMARY,
 	ADDON_VERSION,
 	DownloadMode,
 	getAddonConfig,
@@ -89,8 +93,7 @@ class DownloadDialog(wx.Dialog):
 		# Translators: The question about the recordings, {size} is e.g. "19 word sets, 58 MB"
 		question = _(
 			"Do you want to download the recordings of German words with a female and a male voice? "
-			"To download: {size}. It is done in the background, and later the add-on will download "
-			"new and corrected recordings itself.",
+			"To download: {size}. Later the add-on will download new and corrected recordings itself.",
 		)
 		# NVDA reads this text when the dialog is opened
 		text = wx.StaticText(self, label=question.format(size=describeSize(archives)))
@@ -143,6 +146,8 @@ class RecordingsDownloader:
 		# What is waiting until the other windows are closed
 		self._offered: Sequence[RecordingsArchive] = ()
 		self._message = ""
+		# Shown only while the user waits for the result
+		self._progressDialog: Any = None
 		self._timer = core.callLater(START_DELAY, self._tick)
 
 	def terminate(self) -> None:
@@ -150,6 +155,7 @@ class RecordingsDownloader:
 		self._isTerminated.set()
 		if self._timer is not None:
 			self._timer.Stop()
+		self._closeProgress()
 
 	def downloadNow(self) -> None:
 		"""Download at once what is absent or has been changed, the user asks for it."""
@@ -165,11 +171,33 @@ class RecordingsDownloader:
 				),
 			)
 		else:
-			self._isRequested = True
-			# Translators: Spoken when the user asks to download the recordings
-			ui.message(_("The recordings are being downloaded in the background"))
-			if not self._isWorking:
-				self._check()
+			self._startRequested()
+
+	def _startRequested(self) -> None:
+		"""Download what is needed and show that it is being done."""
+		self._isRequested = True
+		if self._progressDialog is None:
+			if self._windows.isBusy or isDialogOpen():
+				# Translators: Spoken when the recordings are downloaded while another window of the add-on is open
+				ui.message(_("The recordings are being downloaded in the background"))
+			else:
+				# The usual one of NVDA: it beeps or speaks periodically, as chosen in the settings of NVDA
+				self._progressDialog = cast(Any, gui).IndeterminateProgressDialog(
+					getMainFrame(),
+					# Translators: The title of the window that offers to download the recordings of words
+					_("Recordings of words for Wortly"),
+					# Translators: The text of the window shown during the download of the recordings
+					_("Downloading the recordings of words. It may take a few minutes."),
+				)
+				self._windows.occupy(self._progressDialog)
+		if not self._isWorking:
+			self._check()
+
+	def _closeProgress(self) -> None:
+		if self._progressDialog is not None:
+			self._progressDialog.done()
+			self._progressDialog = None
+			self._windows.release()
 
 	def _tick(self) -> None:
 		"""Do what it is time for."""
@@ -235,6 +263,8 @@ class RecordingsDownloader:
 	def _download(self, archives: Sequence[RecordingsArchive]) -> None:
 		self._isWorking = True
 		self._offered = ()
+		# If NVDA is closed now, the rest is downloaded after its next start
+		self._schedule.forget()
 		folder = getDefaultRecordingsFolder()
 		runInBackground(
 			lambda: downloadAll(folder, archives, ADDON_VERSION, self._isTerminated.is_set),
@@ -262,8 +292,13 @@ class RecordingsDownloader:
 		"""Tell the result if the user waits for it."""
 		if self._isRequested:
 			self._isRequested = False
-			self._announce(message)
-			self._plan()
+			if self._progressDialog is None:
+				self._announce(message)
+				self._plan()
+			else:
+				self._closeProgress()
+				# Not only spoken: the change of the focus would interrupt it
+				MessageDialog.alert(message, ADDON_SUMMARY)
 
 	def _announce(self, message: str) -> None:
 		"""Speak a message, or keep it until the training is over."""
@@ -293,9 +328,7 @@ class RecordingsDownloader:
 		if mode is not DownloadMode.ASK:
 			getAddonConfig()["downloadRecordings"] = mode.value
 		if mode is DownloadMode.YES:
-			self._isRequested = True
-			if not self._isWorking:
-				# Not the offered archives: the offer may have been open for days
-				self._check()
+			# Not the offered archives: the offer may have been open for days
+			self._startRequested()
 		else:
 			self._schedule.succeed()
