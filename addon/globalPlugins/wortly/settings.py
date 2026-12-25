@@ -42,8 +42,8 @@ class WortlySettingsPanel(SettingsPanel):
 	"""The options of the add-on in the NVDA settings dialog."""
 
 	title: str = ADDON_SUMMARY
-	# Downloads the recordings, set while the add-on works: NVDA creates the panel itself
-	onDownload: ClassVar[Callable[[], None] | None] = None
+	# Downloads the recordings, the argument is whether to tell that there is nothing to download. Set while the add-on works: NVDA creates the panel itself
+	onDownload: ClassVar[Callable[[bool], None] | None] = None
 
 	@override
 	def makeSettings(self, sizer: wx.BoxSizer) -> None:
@@ -133,12 +133,12 @@ class WortlySettingsPanel(SettingsPanel):
 
 		:param event: the event of the button
 		"""
-		self._download()
+		self._download(isAnswerExpected=True)
 
 	@classmethod
-	def _download(cls) -> None:
+	def _download(cls, isAnswerExpected: bool) -> None:
 		if cls.onDownload is not None:
-			cls.onDownload()
+			cls.onDownload(isAnswerExpected)
 
 	def onBrowseButton(self, event: wx.CommandEvent) -> None:
 		"""Choose the folder with recordings.
@@ -171,4 +171,4 @@ class WortlySettingsPanel(SettingsPanel):
 		options["dailyLimit"] = self.dailyLimitField.GetValue()
 		options["checkUpdates"] = self.updatesCheckBox.GetValue()
 		if isChanged and isChecked:
-			self._download()
+			self._download(isAnswerExpected=False)

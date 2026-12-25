@@ -159,6 +159,28 @@ class TestDownloader(WindowTestCase):
 		self.work()
 		self.assertEqual(dialogs[-1], "There are no published recordings yet")
 
+	def test_switching_on_is_quiet_if_there_is_nothing_to_download(self):
+		options["downloadRecordings"] = "yes"
+		self.outdated = []
+		self.downloader.downloadNow(isAnswerExpected=False)
+		self.work()
+		self.published = OSError("no connection")
+		self.downloader.downloadNow(isAnswerExpected=False)
+		self.work()
+		self.assertEqual((self.checks, dialogs, messages, self.progress), (2, [], [], []))
+		self.published, self.outdated = ARCHIVES, ARCHIVES
+		self.downloader.downloadNow(isAnswerExpected=False)
+		self.work()
+		self.assertEqual((self.downloads, len(self.progress)), ([ARCHIVES], 1))
+		self.assertEqual(dialogs, ["The recordings of words for Wortly are downloaded"])
+
+	def test_daily_check_is_quiet(self):
+		options["downloadRecordings"] = "yes"
+		self.outdated = []
+		for day in range(1, 4):
+			self.tick(hours=25)
+			self.assertEqual((self.checks, dialogs, messages, self.progress, self.shown), (day, [], [], [], []))
+
 	def test_result_waits_for_the_training(self):
 		self.startTraining()
 		self.downloader.downloadNow()
@@ -228,9 +250,9 @@ class TestDownloader(WindowTestCase):
 		panel = module("settings").WortlySettingsPanel
 		plugin = sys.modules["wortly"].GlobalPlugin()
 		with patch.object(plugin._downloader, "downloadNow") as download:
-			panel.onDownload()
+			panel.onDownload(False)
 			self.work()
-		download.assert_called_once_with()
+		download.assert_called_once_with(False)
 		plugin.terminate()
 		self.assertIsNone(panel.onDownload)
 		self.assertTrue(plugin._downloader._isTerminated.is_set())

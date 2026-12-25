@@ -776,7 +776,7 @@ class TestSettings(WindowTestCase):
 
 	def test_download_of_recordings(self):
 		requests = []
-		self.enterContext(patch.object(module("settings").WortlySettingsPanel, "onDownload", lambda: requests.append(1)))
+		self.enterContext(patch.object(module("settings").WortlySettingsPanel, "onDownload", requests.append))
 		panel = self.createPanel()
 		self.assertFalse(panel.downloadCheckBox.GetValue())
 		self.click(panel.downloadButton)
@@ -785,6 +785,8 @@ class TestSettings(WindowTestCase):
 			panel.downloadCheckBox.SetValue(isChecked)
 			panel.onSave()
 			self.assertEqual((options["downloadRecordings"], len(requests)), (value, count))
+		# Only the button always gets an answer
+		self.assertEqual(requests, [True, False, False])
 		self.assertTrue(self.createPanel().downloadCheckBox.GetValue())
 
 	def test_saved_recording_voice_is_loaded(self):

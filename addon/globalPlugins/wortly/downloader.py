@@ -143,6 +143,8 @@ class RecordingsDownloader:
 		self._isOffering = False
 		# Whether the user waits for the result, so it is told
 		self._isRequested = False
+		# Whether the automatic download was just switched on, so nothing is told unless there is something to download
+		self._isSwitchedOn = False
 		# What is waiting until the other windows are closed
 		self._offered: Sequence[RecordingsArchive] = ()
 		self._message = ""
@@ -157,8 +159,11 @@ class RecordingsDownloader:
 			self._timer.Stop()
 		self._closeProgress()
 
-	def downloadNow(self) -> None:
-		"""Download at once what is absent or has been changed, the user asks for it."""
+	def downloadNow(self, isAnswerExpected: bool = True) -> None:
+		"""Download at once what is absent or has been changed.
+
+		:param isAnswerExpected: whether to tell the user that there is nothing to download or that the check failed
+		"""
 		if not shouldWriteToDisk() or isAddonPendingRemove():
 			# Translators: Spoken when the recordings can't be downloaded
 			ui.message(_("This copy of NVDA can not save the recordings."))
@@ -170,11 +175,21 @@ class RecordingsDownloader:
 					"Clear the field with the folder, save the settings and try again.",
 				),
 			)
-		else:
+		elif isAnswerExpected:
 			self._startRequested()
+		else:
+			self._isSwitchedOn = True
+			if not self._isWorking:
+				self._check()
 
 	def _startRequested(self) -> None:
 		"""Download what is needed and show that it is being done."""
+		self._showProgress()
+		if not self._isWorking:
+			self._check()
+
+	def _showProgress(self) -> None:
+		"""Show that the recordings are being downloaded, the result will be told too."""
 		self._isRequested = True
 		if self._progressDialog is None:
 			if self._windows.isBusy or isDialogOpen():
@@ -190,8 +205,6 @@ class RecordingsDownloader:
 					_("Downloading the recordings of words. It may take a few minutes."),
 				)
 				self._windows.occupy(self._progressDialog)
-		if not self._isWorking:
-			self._check()
 
 	def _closeProgress(self) -> None:
 		if self._progressDialog is not None:
@@ -245,8 +258,11 @@ class RecordingsDownloader:
 	def _onChecked(self, result: tuple[bool, list[RecordingsArchive]]) -> None:
 		self._isWorking = False
 		isPublished, archives = result
+		isSwitchedOn, self._isSwitchedOn = self._isSwitchedOn, False
 		if archives and (self._isRequested or self._isAllowed()):
 			if self._isRequested or getOption("downloadRecordings") == DownloadMode.YES.value:
+				if isSwitchedOn:
+					self._showProgress()
 				self._download(archives)
 			else:
 				self._offer(archives)
@@ -280,7 +296,7 @@ class RecordingsDownloader:
 		self._finish(_("The recordings of words for Wortly are downloaded"))
 
 	def _onFailed(self, error: Exception) -> None:
-		self._isWorking = False
+		self._isWorking = self._isSwitchedOn = False
 		self._schedule.fail()
 		log.warning(f"Unable to download the recordings of Wortly: {error!r}")
 		self._finish(
