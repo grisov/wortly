@@ -7,7 +7,7 @@
 
 from collections.abc import Callable, Sequence
 from dataclasses import replace
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any, cast, override
 
@@ -784,7 +784,23 @@ class WindowManager:
 			)
 			return False
 		self._wordSets = wordSets
+		self._tellRestored()
 		return True
+
+	def _tellRestored(self) -> None:
+		"""Tell if the progress or the answers of the user were lost and are restored from a copy."""
+		self._storage.load()
+		self._storage.loadOwnAnswers()
+		day = self._storage.takeRestoredDay()
+		if day:
+			MessageDialog.alert(
+				_(
+					# Translators: Told when a file is restored from its daily copy, {date} is e.g. 24.12.2026
+					"The file with your progress or your answers was absent or damaged. "
+					"It is restored from the copy of {date}.",
+				).format(date=date.fromisoformat(day).strftime("%d.%m.%Y")),
+				ADDON_SUMMARY,
+			)
 
 	def open(self) -> None:
 		"""Open the start dialog or bring the window that is already open to the front."""
@@ -798,9 +814,7 @@ class WindowManager:
 			return countDueQuestions(progress, questions, date.today()) if questions else None
 
 		def describeDaily(wordSet: WordSet) -> str:
-			chosen = plan.choose(wordSet.id, getOption("dailyLimit"), getOption("newWords"))
-			new = {question.word.full for question in set(chosen).difference(plan.due)}
-			return getDailyLabel(sum(question.word.full not in new for question in plan.due), len(new))
+			return getDailyLabel(*self._countDaily(plan, wordSet))
 
 		lastChoice = getOption("wordSet"), getOption("exercise")
 		self.show(
@@ -817,6 +831,42 @@ class WindowManager:
 				self.release,
 			),
 		)
+
+	@staticmethod
+	def _countDaily(plan: DailyPlan, wordSet: WordSet) -> tuple[int, int]:
+		"""Count the words to be repeated and the new ones in today's training with the new words of a set."""
+		chosen = plan.choose(wordSet.id, getOption("dailyLimit"), getOption("newWords"))
+		new = {question.word.full for question in set(chosen).difference(plan.due)}
+		return sum(question.word.full not in new for question in plan.due), len(new)
+
+	def _getLastWordSet(self, wordSets: Sequence[WordSet]) -> WordSet:
+		"""Get the word set chosen last time, or the first one."""
+		lastSetId: str = getOption("wordSet")
+		return next((item for item in wordSets if item.id == lastSetId), wordSets[0])
+
+	def countDaily(self) -> tuple[int, int]:
+		"""Count what today's training contains, without opening a window.
+
+		:return: the number of words to be repeated and of new ones
+		"""
+		wordSets, _errors = loadWordSets(WORDS_FOLDER)
+		if not wordSets:
+			return 0, 0
+		plan = DailyPlan.create(self._storage.load(), wordSets, date.today())
+		return self._countDaily(plan, self._getLastWordSet(wordSets))
+
+	def getLastAnswerTime(self) -> float | None:
+		"""Get when the user answered last time.
+
+		:return: the time by time.time(), None if it was long ago or never
+		"""
+		try:
+			history = readHistory(self._storage.historyFile, date.today() - timedelta(days=HARD_WORDS_DAYS))
+			record = next(history, None)
+			return datetime.fromisoformat(record.time).timestamp() if record else None
+		except (OSError, ValueError, OverflowError):
+			log.warning("Unable to read the time of the last answer", exc_info=True)
+			return None
 
 	def terminate(self) -> None:
 		"""Close the window and stop the audio."""
@@ -897,8 +947,7 @@ class WindowManager:
 	def startDaily(self) -> None:
 		"""Begin today's training at once with the last chosen word set, without the start dialog."""
 		if self._prepare():
-			lastSetId: str = getOption("wordSet")
-			self._onDaily(next((item for item in self._wordSets if item.id == lastSetId), self._wordSets[0]))
+			self._onDaily(self._getLastWordSet(self._wordSets))
 
 	def _onDaily(self, wordSet: WordSet) -> None:
 		"""Choose the questions of today's training and show its window instead of the current one."""

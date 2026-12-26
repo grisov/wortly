@@ -2,7 +2,7 @@
 
 * Author: Oleksandr Gryshchenko
 * Version: 0.0.1 (in development)
-* NVDA compatibility: 2026.1 and beyond
+* NVDA compatibility: 2026.3 and beyond
 * Download: [releases of the add-on][1]
 
 Wortly helps blind and visually impaired people learn German words with NVDA. The add-on speaks a word in Ukrainian or plays it in German, and you type the answer. Learning is based on flashcards and spaced repetition: the words you get wrong come back more often, and the words you know well come back less often.
@@ -97,6 +97,8 @@ A word begins at level 0, each right repetition raises it, a mistake returns it 
 
 The progress is stored in the folder `wortly` of the NVDA user configuration: `progress.json`, your own right answers `answers.json` and the history of answers `history.jsonl`. If the file of the progress or of your answers is damaged, it is kept under another name.
 
+Once a day of training the add-on also copies the progress and your own answers into the folder `backups` there and keeps the last seven copies. If a file is absent or damaged, it is restored from the newest copy, and a message tells its date. To begin from the very beginning, delete `progress.json` together with the folder `backups`.
+
 ## Getting to know the words
 The button "Get to know the words" in the start dialog opens the words of the chosen set, so you can listen to them before the training. The first control is the list of words, for example "der Arzt - лікар". The next one is a read-only field with everything about the selected word: the article, the plural or the three forms of a verb, all translations, the synonyms, an example with its translation and your progress in each exercise.
 
@@ -128,6 +130,14 @@ The recordings are saved in the folder `%LOCALAPPDATA%\wortly\audio`, so NVDA do
 
 Until the recordings are downloaded, or if a word is not recorded, a German voice of Windows is used, and if there is none, NVDA speaks the word itself. The synthesizer of NVDA is not changed. The conjugated forms and the examples are never recorded.
 
+## Reminder
+If you have not trained for the time chosen in the settings and there is something to learn, the add-on reminds you and tells how many words are waiting. A day begins at 5 o'clock in the morning, so nothing disturbs you at midnight.
+
+* By voice: only a phrase. It is spoken when NVDA has been silent and the keyboard and the mouse have not been used for 10 seconds. If nobody has used the computer for more than 5 minutes, the add-on waits until you are back.
+* With a window: it appears after the same pause. The button "Open Wortly" opens the add-on, the button Close or Escape closes the window until the next time.
+
+The reminder never interrupts a training or a dialog of NVDA.
+
 ## Settings
 The panel "Wortly - German vocabulary trainer" in the NVDA settings has these options:
 
@@ -138,6 +148,8 @@ The panel "Wortly - German vocabulary trainer" in the NVDA settings has these op
 * Download the recordings now: a button that downloads the absent and changed recordings at once.
 * The largest number of new words in a training: from 1 to 20, 7 by default. In the conjugation it is the number of new forms.
 * The largest number of questions in today's training: from 10 to 200, 40 by default.
+* Remind of the training: never, every 3 or 6 hours, once a day, every 2 or 3 days, once a week. Once a day by default.
+* Kind of the reminder: by voice when NVDA is silent, or with a window. By voice by default.
 * Check for updates once a day: on by default, see below.
 
 ## Updates

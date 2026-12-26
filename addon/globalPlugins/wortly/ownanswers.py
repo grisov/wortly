@@ -137,6 +137,13 @@ class OwnAnswers:
 		self._set(word, "de", [*others, f"{article} {typed}".strip()])
 		return OwnChange.ADDED
 
+	def merge(self, other: "OwnAnswers") -> None:
+		"""Take over the answers of another collection, they replace those of the same words.
+
+		:param other: newer answers, maybe without some words
+		"""
+		self._answers.update(other._answers)
+
 	def toData(self) -> dict[str, dict[str, list[str]]]:
 		"""Convert the answers for saving.
 

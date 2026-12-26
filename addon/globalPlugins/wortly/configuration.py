@@ -43,6 +43,31 @@ class DownloadMode(StrEnum):
 	NO = "no"
 
 
+class ReminderInterval(StrEnum):
+	"""The values of the option "reminderInterval": how often to remind of the training."""
+
+	NEVER = "never"
+	THREE_HOURS = "3hours"
+	SIX_HOURS = "6hours"
+	DAY = "day"
+	TWO_DAYS = "2days"
+	THREE_DAYS = "3days"
+	WEEK = "week"
+
+
+class ReminderKind(StrEnum):
+	"""The values of the option "reminderKind"."""
+
+	VOICE = "voice"
+	WINDOW = "window"
+
+
+def _getChoiceSpec(values: type[StrEnum], default: StrEnum) -> str:
+	"""Describe an option with several values for the NVDA configuration."""
+	names = ", ".join(f'"{item.value}"' for item in values)
+	return f'option({names}, default="{default.value}")'
+
+
 # The options of the add-on in the NVDA configuration
 confspec: dict[str, str] = {
 	# The identifier of the German voice, empty to choose it automatically
@@ -62,6 +87,9 @@ confspec: dict[str, str] = {
 	"dailyLimit": f"integer(default=40,min={MIN_DAILY_LIMIT},max={MAX_DAILY_LIMIT})",
 	# Whether to look for a newer version of the add-on once a day
 	"checkUpdates": "boolean(default=True)",
+	# How often and in what way to remind of the training
+	"reminderInterval": _getChoiceSpec(ReminderInterval, ReminderInterval.DAY),
+	"reminderKind": _getChoiceSpec(ReminderKind, ReminderKind.VOICE),
 }
 
 

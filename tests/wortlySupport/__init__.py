@@ -62,7 +62,7 @@ class _Options(dict[str, Any]):
 
 options: dict[str, Any] = _Options()
 # Parameters of the stand-ins: the speech mode, whether the synthesizer supports callbacks, whether NVDA may write
-state = types.SimpleNamespace(speechMode=2, callbacks=True, canWrite=True, isInstalled=False, language="uk", canCopy=True)
+state = types.SimpleNamespace(speechMode=2, callbacks=True, canWrite=True, isInstalled=False, language="uk", canCopy=True, isSpeaking=False)
 # The texts copied to the clipboard
 copied: list[str] = []
 configDir = tempfile.TemporaryDirectory(prefix="wortly-tests-")
@@ -356,7 +356,7 @@ def _installNvda() -> None:
 	_module("tones", beep=lambda pitch, length: beeps.append(pitch))
 	_module("ui", message=messages.append)
 	_module("nvwave", WavePlayer=FakePlayer)
-	extensions = _module("speech.extensions", pre_speechCanceled=_Action())
+	extensions = _module("speech.extensions", pre_speechCanceled=_Action(), pre_speech=_Action())
 	commands = _module("speech.commands", LangChangeCommand=LangChangeCommand, CallbackCommand=CallbackCommand)
 	_module(
 		"speech",
@@ -364,6 +364,7 @@ def _installNvda() -> None:
 		commands=commands,
 		SpeechMode=_SpeechMode,
 		getState=lambda: state,
+		isSpeaking=lambda: state.isSpeaking,
 		speak=_speak,
 		cancelSpeech=_cancelSpeech,
 	)

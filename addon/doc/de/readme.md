@@ -2,7 +2,7 @@
 
 * Autor: Oleksandr Gryshchenko
 * Version: 0.0.1 (in Entwicklung)
-* NVDA-Kompatibilität: 2026.1 und neuer
+* NVDA-Kompatibilität: 2026.3 und neuer
 * Download: [Versionen der Erweiterung][1]
 
 Wortly hilft blinden und sehbehinderten Menschen, mit NVDA deutsche Wörter zu lernen. Die Erweiterung spricht ein Wort auf Ukrainisch oder spielt es auf Deutsch ab, und Sie geben die Antwort ein. Das Lernen beruht auf Karteikarten und zeitlich verteilter Wiederholung: Wörter, bei denen Sie Fehler machen, kommen häufiger wieder, und gut bekannte Wörter seltener.
@@ -97,6 +97,8 @@ Ein Wort beginnt auf Stufe 0, jede richtige Wiederholung erhöht die Stufe, ein 
 
 Der Lernfortschritt wird im Ordner `wortly` der Benutzerkonfiguration von NVDA gespeichert: `progress.json`, Ihre eigenen richtigen Antworten `answers.json` und der Verlauf der Antworten `history.jsonl`. Wenn die Datei mit dem Lernfortschritt oder mit Ihren Antworten beschädigt ist, wird sie unter einem anderen Namen aufbewahrt.
 
+An jedem Trainingstag kopiert die Erweiterung außerdem den Lernfortschritt und Ihre eigenen Antworten in den Ordner `backups` daneben und bewahrt die letzten sieben Kopien auf. Wenn eine Datei fehlt oder beschädigt ist, wird sie aus der neuesten Kopie wiederhergestellt, und eine Meldung nennt deren Datum. Um ganz von vorn zu beginnen, löschen Sie `progress.json` zusammen mit dem Ordner `backups`.
+
 ## Wörter kennenlernen
 Der Schalter „Wörter kennenlernen“ im Startfenster öffnet die Wörter des gewählten Lernsets, damit Sie sie vor dem Training anhören können. Das erste Element ist die Liste der Wörter, zum Beispiel „der Arzt - лікар“. Danach folgt ein schreibgeschütztes Feld mit allem über das gewählte Wort: Artikel, Plural oder die drei Formen eines Verbs, alle Übersetzungen, die Synonyme, ein Beispiel mit Übersetzung und Ihr Lernfortschritt in jeder Übung.
 
@@ -128,6 +130,14 @@ Die Aufnahmen werden im Ordner `%LOCALAPPDATA%\wortly\audio` gespeichert, deshal
 
 Solange die Aufnahmen nicht heruntergeladen sind oder wenn es für ein Wort keine Aufnahme gibt, wird eine deutsche Stimme von Windows verwendet, und wenn auch diese fehlt, spricht NVDA das Wort selbst. Die Sprachausgabe von NVDA wird dabei nicht geändert. Für die konjugierten Formen und die Beispiele gibt es nie Aufnahmen.
 
+## Erinnerung
+Wenn Sie in der Zeit, die in den Einstellungen gewählt ist, nicht trainiert haben und es etwas zu lernen gibt, erinnert Sie die Erweiterung daran und nennt die Anzahl der wartenden Wörter. Ein neuer Tag beginnt um 5 Uhr morgens, damit Sie um Mitternacht nicht gestört werden.
+
+* Per Sprachausgabe: nur ein Satz. Er wird gesprochen, wenn NVDA schweigt und Tastatur und Maus seit 10 Sekunden nicht benutzt wurden. Wenn der Computer länger als 5 Minuten nicht benutzt wurde, wartet die Erweiterung, bis Sie zurück sind.
+* Mit einem Fenster: Es erscheint nach derselben Pause. Der Schalter „Wortly öffnen“ öffnet die Erweiterung, der Schalter „Schließen“ oder Escape schließt das Fenster bis zum nächsten Mal.
+
+Die Erinnerung unterbricht nie ein Training oder einen Dialog von NVDA.
+
 ## Einstellungen
 Die Kategorie „Wortly - Trainer für deutsche Wörter“ in den NVDA-Einstellungen bietet diese Optionen:
 
@@ -138,6 +148,8 @@ Die Kategorie „Wortly - Trainer für deutsche Wörter“ in den NVDA-Einstellu
 * Aufnahmen jetzt herunterladen: ein Schalter, der fehlende und geänderte Aufnahmen sofort herunterlädt.
 * Höchstzahl der neuen Wörter in einem Training: von 1 bis 20, standardmäßig 7. In der Konjugation ist es die Anzahl der neuen Formen.
 * Höchstzahl der Fragen im heutigen Training: von 10 bis 200, standardmäßig 40.
+* An das Training erinnern: nie, alle 3 oder 6 Stunden, einmal täglich, alle 2 oder 3 Tage, einmal wöchentlich. Standardmäßig einmal täglich.
+* Art der Erinnerung: per Sprachausgabe, wenn NVDA schweigt, oder mit einem Fenster. Standardmäßig per Sprachausgabe.
 * Einmal täglich nach Aktualisierungen suchen: standardmäßig eingeschaltet, siehe unten.
 
 ## Aktualisierungen

@@ -999,3 +999,65 @@ msgstr "Моя відповідь теж правильна (F7)"
 #. Translators: A button of the training window, F8 is its key
 msgid "Copy the word and my answer (F8)"
 msgstr "Скопіювати слово і мою відповідь (F8)"
+
+#. Translators: The title of the window that reminds of the training
+msgid "Reminder of Wortly"
+msgstr "Нагадування Wortly"
+
+#. Translators: The button of the reminder that opens the add-on
+msgid "&Open Wortly"
+msgstr "&Відкрити Wortly"
+
+#. Translators: The reminder of the training, {due} is the number of words to be repeated
+#, python-brace-format
+msgid "It is time to practise German words with Wortly. To repeat: {due}, new words: {new}."
+msgstr "Час потренувати німецькі слова у Wortly. Повторити: {due}, нових слів: {new}."
+
+#. Translators: Told when a file is restored from its daily copy, {date} is e.g. 24.12.2026
+#, python-brace-format
+msgid "The file with your progress or your answers was absent or damaged. It is restored from the copy of {date}."
+msgstr "Файл із вашим прогресом або вашими відповідями зник або був пошкоджений. Його відновлено з копії за {date}."
+
+#. Translators: The label of the list in the settings panel that tells how often to remind of the training
+msgid "Re&mind of the training:"
+msgstr "Нага&дувати про тренування:"
+
+#. Translators: The label of the list in the settings panel that tells in what way to remind of the training
+msgid "&Kind of the reminder:"
+msgstr "&Як нагадувати:"
+
+#. Translators: An item in the list that tells how often to remind of the training
+msgid "Never"
+msgstr "Ніколи"
+
+#. Translators: An item in the list that tells how often to remind of the training
+msgid "Every 3 hours"
+msgstr "Кожні 3 години"
+
+#. Translators: An item in the list that tells how often to remind of the training
+msgid "Every 6 hours"
+msgstr "Кожні 6 годин"
+
+#. Translators: An item in the list that tells how often to remind of the training
+msgid "Once a day"
+msgstr "Раз на день"
+
+#. Translators: An item in the list that tells how often to remind of the training
+msgid "Every 2 days"
+msgstr "Раз на 2 дні"
+
+#. Translators: An item in the list that tells how often to remind of the training
+msgid "Every 3 days"
+msgstr "Раз на 3 дні"
+
+#. Translators: An item in the list that tells how often to remind of the training
+msgid "Once a week"
+msgstr "Раз на тиждень"
+
+#. Translators: An item in the list that tells in what way to remind of the training
+msgid "By voice, when NVDA is silent"
+msgstr "Голосом, коли NVDA мовчить"
+
+#. Translators: An item in the list that tells in what way to remind of the training
+msgid "With a window"
+msgstr "Вікном"

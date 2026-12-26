@@ -23,6 +23,8 @@ from .configuration import (
 	MIN_DAILY_LIMIT,
 	MIN_NEW_WORDS,
 	DownloadMode,
+	ReminderInterval,
+	ReminderKind,
 	getAddonConfig,
 	getDefaultRecordingsFolder,
 	getOption,
@@ -122,6 +124,44 @@ class WortlySettingsPanel(SettingsPanel):
 			max=MAX_DAILY_LIMIT,
 			initial=getOption("dailyLimit"),
 		)
+		intervals = {
+			# Translators: An item in the list that tells how often to remind of the training
+			ReminderInterval.NEVER: _("Never"),
+			# Translators: An item in the list that tells how often to remind of the training
+			ReminderInterval.THREE_HOURS: _("Every 3 hours"),
+			# Translators: An item in the list that tells how often to remind of the training
+			ReminderInterval.SIX_HOURS: _("Every 6 hours"),
+			# Translators: An item in the list that tells how often to remind of the training
+			ReminderInterval.DAY: _("Once a day"),
+			# Translators: An item in the list that tells how often to remind of the training
+			ReminderInterval.TWO_DAYS: _("Every 2 days"),
+			# Translators: An item in the list that tells how often to remind of the training
+			ReminderInterval.THREE_DAYS: _("Every 3 days"),
+			# Translators: An item in the list that tells how often to remind of the training
+			ReminderInterval.WEEK: _("Once a week"),
+		}
+		self._intervalIds = [interval.value for interval in intervals]
+		self.reminderIntervalChoice = helper.addLabeledControl(
+			# Translators: The label of the list in the settings panel that tells how often to remind of the training
+			_("Re&mind of the training:"),
+			wx.Choice,
+			choices=list(intervals.values()),
+		)
+		self.reminderIntervalChoice.SetSelection(self._intervalIds.index(getOption("reminderInterval")))
+		kinds = {
+			# Translators: An item in the list that tells in what way to remind of the training
+			ReminderKind.VOICE: _("By voice, when NVDA is silent"),
+			# Translators: An item in the list that tells in what way to remind of the training
+			ReminderKind.WINDOW: _("With a window"),
+		}
+		self._kindIds = [kind.value for kind in kinds]
+		self.reminderKindChoice = helper.addLabeledControl(
+			# Translators: The label of the list in the settings panel that tells in what way to remind of the training
+			_("&Kind of the reminder:"),
+			wx.Choice,
+			choices=list(kinds.values()),
+		)
+		self.reminderKindChoice.SetSelection(self._kindIds.index(getOption("reminderKind")))
 		self.updatesCheckBox: wx.CheckBox = helper.addItem(
 			# Translators: A check box in the settings panel
 			wx.CheckBox(self, label=_("Check for &updates once a day")),
@@ -169,6 +209,8 @@ class WortlySettingsPanel(SettingsPanel):
 			options["downloadRecordings"] = (DownloadMode.YES if isChecked else DownloadMode.NO).value
 		options["newWords"] = self.newWordsField.GetValue()
 		options["dailyLimit"] = self.dailyLimitField.GetValue()
+		options["reminderInterval"] = self._intervalIds[self.reminderIntervalChoice.GetSelection()]
+		options["reminderKind"] = self._kindIds[self.reminderKindChoice.GetSelection()]
 		options["checkUpdates"] = self.updatesCheckBox.GetValue()
 		if isChanged and isChecked:
 			self._download(isAnswerExpected=False)

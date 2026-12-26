@@ -6,7 +6,9 @@
 """Saving of the progress and its failures."""
 
 import json
+from datetime import timedelta
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from wortlySupport import errors, module, state
@@ -117,3 +119,83 @@ class TestStorage(AddonTestCase):
 		)
 		self.assertEqual(records[0]["answer"], "die Arzt")
 		self.assertRegex(records[0]["time"], r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d[+-]\d\d:\d\d$")
+
+
+class TestBackups(AddonTestCase):
+	def setUp(self):
+		super().setUp()
+		self.file = self.folder / "progress.json"
+		self.storage = storageModule.Storage(self.folder)
+		self.today = TODAY
+		self.enterContext(patch.object(storageModule, "date", SimpleNamespace(today=lambda: self.today)))
+
+	def train(self, *wordIds):
+		"""Answer about the words and close the training."""
+		progress = self.storage.load()
+		for wordId in wordIds:
+			progress.answer(("s", wordId, Skill.UK_TO_DE), True, False, self.today)
+		self.storage.save(progress)
+		self.storage.backUp()
+		return progress.cards
+
+	def copies(self):
+		return sorted(file.name for file in (self.folder / "backups").glob("*"))
+
+	def test_one_copy_a_day_and_seven_days(self):
+		for day in range(9):
+			self.train(f"a{day}")
+			self.train(f"b{day}")
+			self.today += timedelta(days=1)
+		self.assertEqual(self.copies(), [f"progress-{TODAY + timedelta(days=day)}.json" for day in range(2, 9)])
+		# Without new answers the older copies are not pushed out
+		self.storage.backUp()
+		self.assertEqual(len(self.copies()), 7)
+		self.assertEqual((self.folder / "backups" / self.copies()[-1]).read_bytes(), self.file.read_bytes())
+
+	def test_absent_file(self):
+		cards = self.train("arzt")
+		self.file.unlink()
+		self.assertEqual(self.storage.load().cards, cards)
+		self.assertTrue(self.file.exists())
+		self.assertEqual((self.storage.takeRestoredDay(), self.storage.takeRestoredDay()), (TODAY.isoformat(), ""))
+
+	def test_damaged_file_and_damaged_copy(self):
+		cards = self.train("arzt")
+		self.today += timedelta(days=1)
+		self.train("kopf")
+		(self.folder / "backups" / self.copies()[-1]).write_bytes(b"")
+		self.file.write_bytes(b"{")
+		self.assertEqual(self.storage.load().cards, cards)
+		self.assertEqual(self.storage.takeRestoredDay(), TODAY.isoformat())
+		self.assertEqual(len(list(self.folder.glob("progress.damaged-*.json"))), 1)
+
+	def test_newer_cards_of_a_damaged_file_are_kept(self):
+		self.train("arzt", "kopf")
+		data = json.loads(self.file.read_bytes())
+		data["cards"]["s"] = {"arzt": {"uk2de": {**data["cards"]["s"]["arzt"]["uk2de"], "box": 4}}, "kopf": {"uk2de": {}}}
+		self.file.write_text(json.dumps(data), encoding="utf-8")
+		self.assertEqual({key[1]: card.box for key, card in self.storage.load().cards.items()}, {"arzt": 4, "kopf": 1})
+
+	def test_own_answers(self):
+		self.train("arzt")
+		answers = self.folder / "answers.json"
+		answers.write_text(json.dumps({"format": 1, "answers": {"der Arzt": {"uk": ["медик"]}}}), encoding="utf-8")
+		self.storage.backUp()
+		answers.unlink()
+		self.assertEqual(self.storage.loadOwnAnswers().toData(), {"der Arzt": {"uk": ["медик"]}})
+
+	def test_damaged_or_forbidden_is_not_copied(self):
+		self.storage.backUp()
+		self.file.write_bytes(b"{")
+		self.storage.backUp()
+		state.canWrite = False
+		self.storage.backUp()
+		self.assertEqual(self.copies(), [])
+
+	def test_failure_does_not_stop_the_training(self):
+		self.train("arzt")
+		self.today += timedelta(days=1)
+		self.storage.save(Progress())
+		with patch.object(Path, "replace", side_effect=PermissionError):
+			self.storage.backUp()
+		self.assertEqual(len(errors), 1)

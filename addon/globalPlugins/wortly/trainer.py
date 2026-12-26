@@ -126,9 +126,10 @@ class Trainer:
 		core.callLater(FOCUS_DELAY, run)
 
 	def close(self) -> None:
-		"""Stop the audio, the window is closed."""
+		"""Stop the audio and keep a copy of the progress, the window is closed."""
 		self._isClosed = True
 		self._speaker.close()
+		self._storage.backUp()
 
 	def proceed(self, isFocusMoving: bool = False) -> None:
 		"""Check the answer or go to the next question if it is already checked.

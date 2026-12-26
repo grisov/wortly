@@ -755,10 +755,26 @@ class TestWindows(WindowTestCase):
 				self.press(wx.WXK_F7)
 			self.assertIn("Right.", self.window.resultField.GetValue())
 			self.window.Close()
-			next(self.folder.rglob("progress.json")).unlink()
+			for file in self.folder.rglob("progress*.json"):
+				file.unlink()
 		self.manager._browse(next(item for item in windows.loadWordSets(windows.WORDS_FOLDER)[0] if item.id == "a1/arzt"), Exercise.DE_TO_UK)
 		described = next(item for item in self.window._wordSet.words if item.id == word.id)
 		self.assertIn("моє слово", described.ukAlso)
+
+	def test_lost_progress_is_restored_and_told_once(self):
+		self.startTraining(newWords=1)
+		self.press(wx.WXK_RETURN)
+		self.window.Close()
+		file = self.folder / "progress.json"
+		saved = file.read_bytes()
+		file.unlink()
+		dialogs.clear()
+		for _number in range(2):
+			self.manager.open()
+			self.window.Close()
+		self.assertEqual(len(dialogs), 1)
+		self.assertIn("restored from the copy", dialogs[0])
+		self.assertEqual(file.read_bytes(), saved)
 
 	def test_titles_are_in_the_language_of_nvda(self):
 		wordSet = replace(windows.loadWordSets(windows.WORDS_FOLDER)[0][0], title={"uk": "У лікаря", "de": "Beim Arzt"})
@@ -788,7 +804,7 @@ class TestSettings(WindowTestCase):
 		self.assertEqual((panel.dailyLimitField.GetMin(), panel.dailyLimitField.GetMax()), (10, 200))
 		panel.dailyLimitField.SetValue(100)
 		panel.onSave()
-		self.assertEqual(options, {"voice": "id2", "recordingVoice": "male", "recordingsFolder": "", "downloadRecordings": "ask", "newWords": 12, "dailyLimit": 100, "checkUpdates": True})
+		self.assertEqual(options, {"voice": "id2", "recordingVoice": "male", "recordingsFolder": "", "downloadRecordings": "ask", "newWords": 12, "dailyLimit": 100, "checkUpdates": True, "reminderInterval": "day", "reminderKind": "voice"})
 		self.assertIs(controls(panel)[-1], panel.updatesCheckBox)
 		panel.updatesCheckBox.SetValue(False)
 		panel.onSave()
@@ -829,7 +845,7 @@ class TestSettings(WindowTestCase):
 		self.assertEqual(panel.voiceChoice.GetSelection(), 0)
 		self.assertEqual((panel.newWordsField.GetValue(), panel.dailyLimitField.GetValue()), (7, 40))
 		panel.onSave()
-		self.assertEqual(options, {"voice": "", "recordingVoice": "alternate", "recordingsFolder": "", "downloadRecordings": "ask", "newWords": 7, "dailyLimit": 40, "checkUpdates": True})
+		self.assertEqual(options, {"voice": "", "recordingVoice": "alternate", "recordingsFolder": "", "downloadRecordings": "ask", "newWords": 7, "dailyLimit": 40, "checkUpdates": True, "reminderInterval": "day", "reminderKind": "voice"})
 
 	def test_access_keys_are_unique(self):
 		"""Also with those of the settings dialog of NVDA: its list of categories and the button Apply."""
@@ -837,13 +853,22 @@ class TestSettings(WindowTestCase):
 			return [label[label.index("&") + 1].lower() for label in labels if "&" in label]
 
 		labels = [child.GetLabel() for child in self.createPanel().GetChildren() if isinstance(child, (wx.StaticText, wx.Button, wx.CheckBox))]
-		self.assertEqual(len(findKeys(labels)), 9)
+		self.assertEqual(len(findKeys(labels)), 11)
 		for keys in (
 			findKeys([*labels, "&Categories:", "&Apply"]),
 			findKeys([*map(loadTranslations("uk").__getitem__, labels), "&Категорії:", "&Застосувати"]),
 			findKeys([*map(loadTranslations("de").__getitem__, labels), "&Kategorien:", "&Übernehmen"]),
 		):
 			self.assertEqual(len(set(keys)), len(keys), keys)
+
+	def test_reminder(self):
+		for interval, kind, indexes in (("never", "window", (0, 1)), ("week", "voice", (6, 0)), ("day", "window", (3, 1))):
+			options.update(reminderInterval=interval, reminderKind=kind)
+			panel = self.createPanel()
+			self.assertEqual((panel.reminderIntervalChoice.GetSelection(), panel.reminderKindChoice.GetSelection()), indexes)
+			options.update(reminderInterval="", reminderKind="")
+			panel.onSave()
+			self.assertEqual((dict(options)["reminderInterval"], dict(options)["reminderKind"]), (interval, kind))
 
 	def test_missing_voice_is_kept(self):
 		options["voice"] = "gone"
@@ -854,5 +879,5 @@ class TestSettings(WindowTestCase):
 
 	def test_every_field_has_a_label(self):
 		panel = self.createPanel()
-		for control in (panel.recordingVoiceChoice, panel.voiceChoice, panel.folderField, panel.newWordsField, panel.dailyLimitField):
+		for control in (panel.recordingVoiceChoice, panel.voiceChoice, panel.folderField, panel.newWordsField, panel.dailyLimitField, panel.reminderIntervalChoice, panel.reminderKindChoice):
 			self.assertIsInstance(control.GetPrevSibling(), wx.StaticText)

@@ -23,6 +23,7 @@ from scriptHandler import script
 from .configuration import ADDON_NAME, ADDON_SUMMARY, confspec
 from .dialogs import WindowManager, getMainFrame
 from .downloader import RecordingsDownloader
+from .reminder import Reminder
 from .settings import WortlySettingsPanel
 from .updater import Updater
 
@@ -69,6 +70,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		self._windows = WindowManager()
 		self._updater = Updater(self._windows)
 		self._downloader = RecordingsDownloader(self._windows)
+		self._reminder = Reminder(self._windows)
 		# After the settings dialog is closed, if the download is switched on with its button OK
 		WortlySettingsPanel.onDownload = lambda isAnswerExpected: wx.CallAfter(
 			self._downloader.downloadNow,
@@ -88,6 +90,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 	@override
 	def terminate(self) -> None:
 		"""Remove everything added to NVDA."""
+		self._reminder.terminate()
 		self._updater.terminate()
 		self._downloader.terminate()
 		WortlySettingsPanel.onDownload = None

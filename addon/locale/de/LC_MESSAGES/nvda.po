@@ -972,3 +972,65 @@ msgstr "Meine Antwort ist auch richtig (F7)"
 #. Translators: A button of the training window, F8 is its key
 msgid "Copy the word and my answer (F8)"
 msgstr "Wort und meine Antwort kopieren (F8)"
+
+#. Translators: The title of the window that reminds of the training
+msgid "Reminder of Wortly"
+msgstr "Erinnerung von Wortly"
+
+#. Translators: The button of the reminder that opens the add-on
+msgid "&Open Wortly"
+msgstr "Wortly &öffnen"
+
+#. Translators: The reminder of the training, {due} is the number of words to be repeated
+#, python-brace-format
+msgid "It is time to practise German words with Wortly. To repeat: {due}, new words: {new}."
+msgstr "Es ist Zeit, mit Wortly deutsche Wörter zu üben. Zu wiederholen: {due}, neue Wörter: {new}."
+
+#. Translators: Told when a file is restored from its daily copy, {date} is e.g. 24.12.2026
+#, python-brace-format
+msgid "The file with your progress or your answers was absent or damaged. It is restored from the copy of {date}."
+msgstr "Die Datei mit Ihrem Lernfortschritt oder Ihren Antworten fehlte oder war beschädigt. Sie wurde aus der Kopie vom {date} wiederhergestellt."
+
+#. Translators: The label of the list in the settings panel that tells how often to remind of the training
+msgid "Re&mind of the training:"
+msgstr "An das Training &erinnern:"
+
+#. Translators: The label of the list in the settings panel that tells in what way to remind of the training
+msgid "&Kind of the reminder:"
+msgstr "A&rt der Erinnerung:"
+
+#. Translators: An item in the list that tells how often to remind of the training
+msgid "Never"
+msgstr "Nie"
+
+#. Translators: An item in the list that tells how often to remind of the training
+msgid "Every 3 hours"
+msgstr "Alle 3 Stunden"
+
+#. Translators: An item in the list that tells how often to remind of the training
+msgid "Every 6 hours"
+msgstr "Alle 6 Stunden"
+
+#. Translators: An item in the list that tells how often to remind of the training
+msgid "Once a day"
+msgstr "Einmal täglich"
+
+#. Translators: An item in the list that tells how often to remind of the training
+msgid "Every 2 days"
+msgstr "Alle 2 Tage"
+
+#. Translators: An item in the list that tells how often to remind of the training
+msgid "Every 3 days"
+msgstr "Alle 3 Tage"
+
+#. Translators: An item in the list that tells how often to remind of the training
+msgid "Once a week"
+msgstr "Einmal wöchentlich"
+
+#. Translators: An item in the list that tells in what way to remind of the training
+msgid "By voice, when NVDA is silent"
+msgstr "Per Sprachausgabe, wenn NVDA schweigt"
+
+#. Translators: An item in the list that tells in what way to remind of the training
+msgid "With a window"
+msgstr "Mit einem Fenster"

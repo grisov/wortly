@@ -89,6 +89,13 @@ class Progress:
 		self.cards[key] = card = Card(box, due, today)
 		return card
 
+	def merge(self, other: "Progress") -> None:
+		"""Take over the cards of another progress, they replace the own ones.
+
+		:param other: a newer progress, maybe without some cards
+		"""
+		self.cards.update(other.cards)
+
 	def toData(self) -> dict[str, dict[str, dict[str, dict[str, Any]]]]:
 		"""Convert the progress for saving: sets, words, skills.
 

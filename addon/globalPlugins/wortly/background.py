@@ -60,6 +60,49 @@ def isDialogOpen() -> bool:
 	return bool(isModalOpen or isModalMessageBoxActive() or MessageDialog.blockingInstancesExist())
 
 
+class TimeFile:
+	"""Keeps the time of an event in a file."""
+
+	def __init__(self, file: Path) -> None:
+		"""Remember the file.
+
+		:param file: the file, it may not exist yet
+		"""
+		super().__init__()
+		self._file = file
+
+	def read(self) -> float | None:
+		"""Get the saved time.
+
+		:return: the time by time.time(), None if there is none or the file is damaged
+		"""
+		try:
+			return float(json.loads(self._file.read_bytes())["lastCheck"])
+		except (OSError, ValueError, KeyError, TypeError, OverflowError, RecursionError):
+			return None
+
+	def write(self, value: float) -> bool:
+		"""Save the time.
+
+		:param value: the time by time.time()
+		:return: whether it is saved
+		"""
+		try:
+			self._file.parent.mkdir(parents=True, exist_ok=True)
+			self._file.write_text(json.dumps({"lastCheck": value}), encoding="utf-8")
+		except OSError as error:
+			log.warning(f"Unable to save {self._file}: {error}")
+			return False
+		return True
+
+	def delete(self) -> None:
+		"""Forget the time."""
+		try:
+			self._file.unlink(missing_ok=True)
+		except OSError as error:
+			log.warning(f"Unable to delete {self._file}: {error}")
+
+
 class DailySchedule:
 	"""Tells when it is time for something done once a day. The time of the last success is kept in a file."""
 
@@ -69,7 +112,7 @@ class DailySchedule:
 		:param file: the file with the time, it may not exist yet
 		"""
 		super().__init__()
-		self._file = file
+		self._file = TimeFile(file)
 		# The time by time.monotonic() before which there are no attempts
 		self._nextAttempt: float | None = None
 
@@ -77,30 +120,19 @@ class DailySchedule:
 		"""Whether it is time to do it."""
 		if self._nextAttempt is not None and time.monotonic() < self._nextAttempt:
 			return False
-		try:
-			lastTime = float(json.loads(self._file.read_bytes())["lastCheck"])
-		except (OSError, ValueError, KeyError, TypeError, OverflowError, RecursionError):
-			return True
+		lastTime = self._file.read()
 		# Not true either for a time in the future
-		return not 0 <= time.time() - lastTime < CHECK_INTERVAL
+		return lastTime is None or not 0 <= time.time() - lastTime < CHECK_INTERVAL
 
 	def succeed(self) -> None:
 		"""Begin to wait for the next day."""
-		self._nextAttempt = None
-		try:
-			self._file.parent.mkdir(parents=True, exist_ok=True)
-			self._file.write_text(json.dumps({"lastCheck": time.time()}), encoding="utf-8")
-		except OSError as error:
-			log.warning(f"Unable to save the time of the check: {error}")
-			self._nextAttempt = time.monotonic() + CHECK_INTERVAL
+		isSaved = self._file.write(time.time())
+		self._nextAttempt = None if isSaved else time.monotonic() + CHECK_INTERVAL
 
 	def forget(self) -> None:
 		"""Make it due again, also after a restart of NVDA: something has begun and may be interrupted."""
 		self._nextAttempt = None
-		try:
-			self._file.unlink(missing_ok=True)
-		except OSError as error:
-			log.warning(f"Unable to delete the time of the check: {error}")
+		self._file.delete()
 
 	def fail(self) -> None:
 		"""Try again later."""

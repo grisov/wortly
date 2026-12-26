@@ -8,7 +8,7 @@
 import json
 import os
 from collections.abc import Mapping
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any, Protocol, Self, cast
 
@@ -24,6 +24,9 @@ FORMAT = 1
 PROGRESS_FILE = "progress.json"
 ANSWERS_FILE = "answers.json"
 HISTORY_FILE = "history.jsonl"
+# The copies of the files, one for each day of training
+BACKUP_FOLDER = "backups"
+BACKUP_COUNT = 7
 
 
 class _Savable(Protocol):
@@ -36,6 +39,10 @@ class _Savable(Protocol):
 	@classmethod
 	def fromData(cls, data: object) -> tuple[Self, bool]:
 		"""Read the data of JSON, also tell whether all of them were valid."""
+		...
+
+	def merge(self, other: Self) -> None:
+		"""Take over newer data."""
 		...
 
 
@@ -51,6 +58,8 @@ class Storage:
 		self._folder = folder
 		# The existing files that must not be overwritten, because they could not be read or put aside
 		self._blocked: set[str] = set()
+		# The day of the copy from which a file was restored, until the user is told about it
+		self._restoredDay = ""
 
 	def load(self) -> Progress:
 		"""Read the saved progress. A damaged file is kept under another name,
@@ -83,6 +92,66 @@ class Storage:
 		"""
 		return self._save(ANSWERS_FILE, "answers", own)
 
+	def takeRestoredDay(self) -> str:
+		"""Get the day of the copy from which the data were restored, only once.
+
+		:return: the day, e.g. "2026-12-24", empty if nothing was restored
+		"""
+		day, self._restoredDay = self._restoredDay, ""
+		return day
+
+	def backUp(self) -> None:
+		"""Copy the files of the user, a new copy for each day. The oldest ones are deleted."""
+		if not shouldWriteToDisk():
+			return
+		for name in (PROGRESS_FILE, ANSWERS_FILE):
+			if name in self._blocked:
+				continue
+			try:
+				text = (self._folder / name).read_bytes()
+				copies = self._findCopies(name)
+				if self._parse(text) is None or (copies and copies[0].read_bytes() == text):
+					continue
+				copy = self._folder / BACKUP_FOLDER / f"{Path(name).stem}-{date.today().isoformat()}.json"
+				self._write(copy, text)
+				for old in self._findCopies(name)[BACKUP_COUNT:]:
+					old.unlink()
+			except FileNotFoundError:
+				continue
+			except OSError:
+				log.error(f"Unable to copy {name}", exc_info=True)
+
+	def _findCopies(self, name: str) -> list[Path]:
+		"""Find the copies of a file, the newest first."""
+		pattern = f"{Path(name).stem}-????-??-??.json"
+		return sorted((self._folder / BACKUP_FOLDER).glob(pattern), reverse=True)
+
+	def _restore[T: _Savable](self, name: str, key: str, kind: type[T]) -> T | None:
+		"""Read the newest copy of a file that is not damaged, None if there is none."""
+		for copy in self._findCopies(name):
+			try:
+				saved = self._parse(copy.read_bytes())
+			except OSError:
+				log.error(f"Unable to read {copy}", exc_info=True)
+				continue
+			loaded, valid = kind.fromData(saved.get(key)) if saved else (None, False)
+			if loaded is not None and valid:
+				log.warning(f"{name} is restored from {copy}")
+				self._restoredDay = copy.stem[-len("2026-12-24") :]
+				return loaded
+		return None
+
+	@staticmethod
+	def _write(file: Path, text: bytes) -> None:
+		"""Write a file so that a failure never damages the previous one."""
+		file.parent.mkdir(parents=True, exist_ok=True)
+		temporary = file.with_name(f"{file.name}.tmp")
+		with temporary.open("wb") as stream:
+			stream.write(text)
+			stream.flush()
+			os.fsync(stream.fileno())
+		temporary.replace(file)
+
 	def _load[T: _Savable](self, name: str, key: str, kind: type[T]) -> T:
 		"""Read a file.
 
@@ -97,7 +166,11 @@ class Storage:
 		try:
 			text = file.read_bytes()
 		except FileNotFoundError:
-			return empty
+			restored = self._restore(name, key, kind)
+			if restored is None:
+				return empty
+			self._save(name, key, restored)
+			return restored
 		except OSError:
 			log.error(f"Unable to read {file}, it will not be overwritten", exc_info=True)
 			self._blocked.add(name)
@@ -106,6 +179,11 @@ class Storage:
 		loaded, valid = kind.fromData(saved.get(key)) if saved else (empty, False)
 		if not valid:
 			self._putAside(file)
+			restored = self._restore(name, key, kind)
+			if restored is not None:
+				# What could be read from the damaged file is newer
+				restored.merge(loaded)
+				loaded = restored
 			if loaded.toData():
 				self._save(name, key, loaded)
 		return loaded
@@ -142,14 +220,9 @@ class Storage:
 		if name in self._blocked:
 			return False
 		file = self._folder / name
-		temporary = file.with_name(f"{name}.tmp")
 		try:
-			self._folder.mkdir(parents=True, exist_ok=True)
-			with temporary.open("w", encoding="utf-8", newline="\n") as stream:
-				json.dump({"format": FORMAT, key: data.toData()}, stream, indent="\t", ensure_ascii=False)
-				stream.flush()
-				os.fsync(stream.fileno())
-			temporary.replace(file)
+			text = json.dumps({"format": FORMAT, key: data.toData()}, indent="\t", ensure_ascii=False)
+			self._write(file, text.encode("utf-8"))
 		except (OSError, ValueError):
 			# ValueError: an answer has a character that can't be encoded
 			log.error(f"Unable to save {file}", exc_info=True)
