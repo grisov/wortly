@@ -50,6 +50,27 @@ class TestBoxes(unittest.TestCase):
 		for _number in range(3):
 			self.assertEqual(self.answer(True, TODAY), (1, 1))
 
+	def test_slip_in_a_well_known_word(self):
+		for box, lower in ((4, 0), (5, 2), (6, 3), (7, 4), (8, 5)):
+			for due in (0, 9):
+				self.progress.cards[KEY] = Card(box, day(due), day(-1))
+				self.assertEqual(self.answer(False, TODAY), (lower, 0))
+				# Corrected in the same training, asked tomorrow, then it goes on from there
+				self.assertEqual(self.answer(True, TODAY), (max(lower, 1), 1))
+				self.assertEqual(self.answer(True, day(1))[0], max(lower, 1) + 1)
+
+	def test_slip_corrected_on_another_day_or_with_a_hint(self):
+		for hinted, today in ((False, day(3)), (True, TODAY), (True, day(3))):
+			self.progress.cards[KEY] = Card(8, TODAY, day(-240))
+			self.answer(False, TODAY)
+			self.assertEqual(self.answer(True, today, hinted), (5, 1))
+
+	def test_second_mistake_in_succession_returns_to_the_first_box(self):
+		self.progress.cards[KEY] = Card(8, TODAY, day(-240))
+		self.answer(False, TODAY)
+		self.assertEqual(self.answer(False, TODAY), (0, 0))
+		self.assertEqual(self.answer(True, TODAY), (1, 1))
+
 	def test_extra_practice_does_not_raise(self):
 		self.progress.cards[KEY] = Card(2, day(2), day(-1))
 		self.assertEqual(self.answer(True, TODAY), (2, 2))

@@ -89,11 +89,12 @@ Manche Wörter werden nicht in jeder Übung abgefragt: Substantive ohne Plural n
 ## Wiederholung
 * Eine richtige Antwort verschiebt die nächste Wiederholung um 1, 3, 7, 14, 30, 60, 120 und dann 240 Tage.
 * Nach einem Fehler kommt das Wort im selben Training nach etwa drei anderen Wörtern wieder, bis Sie es richtig beantworten, und dann am nächsten Tag.
+* Ein Wort, das Sie gut kennen, also ab Stufe 5, beginnt nach einem einzelnen Fehler nicht von vorn: Es fällt um drei Stufen, wird am nächsten Tag abgefragt und geht von dort aus weiter. Ist die Antwort noch einmal falsch, bevor Sie sie berichtigt haben, kehrt das Wort auf Stufe 0 zurück.
 * Eine Antwort mit Hinweis verlängert den Abstand nicht. Wenn die Hinweise die ganze Antwort verraten haben, zählt sie als Fehler, auch wenn sie richtig eingegeben wird.
 * Jede Übung hat für jedes Wort einen eigenen Lernfortschritt, die Konjugation für jedes Verb, jede Zeitform und jede Person.
 * Die beiden Übungen mit Artikel teilen sich den Lernfortschritt, aber Artikel und Wort werden getrennt bewertet und wiederholt, auch nach Hinweisen: Der erste Hinweis ist der ganze Artikel, danach zählt der Artikel also als Fehler.
 
-Ein Wort beginnt auf Stufe 0, jede richtige Wiederholung erhöht die Stufe, ein Fehler setzt sie auf 0 zurück, und die höchste Stufe ist 8.
+Ein Wort beginnt auf Stufe 0, jede richtige Wiederholung erhöht die Stufe, ein Fehler setzt sie auf 0 zurück oder senkt sie ab Stufe 5 um drei Stufen, und die höchste Stufe ist 8.
 
 Der Lernfortschritt wird im Ordner `wortly` der Benutzerkonfiguration von NVDA gespeichert: `progress.json`, Ihre eigenen richtigen Antworten `answers.json` und der Verlauf der Antworten `history.jsonl`. Wenn die Datei mit dem Lernfortschritt oder mit Ihren Antworten beschädigt ist, wird sie unter einem anderen Namen aufbewahrt.
 

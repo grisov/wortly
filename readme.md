@@ -89,11 +89,12 @@ Some words are not asked in every exercise: nouns without a plural in the plural
 ## Repetition
 * A right answer moves the next repetition to 1, 3, 7, 14, 30, 60, 120 and then 240 days later.
 * After a mistake the word comes back in the same training after about three other words, until you answer it right, and then the next day.
+* A word that you know well, from level 5, does not begin again after one mistake: it goes three levels down, is asked the next day, and then continues from there. If the answer is wrong again before you correct it, the word returns to level 0.
 * An answer given with a hint does not increase the interval. If the hints revealed the whole answer, it counts as a mistake even when it is typed right.
 * Every exercise has its own progress for each word, and the conjugation has it for each verb, tense and person.
 * The two exercises with articles share their progress, but the article and the word are judged and repeated separately, also after hints: the first hint is the whole article, so after it the article counts as a mistake.
 
-A word begins at level 0, each right repetition raises it, a mistake returns it to level 0, and the highest level is 8.
+A word begins at level 0, each right repetition raises it, a mistake returns it to level 0, or from level 5 and higher three levels down, and the highest level is 8.
 
 The progress is stored in the folder `wortly` of the NVDA user configuration: `progress.json`, your own right answers `answers.json` and the history of answers `history.jsonl`. If the file of the progress or of your answers is damaged, it is kept under another name.
 

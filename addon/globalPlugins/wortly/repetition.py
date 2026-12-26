@@ -20,6 +20,10 @@ from .wordsets import PERSON_COUNT, Word
 # In the first box a right answer stays only if a hint was used, and it was enough for today.
 # The long ones keep the repetition of well-known words from taking the whole training away from the new words.
 INTERVALS = (1, 1, 3, 7, 14, 30, 60, 120, 240)
+# A mistake in a well-known word may be only a slip, so from this box a card goes down by several boxes
+# instead of returning to the first one
+WELL_KNOWN_BOX = 5
+SLIP_BOXES = 3
 # The largest number of questions in a session of extra practice, when nothing is due
 EXTRA_LIMIT = 20
 
@@ -54,6 +58,12 @@ class Card:
 	# The day of the last answer
 	last: date
 
+	@property
+	def isMistaken(self) -> bool:
+		"""Whether the last answer was a mistake, not corrected yet: after a right one the card is due later.
+		It is also true for a card without an answer."""
+		return self.due <= self.last
+
 
 type CardKey = tuple[str, str, Skill]
 
@@ -69,8 +79,10 @@ class Progress:
 	def answer(self, key: CardKey, right: bool, hinted: bool, today: date) -> Card:
 		"""Move the card after an answer.
 
-		A mistake returns the card to the first box. A right answer moves the card one box up, but only
-		if the card is due: so neither extra practice nor answers after a mistake of the same day raise it.
+		A mistake returns the card to the first box. A well-known card goes down only by several boxes,
+		but the second mistake in succession returns it to the first box too.
+		A right answer after a mistake makes the card due tomorrow, however high it is.
+		Other right answers move the card one box up, but only if it is due: so extra practice does not raise it.
 		A due card answered with a hint stays in its box.
 
 		:param key: the set, the word and the skill
@@ -82,7 +94,12 @@ class Progress:
 		card = self.cards.get(key, Card(0, today, today))
 		box, due = card.box, card.due
 		if not right:
-			box, due = 0, today
+			isSlip = box >= WELL_KNOWN_BOX and not card.isMistaken
+			box, due = box - SLIP_BOXES if isSlip else 0, today
+		elif card.isMistaken:
+			if not hinted:
+				box = max(box, 1)
+			due = today + timedelta(days=1)
 		elif due <= today:
 			if not hinted:
 				box = min(box + 1, len(INTERVALS) - 1)
