@@ -19,7 +19,7 @@ from .exercises import Exercise, Question
 from .repetition import Card, Progress, Skill
 from .wordsets import WordSet
 
-# A word is learned when its translation into German is in one of the two last boxes
+# A word is learned when its translation into German is in this box or a higher one
 LEARNED_BOX = 4
 WEEK_DAYS = 7
 # The mistakes of this period make a word hard, the older ones may be overcome

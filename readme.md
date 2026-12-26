@@ -87,13 +87,13 @@ There are twelve exercises, from the easiest to the hardest.
 Some words are not asked in every exercise: nouns without a plural in the plural of nouns, nouns used only in the plural, such as "Eltern", there and in the exercises with articles, impersonal verbs, such as "regnen", in the conjugation.
 
 ## Repetition
-* A right answer moves the next repetition to 1, 3, 7, 14 and then 30 days later.
+* A right answer moves the next repetition to 1, 3, 7, 14, 30, 60, 120 and then 240 days later.
 * After a mistake the word comes back in the same training after about three other words, until you answer it right, and then the next day.
 * An answer given with a hint does not increase the interval. If the hints revealed the whole answer, it counts as a mistake even when it is typed right.
 * Every exercise has its own progress for each word, and the conjugation has it for each verb, tense and person.
 * The two exercises with articles share their progress, but the article and the word are judged and repeated separately, also after hints: the first hint is the whole article, so after it the article counts as a mistake.
 
-A word begins at level 0, each right repetition raises it, a mistake returns it to level 0, and the highest level is 5.
+A word begins at level 0, each right repetition raises it, a mistake returns it to level 0, and the highest level is 8.
 
 The progress is stored in the folder `wortly` of the NVDA user configuration: `progress.json`, your own right answers `answers.json` and the history of answers `history.jsonl`. If the file of the progress or of your answers is damaged, it is kept under another name.
 
@@ -109,7 +109,7 @@ The button "Get to know the words" in the start dialog opens the words of the ch
 * Escape: return to the start dialog.
 
 ## Statistics
-The button "Statistics" in the start dialog opens a window that first tells how many words you have started and learned, and how many answers you gave today and in the last 7 days with the share of right ones. A word is learned when its translation from Ukrainian into German is at level 4 or 5. A word that is in several sets is counted once in the total. A verb that was asked only in the conjugation is not counted as started.
+The button "Statistics" in the start dialog opens a window that first tells how many words you have started and learned, and how many answers you gave today and in the last 7 days with the share of right ones. A word is learned when its translation from Ukrainian into German is at level 4 or higher. A word that is in several sets is counted once in the total. A verb that was asked only in the conjugation is not counted as started.
 
 Then there are two lists: the word sets, each with the number of words started and learned, and up to 20 words in which you made the most mistakes in the last 30 days. The button "Practise the hard words" starts a training with them: each word is asked in the exercise that was the hardest one for it. Escape returns to the start dialog.
 

@@ -87,13 +87,13 @@ Es gibt zwölf Übungen, von der leichtesten bis zur schwersten.
 Manche Wörter werden nicht in jeder Übung abgefragt: Substantive ohne Plural nicht beim Plural der Substantive, Substantive, die nur im Plural verwendet werden, wie „Eltern“, weder dort noch in den Übungen mit Artikel, und unpersönliche Verben wie „regnen“ nicht in der Konjugation.
 
 ## Wiederholung
-* Eine richtige Antwort verschiebt die nächste Wiederholung um 1, 3, 7, 14 und dann 30 Tage.
+* Eine richtige Antwort verschiebt die nächste Wiederholung um 1, 3, 7, 14, 30, 60, 120 und dann 240 Tage.
 * Nach einem Fehler kommt das Wort im selben Training nach etwa drei anderen Wörtern wieder, bis Sie es richtig beantworten, und dann am nächsten Tag.
 * Eine Antwort mit Hinweis verlängert den Abstand nicht. Wenn die Hinweise die ganze Antwort verraten haben, zählt sie als Fehler, auch wenn sie richtig eingegeben wird.
 * Jede Übung hat für jedes Wort einen eigenen Lernfortschritt, die Konjugation für jedes Verb, jede Zeitform und jede Person.
 * Die beiden Übungen mit Artikel teilen sich den Lernfortschritt, aber Artikel und Wort werden getrennt bewertet und wiederholt, auch nach Hinweisen: Der erste Hinweis ist der ganze Artikel, danach zählt der Artikel also als Fehler.
 
-Ein Wort beginnt auf Stufe 0, jede richtige Wiederholung erhöht die Stufe, ein Fehler setzt sie auf 0 zurück, und die höchste Stufe ist 5.
+Ein Wort beginnt auf Stufe 0, jede richtige Wiederholung erhöht die Stufe, ein Fehler setzt sie auf 0 zurück, und die höchste Stufe ist 8.
 
 Der Lernfortschritt wird im Ordner `wortly` der Benutzerkonfiguration von NVDA gespeichert: `progress.json`, Ihre eigenen richtigen Antworten `answers.json` und der Verlauf der Antworten `history.jsonl`. Wenn die Datei mit dem Lernfortschritt oder mit Ihren Antworten beschädigt ist, wird sie unter einem anderen Namen aufbewahrt.
 
@@ -109,7 +109,7 @@ Der Schalter „Wörter kennenlernen“ im Startfenster öffnet die Wörter des 
 * Escape: zurück zum Startfenster.
 
 ## Statistik
-Der Schalter „Statistik“ im Startfenster öffnet ein Fenster, das zuerst nennt, wie viele Wörter Sie begonnen und gelernt haben und wie viele Antworten Sie heute und in den letzten 7 Tagen gegeben haben, mit dem Anteil der richtigen. Ein Wort ist gelernt, wenn seine Übersetzung vom Ukrainischen ins Deutsche Stufe 4 oder 5 erreicht hat. Ein Wort, das in mehreren Lernsets vorkommt, wird in der Gesamtzahl einmal gezählt. Ein Verb, das nur in der Konjugation abgefragt wurde, zählt nicht als begonnen.
+Der Schalter „Statistik“ im Startfenster öffnet ein Fenster, das zuerst nennt, wie viele Wörter Sie begonnen und gelernt haben und wie viele Antworten Sie heute und in den letzten 7 Tagen gegeben haben, mit dem Anteil der richtigen. Ein Wort ist gelernt, wenn seine Übersetzung vom Ukrainischen ins Deutsche mindestens Stufe 4 erreicht hat. Ein Wort, das in mehreren Lernsets vorkommt, wird in der Gesamtzahl einmal gezählt. Ein Verb, das nur in der Konjugation abgefragt wurde, zählt nicht als begonnen.
 
 Danach folgen zwei Listen: die Lernsets, jeweils mit der Anzahl der begonnenen und gelernten Wörter, und bis zu 20 Wörter, bei denen Sie in den letzten 30 Tagen die meisten Fehler gemacht haben. Der Schalter „Schwierige Wörter üben“ startet ein Training mit ihnen: Jedes Wort wird in der Übung abgefragt, die für dieses Wort die schwerste war. Escape führt zurück zum Startfenster.
 

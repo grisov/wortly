@@ -14,7 +14,7 @@
 - Answers can be typed without a German keyboard layout: ae, oe, ue and ss instead of ä, ö, ü and ß.
 - The user can save another translation as a right answer with F7, and copy a word with the answer to report a mistake with F8.
 - Explanations of mistakes: a forgotten umlaut, missing, extra, wrong or swapped letters, a letter of another keyboard layout, a wrong or missing article, a wrong form of a verb.
-- Spaced repetition with separate progress for each exercise, stored in the NVDA user configuration. The two exercises with articles share the progress, the conjugation has it for each verb, tense and person.
+- Spaced repetition with intervals from 1 to 240 days and separate progress for each exercise, stored in the NVDA user configuration. The two exercises with articles share the progress, the conjugation has it for each verb, tense and person.
 - German pronunciation from recordings with a female and a male voice that take turns, or with a German voice of Windows, without changing the synthesizer of NVDA.
 - The add-on offers to download the recordings, shows a window with periodic beeps in this time and keeps them up to date, or downloads them with a button in the settings. They are deleted together with the add-on, the progress stays.
 - The settings panel: the voice of the recordings, the German voice of Windows, the folder with recordings, the number of new words and of questions in today's training, the check for updates.

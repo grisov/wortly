@@ -18,7 +18,8 @@ from .wordsets import PERSON_COUNT, Word
 
 # Days until the next repetition for each box after a right answer. A mistake is due on the same day.
 # In the first box a right answer stays only if a hint was used, and it was enough for today.
-INTERVALS = (1, 1, 3, 7, 14, 30)
+# The long ones keep the repetition of well-known words from taking the whole training away from the new words.
+INTERVALS = (1, 1, 3, 7, 14, 30, 60, 120, 240)
 # The largest number of questions in a session of extra practice, when nothing is due
 EXTRA_LIMIT = 20
 

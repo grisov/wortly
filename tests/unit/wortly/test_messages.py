@@ -49,12 +49,12 @@ class TestDescription(unittest.TestCase):
 		self.assertEqual(
       describe(GEHEN), [
        "Progress:",
-       "From Ukrainian into German: level 4 of 5, repeat in 12 days",
-       "Conjugation of verbs, preterite (Präteritum), persons 2 of 6: level 1 of 5, repeat in 1 day",
-       "Three forms of verbs: level 0 of 5, repeat today",
+       "From Ukrainian into German: level 4 of 8, repeat in 12 days",
+       "Conjugation of verbs, preterite (Präteritum), persons 2 of 6: level 1 of 8, repeat in 1 day",
+       "Three forms of verbs: level 0 of 8, repeat today",
       ],
   )
 		word = makeWord("w", "Arzt", "лікар", article=("der",))
 		for skill, box in ((Skill.ARTICLE, 1), (Skill.DICTATION, 3)):
 			progress.cards["s", "w", skill] = Card(box, TODAY, TODAY)
-		self.assertEqual(describe(word), ["Progress:", "Nouns with the article: level 1 of 5, repeat today"])
+		self.assertEqual(describe(word), ["Progress:", "Nouns with the article: level 1 of 8, repeat today"])

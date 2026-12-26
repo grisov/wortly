@@ -34,11 +34,11 @@ class TestBoxes(unittest.TestCase):
 	def test_right_answers_climb_to_the_last_box(self):
 		today = TODAY
 		results = []
-		for _number in range(6):
+		for _number in range(9):
 			result = self.answer(True, today)
 			results.append(result)
 			today += timedelta(days=result[1])
-		self.assertEqual(results, [(1, 1), (2, 3), (3, 7), (4, 14), (5, 30), (5, 30)])
+		self.assertEqual(results, [(1, 1), (2, 3), (3, 7), (4, 14), (5, 30), (6, 60), (7, 120), (8, 240), (8, 240)])
 
 	def test_mistake_returns_to_the_first_box(self):
 		self.progress.cards[KEY] = Card(4, TODAY, day(-14))
@@ -84,7 +84,7 @@ class TestData(unittest.TestCase):
 		progress = Progress()
 		progress.answer(KEY, True, False, TODAY)
 		good = progress.toData()["a1/test"]["arzt"]["uk2de"]
-		for bad in ({"uk2de": {**good, "box": 6}}, {"uk2de": {**good, "due": "x"}}, {"x": good}, {"uk2de": 1}, []):
+		for bad in ({"uk2de": {**good, "box": 9}}, {"uk2de": {**good, "due": "x"}}, {"x": good}, {"uk2de": 1}, []):
 			loaded, valid = Progress.fromData({"a1/test": {"arzt": {"uk2de": good}, "kopf": bad}})
 			self.assertFalse(valid, bad)
 			self.assertEqual(list(loaded.cards), [KEY], bad)
