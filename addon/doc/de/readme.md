@@ -127,7 +127,7 @@ Die Aufnahmen der Wörter gehören nicht zur Erweiterung, sie lädt sie getrennt
 * Später oder Escape: Die Frage wird am nächsten Tag erneut gestellt.
 * Nicht mehr anbieten: Die Aufnahmen werden nicht heruntergeladen. Sie können das jederzeit in den Einstellungen ändern.
 
-Die Aufnahmen werden im Ordner `%LOCALAPPDATA%\wortly\audio` gespeichert, deshalb kopiert NVDA sie nicht zusammen mit seinen Einstellungen auf den Anmeldebildschirm. Eine portable Version von NVDA speichert sie im Ordner `wortly\audio` ihrer Benutzerkonfiguration. Nach dem Herunterladen ist für sie keine Internetverbindung mehr nötig. Wenn Sie eigene Dateien in den Ordner eines Lernsets gelegt haben, ändert die Erweiterung diesen Ordner nicht; um die veröffentlichten Aufnahmen zu erhalten, löschen Sie ihn. Beim Entfernen der Erweiterung werden die heruntergeladenen Aufnahmen gelöscht, Ihr Lernfortschritt und Ihre eigenen Dateien bleiben jedoch erhalten. Eine Aktualisierung löscht nichts. Die Autoren und Lizenzen der Aufnahmen stehen in der [Beschreibung der Aufnahmen][2].
+Die Aufnahmen werden im Ordner `%LOCALAPPDATA%\wortly\audio` gespeichert, deshalb kopiert NVDA sie nicht zusammen mit seinen Einstellungen auf den Anmeldebildschirm. Eine portable Version von NVDA speichert sie im Ordner `wortly\audio` ihrer Benutzerkonfiguration. Nach dem Herunterladen ist für sie keine Internetverbindung mehr nötig. Wenn Sie eigene Dateien in den Ordner eines Lernsets gelegt haben, ändert die Erweiterung diesen Ordner nicht; um die veröffentlichten Aufnahmen zu erhalten, löschen Sie ihn. Beim Entfernen der Erweiterung werden die heruntergeladenen Aufnahmen gelöscht, Ihr Lernfortschritt und Ihre eigenen Dateien bleiben jedoch erhalten. Eine Aktualisierung löscht nichts. Die Stimmen sind synthetisch.
 
 Solange die Aufnahmen nicht heruntergeladen sind oder wenn es für ein Wort keine Aufnahme gibt, wird eine deutsche Stimme von Windows verwendet, und wenn auch diese fehlt, spricht NVDA das Wort selbst. Die Sprachausgabe von NVDA wird dabei nicht geändert. Für die konjugierten Formen und die Beispiele gibt es nie Aufnahmen.
 
@@ -189,4 +189,3 @@ Die Aufnahmen liegen im Ordner `wortly-words` neben diesem Repository und werden
 Neue Lernsets werden anhand ihrer Dateien `audio.json` gefunden. Die Werkzeuge, die synthetische Aufnahmen erzeugen, liegen im Ordner `tools/voices`, ihre Verwendung ist am Anfang jeder Datei beschrieben.
 
 [1]: https://github.com/grisov/wortly/releases
-[2]: https://github.com/grisov/wortly/releases/tag/audio

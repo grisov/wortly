@@ -127,7 +127,7 @@ The recordings of the word sets are not a part of the add-on, it downloads them 
 * Later or Escape: the question is asked again the next day.
 * Do not offer again: the recordings are not downloaded. You can change it in the settings at any time.
 
-The recordings are saved in the folder `%LOCALAPPDATA%\wortly\audio`, so NVDA does not copy them to the logon screen together with its settings. A portable copy of NVDA keeps them in the folder `wortly\audio` of its user configuration. After the download no Internet connection is needed for them. If you have put your own files into the folder of a word set, the add-on does not change this folder; to get the published recordings, delete it. When the add-on is removed, the downloaded recordings are deleted, but your progress and your own files stay. An update deletes nothing. The authors and licenses of the recordings are listed in the [description of the recordings][2].
+The recordings are saved in the folder `%LOCALAPPDATA%\wortly\audio`, so NVDA does not copy them to the logon screen together with its settings. A portable copy of NVDA keeps them in the folder `wortly\audio` of its user configuration. After the download no Internet connection is needed for them. If you have put your own files into the folder of a word set, the add-on does not change this folder; to get the published recordings, delete it. When the add-on is removed, the downloaded recordings are deleted, but your progress and your own files stay. An update deletes nothing. The voices are synthetic.
 
 Until the recordings are downloaded, or if a word is not recorded, a German voice of Windows is used, and if there is none, NVDA speaks the word itself. The synthesizer of NVDA is not changed. The conjugated forms and the examples are never recorded.
 
@@ -189,4 +189,3 @@ The recordings are kept in the folder `wortly-words` next to this repository and
 New word sets are found by their files `audio.json`. The tools that create synthetic recordings are in the folder `tools/voices`, their usage is described at the beginning of each file.
 
 [1]: https://github.com/grisov/wortly/releases
-[2]: https://github.com/grisov/wortly/releases/tag/audio

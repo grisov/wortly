@@ -27,6 +27,12 @@ MODEL = "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
 VOICES = ("frau", "mann")
 
 
+def getSpoken(text: str) -> str:
+	"""Get the text for the synthesizer. After a full stop it often breaks off the last sound of a short text,
+	but not after an ellipsis. In the three forms of a verb the ellipses also make clear pauses."""
+	return text.removesuffix(".").replace(", ", " ... ") + " ..."
+
+
 def main(take: int, batchSize: int, lists: list[str]) -> None:
 	# Six threads on the fast physical cores are several times quicker than threads spread over all cores
 	psutil.Process().cpu_affinity(list(range(0, 12, 2)))
@@ -62,11 +68,11 @@ def main(take: int, batchSize: int, lists: list[str]) -> None:
 	for number, (voice, texts) in enumerate(jobs):
 		torch.manual_seed(1000 * take + number)
 		clips, rate = model.generate_voice_clone(
-			text=texts,
+			text=[getSpoken(text) for text in texts],
 			language=["German"] * len(texts),
 			voice_clone_prompt=prompts[voice],
 			# The three forms of a verb are longer
-			max_new_tokens=100 if "," in texts[-1] else 45,
+			max_new_tokens=120 if "," in texts[-1] else 50,
 		)
 		for text, clip in zip(texts, clips):
 			soundfile.write(getFile(voice, text), clip, rate)

@@ -28,7 +28,7 @@ class TestPublish(AddonTestCase):
 		super().setUp()
 		self.source = self.folder / "words"
 		self.addSet("a1/arzt")
-		self.addSet("a2/new_level", kind="volunteer", author="Somebody", license="CC BY-SA 4.0", licenseUrl="https://x.org", changes="trimmed")
+		self.addSet("a2/new_level", kind="professional", author="Somebody", license="CC BY-SA 4.0", licenseUrl="https://x.org", changes="trimmed")
 		self.commands = []
 		# The files of the release
 		self.published = None
@@ -39,7 +39,7 @@ class TestPublish(AddonTestCase):
 		folder.mkdir(parents=True)
 		(folder / "x.wav").write_bytes(b"sound")
 		(folder / "unused.wav").write_bytes(b"sound")
-		item = {"file": "x.wav", "kind": "generated", "author": "Model", "license": "synthetic", **changes}
+		item = {"file": "x.wav", "kind": "generated", **changes}
 		data = {"format": 1, "set": setId, "files": {"x": {"word": [item]}}}
 		(folder / "audio.json").write_text(json.dumps(data), encoding="utf-8")
 
@@ -84,16 +84,19 @@ class TestPublish(AddonTestCase):
 	def test_errors(self):
 		(self.source / "a1/arzt/x.wav").unlink()
 		self.assertIn("does not exist", self.run_("--publish")[1])
-		self.addSet("b1/x", author="")
+		self.addSet("b1/x", kind="professional", author="Somebody")
 		(self.source / "a1/arzt/x.wav").write_bytes(b"x")
 		self.assertIn("the author or the license", self.run_("--publish")[1])
 		(self.source / "b1/x").rename(self.source / "b1/y")
 		self.assertIn("the set is 'b1/x'", self.run_("--publish")[1])
 		self.assertEqual(self.commands, [])
 
-	def test_notes_have_the_authors(self):
-		notes = tool.createNotes(tool.findSets(self.source))
-		self.assertIn("- Model: synthetic.", notes)
+	def test_notes_have_the_authors_only_of_people(self):
+		sets = tool.findSets(self.source)
+		notes = tool.createNotes({"a1/arzt": sets["a1/arzt"]})
+		self.assertIn("synthetic", notes)
+		self.assertNotIn("icense", notes)
+		notes = tool.createNotes(sets)
 		self.assertIn("- `x.wav`: Somebody, [CC BY-SA 4.0](https://x.org); trimmed", notes)
 
 	def test_the_add_on_can_use_the_archives(self):

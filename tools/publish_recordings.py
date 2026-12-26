@@ -70,14 +70,14 @@ def getRecordings(description: dict[str, Any]) -> list[dict[str, Any]]:
 def createArchive(setFolder: Path, description: dict[str, Any]) -> bytes:
 	"""Pack the description and the recordings mentioned in it.
 
-	:raises PublishError: if a recording is absent, or its author or license is not known
+	:raises PublishError: if a recording is absent, or the author or the license of a recorded person is not known
 	"""
 	names = {DESCRIPTION_FILE}
 	for item in getRecordings(description):
 		name = item["file"]
 		if not (setFolder / name).is_file():
 			raise PublishError(f"{setFolder / name} does not exist")
-		if not item.get("author") or not item.get("license"):
+		if item["kind"] != "generated" and not (item.get("author") and item.get("license")):
 			raise PublishError(f"{setFolder / name}: the author or the license is not specified")
 		names.add(name)
 	buffer = io.BytesIO()
@@ -96,13 +96,12 @@ def getArchiveName(setId: str) -> str:
 
 
 def createNotes(sets: dict[str, dict[str, Any]]) -> str:
-	"""Write the description of the release with the authors and licenses."""
-	generated: set[str] = set()
+	"""Write the description of the release. The synthetic recordings are a part of the add-on, under its license;
+	only the recordings of people, if there are any, have their own authors and licenses."""
 	others: set[str] = set()
 	for description in sets.values():
 		for item in getRecordings(description):
 			if item["kind"] == "generated":
-				generated.add(f"- {item['author']}: {item['license']}. {item.get('source', '')}".rstrip())
 				continue
 			licenseText = item["license"]
 			if item.get("licenseUrl"):
@@ -113,10 +112,9 @@ def createNotes(sets: dict[str, dict[str, Any]]) -> str:
 		"Recordings of German words for the NVDA add-on Wortly. The add-on downloads them itself, "
 		"there is no need to do it by hand.",
 		"",
-		"This is not a version of the add-on. The files are replaced when the recordings are changed.",
+		"This is not a version of the add-on. The files are replaced when the recordings are changed. "
+		"The voices are synthetic.",
 	]
-	if generated:
-		lines += ["", "## Synthetic voices", "", *sorted(generated)]
 	if others:
 		lines += ["", "## Recordings of people", "", *sorted(others)]
 	return "\n".join(lines) + "\n"

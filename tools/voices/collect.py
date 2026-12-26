@@ -18,13 +18,7 @@ from pathlib import Path
 
 import soundfile
 from listen import VOICES, getKey, getSimilarity
-from sound import RATE, ROOT, normalize
-
-CREDIT = {
-	"author": "Qwen3-TTS 1.7B, a voice designed by a text description",
-	"license": "synthetic speech; the model is under Apache 2.0",
-	"source": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-}
+from sound import RATE, ROOT, isComplete, normalize
 
 
 def getForms(word: dict) -> dict[str, str]:
@@ -65,21 +59,26 @@ def main(wordsDir: Path, takesDir: Path, only: list[str]) -> None:
 				for folder, voice in VOICES.items():
 					prefix = f"{folder}/{getKey(text)}."
 					takes = [
-						(getSimilarity(item[0], text), item[1], name)
+						(
+							isComplete(*soundfile.read(takesDir / f"rec_{name}")),
+							getSimilarity(item[0], text),
+							item[1],
+							name,
+						)
 						for name, item in heard.items()
 						if name.startswith(prefix)
 					]
 					if not takes:
 						missing += 1
 						continue
-					similarity, _confidence, best = max(takes)
+					complete, similarity, _confidence, best = max(takes)
 					samples, rate = soundfile.read(takesDir / f"rec_{best}")
 					name = f"{word['id']}.{form}.{voice}.wav"
 					target.mkdir(parents=True, exist_ok=True)
 					soundfile.write(target / name, normalize(samples, rate), RATE, subtype="PCM_16")
-					added.append({"file": name, "kind": "generated", "voice": voice, **CREDIT})
-					if similarity < 1:
-						doubtful[f"{setId}/{name}"] = [text, *(heard[take[2]][0] for take in takes)]
+					added.append({"file": name, "kind": "generated", "voice": voice})
+					if similarity < 1 or not complete:
+						doubtful[f"{setId}/{name}"] = [text, *(heard[take[3]][0] for take in takes)]
 				if not added:
 					added = [item for item in kept if item["kind"] == "generated"]
 				first = []
@@ -90,9 +89,8 @@ def main(wordsDir: Path, takesDir: Path, only: list[str]) -> None:
 					samples, rate = soundfile.read(recording)
 					soundfile.write(target / name, normalize(samples, rate), RATE, subtype="PCM_16")
 					first.append({"file": name, "kind": "professional", **credits[recording.name]})
-				rest = [item for item in kept if item["kind"] not in ("professional", "generated")]
-				if first or added or rest:
-					files.setdefault(word["id"], {})[form] = first + added + rest
+				if first or added:
+					files.setdefault(word["id"], {})[form] = first + added
 		if files:
 			data = {"format": 1, "set": setId, "version": 1, "files": files}
 			text = json.dumps(data, ensure_ascii=False, indent="\t") + "\n"
