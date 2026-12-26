@@ -33,7 +33,7 @@ class TestRealVoice(AddonTestCase):
 
 	def test_rendering_in_the_playback_thread(self):
 		audio = module("audio").GermanAudio()
-		audio.play([], "der Arzt", "", lambda: self.fail("no voice"))
+		audio.play([], "der Arzt", "", False, lambda: self.fail("no voice"))
 		# The thread finishes the request first
 		audio._requests.put(None)
 		audio._thread.join(10)

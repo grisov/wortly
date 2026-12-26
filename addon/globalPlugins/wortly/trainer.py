@@ -176,13 +176,13 @@ class Trainer:
 		self._ask()
 
 	def pronounce(self) -> None:
-		"""Play the German word, unless it gives away the answer."""
-		self._speaker.interrupt()
+		"""Play the German word, unless it gives away the answer. When asked again, it is played slowly."""
 		if self._session.outcome is not None:
-			self._playAnswer()
+			self._playAnswer(isAsked=True)
 		elif self._session.exercise.byEar:
-			self._playQuestion()
+			self._playQuestion(isAsked=True)
 		else:
+			self._speaker.interrupt()
 			# Translators: Spoken when the user asks to pronounce the German word too early
 			self._speaker.say(_("The pronunciation is available after the answer is checked."))
 
@@ -283,15 +283,15 @@ class Trainer:
 		message = Message(*(f"{introduction} {text}".strip() for text in question))
 		self._speaker.say(message, self._playQuestion if self._session.exercise.byEar else None)
 
-	def _playQuestion(self) -> None:
+	def _playQuestion(self, isAsked: bool = False) -> None:
 		"""Play the German word of the question, the article only if it is not a part of the answer."""
 		word = self._session.word
 		if self._session.exercise is Exercise.PLURAL:
-			self._play(RecordingKind.ARTICLE, word.full)
+			self._play(RecordingKind.ARTICLE, word.full, isAsked)
 		else:
-			self._play(RecordingKind.WORD, word.de)
+			self._play(RecordingKind.WORD, word.de, isAsked)
 
-	def _playAnswer(self) -> None:
+	def _playAnswer(self, isAsked: bool = False) -> None:
 		"""Play the right German answer after the answer is checked."""
 		question = self._session.question
 		if question.exercise.tense:
@@ -302,7 +302,9 @@ class Trainer:
 			kind = RecordingKind.PLURAL
 		else:
 			kind = RecordingKind.ARTICLE if question.word.article else RecordingKind.WORD
-		self._play(kind, question.fullAnswer)
+		self._play(kind, question.fullAnswer, isAsked)
 
-	def _play(self, kind: RecordingKind | None, text: str) -> None:
-		self._speaker.play(self._session.question.setId, self._session.word.id, kind, text)
+	def _play(self, kind: RecordingKind | None, text: str, isAsked: bool) -> None:
+		"""Play a German text, isAsked is whether the user asks for the pronunciation."""
+		play = self._speaker.pronounce if isAsked else self._speaker.play
+		play(self._session.question.setId, self._session.word.id, kind, text)

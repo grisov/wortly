@@ -19,6 +19,7 @@ from speech.extensions import pre_speechCanceled
 
 from .configuration import getNvdaConfig
 from .recordings import SAMPLE_WIDTH, Wave, readWave
+from .tempo import slowDown
 from .voice import VoiceRenderer
 
 # The audio is sent to the device in parts of this duration, so it can be stopped at any time
@@ -35,6 +36,7 @@ class _Request:
 	voiceId: str
 	# The NVDA output device
 	device: str
+	isSlow: bool
 	onUnavailable: Callable[[], None]
 
 
@@ -63,6 +65,7 @@ class GermanAudio:
 		files: Sequence[Path],
 		text: str,
 		voiceId: str,
+		isSlow: bool,
 		onUnavailable: Callable[[], None],
 	) -> None:
 		"""Play a word instead of the previous one.
@@ -70,11 +73,12 @@ class GermanAudio:
 		:param files: the recordings, the first one that can be read is played
 		:param text: the text for the German voice, if there is no suitable recording
 		:param voiceId: the identifier of the preferred German voice
+		:param isSlow: whether to play slowly
 		:param onUnavailable: called in the main thread if neither a recording nor a voice can be used
 		"""
 		self.stop()
 		device: str = getNvdaConfig("audio")["outputDevice"]
-		self._requests.put(_Request(self._number, files, text, voiceId, device, onUnavailable))
+		self._requests.put(_Request(self._number, files, text, voiceId, device, isSlow, onUnavailable))
 
 	def stop(self) -> None:
 		"""Stop the playback."""
@@ -115,6 +119,12 @@ class GermanAudio:
 			if audio is None:
 				queueHandler.queueFunction(queueHandler.eventQueue, self._reportUnavailable, request)
 				continue
+			if request.isSlow:
+				try:
+					audio = slowDown(audio)
+				except Exception:
+					# The library is a private part of NVDA. The usual tempo is better than silence.
+					log.error("Unable to play slowly", exc_info=True)
 			try:
 				self._playWave(audio, request)
 			except Exception:

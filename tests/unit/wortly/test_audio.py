@@ -11,7 +11,7 @@ import wave
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
-from wortlySupport import FakePlayer, module, players, pump, queued
+from wortlySupport import FakePlayer, errors, module, players, pump, queued
 from wortlySupport.case import AddonTestCase
 
 audio, recordings = module("audio"), module("recordings")
@@ -115,8 +115,8 @@ class TestPlayback(AddonTestCase):
 			self.assertFalse(thread.is_alive())
 			self.audio = None
 
-	def play(self, *files):
-		self.audio.play(files, "Arzt", "voice", lambda: self.unavailable.append(threading.current_thread()))
+	def play(self, *files, isSlow=False):
+		self.audio.play(files, "Arzt", "voice", isSlow, lambda: self.unavailable.append(threading.current_thread()))
 
 	def test_first_readable_recording(self):
 		broken, good = self.folder / "broken.wav", self.folder / "good.wav"
@@ -145,6 +145,23 @@ class TestPlayback(AddonTestCase):
 				pump()
 		self.assertEqual(self.unavailable, [threading.current_thread()] * 2)
 		self.assertEqual(players, [])
+
+	def test_slow_playback(self):
+		slow = recordings.Wave(b"\5\0" * 80, 1, 22050)
+		with patch.object(audio, "slowDown", return_value=slow) as slowDown:
+			self.play()
+			self.play(isSlow=True)
+			self.finish()
+		slowDown.assert_called_once_with(FakeRenderer.result)
+		self.assertTrue(players[0].data.endswith(slow.data))
+
+	def test_usual_tempo_if_it_cannot_be_slow(self):
+		# There is no library of NVDA in the tests
+		self.play(isSlow=True)
+		self.finish()
+		self.assertEqual(players[0].data, FakeRenderer.result.data)
+		self.assertEqual(errors, ["Unable to play slowly"])
+		errors.clear()
 
 	def waitForQueue(self):
 		for _number in range(500):

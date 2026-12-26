@@ -13,12 +13,13 @@ import braille
 import speech
 import synthDriverHandler
 from logHandler import log
-from speech.commands import CallbackCommand, LangChangeCommand
+from speech.commands import CallbackCommand, LangChangeCommand, RateCommand, SpeechCommand
 
 from .audio import GermanAudio
 from .configuration import ALTERNATE_VOICES, getOption, getRecordingsFolder
 from .messages import Message
 from .recordings import RecordingKind, RecordingVoice, findRecordings
+from .tempo import SLOW_TEMPO
 
 
 def _reportsReachedCallbacks() -> bool:
@@ -48,6 +49,8 @@ class Speaker:
 		self._lastVoices = lastVoices
 		# The current voice when the voices take turns
 		self._turn = random.choice(list(RecordingVoice))
+		# The text played last at the usual tempo by pronounce(), if nothing else was spoken or played after it
+		self._pronounced: tuple[str, str, str] | None = None
 
 	def interrupt(self) -> None:
 		"""Stop the message being spoken together with the audio that is played or waits for its end."""
@@ -57,6 +60,7 @@ class Speaker:
 	def stopAudio(self) -> None:
 		"""Stop the audio that is played or waits for the end of a message, but not the speech."""
 		self._messageNumber += 1
+		self._pronounced = None
 		self._audio.stop()
 
 	def close(self) -> None:
@@ -108,13 +112,46 @@ class Speaker:
 				speech.speak([message.speech])
 			onSpoken()
 
-	def play(self, setId: str, wordId: str, kind: RecordingKind | None, text: str) -> None:
+	def pronounce(
+		self,
+		setId: str,
+		wordId: str,
+		kind: RecordingKind | None,
+		text: str,
+		isVoiceChanging: bool = False,
+	) -> None:
+		"""Play a German text because the user asks for it: when asked again, slowly, and then as usual again.
+
+		:param setId: the word set
+		:param wordId: the word
+		:param kind: which recordings contain the text, None if it is never recorded
+		:param text: the text for the German voice
+		:param isVoiceChanging: whether to change the voice first; the slow pronunciation has the same voice
+		"""
+		key = setId, wordId, text
+		isSlow = self._pronounced == key
+		self.interrupt()
+		if isVoiceChanging and not isSlow:
+			self.changeVoice(setId, wordId)
+		self.play(setId, wordId, kind, text, isSlow)
+		if not isSlow:
+			self._pronounced = key
+
+	def play(
+		self,
+		setId: str,
+		wordId: str,
+		kind: RecordingKind | None,
+		text: str,
+		isSlow: bool = False,
+	) -> None:
 		"""Play a German text about a word.
 
 		:param setId: the word set
 		:param wordId: the word
 		:param kind: which recordings contain the text, None if it is never recorded
 		:param text: the text for the German voice
+		:param isSlow: whether to play slowly
 		"""
 		chosen: str = getOption("recordingVoice")
 		voice = self._turn if chosen == ALTERNATE_VOICES else RecordingVoice(chosen)
@@ -126,7 +163,11 @@ class Speaker:
 			files = []
 
 		def speakWithNvda() -> None:
-			if not self._isClosed:
-				speech.speak([LangChangeCommand("de"), text, LangChangeCommand(None)])
+			if self._isClosed:
+				return
+			sequence: list[SpeechCommand | str] = [LangChangeCommand("de"), text, LangChangeCommand(None)]
+			if isSlow:
+				sequence = [RateCommand(multiplier=SLOW_TEMPO), *sequence, RateCommand()]
+			speech.speak(sequence)
 
-		self._audio.play(files, text, getOption("voice"), speakWithNvda)
+		self._audio.play(files, text, getOption("voice"), isSlow, speakWithNvda)

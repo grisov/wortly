@@ -9,7 +9,7 @@ import unittest
 from dataclasses import replace
 from unittest.mock import patch
 
-from wortlySupport import REAL_CONFIGOBJ, CallbackCommand, LangChangeCommand, brailled, finishSpeaking, module, options, runDelayed, spoken, state
+from wortlySupport import REAL_CONFIGOBJ, CallbackCommand, LangChangeCommand, RateCommand, brailled, finishSpeaking, module, options, runDelayed, spoken, state
 from wortlySupport.case import ARZT, FIEBER, GEHEN, HELFEN, KOEPFE, PRAXIS, AddonTestCase, FakeAudio, makeWord
 
 trainerModule, speakerModule, messages = module("trainer"), module("speaker"), module("messages")
@@ -386,6 +386,36 @@ class TestFeedback(TrainerTestCase):
 		self.assertEqual(braille, "die Köpfe")
 		self.assertEqual(self.do(self.trainer.pronounce)[2], ["die Köpfe"])
 		self.assertIn("already", self.do(self.trainer.hint)[0])
+
+	def test_second_request_is_slow(self):
+		self.start(Exercise.WORD_BY_EAR, KOEPFE)
+		slow = self.audio.slow
+		for action, expected in (
+			(self.trainer.pronounce, False), (self.trainer.pronounce, True), (self.trainer.pronounce, False),
+			(self.trainer.repeatQuestion, False), (self.trainer.pronounce, False), (self.trainer.pronounce, True),
+			# The answer is played after it is checked
+			(self.trainer.proceed, False), (self.trainer.pronounce, False), (self.trainer.pronounce, True),
+		):
+			slow.clear()
+			self.do(action)
+			self.assertEqual(slow, [expected])
+
+	def test_checked_answer_begins_at_the_usual_tempo(self):
+		self.start(Exercise.DE_TO_UK, GEHEN)
+		self.do(self.trainer.pronounce)
+		self.answer("йти")
+		self.audio.slow.clear()
+		self.do(self.trainer.pronounce)
+		self.do(self.trainer.pronounce)
+		self.assertEqual(self.audio.slow, [False, True])
+
+	def test_nvda_speaks_slowly_without_a_german_voice(self):
+		self.start(Exercise.WORD_BY_EAR, KOEPFE)
+		self.audio.isAvailable = False
+		self.do(self.trainer.pronounce)
+		self.assertFalse(any(isinstance(item, RateCommand) for item in spoken[-1]))
+		self.do(self.trainer.pronounce)
+		self.assertEqual([item.value for item in spoken[-1] if isinstance(item, RateCommand)], [0.65, 1])
 
 	def test_hint(self):
 		self.start(Exercise.UK_TO_DE, KOEPFE)

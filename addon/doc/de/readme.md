@@ -26,7 +26,7 @@ Noch schneller geht es so: Öffnen Sie in NVDA den Dialog für die Tastenbefehle
 ## Tasten im Trainingsfenster
 * Eingabetaste: die Antwort prüfen, danach zum nächsten Wort gehen.
 * F2: die Frage wiederholen. Wenn die Übungen während des Trainings wechseln, wird auch der Name der Übung genannt.
-* F3: Aussprache. Vor dem Prüfen der Antwort funktioniert sie nur, wenn die Frage selbst ein deutsches Wort ist.
+* F3: Aussprache. Drücken Sie F3 noch einmal, um dasselbe langsam zu hören. Vor dem Prüfen der Antwort funktioniert sie nur, wenn die Frage selbst ein deutsches Wort ist.
 * F4: Hinweis, jedes Mal ein Buchstabe mehr. In den Übungen mit Artikel ist der erste Hinweis der ganze Artikel, bei den fehlenden Buchstaben füllt ein Hinweis die nächste Lücke, bei den drei Formen der Verben nennt er die nächste Form.
 * F5: die richtige Antwort buchstabieren, nachdem Ihre Antwort geprüft wurde.
 * F6: Stand des Trainings.
@@ -103,7 +103,7 @@ An jedem Trainingstag kopiert die Erweiterung außerdem den Lernfortschritt und 
 ## Wörter kennenlernen
 Der Schalter „Wörter kennenlernen“ im Startfenster öffnet die Wörter des gewählten Lernsets, damit Sie sie vor dem Training anhören können. Das erste Element ist die Liste der Wörter, zum Beispiel „der Arzt - лікар“. Danach folgt ein schreibgeschütztes Feld mit allem über das gewählte Wort: Artikel, Plural oder die drei Formen eines Verbs, alle Übersetzungen, die Synonyme, ein Beispiel mit Übersetzung und Ihr Lernfortschritt in jeder Übung.
 
-* F3 oder Eingabetaste in der Liste: Aussprache des Wortes mit seinem Artikel.
+* F3 oder Eingabetaste in der Liste: Aussprache des Wortes mit seinem Artikel. Wird F3, F4 oder F6 noch einmal gedrückt, ist dasselbe langsam zu hören.
 * F4: Aussprache des Plurals eines Substantivs oder der drei Formen eines Verbs.
 * F5: das Wort buchstabieren.
 * F6: Aussprache des Beispiels.

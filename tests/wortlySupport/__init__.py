@@ -119,6 +119,13 @@ class LangChangeCommand(_Command):
 	"""Stands for the command of NVDA that changes the language."""
 
 
+class RateCommand(_Command):
+	"""Stands for the command of NVDA that changes the rate."""
+
+	def __init__(self, multiplier: float = 1) -> None:
+		super().__init__(multiplier)
+
+
 class CallbackCommand(_Command):
 	"""Stands for the command of NVDA that calls a function when the speech reaches it."""
 
@@ -357,7 +364,7 @@ def _installNvda() -> None:
 	_module("ui", message=messages.append)
 	_module("nvwave", WavePlayer=FakePlayer)
 	extensions = _module("speech.extensions", pre_speechCanceled=_Action(), pre_speech=_Action())
-	commands = _module("speech.commands", LangChangeCommand=LangChangeCommand, CallbackCommand=CallbackCommand)
+	commands = _module("speech.commands", LangChangeCommand=LangChangeCommand, RateCommand=RateCommand, SpeechCommand=_Command, CallbackCommand=CallbackCommand)
 	_module(
 		"speech",
 		extensions=extensions,

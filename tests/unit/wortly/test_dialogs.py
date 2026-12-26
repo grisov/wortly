@@ -434,7 +434,18 @@ class TestWindows(WindowTestCase):
 		with patch.object(module("speaker"), "findRecordings", find):
 			for _number in range(4):
 				self.press(wx.WXK_F3, focus=dialog.wordsList)
-		self.assertEqual(voices, [voices[0], voices[0].other] * 2)
+		# The slow repetition has the same voice
+		self.assertEqual(voices, [voices[0]] * 2 + [voices[0].other] * 2)
+		self.assertEqual(self.manager._audio.slow[-4:], [False, True] * 2)
+
+	def test_only_the_same_text_is_repeated_slowly(self):
+		dialog, slow = self.browse(), self.manager._audio.slow
+		for key in (wx.WXK_F3, wx.WXK_F4, wx.WXK_F4, wx.WXK_F6, wx.WXK_F6, wx.WXK_F3):
+			self.press(key, focus=dialog.wordsList)
+		self.choose(dialog, "helfen")
+		self.choose(dialog, "arzt")
+		self.press(wx.WXK_F3, focus=dialog.wordsList)
+		self.assertEqual(slow, [False, False, True, False, True, False, False])
 
 	def test_start_dialog_returns_after_the_words(self):
 		self.browse("a1/reisen").Close()

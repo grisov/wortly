@@ -92,11 +92,13 @@ class FakeAudio:
 	def __init__(self) -> None:
 		self.played: list[str] = []
 		self.files: list[Any] = []
+		self.slow: list[bool] = []
 		self.stops = 0
 		self.isAvailable = True
 
-	def play(self, files: Any, text: str, voiceId: str, onUnavailable: Any) -> None:
+	def play(self, files: Any, text: str, voiceId: str, isSlow: bool, onUnavailable: Any) -> None:
 		self.files = list(files)
+		self.slow.append(isSlow)
 		if self.isAvailable:
 			self.played.append(text)
 		else:

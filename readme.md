@@ -26,7 +26,7 @@ To begin even faster, open the NVDA Input gestures dialog, category "Wortly - Ge
 ## Keys of the training window
 * Enter: check the answer, then go to the next word.
 * F2: repeat the question. If the exercises change during the training, the name of the exercise is told too.
-* F3: pronunciation. Before the answer is checked it works only if the question itself is a German word.
+* F3: pronunciation. Press F3 again to hear the same slowly. Before the answer is checked it works only if the question itself is a German word.
 * F4: hint, one more letter each time. In the exercises with articles the first hint is the whole article, in missing letters a hint fills the next gap, in three forms of verbs it tells the next form.
 * F5: spell the right answer after your answer is checked.
 * F6: progress of the training.
@@ -103,7 +103,7 @@ Once a day of training the add-on also copies the progress and your own answers 
 ## Getting to know the words
 The button "Get to know the words" in the start dialog opens the words of the chosen set, so you can listen to them before the training. The first control is the list of words, for example "der Arzt - лікар". The next one is a read-only field with everything about the selected word: the article, the plural or the three forms of a verb, all translations, the synonyms, an example with its translation and your progress in each exercise.
 
-* F3 or Enter in the list: pronunciation of the word with its article.
+* F3 or Enter in the list: pronunciation of the word with its article. If F3, F4 or F6 is pressed again, the same is played slowly.
 * F4: pronunciation of the plural of a noun or of the three forms of a verb.
 * F5: spell the word.
 * F6: pronunciation of the example.

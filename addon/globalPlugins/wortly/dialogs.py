@@ -567,9 +567,10 @@ class WordsDialog(ActionDialog):
 		self._showDetails()
 
 	def pronounce(self) -> None:
-		"""Play the word with its article. If the voices take turns, another one says it each time."""
-		self._speaker.changeVoice(self._wordSet.id, self._word.id)
-		self._play(RecordingKind.ARTICLE if self._word.article else RecordingKind.WORD, self._word.full)
+		"""Play the word with its article, when asked again slowly.
+		If the voices take turns, another one says it each next time."""
+		kind = RecordingKind.ARTICLE if self._word.article else RecordingKind.WORD
+		self._play(kind, self._word.full, isVoiceChanging=True)
 
 	def pronounceForms(self) -> None:
 		"""Play the plural of a noun or the three forms of a verb."""
@@ -587,9 +588,8 @@ class WordsDialog(ActionDialog):
 		"""Play the German example, it is never recorded."""
 		self._play(None, self._word.example["de"])
 
-	def _play(self, kind: RecordingKind | None, text: str) -> None:
-		self._speaker.interrupt()
-		self._speaker.play(self._wordSet.id, self._word.id, kind, text)
+	def _play(self, kind: RecordingKind | None, text: str, isVoiceChanging: bool = False) -> None:
+		self._speaker.pronounce(self._wordSet.id, self._word.id, kind, text, isVoiceChanging)
 
 	def spell(self) -> None:
 		"""Spell the word with its article."""
