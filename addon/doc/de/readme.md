@@ -21,7 +21,7 @@ Dies ist eine frühe Entwicklungsversion mit 19 Lernsets, insgesamt 444 Einträg
 4. Drücken Sie die Eingabetaste, um die Antwort zu prüfen, und noch einmal die Eingabetaste, um zum nächsten Wort zu gehen. Wenn Sie die Antwort nicht wissen, lassen Sie das Feld leer und drücken Sie die Eingabetaste: Die richtige Antwort wird genannt und ein Fehler gezählt.
 5. Am Ende hören Sie das Ergebnis. Wenn es Fehler gab, gibt es auch eine Liste der schwierigen Wörter und den Schalter „Fehler noch einmal üben“. Schließen Sie das Fenster mit Escape und kommen Sie morgen wieder.
 
-Noch schneller geht es so: Öffnen Sie in NVDA den Dialog für die Tastenbefehle, Kategorie „Wortly - Trainer für deutsche Wörter“, und weisen Sie dem Befehl „Heutiges Training von Wortly starten“ oder „Wortly öffnen“ eine Tastenkombination zu.
+Noch schneller geht es so: Öffnen Sie in NVDA den Dialog für die Tastenbefehle, Kategorie „Wortly“, und weisen Sie dem Befehl „Heutiges Training von Wortly starten“ oder „Wortly öffnen“ eine Tastenkombination zu.
 
 ## Tasten im Trainingsfenster
 * Eingabetaste: die Antwort prüfen, danach zum nächsten Wort gehen.
@@ -140,7 +140,7 @@ Wenn Sie in der Zeit, die in den Einstellungen gewählt ist, nicht trainiert hab
 Die Erinnerung unterbricht nie ein Training oder einen Dialog von NVDA.
 
 ## Einstellungen
-Die Kategorie „Wortly - Trainer für deutsche Wörter“ in den NVDA-Einstellungen bietet diese Optionen:
+Die Kategorie „Wortly“ in den NVDA-Einstellungen bietet diese Optionen:
 
 * Stimme der Aufnahmen: Standardmäßig wechseln sich die weibliche und die männliche Stimme ab, oder Sie wählen eine davon. Wenn ein Wort nicht mit dieser Stimme aufgenommen ist, wird eine andere Aufnahme abgespielt.
 * Deutsche Stimme für Wörter ohne Aufnahmen.

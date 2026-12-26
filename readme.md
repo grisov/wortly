@@ -21,7 +21,7 @@ This is an early development version with 19 word sets, 444 entries in total. Th
 4. Press Enter to check the answer, and Enter again to go to the next word. If you do not know the answer, leave the field empty and press Enter: the right answer is told and a mistake is counted.
 5. At the end you hear the result. If there were mistakes, there is also a list of the hard words and the button "Practise the mistakes again". Press Escape to close the window and come back tomorrow.
 
-To begin even faster, open the NVDA Input gestures dialog, category "Wortly - German vocabulary trainer", and assign a gesture to the command "Start today's training of Wortly" or "Open Wortly".
+To begin even faster, open the NVDA Input gestures dialog, category "Wortly", and assign a gesture to the command "Start today's training of Wortly" or "Open Wortly".
 
 ## Keys of the training window
 * Enter: check the answer, then go to the next word.
@@ -140,7 +140,7 @@ If you have not trained for the time chosen in the settings and there is somethi
 The reminder never interrupts a training or a dialog of NVDA.
 
 ## Settings
-The panel "Wortly - German vocabulary trainer" in the NVDA settings has these options:
+The panel "Wortly" in the NVDA settings has these options:
 
 * Voice of the recordings: the female and the male voice take turns by default, or choose one of them. If a word is not recorded with this voice, another recording is played.
 * German voice for the words without recordings.
