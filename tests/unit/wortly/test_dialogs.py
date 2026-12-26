@@ -483,7 +483,7 @@ class TestWindows(WindowTestCase):
 		tabOrder = controls(dialog)
 		self.assertEqual(tabOrder[:4], [dialog.questionField, dialog.answerField, dialog.proceedButton, dialog.resultField])
 		self.assertEqual(
-			[button.GetLabel()[-3:-1] for button in tabOrder[4:-1]], ["F2", "F3", "F4", "F5", "F6"],
+			[button.GetLabel()[-3:-1] for button in tabOrder[4:-1]], ["F2", "F3", "F4", "F5", "F6", "F7", "F8"],
 		)
 		self.assertEqual(tabOrder[-1].GetId(), wx.ID_CLOSE)
 		self.assertIs(dialog.GetDefaultItem(), dialog.proceedButton)
@@ -743,6 +743,22 @@ class TestWindows(WindowTestCase):
 		self.manager.terminate()
 		self.assertIsNone(self.manager._window)
 		self.assertEqual(audio.played[-1], "terminated")
+
+	def test_own_answer_works_in_the_next_training_and_is_listed(self):
+		for change in (True, False):
+			self.startTraining(Exercise.DE_TO_UK, newWords=1)
+			word = self.window._trainer._session.word
+			self.window.answerField.SetValue("моє слово")
+			self.press(wx.WXK_RETURN)
+			if change:
+				self.assertIn("Wrong.", self.window.resultField.GetValue())
+				self.press(wx.WXK_F7)
+			self.assertIn("Right.", self.window.resultField.GetValue())
+			self.window.Close()
+			next(self.folder.rglob("progress.json")).unlink()
+		self.manager._browse(next(item for item in windows.loadWordSets(windows.WORDS_FOLDER)[0] if item.id == "a1/arzt"), Exercise.DE_TO_UK)
+		described = next(item for item in self.window._wordSet.words if item.id == word.id)
+		self.assertIn("моє слово", described.ukAlso)
 
 	def test_titles_are_in_the_language_of_nvda(self):
 		wordSet = replace(windows.loadWordSets(windows.WORDS_FOLDER)[0][0], title={"uk": "У лікаря", "de": "Beim Arzt"})

@@ -39,6 +39,8 @@ class Record(NamedTuple):
 	exercise: str
 	skill: str
 	right: bool
+	# Whether the user has changed what is right, so this record replaces the previous one of the same answer
+	corrected: bool = False
 
 	@property
 	def day(self) -> str:
@@ -57,7 +59,7 @@ def _parse(line: bytes) -> Record | None:
 		date.fromisoformat(texts[0][:10])
 	except (ValueError, KeyError, TypeError, RecursionError):
 		return None
-	return Record(*texts, right)
+	return Record(*texts, right, data.get("corrected") is True)
 
 
 def readHistory(file: Path, since: date) -> Iterator[Record]:
@@ -180,16 +182,23 @@ def _isLearned(found: Iterable[Card | None]) -> bool:
 
 
 def _joinAnswers(history: Iterable[Record]) -> Iterator[list[Record]]:
-	"""Join the records of one answer: a noun with its article has two of them."""
+	"""Join the records of one answer: a noun with its article has two of them.
+	The history begins with the newest record, so a corrected answer comes before the one that it replaces.
+	"""
 	answer: list[Record] = []
+	isReplaced = False
 	for record in history:
 		if answer and (
-			record[:4] != answer[0][:4] or record.skill in [previous.skill for previous in answer]
+			record[:4] != answer[0][:4]
+			or record.corrected != answer[0].corrected
+			or record.skill in [previous.skill for previous in answer]
 		):
-			yield answer
+			if not isReplaced:
+				yield answer
+			isReplaced = answer[0].corrected
 			answer = []
 		answer.append(record)
-	if answer:
+	if answer and not isReplaced:
 		yield answer
 
 

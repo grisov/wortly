@@ -30,9 +30,21 @@ To begin even faster, open the NVDA Input gestures dialog, category "Wortly - Ge
 * F4: hint, one more letter each time. In the exercises with articles the first hint is the whole article, in missing letters a hint fills the next gap, in three forms of verbs it tells the next form.
 * F5: spell the right answer after your answer is checked.
 * F6: progress of the training.
+* F7: your answer is right too. The add-on saves your translation and accepts it from now on. Press F7 again to take it back.
+* F8: copy the word and your answer to report a mistake.
 * Escape: close the window. All checked answers are already saved.
 
 The same actions are available as buttons. The window also has read-only fields with the question and with the result, where you can review the text letter by letter.
+
+## Your own right answers and mistakes in words
+If the add-on does not know your translation, but you are sure that it is right, press F7 after the answer is checked. The mistake is cancelled, also in the progress and in the statistics, and the translation is accepted in all sets that contain this word.
+
+* It works in the exercises in which you translate: from German into Ukrainian, from Ukrainian into German and nouns with the article from Ukrainian. In the last one type the noun with its article.
+* If you typed several translations separated by commas, all the unknown ones are saved.
+* F7 can also take back a translation saved earlier: type it again, check the answer and press F7.
+* The window "Getting to know the words" lists the saved translations together with the others.
+
+If a word, its translation or its pronunciation is wrong, press F8 after the answer is checked. The word, the exercise, the question, the right answer and your answer are copied to the clipboard. Paste them into a message to the author of the add-on or to the person who gave it to you, and tell what is wrong. The add-on itself sends nothing.
 
 ## Typing the answers
 * Without a German keyboard layout type ae, oe, ue and ss instead of ä, ö, ü and ß. A plain a, o or u instead of a letter with an umlaut is a mistake.
@@ -83,7 +95,7 @@ Some words are not asked in every exercise: nouns without a plural in the plural
 
 A word begins at level 0, each right repetition raises it, a mistake returns it to level 0, and the highest level is 5.
 
-The progress is stored in the folder `wortly` of the NVDA user configuration: `progress.json` and the history of answers `history.jsonl`. If the progress file is damaged, it is kept under another name.
+The progress is stored in the folder `wortly` of the NVDA user configuration: `progress.json`, your own right answers `answers.json` and the history of answers `history.jsonl`. If the file of the progress or of your answers is damaged, it is kept under another name.
 
 ## Getting to know the words
 The button "Get to know the words" in the start dialog opens the words of the chosen set, so you can listen to them before the training. The first control is the list of words, for example "der Arzt - лікар". The next one is a read-only field with everything about the selected word: the article, the plural or the three forms of a verb, all translations, the synonyms, an example with its translation and your progress in each exercise.

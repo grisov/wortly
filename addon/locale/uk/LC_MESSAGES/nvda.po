@@ -924,3 +924,78 @@ msgid_plural "{count} word sets, {size} MB"
 msgstr[0] "{count} набір слів, {size} МБ"
 msgstr[1] "{count} набори слів, {size} МБ"
 msgstr[2] "{count} наборів слів, {size} МБ"
+
+#. Translators: Spoken when the user has marked the own translation as right, the new result follows
+#, python-brace-format
+msgid "Saved as a right answer: {text}."
+msgstr "Збережено як правильну відповідь: {text}."
+
+#. Translators: Spoken when the user has taken back the own translation, the new result follows
+#, python-brace-format
+msgid "Not a right answer any more: {text}."
+msgstr "Більше не є правильною відповіддю: {text}."
+
+#. Translators: Spoken when the user wants to mark the answer as right too early
+msgid "First check your answer."
+msgstr "Спершу перевірте свою відповідь."
+
+#. Translators: Spoken when the user wants to mark a right answer as right
+msgid "This answer is already right."
+msgstr "Ця відповідь уже правильна."
+
+#. Translators: Spoken when the user wants to mark a German noun without its article as right
+msgid "In this exercise only a noun with its article can be saved."
+msgstr "У цій вправі можна зберегти лише іменник з артиклем."
+
+#. Translators: Spoken when the answer can't be marked as right, F8 is a key
+msgid "Only another translation can be saved as a right answer. To report a mistake, copy the word and your answer with F8."
+msgstr "Зберегти як правильну відповідь можна лише інший переклад. Щоб повідомити про помилку, скопіюйте слово і свою відповідь клавішею F8."
+
+#. Translators: A line of the copied report about a mistake in a word
+#, python-brace-format
+msgid "Word: {text}"
+msgstr "Слово: {text}"
+
+#. Translators: A line of the copied report about a mistake in a word
+#, python-brace-format
+msgid "Exercise: {text}"
+msgstr "Вправа: {text}"
+
+#. Translators: A line of the copied report about a mistake in a word
+#, python-brace-format
+msgid "Question: {text}"
+msgstr "Запитання: {text}"
+
+#. Translators: A line of the copied report about a mistake in a word
+#, python-brace-format
+msgid "Right answer: {text}"
+msgstr "Правильна відповідь: {text}"
+
+#. Translators: A line of the copied report about a mistake in a word
+#, python-brace-format
+msgid "My answer: {text}"
+msgstr "Моя відповідь: {text}"
+
+#. Translators: The last line of the copied report about a mistake in a word, the user continues it
+msgid "What is wrong:"
+msgstr "Що не так:"
+
+#. Translators: Spoken when the user wants to copy the word and the answer too early
+msgid "The word can be copied after the answer is checked."
+msgstr "Слово можна скопіювати після перевірки відповіді."
+
+#. Translators: Spoken when the word and the answer are copied to the clipboard
+msgid "The word and your answer are copied. Paste them into a letter and tell what is wrong."
+msgstr "Слово і вашу відповідь скопійовано. Вставте їх у лист і напишіть, що не так."
+
+#. Translators: An error message
+msgid "The word could not be copied."
+msgstr "Не вдалося скопіювати слово."
+
+#. Translators: A button of the training window, F7 is its key
+msgid "My answer is right too (F7)"
+msgstr "Моя відповідь теж правильна (F7)"
+
+#. Translators: A button of the training window, F8 is its key
+msgid "Copy the word and my answer (F8)"
+msgstr "Скопіювати слово і мою відповідь (F8)"

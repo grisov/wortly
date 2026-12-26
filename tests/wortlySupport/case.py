@@ -17,6 +17,7 @@ from . import (
 	ROOT,
 	beeps,
 	brailled,
+	copied,
 	delayed,
 	dialogAnswers,
 	dialogs,
@@ -112,14 +113,14 @@ class AddonTestCase(unittest.TestCase):
 	"""Every test begins with the default options, an empty folder and nothing recorded."""
 
 	def setUp(self) -> None:
-		records = (spoken, brailled, waitingCallbacks, queued, delayed, dialogs, dialogAnswers, players, errors, refreshed, messages, beeps)
+		records = (spoken, brailled, waitingCallbacks, queued, delayed, dialogs, dialogAnswers, players, errors, refreshed, messages, beeps, copied)
 		for record in records:
 			record.clear()
 		options.clear()
 		progressBars.update(progressBarOutputMode="beep", reportBackgroundProgressBars=False)
 		options.update(voice="", recordingVoice="alternate", recordingsFolder="", downloadRecordings="ask", newWords=7, dailyLimit=40, checkUpdates=True)
 		state.speechMode, state.callbacks, state.canWrite, state.isInstalled = 2, True, True, False
-		state.language = "uk"
+		state.language, state.canCopy = "uk", True
 		module("configuration").getDefaultRecordingsFolder.cache_clear()
 		self.addCleanup(module("configuration").getDefaultRecordingsFolder.cache_clear)
 		self.folder = Path(tempfile.mkdtemp(prefix="wortly-test-"))

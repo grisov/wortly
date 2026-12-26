@@ -12,9 +12,10 @@ from typing import NamedTuple
 import addonHandler
 from logHandler import log
 
-from .answers import ArticleFlaw, ArticleMatch, Edit, Flaw, PartMatch
+from .answers import ArticleFlaw, ArticleMatch, Edit, Flaw, PartMatch, clean
 from .conjugation import PERSONS, Part, Tense
 from .exercises import GAP, Exercise, Question
+from .ownanswers import OwnChange
 from .overview import Answers, Overview, WordCount
 from .repetition import INTERVALS, Progress, Skill
 from .session import Outcome, Session
@@ -414,6 +415,59 @@ def getFeedback(outcome: Outcome, isAnswerPlayed: bool) -> Message:
 		return " ".join(part for part in parts if part)
 
 	return Message(build(getLetterName, not isAnswerPlayed), build(_showLetter, withAnswer=True))
+
+
+def getOwnChange(change: OwnChange, answer: str) -> str:
+	"""Tell what has happened when the user wanted the answer to be right.
+
+	:param change: what is done
+	:param answer: the typed answer
+	:return: the translated message
+	"""
+	return {
+		# Translators: Spoken when the user has marked the own translation as right, the new result follows
+		OwnChange.ADDED: _("Saved as a right answer: {text}."),
+		# Translators: Spoken when the user has taken back the own translation, the new result follows
+		OwnChange.REMOVED: _("Not a right answer any more: {text}."),
+		# Translators: Spoken when the user wants to mark the answer as right too early
+		OwnChange.NOT_CHECKED: _("First check your answer."),
+		# Translators: Spoken when the user wants to mark a right answer as right
+		OwnChange.ALREADY_RIGHT: _("This answer is already right."),
+		# Translators: Spoken when the user wants to mark a German noun without its article as right
+		OwnChange.ARTICLE_MISSING: _("In this exercise only a noun with its article can be saved."),
+		# Translators: Spoken when the answer can't be marked as right, F8 is a key
+		OwnChange.UNSUITABLE: _(
+			"Only another translation can be saved as a right answer. "
+			"To report a mistake, copy the word and your answer with F8.",
+		),
+	}[change].format(text=clean(answer))
+
+
+def getReport(session: Session, outcome: Outcome, version: str) -> str:
+	"""Describe a word and the answer for a letter to the author of the add-on.
+
+	:param session: the training session
+	:param outcome: the result of the answer
+	:param version: the version of the add-on
+	:return: the lines of the text
+	"""
+	question = outcome.question
+	lines = [
+		f"Wortly {version}, {question.setId}, {question.word.id}",
+		# Translators: A line of the copied report about a mistake in a word
+		_("Word: {text}").format(text=question.word.full),
+		# Translators: A line of the copied report about a mistake in a word
+		_("Exercise: {text}").format(text=getExerciseName(question.exercise)),
+		# Translators: A line of the copied report about a mistake in a word
+		_("Question: {text}").format(text=getQuestion(session).braille),
+		# Translators: A line of the copied report about a mistake in a word
+		_("Right answer: {text}").format(text=getRightAnswer(question)),
+		# Translators: A line of the copied report about a mistake in a word
+		_("My answer: {text}").format(text=clean(outcome.answer) or "-"),
+		# Translators: The last line of the copied report about a mistake in a word, the user continues it
+		_("What is wrong:") + " ",
+	]
+	return "\r\n".join(lines)
 
 
 def getSessionProgress(session: Session) -> str:

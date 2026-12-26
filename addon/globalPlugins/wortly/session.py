@@ -22,7 +22,8 @@ from .answers import (
 	clean,
 )
 from .exercises import GAP, Exercise, Question, chooseGaps
-from .repetition import Card, Progress, Skill, spreadWords
+from .ownanswers import OwnAnswers, OwnChange
+from .repetition import Card, CardKey, Progress, Skill, spreadWords
 from .wordsets import Word
 
 # A question with a mistake comes back after this number of other ones
@@ -80,6 +81,16 @@ class Outcome:
 		return tuple(mark.skill for mark in self.marks if mark.revealed)
 
 
+@dataclass(frozen=True)
+class _State:
+	"""What an answer changes, to be able to judge it again."""
+
+	cards: dict[CardKey, Card | None]
+	queue: list[Question]
+	rightQuestions: set[Question]
+	mistakes: Counter[Question]
+
+
 def _isInUkrainian(question: Question) -> bool:
 	"""Whether the answer is typed in Ukrainian."""
 	return question.exercise is Exercise.DE_TO_UK
@@ -93,6 +104,7 @@ class Session:
 		questions: Sequence[Question],
 		progress: Progress,
 		getToday: Callable[[], date] = date.today,
+		own: OwnAnswers | None = None,
 	) -> None:
 		"""Start the session with the first question.
 
@@ -100,8 +112,10 @@ class Session:
 			the answers in Ukrainian are the last, so the keyboard layout is changed only once
 		:param progress: the progress updated by the answers
 		:param getToday: returns the current day
+		:param own: the answers saved by the user as right
 		"""
 		super().__init__()
+		self.own = own or OwnAnswers()
 		self._progress = progress
 		self._getToday = getToday
 		self._queue = sorted(spreadWords(questions), key=_isInUkrainian)
@@ -190,7 +204,9 @@ class Session:
 		:param answer: the typed answer, empty if the user does not know it
 		:return: the result
 		"""
-		word, exercise = self.word, self.exercise
+		self._previous = self._getState()
+		exercise = self.exercise
+		word = self.own.extend(self.word, exercise.withArticle)
 		article: ArticleMatch | None = None
 		verbParts: tuple[PartMatch, ...] = ()
 		isWholeRevealed = self._hintSteps == len(self._hints)
@@ -230,6 +246,37 @@ class Session:
 			sameLanguage = sum(_isInUkrainian(question) == isInUkrainian for question in self._queue)
 			self._queue.insert(min(REPEAT_AFTER, sameLanguage), self.question)
 		return outcome
+
+	def _getState(self) -> _State:
+		keys = [(self.question.setId, self.word.id, skill) for skill in self.question.skills]
+		return _State(
+			{key: self._progress.cards.get(key) for key in keys},
+			list(self._queue),
+			set(self._rightQuestions),
+			Counter(self._mistakes),
+		)
+
+	def changeOwnAnswer(self) -> OwnChange:
+		"""Save the checked answer as a right one and judge it again, or take this back if it was saved before.
+
+		:return: what is done; if the answer is saved or forgotten, the outcome is a new one
+		"""
+		outcome = self.outcome
+		if outcome is None:
+			return OwnChange.NOT_CHECKED
+		change = self.own.change(self.question, outcome.answer, outcome.match.right, outcome.typedRight)
+		if change in (OwnChange.ADDED, OwnChange.REMOVED):
+			previous = self._previous
+			for key, card in previous.cards.items():
+				if card is None:
+					self._progress.cards.pop(key, None)
+				else:
+					self._progress.cards[key] = card
+			self._queue = previous.queue
+			self._rightQuestions = previous.rightQuestions
+			self._mistakes = previous.mistakes
+			self.check(outcome.answer)
+		return change
 
 	def _mark(self, skill: Skill, typedRight: bool, isHinted: bool, isRevealed: bool) -> Mark:
 		"""Update the progress of a skill. An answer revealed by the hints counts as a mistake."""

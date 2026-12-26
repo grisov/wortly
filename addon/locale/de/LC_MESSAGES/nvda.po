@@ -897,3 +897,78 @@ msgid "{count} word set, {size} MB"
 msgid_plural "{count} word sets, {size} MB"
 msgstr[0] "{count} Lernset, {size} MB"
 msgstr[1] "{count} Lernsets, {size} MB"
+
+#. Translators: Spoken when the user has marked the own translation as right, the new result follows
+#, python-brace-format
+msgid "Saved as a right answer: {text}."
+msgstr "Als richtige Antwort gespeichert: {text}."
+
+#. Translators: Spoken when the user has taken back the own translation, the new result follows
+#, python-brace-format
+msgid "Not a right answer any more: {text}."
+msgstr "Keine richtige Antwort mehr: {text}."
+
+#. Translators: Spoken when the user wants to mark the answer as right too early
+msgid "First check your answer."
+msgstr "Prüfen Sie zuerst Ihre Antwort."
+
+#. Translators: Spoken when the user wants to mark a right answer as right
+msgid "This answer is already right."
+msgstr "Diese Antwort ist bereits richtig."
+
+#. Translators: Spoken when the user wants to mark a German noun without its article as right
+msgid "In this exercise only a noun with its article can be saved."
+msgstr "In dieser Übung kann nur ein Substantiv mit seinem Artikel gespeichert werden."
+
+#. Translators: Spoken when the answer can't be marked as right, F8 is a key
+msgid "Only another translation can be saved as a right answer. To report a mistake, copy the word and your answer with F8."
+msgstr "Nur eine andere Übersetzung kann als richtige Antwort gespeichert werden. Um einen Fehler zu melden, kopieren Sie das Wort und Ihre Antwort mit F8."
+
+#. Translators: A line of the copied report about a mistake in a word
+#, python-brace-format
+msgid "Word: {text}"
+msgstr "Wort: {text}"
+
+#. Translators: A line of the copied report about a mistake in a word
+#, python-brace-format
+msgid "Exercise: {text}"
+msgstr "Übung: {text}"
+
+#. Translators: A line of the copied report about a mistake in a word
+#, python-brace-format
+msgid "Question: {text}"
+msgstr "Frage: {text}"
+
+#. Translators: A line of the copied report about a mistake in a word
+#, python-brace-format
+msgid "Right answer: {text}"
+msgstr "Richtige Antwort: {text}"
+
+#. Translators: A line of the copied report about a mistake in a word
+#, python-brace-format
+msgid "My answer: {text}"
+msgstr "Meine Antwort: {text}"
+
+#. Translators: The last line of the copied report about a mistake in a word, the user continues it
+msgid "What is wrong:"
+msgstr "Was ist falsch:"
+
+#. Translators: Spoken when the user wants to copy the word and the answer too early
+msgid "The word can be copied after the answer is checked."
+msgstr "Das Wort kann kopiert werden, nachdem die Antwort geprüft wurde."
+
+#. Translators: Spoken when the word and the answer are copied to the clipboard
+msgid "The word and your answer are copied. Paste them into a letter and tell what is wrong."
+msgstr "Das Wort und Ihre Antwort sind kopiert. Fügen Sie sie in eine Nachricht ein und schreiben Sie, was falsch ist."
+
+#. Translators: An error message
+msgid "The word could not be copied."
+msgstr "Das Wort konnte nicht kopiert werden."
+
+#. Translators: A button of the training window, F7 is its key
+msgid "My answer is right too (F7)"
+msgstr "Meine Antwort ist auch richtig (F7)"
+
+#. Translators: A button of the training window, F8 is its key
+msgid "Copy the word and my answer (F8)"
+msgstr "Wort und meine Antwort kopieren (F8)"

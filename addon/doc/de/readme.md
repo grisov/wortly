@@ -30,9 +30,21 @@ Noch schneller geht es so: Öffnen Sie in NVDA den Dialog für die Tastenbefehle
 * F4: Hinweis, jedes Mal ein Buchstabe mehr. In den Übungen mit Artikel ist der erste Hinweis der ganze Artikel, bei den fehlenden Buchstaben füllt ein Hinweis die nächste Lücke, bei den drei Formen der Verben nennt er die nächste Form.
 * F5: die richtige Antwort buchstabieren, nachdem Ihre Antwort geprüft wurde.
 * F6: Stand des Trainings.
+* F7: Ihre Antwort ist auch richtig. Die Erweiterung speichert Ihre Übersetzung und akzeptiert sie von nun an. Ein weiterer Druck auf F7 nimmt das zurück.
+* F8: das Wort und Ihre Antwort kopieren, um einen Fehler zu melden.
 * Escape: das Fenster schließen. Alle geprüften Antworten sind bereits gespeichert.
 
 Dieselben Aktionen gibt es auch als Schalter. Das Fenster enthält außerdem schreibgeschützte Felder mit der Frage und mit dem Ergebnis, in denen Sie den Text Buchstabe für Buchstabe lesen können.
+
+## Eigene richtige Antworten und Fehler in Wörtern
+Wenn die Erweiterung Ihre Übersetzung nicht kennt, Sie aber sicher sind, dass sie richtig ist, drücken Sie nach dem Prüfen der Antwort F7. Der Fehler wird zurückgenommen, auch im Lernfortschritt und in der Statistik, und die Übersetzung wird in allen Lernsets akzeptiert, die dieses Wort enthalten.
+
+* Das funktioniert in den Übungen, in denen Sie übersetzen: vom Deutschen ins Ukrainische, vom Ukrainischen ins Deutsche und Substantive mit Artikel aus dem Ukrainischen. Geben Sie in der letzten das Substantiv mit seinem Artikel ein.
+* Wenn Sie mehrere Übersetzungen durch Kommas getrennt eingegeben haben, werden alle unbekannten gespeichert.
+* Mit F7 können Sie auch eine früher gespeicherte Übersetzung zurücknehmen: Geben Sie sie erneut ein, prüfen Sie die Antwort und drücken Sie F7.
+* Das Fenster „Wörter kennenlernen“ führt die gespeicherten Übersetzungen zusammen mit den anderen auf.
+
+Wenn ein Wort, seine Übersetzung oder seine Aussprache falsch ist, drücken Sie nach dem Prüfen der Antwort F8. Das Wort, die Übung, die Frage, die richtige Antwort und Ihre Antwort werden in die Zwischenablage kopiert. Fügen Sie sie in eine Nachricht an den Autor der Erweiterung oder an die Person ein, von der Sie sie erhalten haben, und schreiben Sie, was falsch ist. Die Erweiterung selbst sendet nichts.
 
 ## Eingabe der Antworten
 * Ohne deutsche Tastaturbelegung geben Sie ae, oe, ue und ss statt ä, ö, ü und ß ein. Ein einfaches a, o oder u statt eines Umlauts ist ein Fehler.
@@ -83,7 +95,7 @@ Manche Wörter werden nicht in jeder Übung abgefragt: Substantive ohne Plural n
 
 Ein Wort beginnt auf Stufe 0, jede richtige Wiederholung erhöht die Stufe, ein Fehler setzt sie auf 0 zurück, und die höchste Stufe ist 5.
 
-Der Lernfortschritt wird im Ordner `wortly` der Benutzerkonfiguration von NVDA gespeichert: `progress.json` und der Verlauf der Antworten `history.jsonl`. Wenn die Datei mit dem Lernfortschritt beschädigt ist, wird sie unter einem anderen Namen aufbewahrt.
+Der Lernfortschritt wird im Ordner `wortly` der Benutzerkonfiguration von NVDA gespeichert: `progress.json`, Ihre eigenen richtigen Antworten `answers.json` und der Verlauf der Antworten `history.jsonl`. Wenn die Datei mit dem Lernfortschritt oder mit Ihren Antworten beschädigt ist, wird sie unter einem anderen Namen aufbewahrt.
 
 ## Wörter kennenlernen
 Der Schalter „Wörter kennenlernen“ im Startfenster öffnet die Wörter des gewählten Lernsets, damit Sie sie vor dem Training anhören können. Das erste Element ist die Liste der Wörter, zum Beispiel „der Arzt - лікар“. Danach folgt ein schreibgeschütztes Feld mit allem über das gewählte Wort: Artikel, Plural oder die drei Formen eines Verbs, alle Übersetzungen, die Synonyme, ein Beispiel mit Übersetzung und Ihr Lernfortschritt in jeder Übung.

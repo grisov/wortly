@@ -9,9 +9,11 @@ from collections.abc import Callable
 from typing import Protocol
 
 import addonHandler
+import api
 import core
 from logHandler import log
 
+from .configuration import ADDON_VERSION
 from .exercises import Exercise
 from .messages import (
 	Message,
@@ -19,14 +21,17 @@ from .messages import (
 	getFeedback,
 	getHint,
 	getIntroduction,
+	getOwnChange,
 	getQuestion,
+	getReport,
 	getSessionProgress,
 	getShortName,
 	spell,
 )
+from .ownanswers import OwnChange
 from .recordings import RecordingKind
 from .repetition import Progress
-from .session import Session
+from .session import Outcome, Session
 from .speaker import Speaker
 from .storage import Storage
 
@@ -212,8 +217,49 @@ class Trainer:
 		outcome = session.check(self._view.getAnswer())
 		isSaved = self._storage.save(self._progress)
 		self._storage.addToHistory(outcome)
-		isAnswerPlayed = session.exercise is not Exercise.DE_TO_UK
-		feedback = getFeedback(outcome, isAnswerPlayed)
+		self._tellResult(outcome, isSaved)
+
+	def changeOwnAnswer(self) -> None:
+		"""Save the answer as a right translation, or take this back."""
+		self._speaker.interrupt()
+		session = self._session
+		change = session.changeOwnAnswer()
+		outcome = session.outcome
+		text = getOwnChange(change, outcome.answer if outcome else "")
+		if outcome is None or change not in (OwnChange.ADDED, OwnChange.REMOVED):
+			self._speaker.say(text)
+			return
+		isSaved = self._storage.saveOwnAnswers(session.own)
+		isSaved = self._storage.save(self._progress) and isSaved
+		self._storage.addToHistory(outcome, isCorrected=True)
+		self._tellResult(outcome, isSaved, text)
+
+	def copyReport(self) -> None:
+		"""Copy the word and the answer, so the user can tell the author about a mistake."""
+		self._speaker.interrupt()
+		outcome = self._session.outcome
+		if outcome is None:
+			# Translators: Spoken when the user wants to copy the word and the answer too early
+			text = _("The word can be copied after the answer is checked.")
+		elif api.copyToClip(getReport(self._session, outcome, ADDON_VERSION)):
+			# Translators: Spoken when the word and the answer are copied to the clipboard
+			text = _("The word and your answer are copied. Paste them into a letter and tell what is wrong.")
+		else:
+			# Translators: An error message
+			text = _("The word could not be copied.")
+		self._speaker.say(text)
+
+	def _tellResult(self, outcome: Outcome, isSaved: bool, introduction: str = "") -> None:
+		"""Show and speak the result of the answer.
+
+		:param outcome: the result
+		:param isSaved: whether the progress is saved
+		:param introduction: the text before the result
+		"""
+		isAnswerPlayed = outcome.question.exercise is not Exercise.DE_TO_UK
+		feedback = Message(
+			*(f"{introduction} {text}".strip() for text in getFeedback(outcome, isAnswerPlayed)),
+		)
 		if not isSaved and not self._isSaveFailureTold:
 			self._isSaveFailureTold = True
 			# Translators: A warning spoken once before the result of an answer

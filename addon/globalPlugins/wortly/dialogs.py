@@ -6,6 +6,7 @@
 """The windows of the add-on: the choice of an exercise, the training and its summary."""
 
 from collections.abc import Callable, Sequence
+from dataclasses import replace
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Any, cast, override
@@ -365,6 +366,15 @@ class TrainingDialog(ActionDialog):
 				(wx.WXK_F5, _("Spell the right answer (F5)"), trainer.spellAnswer),
 				# Translators: A button of the training window, F6 is its key
 				(wx.WXK_F6, _("Progress of the training (F6)"), trainer.reportProgress),
+			),
+		)
+		self._addActions(
+			helper,
+			(
+				# Translators: A button of the training window, F7 is its key
+				(wx.WXK_F7, _("My answer is right too (F7)"), trainer.changeOwnAnswer),
+				# Translators: A button of the training window, F8 is its key
+				(wx.WXK_F8, _("Copy the word and my answer (F8)"), trainer.copyReport),
 			),
 		)
 		buttons = helper.addDialogDismissButtons(guiHelper.ButtonHelper(wx.HORIZONTAL))
@@ -947,6 +957,8 @@ class WindowManager:
 	def _browse(self, wordSet: WordSet, exercise: Exercise) -> None:
 		"""Show the words of a set."""
 		self._rememberChoice(wordSet, exercise)
+		own = self._storage.loadOwnAnswers()
+		wordSet = replace(wordSet, words=tuple(map(own.extend, wordSet.words)))
 		self._showBeforeStart(
 			WordsDialog(getMainFrame(), wordSet, self._storage.load(), self._createSpeaker(), self._reopen),
 		)
@@ -1030,7 +1042,7 @@ class WindowManager:
 		:param exercise: the only exercise, None if it may change with every question
 		:param title: the title of the window if there is no only exercise, today's training by default
 		"""
-		session = Session(questions, progress)
+		session = Session(questions, progress, own=self._storage.loadOwnAnswers())
 		speaker = self._createSpeaker()
 		window = TrainingDialog(
 			getMainFrame(),
