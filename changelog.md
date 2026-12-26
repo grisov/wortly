@@ -1,8 +1,8 @@
-## Version 0.0.1
+## Version 0.1.0
 
 ### Added
 
-- The first development version with 19 word sets, 444 entries in total: 15 everyday situations of level A1 and irregular verbs of levels A1-A2 in four groups.
+- The first version with 19 word sets, 444 entries in total: 15 everyday situations of level A1 and irregular verbs of levels A1-A2 in four groups.
 - The start dialog remembers the last word set and exercise and tells how many words of each set are to be repeated today. If a set does not suit an exercise, it tells what to choose instead.
 - Twelve exercises: from German into Ukrainian by ear, missing letters, from Ukrainian into German, dictation by ear, nouns with the article by ear and from Ukrainian, plural of nouns, conjugation of verbs in four tenses, three forms of verbs.
 - Today's training over all word sets: it chooses the words to repeat and the exercises itself, adds new words and has a limit of questions, 40 by default. It can be started with one gesture.

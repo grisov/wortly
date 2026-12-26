@@ -5,7 +5,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: 'wortly' '0.0.1'\n"
+"Project-Id-Version: 'wortly' '0.1.0'\n"
 "Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
 "POT-Creation-Date: 2026-12-24 02:30+0100\n"
 "PO-Revision-Date: 2026-12-24 02:30+0100\n"
@@ -537,8 +537,8 @@ msgid "Questions left: {remaining}. Right: {right}. Mistakes: {mistakes}."
 msgstr "Verbleibende Fragen: {remaining}. Richtig: {right}. Fehler: {mistakes}."
 
 #. Translators: what's new content for the add-on version to be shown in the add-on store
-msgid "The first development version: twelve exercises with spaced repetition and 19 word sets."
-msgstr "Die erste Entwicklungsversion: zwölf Übungen mit zeitlich verteilter Wiederholung und 19 Lernsets."
+msgid "The first version: twelve exercises with spaced repetition and 19 word sets."
+msgstr "Die erste Version: zwölf Übungen mit zeitlich verteilter Wiederholung und 19 Lernsets."
 
 #. Translators: The button that shows the words of the chosen set
 msgid "&Get to know the words"

@@ -1,13 +1,13 @@
 # Wortly
 
 * Author: Oleksandr Gryshchenko
-* Version: 0.0.1 (in development)
+* Version: 0.1.0
 * NVDA compatibility: 2026.3 and beyond
 * Download: [releases of the add-on][1]
 
 Wortly helps blind and visually impaired people learn German words with NVDA. The add-on speaks a word in Ukrainian or plays it in German, and you type the answer. Learning is based on flashcards and spaced repetition: the words you get wrong come back more often, and the words you know well come back less often.
 
-This is an early development version with 19 word sets, 444 entries in total. The translations are in Ukrainian.
+The add-on contains 19 word sets, 444 entries in total. The translations are in Ukrainian.
 
 ## Installation
 1. Download the file with the extension `.nvda-addon` from the [releases page][1].

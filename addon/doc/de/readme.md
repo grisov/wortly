@@ -1,13 +1,13 @@
 # Wortly
 
 * Autor: Oleksandr Gryshchenko
-* Version: 0.0.1 (in Entwicklung)
+* Version: 0.1.0
 * NVDA-Kompatibilität: 2026.3 und neuer
 * Download: [Versionen der Erweiterung][1]
 
 Wortly hilft blinden und sehbehinderten Menschen, mit NVDA deutsche Wörter zu lernen. Die Erweiterung spricht ein Wort auf Ukrainisch oder spielt es auf Deutsch ab, und Sie geben die Antwort ein. Das Lernen beruht auf Karteikarten und zeitlich verteilter Wiederholung: Wörter, bei denen Sie Fehler machen, kommen häufiger wieder, und gut bekannte Wörter seltener.
 
-Dies ist eine frühe Entwicklungsversion mit 19 Lernsets, insgesamt 444 Einträgen. Die Übersetzungen der Wörter sind auf Ukrainisch.
+Die Erweiterung enthält 19 Lernsets mit insgesamt 444 Einträgen. Die Übersetzungen der Wörter sind auf Ukrainisch.
 
 ## Installation
 1. Laden Sie die Datei mit der Endung `.nvda-addon` von der [Seite mit den Versionen][1] herunter.
