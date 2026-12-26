@@ -5,6 +5,7 @@
 
 """Common parts of the tests: words, an audio player without a thread and a base class with a clean state."""
 
+import re
 import shutil
 import tempfile
 import unittest
@@ -13,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from . import (
+	ROOT,
 	beeps,
 	brailled,
 	delayed,
@@ -33,6 +35,14 @@ from . import (
 
 Word, Synonym = module("wordsets").Word, module("wordsets").Synonym
 TODAY = date(2026, 12, 24)
+# The translations of the interface
+LANGUAGES = ("uk", "de")
+
+
+def loadTranslations(language: str) -> dict[str, str]:
+	"""Get the translated texts of the add-on, only those written in one line and without plural forms."""
+	text = (ROOT / f"addon/locale/{language}/LC_MESSAGES/nvda.po").read_text(encoding="utf-8")
+	return dict(re.findall(r'^msgid "(.+)"\nmsgstr "(.+)"$', text, re.MULTILINE))
 
 
 def makeWord(wordId: str, de: str, *uk: str, **attributes: Any) -> Any:
@@ -109,6 +119,7 @@ class AddonTestCase(unittest.TestCase):
 		progressBars.update(progressBarOutputMode="beep", reportBackgroundProgressBars=False)
 		options.update(voice="", recordingVoice="alternate", recordingsFolder="", downloadRecordings="ask", newWords=7, dailyLimit=40, checkUpdates=True)
 		state.speechMode, state.callbacks, state.canWrite, state.isInstalled = 2, True, True, False
+		state.language = "uk"
 		module("configuration").getDefaultRecordingsFolder.cache_clear()
 		self.addCleanup(module("configuration").getDefaultRecordingsFolder.cache_clear)
 		self.folder = Path(tempfile.mkdtemp(prefix="wortly-test-"))

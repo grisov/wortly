@@ -12,6 +12,7 @@ from typing import Any, cast, override
 
 import addonHandler
 import gui
+import languageHandler
 import queueHandler
 import wx
 from gui import guiHelper
@@ -68,12 +69,22 @@ def getMainFrame() -> Any:
 	return cast(Any, gui).mainFrame
 
 
+def getSetTitle(wordSet: WordSet) -> str:
+	"""Get the title of a word set in the language of NVDA, in Ukrainian if there is no title in it.
+
+	:param wordSet: the word set
+	:return: the title, e.g. "Beim Arzt"
+	"""
+	language = languageHandler.getLanguage().split("_")[0]
+	return wordSet.title.get(language, wordSet.title["uk"])
+
+
 def _describeWordSet(wordSet: WordSet, dueCount: int | None) -> str:
 	count = len(wordSet.words)
 	# Translators: A word set in the list, e.g. "At the doctor, A1, 25 words".
 	# The title is the first, so it can be found by pressing its first letter
 	text = ngettext("{title}, {level}, {count} word", "{title}, {level}, {count} words", count)
-	text = text.format(level=wordSet.level, title=wordSet.title["uk"], count=count)
+	text = text.format(level=wordSet.level, title=getSetTitle(wordSet), count=count)
 	if dueCount is None:
 		# Translators: Added to a word set in the list if the chosen exercise can't be done with it,
 		# e.g. it is about nouns and the set has only verbs
@@ -482,7 +493,7 @@ class WordsDialog(ActionDialog):
 		"""
 		# Translators: The title of the window with the words of a set
 		title = _("Getting to know the words: {wordSet}")
-		super().__init__(parent, title.format(wordSet=wordSet.title["uk"]))
+		super().__init__(parent, title.format(wordSet=getSetTitle(wordSet)))
 		self._wordSet = wordSet
 		self._progress = progress
 		self._speaker = speaker
@@ -614,7 +625,7 @@ class StatisticsDialog(wx.Dialog):
 			# Translators: The label of the list of word sets in the statistics
 			_("&Word sets:"),
 			wx.ListBox,
-			choices=[getSetStatistics(wordSet.title["uk"], count) for wordSet, count in overview.sets],
+			choices=[getSetStatistics(getSetTitle(wordSet), count) for wordSet, count in overview.sets],
 		)
 		self.setsList.SetSelection(0)
 		if overview.hardest:
@@ -913,7 +924,7 @@ class WindowManager:
 				"The remaining new words of the set “{wordSet}” were already asked today in another exercise. "
 				"They will be offered tomorrow.",
 			)
-			return template.format(wordSet=(wordSet if wordSet in postponed else postponed[0]).title["uk"])
+			return template.format(wordSet=getSetTitle(wordSet if wordSet in postponed else postponed[0]))
 		if not others:
 			# Translators: Told when there are no new words in today's training
 			return _("All words of all sets are already started.")
@@ -926,7 +937,7 @@ class WindowManager:
 			# Translators: Told when there are no new words in today's training
 			"All words of the set “{wordSet}” are already started. For new words choose another set, "
 			"for example “{another}”.",
-		).format(wordSet=wordSet.title["uk"], another=following.title["uk"])
+		).format(wordSet=getSetTitle(wordSet), another=getSetTitle(following))
 
 	@staticmethod
 	def _rememberChoice(wordSet: WordSet, exercise: Exercise) -> None:
@@ -991,12 +1002,12 @@ class WindowManager:
 		else:
 			# Translators: Shown when the word set has no suitable nouns for the exercise
 			text = _("The exercise “{exercise}” needs nouns, but the word set “{wordSet}” has none.")
-		text = text.format(exercise=getExerciseName(exercise), wordSet=wordSet.title["uk"])
+		text = text.format(exercise=getExerciseName(exercise), wordSet=getSetTitle(wordSet))
 		bestSet = max(self._wordSets, key=lambda item: len(exercise.getWords(item.words)))
 		if exercise.getWords(bestSet.words):
 			# Translators: Advice after a message that the word set does not suit the exercise
 			advice = _("For this exercise choose another word set, for example “{wordSet}”.")
-			text += " " + advice.format(wordSet=bestSet.title["uk"])
+			text += " " + advice.format(wordSet=getSetTitle(bestSet))
 		suitable = [item for item in Exercise if item.getWords(wordSet.words)]
 		# Translators: Advice after a message that the word set does not suit the exercise
 		advice = _("For this word set choose another exercise, for example “{exercise}”.")

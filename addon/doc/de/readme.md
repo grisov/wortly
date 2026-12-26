@@ -1,0 +1,167 @@
+# Wortly
+
+* Autor: Oleksandr Gryshchenko
+* Version: 0.0.1 (in Entwicklung)
+* NVDA-Kompatibilität: 2026.1 und neuer
+* Download: [Versionen der Erweiterung][1]
+
+Wortly hilft blinden und sehbehinderten Menschen, mit NVDA deutsche Wörter zu lernen. Die Erweiterung spricht ein Wort auf Ukrainisch oder spielt es auf Deutsch ab, und Sie geben die Antwort ein. Das Lernen beruht auf Karteikarten und zeitlich verteilter Wiederholung: Wörter, bei denen Sie Fehler machen, kommen häufiger wieder, und gut bekannte Wörter seltener.
+
+Dies ist eine frühe Entwicklungsversion mit 19 Lernsets, insgesamt 444 Einträgen. Die Übersetzungen der Wörter sind auf Ukrainisch.
+
+## Installation
+1. Laden Sie die Datei mit der Endung `.nvda-addon` von der [Seite mit den Versionen][1] herunter.
+2. Drücken Sie im Datei-Explorer bei laufendem NVDA die Eingabetaste auf dieser Datei, bestätigen Sie die Installation und starten Sie NVDA neu.
+3. Wenn es in Windows keine deutsche Stimme gibt, fügen Sie eine hinzu: Windows-Einstellungen, Zeit und Sprache, Spracherkennung. Ohne sie spricht NVDA selbst die Wörter, für die es keine Aufnahme gibt.
+
+## Das erste Training
+1. Öffnen Sie das NVDA-Menü, Werkzeuge, Wortly. Der Fokus steht auf dem Schalter „Heutiges Training“.
+2. Drücken Sie die Eingabetaste. Die Erweiterung wählt die Wörter und die Übungen selbst aus. Neue Wörter stammen aus dem Lernset, das in der Liste nach diesem Schalter gewählt ist.
+3. Hören Sie sich die Frage an. Neue Wörter beginnen mit der leichtesten Übung: Ein deutsches Wort wird abgespielt, und Sie geben seine ukrainische Übersetzung ein. Der Fokus steht bereits im Antwortfeld.
+4. Drücken Sie die Eingabetaste, um die Antwort zu prüfen, und noch einmal die Eingabetaste, um zum nächsten Wort zu gehen. Wenn Sie die Antwort nicht wissen, lassen Sie das Feld leer und drücken Sie die Eingabetaste: Die richtige Antwort wird genannt und ein Fehler gezählt.
+5. Am Ende hören Sie das Ergebnis. Wenn es Fehler gab, gibt es auch eine Liste der schwierigen Wörter und den Schalter „Fehler noch einmal üben“. Schließen Sie das Fenster mit Escape und kommen Sie morgen wieder.
+
+Noch schneller geht es so: Öffnen Sie in NVDA den Dialog für die Tastenbefehle, Kategorie „Wortly - Trainer für deutsche Wörter“, und weisen Sie dem Befehl „Heutiges Training von Wortly starten“ oder „Wortly öffnen“ eine Tastenkombination zu.
+
+## Tasten im Trainingsfenster
+* Eingabetaste: die Antwort prüfen, danach zum nächsten Wort gehen.
+* F2: die Frage wiederholen. Wenn die Übungen während des Trainings wechseln, wird auch der Name der Übung genannt.
+* F3: Aussprache. Vor dem Prüfen der Antwort funktioniert sie nur, wenn die Frage selbst ein deutsches Wort ist.
+* F4: Hinweis, jedes Mal ein Buchstabe mehr. In den Übungen mit Artikel ist der erste Hinweis der ganze Artikel, bei den fehlenden Buchstaben füllt ein Hinweis die nächste Lücke, bei den drei Formen der Verben nennt er die nächste Form.
+* F5: die richtige Antwort buchstabieren, nachdem Ihre Antwort geprüft wurde.
+* F6: Stand des Trainings.
+* Escape: das Fenster schließen. Alle geprüften Antworten sind bereits gespeichert.
+
+Dieselben Aktionen gibt es auch als Schalter. Das Fenster enthält außerdem schreibgeschützte Felder mit der Frage und mit dem Ergebnis, in denen Sie den Text Buchstabe für Buchstabe lesen können.
+
+## Eingabe der Antworten
+* Ohne deutsche Tastaturbelegung geben Sie ae, oe, ue und ss statt ä, ö, ü und ß ein. Ein einfaches a, o oder u statt eines Umlauts ist ein Fehler.
+* Ein kleingeschriebenes Substantiv wird mit einer Anmerkung akzeptiert.
+* Groß- und Kleinschreibung, Betonungszeichen und die Art des Apostrophs spielen in ukrainischen Antworten keine Rolle. Sie können mehrere Übersetzungen durch Kommas getrennt eingeben, dann müssen alle richtig sein.
+* Wenn ein Buchstabe einer anderen Tastaturbelegung eingegeben wurde, zum Beispiel ein lateinisches i in einem ukrainischen Wort, weist die Erweiterung darauf hin: Solche Buchstaben können gleich klingen.
+
+## Heutiges Training
+Ein Training über alle Lernsets, das für jeden Tag ausreicht. Der Schalter nennt, wie viele Wörter zu wiederholen sind und wie viele neue aus dem gewählten Lernset hinzukommen. Wenn das Lernset keine neuen Wörter mehr hat, schlägt die Erweiterung ein anderes vor.
+
+* Ein neues Wort durchläuft die Übungen von leicht bis schwer: vom Deutschen ins Ukrainische, fehlende Buchstaben, vom Ukrainischen ins Deutsche, Diktat (bei Substantiven mit Artikel) und danach der Plural der Substantive oder die drei Formen der unregelmäßigen Verben. Die nächste Übung beginnt an einem anderen Tag, nachdem die vorherige richtig beantwortet wurde und sonst nichts zu diesem Wort zu wiederholen ist.
+* Die ersten beiden Übungen bereiten nur auf die Übersetzung ins Deutsche vor, deshalb werden sie nach einer richtigen Antwort nicht wiederholt. Alle anderen Übungen, die Sie begonnen haben, werden an ihren Tagen wiederholt, auch die, die Sie einzeln trainieren.
+* Nach einem Wort wird etwa einmal am Tag gefragt. Wenn dasselbe deutsche Wort in mehreren Lernsets vorkommt, wird es nur einmal abgefragt, und es ist nicht neu, wenn Sie es aus einem anderen Lernset kennen.
+* Die Konjugation wird nur wiederholt, wenn Sie sie einzeln begonnen haben, und sie nimmt höchstens ein Viertel des Trainings ein. Ein Verb, das nur in der Konjugation abgefragt wurde, ist weiterhin ein neues Wort.
+* Die Übung kann mit jeder Frage wechseln. Ihr kurzer Name wird beim Wechsel gesprochen, und die Beschriftung des Antwortfelds sagt, was einzugeben ist. Die Antworten auf Ukrainisch kommen zuletzt, sodass Sie die Tastaturbelegung nur einmal umschalten.
+* Ein Training hat höchstens 40 Fragen. Die am längsten überfälligen Wörter kommen zuerst, neue Wörter kommen nur hinzu, wenn Platz ist. Wenn etwas übrig bleibt, zum Beispiel nach einer langen Pause, nennt das Ergebnis die Anzahl der Wörter, und der Schalter „Training fortsetzen“ macht mit ihnen weiter.
+
+Die Höchstzahl der Fragen können Sie in den Einstellungen ändern. Jedes neue Wort bringt an den folgenden Tagen Wiederholungen mit sich, deshalb lässt die Grenze von 40 Platz für etwa 2 neue Wörter am Tag und die Grenze von 120 für etwa 6.
+
+## Eine einzelne Übung
+Wählen Sie im Startfenster ein Lernset und eine Übung und drücken Sie „Starten“. Die Erweiterung merkt sich Ihre letzte Auswahl.
+
+* Die Liste der Lernsets nennt, wie viele Wörter heute in der gewählten Übung zu wiederholen sind. Um ein Lernset zu finden, drücken Sie den ersten Buchstaben seines Titels, bei Bedarf mehrmals.
+* Wenn ein Lernset nicht zur Übung passt, zum Beispiel weil es nur Verben enthält und es in der Übung um Substantive geht, steht in der Liste „nicht für diese Übung“, und der Schalter „Starten“ sagt, was Sie stattdessen wählen können.
+* Das Training enthält alle Wörter, die heute zu wiederholen sind, und einige neue. Wenn es nichts zu wiederholen gibt, können Sie trotzdem üben; richtige Antworten ändern dann die Termine der nächsten Wiederholungen nicht.
+
+## Übungen
+Es gibt zwölf Übungen, von der leichtesten bis zur schwersten.
+
+* Vom Deutschen ins Ukrainische, nach Gehör: Das deutsche Wort wird abgespielt, Sie geben eine seiner ukrainischen Übersetzungen ein. Auch seltenere Übersetzungen werden akzeptiert, obwohl die richtige Antwort sie nicht aufführt.
+* Fehlende Buchstaben: NVDA spricht die ukrainische Übersetzung und buchstabiert das deutsche Wort mit Lücken anstelle einiger Buchstaben, Sie geben das ganze Wort ein. Das Fenster und die Braillezeile zeigen die Lücken als „_“.
+* Vom Ukrainischen ins Deutsche: NVDA spricht die ukrainische Übersetzung, Sie geben das deutsche Wort ein. Ein Substantiv kann mit seinem Artikel eingegeben werden; auf einen falschen Artikel wird hingewiesen, das Wort gilt aber trotzdem als richtig.
+* Diktat, nach Gehör: Ein beliebiges deutsches Wort wird abgespielt, Sie geben es ein. Ein Synonym wird nicht akzeptiert.
+* Substantive mit Artikel, nach Gehör: Ein Substantiv wird ohne Artikel abgespielt, Sie geben beides ein, zum Beispiel „der Arzt“.
+* Substantive mit Artikel, aus dem Ukrainischen: dieselbe Antwort, aber die Frage ist die ukrainische Übersetzung. Auch ein Synonym mit seinem eigenen Artikel wird akzeptiert.
+* Plural der Substantive: NVDA spricht die Übersetzung, dann wird das Substantiv mit Artikel abgespielt, zum Beispiel „der Arzt“; Sie geben den Plural ein, „Ärzte“ oder „die Ärzte“. Ein falscher Artikel führt nur zu einer Anmerkung. Wenn der Plural aber wie der Singular aussieht, etwa bei „die Enkel“, ist er ein Fehler: „der Enkel“ ist der Singular.
+* Konjugation der Verben, vier Übungen: Präsens, Futur I, Perfekt und Präteritum. NVDA spricht die Übersetzung, die Zeitform und die Person, dann wird der Infinitiv abgespielt. Für „gehen, Präteritum, du“ geben Sie „gingst“ oder „du gingst“ ein; bei „er/sie/es“ und „sie/Sie“ wird jedes der Pronomen akzeptiert. Verschiedene Verben und Personen sind gemischt, damit Sie sich an jede Form erinnern, statt die vorherige abzuwandeln.
+* Drei Formen der Verben: Die Frage besteht aus der Übersetzung und dem Infinitiv, Sie geben Präsens, Präteritum und Perfekt ein, zum Beispiel „geht, ging, ist gegangen“. Trennen Sie die Formen durch Kommas oder Leerzeichen. „ist“ oder „hat“ kann weggelassen werden; wird es eingegeben, muss es richtig sein. Bei einem trennbaren Verb geben Sie „steigt ein, stieg ein, ist eingestiegen“ ein. Bei einem Fehler sagt die Erweiterung, welche Form falsch ist und warum.
+
+Manche Wörter werden nicht in jeder Übung abgefragt: Substantive ohne Plural nicht beim Plural der Substantive, Substantive, die nur im Plural verwendet werden, wie „Eltern“, weder dort noch in den Übungen mit Artikel, und unpersönliche Verben wie „regnen“ nicht in der Konjugation.
+
+## Wiederholung
+* Eine richtige Antwort verschiebt die nächste Wiederholung um 1, 3, 7, 14 und dann 30 Tage.
+* Nach einem Fehler kommt das Wort im selben Training nach etwa drei anderen Wörtern wieder, bis Sie es richtig beantworten, und dann am nächsten Tag.
+* Eine Antwort mit Hinweis verlängert den Abstand nicht. Wenn die Hinweise die ganze Antwort verraten haben, zählt sie als Fehler, auch wenn sie richtig eingegeben wird.
+* Jede Übung hat für jedes Wort einen eigenen Lernfortschritt, die Konjugation für jedes Verb, jede Zeitform und jede Person.
+* Die beiden Übungen mit Artikel teilen sich den Lernfortschritt, aber Artikel und Wort werden getrennt bewertet und wiederholt, auch nach Hinweisen: Der erste Hinweis ist der ganze Artikel, danach zählt der Artikel also als Fehler.
+
+Ein Wort beginnt auf Stufe 0, jede richtige Wiederholung erhöht die Stufe, ein Fehler setzt sie auf 0 zurück, und die höchste Stufe ist 5.
+
+Der Lernfortschritt wird im Ordner `wortly` der Benutzerkonfiguration von NVDA gespeichert: `progress.json` und der Verlauf der Antworten `history.jsonl`. Wenn die Datei mit dem Lernfortschritt beschädigt ist, wird sie unter einem anderen Namen aufbewahrt.
+
+## Wörter kennenlernen
+Der Schalter „Wörter kennenlernen“ im Startfenster öffnet die Wörter des gewählten Lernsets, damit Sie sie vor dem Training anhören können. Das erste Element ist die Liste der Wörter, zum Beispiel „der Arzt - лікар“. Danach folgt ein schreibgeschütztes Feld mit allem über das gewählte Wort: Artikel, Plural oder die drei Formen eines Verbs, alle Übersetzungen, die Synonyme, ein Beispiel mit Übersetzung und Ihr Lernfortschritt in jeder Übung.
+
+* F3 oder Eingabetaste in der Liste: Aussprache des Wortes mit seinem Artikel.
+* F4: Aussprache des Plurals eines Substantivs oder der drei Formen eines Verbs.
+* F5: das Wort buchstabieren.
+* F6: Aussprache des Beispiels.
+* Escape: zurück zum Startfenster.
+
+## Statistik
+Der Schalter „Statistik“ im Startfenster öffnet ein Fenster, das zuerst nennt, wie viele Wörter Sie begonnen und gelernt haben und wie viele Antworten Sie heute und in den letzten 7 Tagen gegeben haben, mit dem Anteil der richtigen. Ein Wort ist gelernt, wenn seine Übersetzung vom Ukrainischen ins Deutsche Stufe 4 oder 5 erreicht hat. Ein Wort, das in mehreren Lernsets vorkommt, wird in der Gesamtzahl einmal gezählt. Ein Verb, das nur in der Konjugation abgefragt wurde, zählt nicht als begonnen.
+
+Danach folgen zwei Listen: die Lernsets, jeweils mit der Anzahl der begonnenen und gelernten Wörter, und bis zu 20 Wörter, bei denen Sie in den letzten 30 Tagen die meisten Fehler gemacht haben. Der Schalter „Schwierige Wörter üben“ startet ein Training mit ihnen: Jedes Wort wird in der Übung abgefragt, die für dieses Wort die schwerste war. Escape führt zurück zum Startfenster.
+
+## Lernsets
+Die Wörter der Stufe A1 sind nach Situationen geordnet, nicht nach Kategorien: Wörter einer Kategorie, zum Beispiel nur Farben oder nur Obst, werden leicht verwechselt, wenn man sie zusammen lernt. Die unregelmäßigen Verben sind nach dem Muster ihres Vokalwechsels geordnet, sodass auch das Muster selbst gelernt wird.
+
+* Stufe A1: sich kennenlernen, die Familie, die Wohnung, Einkaufen, im Restaurant, in der Stadt, Verkehr und Reisen, Uhrzeit und Tagesablauf, Arbeit, Lernen, Wetter und Kleidung, Freizeit, auf dem Amt und in der Bank, Telefon und Computer, beim Arzt.
+* Unregelmäßige Verben, Stufen A1-A2: Präteritum mit a; ei - ie und ie - o; a - u und a - ie; die wichtigsten und besondere.
+
+## Deutsche Aussprache
+Die Aufnahmen der Wörter gehören nicht zur Erweiterung, sie lädt sie getrennt herunter. Kurz nach dem Start von NVDA nennt ein Fenster ihren Umfang und fragt, ob sie heruntergeladen werden sollen. Es unterbricht nie ein Training.
+
+* Herunterladen: Bis die Aufnahmen bereit sind, wird ein Fenster angezeigt, und NVDA piept oder spricht in regelmäßigen Abständen, je nach den NVDA-Einstellungen für Fortschrittsbalken. Der Schalter „Im Hintergrund fortsetzen“ oder Escape schließt das Fenster, beendet aber nicht das Herunterladen: Sie können ein Training beginnen, und NVDA meldet das Ergebnis später. Wenn NVDA oder der Computer in dieser Zeit ausgeschaltet wird, wird nichts beschädigt: Der Rest wird nach dem nächsten Start heruntergeladen. Danach sucht die Erweiterung einmal täglich nach neuen und korrigierten Aufnahmen und lädt sie ohne Nachfrage im Hintergrund herunter.
+* Später oder Escape: Die Frage wird am nächsten Tag erneut gestellt.
+* Nicht mehr anbieten: Die Aufnahmen werden nicht heruntergeladen. Sie können das jederzeit in den Einstellungen ändern.
+
+Die Aufnahmen werden im Ordner `%LOCALAPPDATA%\wortly\audio` gespeichert, deshalb kopiert NVDA sie nicht zusammen mit seinen Einstellungen auf den Anmeldebildschirm. Eine portable Version von NVDA speichert sie im Ordner `wortly\audio` ihrer Benutzerkonfiguration. Nach dem Herunterladen ist für sie keine Internetverbindung mehr nötig. Wenn Sie eigene Dateien in den Ordner eines Lernsets gelegt haben, ändert die Erweiterung diesen Ordner nicht; um die veröffentlichten Aufnahmen zu erhalten, löschen Sie ihn. Beim Entfernen der Erweiterung werden die heruntergeladenen Aufnahmen gelöscht, Ihr Lernfortschritt und Ihre eigenen Dateien bleiben jedoch erhalten. Eine Aktualisierung löscht nichts. Die Autoren und Lizenzen der Aufnahmen stehen in der [Beschreibung der Aufnahmen][2].
+
+Solange die Aufnahmen nicht heruntergeladen sind oder wenn es für ein Wort keine Aufnahme gibt, wird eine deutsche Stimme von Windows verwendet, und wenn auch diese fehlt, spricht NVDA das Wort selbst. Die Sprachausgabe von NVDA wird dabei nicht geändert. Für die konjugierten Formen und die Beispiele gibt es nie Aufnahmen.
+
+## Einstellungen
+Die Kategorie „Wortly - Trainer für deutsche Wörter“ in den NVDA-Einstellungen bietet diese Optionen:
+
+* Stimme der Aufnahmen: Standardmäßig wechseln sich die weibliche und die männliche Stimme ab, oder Sie wählen eine davon. Wenn ein Wort nicht mit dieser Stimme aufgenommen ist, wird eine andere Aufnahme abgespielt.
+* Deutsche Stimme für Wörter ohne Aufnahmen.
+* Ordner mit den Wortaufnahmen: standardmäßig `%LOCALAPPDATA%\wortly\audio`, in einer portablen Version `wortly\audio` in der Benutzerkonfiguration von NVDA. Die Aufnahmen werden nur in den Standardordner heruntergeladen: Leeren Sie das Feld, um zu ihm zurückzukehren.
+* Wortaufnahmen automatisch herunterladen: ob die Erweiterung die Aufnahmen und ihre Änderungen selbst herunterlädt.
+* Aufnahmen jetzt herunterladen: ein Schalter, der fehlende und geänderte Aufnahmen sofort herunterlädt.
+* Höchstzahl der neuen Wörter in einem Training: von 1 bis 20, standardmäßig 7. In der Konjugation ist es die Anzahl der neuen Formen.
+* Höchstzahl der Fragen im heutigen Training: von 10 bis 200, standardmäßig 40.
+* Einmal täglich nach Aktualisierungen suchen: standardmäßig eingeschaltet, siehe unten.
+
+## Aktualisierungen
+Einmal täglich fragt die Erweiterung bei GitHub, wo sie veröffentlicht ist, ob es eine neuere Version gibt. Wenn ja, nennt ein Fenster Ihre und die neue Version und zeigt die Änderungen. Es unterbricht nie ein Training, sondern wartet, bis das Fenster der Erweiterung geschlossen ist.
+
+* Aktualisieren: Die neue Version wird heruntergeladen und installiert, danach fragt NVDA, ob es neu gestartet werden soll. Wenn etwas fehlschlägt, nennt eine Meldung die Adresse der Seite, von der Sie die Version selbst herunterladen können.
+* Später oder Escape: Es ändert sich nichts, und die Aktualisierung wird nach der nächsten täglichen Suche erneut angeboten.
+
+Die Anfragen, auch die zu den Aufnahmen, enthalten nur den Namen und die Version der Erweiterung, nichts über Sie, Ihr NVDA oder Ihren Lernfortschritt. Wie jede Website sieht GitHub Ihre IP-Adresse. Um die Suche auszuschalten, deaktivieren Sie in den Einstellungen das Kontrollkästchen „Einmal täglich nach Aktualisierungen suchen“.
+
+## Änderungsprotokoll
+Die Änderungen jeder Version der Erweiterung sind auf der [Seite mit den Versionen][1] im Repository der Erweiterung veröffentlicht.
+
+## Änderungen am Quellcode der Erweiterung
+Sie können dieses Repository klonen, um Wortly zu ändern.
+
+Voraussetzungen:
+
+* [uv](https://docs.astral.sh/uv/) - verwaltet Python und alle Entwicklungswerkzeuge der Erweiterung;
+* [GNU Gettext tools](https://mlocati.github.io/articles/gettext-iconv-windows.html) (`msgfmt` und `xgettext` im `PATH`) - kompilieren die Übersetzungen und erzeugen die Vorlage der übersetzbaren Texte.
+
+Führen Sie die folgenden Befehle im Stammordner des Repositorys aus:
+
+1. `uv sync` - die Entwicklungsabhängigkeiten installieren;
+2. `uv run prek run --all-files` - alle Codeprüfungen ausführen: Linting und Formatierung mit ruff, Typprüfung mit ty und weitere Prüfungen;
+3. `uv run python -m unittest discover -s tests -v` - die Unit-Tests ausführen;
+4. `uv run scons` - die Erweiterung erstellen, die erzeugte Datei `.nvda-addon` liegt danach im Stammordner des Repositorys;
+5. `uv run scons pot` - die Datei `.pot` mit allen übersetzbaren Texten der Erweiterung erzeugen (optional).
+
+### Wortaufnahmen
+Die Aufnahmen liegen im Ordner `wortly-words` neben diesem Repository und werden in der Vorabversion `audio` veröffentlicht, die immer dieselbe bleibt: Nur ihre Dateien werden ersetzt. Dafür ist [GitHub CLI](https://cli.github.com/) erforderlich.
+
+1. `uv run python tools/publish_recordings.py` - die Aufnahmen prüfen und die neuen und geänderten Lernsets auflisten, nichts wird gesendet;
+2. `uv run python tools/publish_recordings.py --publish` - sie hochladen.
+
+Neue Lernsets werden anhand ihrer Dateien `audio.json` gefunden. Die Werkzeuge, die synthetische Aufnahmen erzeugen, liegen im Ordner `tools/voices`, ihre Verwendung ist am Anfang jeder Datei beschrieben.
+
+[1]: https://github.com/grisov/wortly/releases
+[2]: https://github.com/grisov/wortly/releases/tag/audio

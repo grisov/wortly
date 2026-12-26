@@ -16,4 +16,4 @@
 - The add-on offers to download the recordings, shows a window with periodic beeps in this time and keeps them up to date, or downloads them with a button in the settings. They are deleted together with the add-on, the progress stays.
 - The settings panel: the voice of the recordings, the German voice of Windows, the folder with recordings, the number of new words and of questions in today's training, the check for updates.
 - Once a day the add-on checks whether there is a newer version on GitHub and offers to install it. Nothing about the user is sent, and the check can be turned off.
-- The Ukrainian translation and documentation.
+- The Ukrainian and German translations of the interface and the documentation. The words themselves are translated only into Ukrainian.

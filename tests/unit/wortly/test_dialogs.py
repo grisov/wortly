@@ -6,14 +6,13 @@
 """The windows with the real wxPython, never shown on the screen, and the settings panel."""
 
 import builtins
-import re
 import unittest
 from dataclasses import replace
 from datetime import timedelta
 from unittest.mock import patch
 
-from wortlySupport import REAL_CONFIGOBJ, REAL_WX, delayed, dialogAnswers, dialogs, errors, finishSpeaking, module, options, pump, refreshed, runDelayed, spoken
-from wortlySupport.case import AddonTestCase, FakeAudio
+from wortlySupport import REAL_CONFIGOBJ, REAL_WX, delayed, dialogAnswers, dialogs, errors, finishSpeaking, module, options, pump, refreshed, runDelayed, spoken, state
+from wortlySupport.case import AddonTestCase, FakeAudio, loadTranslations
 
 if REAL_WX:
 	import wx
@@ -552,9 +551,12 @@ class TestWindows(WindowTestCase):
 		self.assertEqual(len(set(keys)), len(keys), labels)
 
 	def test_access_keys_are_unique_in_every_window(self):
-		file = windows.WORDS_FOLDER.parent / "addon/locale/uk/LC_MESSAGES/nvda.po"
-		translations = dict(re.findall(r'^msgid "(.+)"\nmsgstr "(.+)"$', file.read_text(encoding="utf-8"), re.MULTILINE))
-		for close, translate in (("&Close", str), ("&Закрити", lambda text: translations.get(text, text))):
+		ukrainian, german = loadTranslations("uk"), loadTranslations("de")
+		for close, translate in (
+			("&Close", str),
+			("&Закрити", lambda text: ukrainian.get(text, text)),
+			("&Schließen", lambda text: german.get(text, text)),
+		):
 			with patch.dict(builtins.__dict__, _=translate):
 				self.browse()
 				self.assertUniqueAccessKeys(close)
@@ -742,6 +744,12 @@ class TestWindows(WindowTestCase):
 		self.assertIsNone(self.manager._window)
 		self.assertEqual(audio.played[-1], "terminated")
 
+	def test_titles_are_in_the_language_of_nvda(self):
+		wordSet = replace(windows.loadWordSets(windows.WORDS_FOLDER)[0][0], title={"uk": "У лікаря", "de": "Beim Arzt"})
+		for language, title in (("uk", "У лікаря"), ("de", "Beim Arzt"), ("de_CH", "Beim Arzt"), ("en", "У лікаря")):
+			state.language = language
+			self.assertEqual(windows.getSetTitle(wordSet), title)
+
 	def test_no_word_sets(self):
 		with patch.object(windows, "WORDS_FOLDER", self.folder):
 			self.manager.open()
@@ -814,11 +822,10 @@ class TestSettings(WindowTestCase):
 
 		labels = [child.GetLabel() for child in self.createPanel().GetChildren() if isinstance(child, (wx.StaticText, wx.Button, wx.CheckBox))]
 		self.assertEqual(len(findKeys(labels)), 9)
-		file = module("wordsets").Path(__file__).parents[3] / "addon/locale/uk/LC_MESSAGES/nvda.po"
-		translations = dict(re.findall(r'^msgid "(.+)"\nmsgstr "(.+)"$', file.read_text(encoding="utf-8"), re.MULTILINE))
 		for keys in (
 			findKeys([*labels, "&Categories:", "&Apply"]),
-			findKeys([*(translations[label] for label in labels), "&Категорії:", "&Застосувати"]),
+			findKeys([*map(loadTranslations("uk").__getitem__, labels), "&Категорії:", "&Застосувати"]),
+			findKeys([*map(loadTranslations("de").__getitem__, labels), "&Kategorien:", "&Übernehmen"]),
 		):
 			self.assertEqual(len(set(keys)), len(keys), keys)
 

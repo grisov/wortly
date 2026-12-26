@@ -5,7 +5,6 @@
 
 """The offer to download the recordings, the daily check and the download on request. The network is never used."""
 
-import re
 import sys
 import types
 import unittest
@@ -14,6 +13,7 @@ from unittest.mock import patch
 from unit.wortly.test_dialogs import WindowTestCase
 from unit.wortly.test_updater import FakeProgress, FakeThread, FakeTimer
 from wortlySupport import REAL_WX, beeps, dialogs, messages, module, options, progressBars, state
+from wortlySupport.case import LANGUAGES, loadTranslations
 
 downloader, background, releases = module("downloader"), module("background"), module("releases")
 configuration, windows = module("configuration"), module("dialogs")
@@ -274,9 +274,7 @@ class TestDownloader(WindowTestCase):
 	def test_access_keys(self):
 		self.tick()
 		labels = [child.GetLabel() for child in self.window.GetChildren() if "&" in child.GetLabel()]
-		file = windows.WORDS_FOLDER.parent / "addon/locale/uk/LC_MESSAGES/nvda.po"
-		translations = dict(re.findall(r'^msgid "(.+)"\nmsgstr "(.+)"$', file.read_text(encoding="utf-8"), re.MULTILINE))
-		for texts in (labels, [translations[label] for label in labels]):
+		for texts in (labels, *([loadTranslations(language)[label] for label in labels] for language in LANGUAGES)):
 			self.assertEqual(len({text[text.index("&") + 1].lower() for text in texts}), 3, texts)
 
 	def test_plugin_connects_the_settings(self):

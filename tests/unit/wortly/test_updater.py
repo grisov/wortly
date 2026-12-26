@@ -6,7 +6,6 @@
 """The daily check for updates, its dialog and the installation. The network is never used."""
 
 import json
-import re
 import sys
 import threading
 import time
@@ -16,7 +15,7 @@ from unittest.mock import patch
 
 from unit.wortly.test_dialogs import WindowTestCase, controls
 from wortlySupport import dialogs, errors, module, options, state
-from wortlySupport.case import AddonTestCase
+from wortlySupport.case import LANGUAGES, AddonTestCase, loadTranslations
 
 updater, releases, windows, background = (module(name) for name in ("updater", "releases", "dialogs", "background"))
 installAddon = sys.modules["addonStore.install"].installAddon
@@ -493,7 +492,5 @@ class TestDialog(UpdaterMixin, WindowTestCase):
 		labels = [child.GetLabel() for child in self.window.GetChildren()]
 		labels = [label for label in labels if "&" in label]
 		self.assertEqual(len(labels), 3)
-		file = windows.WORDS_FOLDER.parent / "addon/locale/uk/LC_MESSAGES/nvda.po"
-		translations = dict(re.findall(r'^msgid "(.+)"\nmsgstr "(.+)"$', file.read_text(encoding="utf-8"), re.MULTILINE))
-		for texts in (labels, [translations[label] for label in labels]):
+		for texts in (labels, *([loadTranslations(language)[label] for label in labels] for language in LANGUAGES)):
 			self.assertEqual(len({text[text.index("&") + 1].lower() for text in texts}), 3, texts)
