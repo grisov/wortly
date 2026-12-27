@@ -123,7 +123,7 @@ Die Wörter der Stufe A1 sind nach Situationen geordnet, nicht nach Kategorien: 
 ## Deutsche Aussprache
 Die Aufnahmen der Wörter gehören nicht zur Erweiterung, sie lädt sie getrennt herunter. Kurz nach dem Start von NVDA nennt ein Fenster ihren Umfang und fragt, ob sie heruntergeladen werden sollen. Es unterbricht nie ein Training.
 
-* Herunterladen: Bis die Aufnahmen bereit sind, wird ein Fenster angezeigt, und NVDA piept oder spricht in regelmäßigen Abständen, je nach den NVDA-Einstellungen für Fortschrittsbalken. Der Schalter „Im Hintergrund fortsetzen“ oder Escape schließt das Fenster, beendet aber nicht das Herunterladen: Sie können ein Training beginnen, und NVDA meldet das Ergebnis später. Wenn NVDA oder der Computer in dieser Zeit ausgeschaltet wird, wird nichts beschädigt: Der Rest wird nach dem nächsten Start heruntergeladen. Danach sucht die Erweiterung einmal täglich nach neuen und korrigierten Aufnahmen und lädt sie ohne Nachfrage im Hintergrund herunter.
+* Herunterladen: Bis die Aufnahmen bereit sind, wird ein Fenster angezeigt, und NVDA piept oder spricht in regelmäßigen Abständen, je nach den NVDA-Einstellungen für Fortschrittsbalken. Der Schalter „Im Hintergrund fortsetzen“ oder Escape schließt das Fenster, beendet aber nicht das Herunterladen: Sie können ein Training beginnen, und NVDA meldet das Ergebnis später. Wenn NVDA oder der Computer in dieser Zeit ausgeschaltet wird, wird nichts beschädigt: Der Rest wird nach dem nächsten Start heruntergeladen. Danach sucht die Erweiterung einmal täglich nach neuen und korrigierten Aufnahmen und lädt sie ohne Nachfrage im Hintergrund herunter. Wenn sie aktualisiert sind, sagt NVDA es einmal, während eines Trainings erst danach.
 * Später oder Escape: Die Frage wird am nächsten Tag erneut gestellt.
 * Nicht mehr anbieten: Die Aufnahmen werden nicht heruntergeladen. Sie können das jederzeit in den Einstellungen ändern.
 
@@ -147,6 +147,7 @@ Die Kategorie „Wortly“ in den NVDA-Einstellungen bietet diese Optionen:
 * Ordner mit den Wortaufnahmen: standardmäßig `%LOCALAPPDATA%\wortly\audio`, in einer portablen Version `wortly\audio` in der Benutzerkonfiguration von NVDA. Die Aufnahmen werden nur in den Standardordner heruntergeladen: Leeren Sie das Feld, um zu ihm zurückzukehren.
 * Wortaufnahmen automatisch herunterladen: ob die Erweiterung die Aufnahmen und ihre Änderungen selbst herunterlädt.
 * Aufnahmen jetzt herunterladen: ein Schalter, der fehlende und geänderte Aufnahmen sofort herunterlädt.
+* Stand der Aufnahmen: ein schreibgeschütztes Feld, das nennt, wann die Erweiterung zuletzt nach neuen Aufnahmen gesucht und wann sie zuletzt welche heruntergeladen hat.
 * Höchstzahl der neuen Wörter in einem Training: von 1 bis 20, standardmäßig 7. In der Konjugation ist es die Anzahl der neuen Formen.
 * Höchstzahl der Fragen im heutigen Training: von 10 bis 200, standardmäßig 40.
 * An das Training erinnern: nie, alle 3 oder 6 Stunden, einmal täglich, alle 2 oder 3 Tage, einmal wöchentlich. Standardmäßig einmal täglich.

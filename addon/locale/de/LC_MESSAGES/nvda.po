@@ -1034,3 +1034,28 @@ msgstr "Per Sprachausgabe, wenn NVDA schweigt"
 #. Translators: An item in the list that tells in what way to remind of the training
 msgid "With a window"
 msgstr "Mit einem Fenster"
+
+#. Translators: The state of the recordings in the settings panel, {checked} and {updated} are dates with time
+#. or the texts "not completed yet" and "not downloaded yet"
+#, python-brace-format
+msgid "Last check: {checked}. Last update: {updated}."
+msgstr "Letzte Prüfung: {checked}. Letzte Aktualisierung: {updated}."
+
+#. Translators: Instead of the time of the last check of the recordings
+msgid "not completed yet"
+msgstr "noch nicht abgeschlossen"
+
+#. Translators: Instead of the time of the last update of the recordings
+msgid "not downloaded yet"
+msgstr "noch nicht heruntergeladen"
+
+#. Translators: The label of the read-only field in the settings panel with the times of the last check and update
+msgid "State of the recordings:"
+msgstr "Stand der Aufnahmen:"
+
+#. Translators: Spoken once after new or corrected recordings were downloaded in the background
+#, python-brace-format
+msgid "The recordings of words for Wortly are updated: {count} word set."
+msgid_plural "The recordings of words for Wortly are updated: {count} word sets."
+msgstr[0] "Die Wortaufnahmen für Wortly wurden aktualisiert: {count} Lernset."
+msgstr[1] "Die Wortaufnahmen für Wortly wurden aktualisiert: {count} Lernsets."

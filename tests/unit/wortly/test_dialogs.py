@@ -840,6 +840,15 @@ class TestSettings(WindowTestCase):
 		self.assertEqual(requests, [True, False, False])
 		self.assertTrue(self.createPanel().downloadCheckBox.GetValue())
 
+	def test_state_of_recordings_is_refreshed(self):
+		texts = ["old", "new"]
+		self.enterContext(patch.object(module("settings"), "describeState", lambda: texts[0]))
+		panel = self.createPanel()
+		self.assertEqual((panel.stateField.GetValue(), panel.stateField.IsEditable()), ("old", False))
+		texts.pop(0)
+		panel.stateField.GetEventHandler().ProcessEvent(wx.FocusEvent(wx.wxEVT_SET_FOCUS, panel.stateField.GetId()))
+		self.assertEqual(panel.stateField.GetValue(), "new")
+
 	def test_saved_recording_voice_is_loaded(self):
 		for index, voice in enumerate(("alternate", "female", "male")):
 			options["recordingVoice"] = voice

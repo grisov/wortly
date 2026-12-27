@@ -5,9 +5,11 @@
 
 """The offer to download the recordings, the daily check and the download on request. The network is never used."""
 
+import os
 import sys
 import types
 import unittest
+from datetime import datetime
 from unittest.mock import patch
 
 from unit.wortly.test_dialogs import WindowTestCase
@@ -113,12 +115,15 @@ class TestDownloader(WindowTestCase):
 		self.assertEqual((options["downloadRecordings"], self.downloads), ("yes", [ARCHIVES]))
 		self.assertEqual((dialogs, messages), (["The recordings of words for Wortly are downloaded"], []))
 		self.assertFalse(self.manager.isBusy)
-		# Later the changes are downloaded without any questions and messages
+		# Later the changes are downloaded without any questions, only the result is spoken once
 		self.tick(hours=23)
 		self.assertEqual(self.checks, 2)
 		self.outdated = ARCHIVES[:1]
 		self.tick(hours=2)
 		self.assertEqual((self.downloads[1:], len(dialogs), len(self.shown), len(self.progress)), ([ARCHIVES[:1]], 1, 1, 1))
+		self.assertEqual(messages, ["The recordings of words for Wortly are updated: 1 word set."])
+		self.tick(hours=25)
+		self.assertEqual(len(messages), 1)
 
 	def test_later_and_never(self):
 		self.tick()
@@ -227,6 +232,37 @@ class TestDownloader(WindowTestCase):
 		self.assertEqual(messages, ["The recordings of words for Wortly are downloaded"])
 		self.tick()
 		self.assertEqual(len(messages), 1)
+
+	def test_background_update_is_told_after_the_training(self):
+		options["downloadRecordings"] = "yes"
+		self.startTraining()
+		messages.clear()
+		self.tick()
+		self.assertEqual((self.downloads, messages, self.timers[-1].delay), ([ARCHIVES], [], 30000))
+		self.window.Close()
+		self.tick()
+		self.assertEqual(messages, ["The recordings of words for Wortly are updated: 2 word sets."])
+		self.assertEqual((dialogs, self.progress), ([], []))
+
+	def test_failed_background_update_is_quiet(self):
+		options["downloadRecordings"] = "yes"
+		with patch.object(downloader, "downloadAll", side_effect=OSError("no connection")):
+			self.tick()
+		self.assertEqual((messages, dialogs), ([], []))
+
+	def test_state(self):
+		self.assertEqual(downloader.describeState(), "Last check: not completed yet. Last update: not downloaded yet.")
+		folder = configuration.getDefaultRecordingsFolder()
+		for setId, day in (("a1/arzt", 24), ("verben/a", 26)):
+			file = folder / setId / "archive.json"
+			file.parent.mkdir(parents=True)
+			file.write_text("{}", encoding="utf-8")
+			moment = datetime(2026, 12, day, 8, 5).timestamp()
+			os.utime(file, (moment, moment))
+		self.clock.now = datetime(2026, 12, 27, 0, 4).timestamp()
+		self.outdated = []
+		self.tick()
+		self.assertEqual(downloader.describeState(), "Last check: 27.12.2026 00:04. Last update: 26.12.2026 08:05.")
 
 	def test_failures(self):
 		self.published = OSError("no connection")

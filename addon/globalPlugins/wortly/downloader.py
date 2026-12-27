@@ -7,6 +7,7 @@
 
 import threading
 from collections.abc import Callable, Sequence
+from datetime import datetime
 
 import addonHandler
 import core
@@ -18,8 +19,8 @@ from gui.message import MessageDialog
 from logHandler import log
 from NVDAState import shouldWriteToDisk
 
-from .archives import downloadAll, selectOutdated
-from .background import DailySchedule, isDialogOpen, runInBackground
+from .archives import downloadAll, getUpdateTime, selectOutdated
+from .background import DailySchedule, TimeFile, isDialogOpen, runInBackground
 from .configuration import (
 	ADDON_SUMMARY,
 	ADDON_VERSION,
@@ -72,6 +73,25 @@ def describeSize(archives: Sequence[RecordingsArchive]) -> str:
 		"{count} word sets, {size} MB",
 		count,
 	).format(count=count, size=megabytes)
+
+
+def describeState() -> str:
+	"""Tell when the recordings were checked and changed last.
+
+	:return: the text for the settings
+	"""
+
+	def describe(moment: float | None, absent: str) -> str:
+		return absent if moment is None else datetime.fromtimestamp(moment).strftime("%d.%m.%Y %H:%M")
+
+	# Translators: The state of the recordings in the settings panel, {checked} and {updated} are dates with time
+	# or the texts "not completed yet" and "not downloaded yet"
+	return _("Last check: {checked}. Last update: {updated}.").format(
+		# Translators: Instead of the time of the last check of the recordings
+		checked=describe(TimeFile(getDataFolder() / STATE_FILE).read(), _("not completed yet")),
+		# Translators: Instead of the time of the last update of the recordings
+		updated=describe(getUpdateTime(getDefaultRecordingsFolder()), _("not downloaded yet")),
+	)
 
 
 class DownloadDialog(wx.Dialog):
@@ -361,14 +381,25 @@ class RecordingsDownloader:
 		folder = getDefaultRecordingsFolder()
 		runInBackground(
 			lambda: downloadAll(folder, archives, ADDON_VERSION, self._isTerminated.is_set),
-			self._onDownloaded,
+			lambda _result: self._onDownloaded(len(archives)),
 			self._onFailed,
 			self._isTerminated,
 		)
 
-	def _onDownloaded(self, _result: None) -> None:
+	def _onDownloaded(self, count: int) -> None:
 		self._isWorking = False
 		self._schedule.succeed()
+		if not self._isRequested:
+			self._announce(
+				ngettext(
+					# Translators: Spoken once after new or corrected recordings were downloaded in the background
+					"The recordings of words for Wortly are updated: {count} word set.",
+					"The recordings of words for Wortly are updated: {count} word sets.",
+					count,
+				).format(count=count),
+			)
+			self._plan()
+			return
 		# Translators: Spoken after the download asked by the user
 		self._finish(_("The recordings of words for Wortly are downloaded"))
 

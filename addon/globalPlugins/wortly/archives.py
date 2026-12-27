@@ -58,6 +58,19 @@ def selectOutdated(
 	return [archive for archive in archives if archive.setId in setIds and _isOutdated(folder, archive)]
 
 
+def getUpdateTime(folder: Path) -> float | None:
+	"""Get when the recordings were downloaded last.
+
+	:param folder: the folder with recordings of all sets, it may not exist
+	:return: the time by time.time(), None if nothing has been downloaded
+	"""
+	try:
+		return max((file.stat().st_mtime for file in folder.glob(f"*/*/{ORIGIN_FILE}")), default=None)
+	except OSError:
+		# The files may be replaced just now
+		return None
+
+
 def _unpack(data: bytes, setId: str, target: Path) -> None:
 	"""Unpack an archive into a new folder.
 

@@ -30,6 +30,7 @@ from .configuration import (
 	getOption,
 	getRecordingsFolder,
 )
+from .downloader import describeState
 from .recordings import RecordingVoice
 from .voice import getGermanVoices
 
@@ -108,6 +109,15 @@ class WortlySettingsPanel(SettingsPanel):
 			wx.Button(self, label=_("Download the recordings no&w")),
 		)
 		self.downloadButton.Bind(wx.EVT_BUTTON, self.onDownloadButton)
+		self.stateField = helper.addLabeledControl(
+			# Translators: The label of the read-only field in the settings panel with the times of the last check and update
+			_("State of the recordings:"),
+			wx.TextCtrl,
+			value=describeState(),
+			style=wx.TE_READONLY,
+			size=self.FromDIP(wx.Size(400, -1)),
+		)
+		self.stateField.Bind(wx.EVT_SET_FOCUS, self.onStateFocus)
 		self.newWordsField = helper.addLabeledControl(
 			# Translators: The label of a number in the settings panel
 			_("The largest number of &new words in a training:"),
@@ -174,6 +184,16 @@ class WortlySettingsPanel(SettingsPanel):
 		:param event: the event of the button
 		"""
 		self._download(isAnswerExpected=True)
+
+	def onStateFocus(self, event: wx.FocusEvent) -> None:
+		"""Show the current state: the recordings may have been downloaded while the panel is open.
+
+		:param event: the event of the field
+		"""
+		event.Skip()
+		state = describeState()
+		if state != self.stateField.GetValue():
+			self.stateField.ChangeValue(state)
 
 	@classmethod
 	def _download(cls, isAnswerExpected: bool) -> None:

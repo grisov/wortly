@@ -123,7 +123,7 @@ The words of level A1 are grouped by situation, not by category: words of one ca
 ## German pronunciation
 The recordings of the word sets are not a part of the add-on, it downloads them separately. Soon after the start of NVDA a window tells their size and asks whether to download them. It never interrupts a training.
 
-* Download: a window is shown until the recordings are ready, and NVDA beeps or speaks periodically, depending on its settings for progress bars. The button "Continue in the background" or Escape closes the window, but not the download: you can begin a training, and NVDA tells the result later. If NVDA or the computer is switched off in this time, nothing is damaged: the rest is downloaded after the next start. Then the add-on looks for new and corrected recordings once a day and downloads them in the background without questions.
+* Download: a window is shown until the recordings are ready, and NVDA beeps or speaks periodically, depending on its settings for progress bars. The button "Continue in the background" or Escape closes the window, but not the download: you can begin a training, and NVDA tells the result later. If NVDA or the computer is switched off in this time, nothing is damaged: the rest is downloaded after the next start. Then the add-on looks for new and corrected recordings once a day and downloads them in the background without questions. When they are updated, NVDA tells it once, after the training if there is one.
 * Later or Escape: the question is asked again the next day.
 * Do not offer again: the recordings are not downloaded. You can change it in the settings at any time.
 
@@ -147,6 +147,7 @@ The panel "Wortly" in the NVDA settings has these options:
 * Folder with recordings of words: by default `%LOCALAPPDATA%\wortly\audio`, in a portable copy `wortly\audio` in the NVDA user configuration. The recordings are downloaded only into the default folder: clear the field to return to it.
 * Download the recordings of words automatically: whether the add-on downloads the recordings and their changes itself.
 * Download the recordings now: a button that downloads the absent and changed recordings at once.
+* State of the recordings: a read-only field that tells when the add-on last looked for new recordings and when it last downloaded any.
 * The largest number of new words in a training: from 1 to 20, 7 by default. In the conjugation it is the number of new forms.
 * The largest number of questions in today's training: from 10 to 200, 40 by default.
 * Remind of the training: never, every 3 or 6 hours, once a day, every 2 or 3 days, once a week. Once a day by default.
