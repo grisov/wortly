@@ -114,8 +114,9 @@ class WortlySettingsPanel(SettingsPanel):
 			_("State of the recordings:"),
 			wx.TextCtrl,
 			value=describeState(),
-			style=wx.TE_READONLY,
-			size=self.FromDIP(wx.Size(400, -1)),
+			# Multi-line, because the Tab key skips single-line read-only fields
+			style=wx.TE_MULTILINE | wx.TE_READONLY,
+			size=self.FromDIP(wx.Size(400, 40)),
 		)
 		self.stateField.Bind(wx.EVT_SET_FOCUS, self.onStateFocus)
 		self.newWordsField = helper.addLabeledControl(

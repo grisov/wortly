@@ -845,6 +845,8 @@ class TestSettings(WindowTestCase):
 		self.enterContext(patch.object(module("settings"), "describeState", lambda: texts[0]))
 		panel = self.createPanel()
 		self.assertEqual((panel.stateField.GetValue(), panel.stateField.IsEditable()), ("old", False))
+		# The Tab key does not skip it
+		self.assertTrue(panel.stateField.AcceptsFocusFromKeyboard())
 		texts.pop(0)
 		panel.stateField.GetEventHandler().ProcessEvent(wx.FocusEvent(wx.wxEVT_SET_FOCUS, panel.stateField.GetId()))
 		self.assertEqual(panel.stateField.GetValue(), "new")
