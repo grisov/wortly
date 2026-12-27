@@ -134,7 +134,7 @@ Until the recordings are downloaded, or if a word is not recorded, a German voic
 ## Reminder
 If you have not trained for the time chosen in the settings and there is something to learn, the add-on reminds you and tells how many words are waiting. A day begins at 5 o'clock in the morning, so nothing disturbs you at midnight.
 
-* By voice: only a phrase. It is spoken when NVDA has been silent and the keyboard and the mouse have not been used for 10 seconds. If nobody has used the computer for more than 5 minutes, the add-on waits until you are back.
+* By voice: only a phrase. It is spoken when NVDA has been silent and the keyboard and the mouse have not been used for 10 seconds. If nobody has used the computer for more than 5 minutes, the add-on waits until you are back. If neither the keyboard nor the mouse is used during the phrase and for 10 seconds after it, probably nobody has heard it, so the add-on reminds again in an hour. Otherwise the next reminder comes after the time chosen in the settings.
 * With a window: it appears after the same pause. The button "Open Wortly" opens the add-on, the button Close or Escape closes the window until the next time.
 
 The reminder never interrupts a training or a dialog of NVDA.

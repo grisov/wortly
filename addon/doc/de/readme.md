@@ -134,7 +134,7 @@ Solange die Aufnahmen nicht heruntergeladen sind oder wenn es für ein Wort kein
 ## Erinnerung
 Wenn Sie in der Zeit, die in den Einstellungen gewählt ist, nicht trainiert haben und es etwas zu lernen gibt, erinnert Sie die Erweiterung daran und nennt die Anzahl der wartenden Wörter. Ein neuer Tag beginnt um 5 Uhr morgens, damit Sie um Mitternacht nicht gestört werden.
 
-* Per Sprachausgabe: nur ein Satz. Er wird gesprochen, wenn NVDA schweigt und Tastatur und Maus seit 10 Sekunden nicht benutzt wurden. Wenn der Computer länger als 5 Minuten nicht benutzt wurde, wartet die Erweiterung, bis Sie zurück sind.
+* Per Sprachausgabe: nur ein Satz. Er wird gesprochen, wenn NVDA schweigt und Tastatur und Maus seit 10 Sekunden nicht benutzt wurden. Wenn der Computer länger als 5 Minuten nicht benutzt wurde, wartet die Erweiterung, bis Sie zurück sind. Wenn während des Satzes und in den 10 Sekunden danach weder Tastatur noch Maus benutzt werden, hat ihn wahrscheinlich niemand gehört, deshalb erinnert die Erweiterung nach einer Stunde noch einmal. Andernfalls kommt die nächste Erinnerung nach der in den Einstellungen gewählten Zeit.
 * Mit einem Fenster: Es erscheint nach derselben Pause. Der Schalter „Wortly öffnen“ öffnet die Erweiterung, der Schalter „Schließen“ oder Escape schließt das Fenster bis zum nächsten Mal.
 
 Die Erinnerung unterbricht nie ein Training oder einen Dialog von NVDA.

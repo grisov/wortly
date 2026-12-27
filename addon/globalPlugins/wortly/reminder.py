@@ -41,6 +41,10 @@ WAIT_INTERVAL = 2 * 1000
 QUIET_TIME = 10
 # After a longer time without input the user may be away and would not hear the voice
 AWAY_TIME = 5 * 60
+# If the keyboard and the mouse are not used for this time after the voice, probably nobody has heard it
+REACTION_TIME = 10
+# Then the voice reminds again after this time
+REPEAT_TIME = 60 * 60
 # A new day begins at this hour, so those who work at midnight are not disturbed
 DAY_START = timedelta(hours=5)
 
@@ -176,6 +180,10 @@ class Reminder:
 		self._isTerminated = False
 		# Whether it is time to remind, but the user is busy
 		self._isWaiting = False
+		# When the voice has reminded, by the monotonic clock, until it is known whether somebody has heard it
+		self._spokenTime: float | None = None
+		# When it became known that nobody had heard the last reminder
+		self._unheardTime: float | None = None
 		self._timer = core.callLater(START_DELAY, self._tick)
 
 	def terminate(self) -> None:
@@ -189,7 +197,9 @@ class Reminder:
 		"""Remind if it is time and the user is not busy."""
 		if self._isTerminated:
 			return
-		if not self._isAllowed():
+		if self._spokenTime is not None:
+			self._checkReaction(self._spokenTime)
+		elif not self._isAllowed():
 			self._isWaiting = False
 		elif self._isWaiting or self._isDue():
 			if not self._isWaiting:
@@ -199,7 +209,21 @@ class Reminder:
 			elif self._isQuiet():
 				self._isWaiting = False
 				self._remind()
-		self._timer = core.callLater(WAIT_INTERVAL if self._isWaiting else TICK_INTERVAL, self._tick)
+		isWatching = self._isWaiting or self._spokenTime is not None
+		self._timer = core.callLater(WAIT_INTERVAL if isWatching else TICK_INTERVAL, self._tick)
+
+	def _checkReaction(self, spokenTime: float) -> None:
+		"""Find out whether somebody has heard the voice: the keyboard or the mouse is used during it or soon after it.
+
+		:param spokenTime: when the voice began to remind
+		"""
+		if getIdleTime() < time.monotonic() - spokenTime:
+			self._spokenTime = None
+			self._remember()
+		elif self._watcher.getSilence() >= REACTION_TIME:
+			# The time of the reminder is not saved, so it also comes again after a restart of NVDA
+			self._spokenTime = None
+			self._unheardTime = time.time()
 
 	def _isAllowed(self) -> bool:
 		"""Whether the user wants the reminders and does not train just now."""
@@ -217,6 +241,8 @@ class Reminder:
 			# The add-on is just installed
 			self._remember()
 			return False
+		if self._unheardTime is not None and 0 <= now - self._unheardTime < REPEAT_TIME:
+			return False
 		period = PERIODS[ReminderInterval(getOption("reminderInterval"))]
 		if not isPassed(period, self._lastTime, now):
 			return False
@@ -224,6 +250,7 @@ class Reminder:
 		return lastAnswer is None or isPassed(period, lastAnswer, now)
 
 	def _remember(self) -> None:
+		self._unheardTime = None
 		self._lastTime = time.time()
 		self._file.write(self._lastTime)
 
@@ -249,13 +276,15 @@ class Reminder:
 		isTrainedToday = lastAnswer is not None and date.fromtimestamp(lastAnswer) == date.today()
 		if not dueCount and (isTrainedToday or not newCount):
 			return
-		self._remember()
 		# Translators: The reminder of the training, {due} is the number of words to be repeated
 		message = _("It is time to practise German words with Wortly. To repeat: {due}, new words: {new}.")
 		message = message.format(due=dueCount, new=newCount)
 		if self._isByVoice():
+			self._spokenTime = time.monotonic()
+			self._watcher.restart()
 			ui.message(message)
 		else:
+			self._remember()
 			self._windows.show(ReminderDialog(getMainFrame(), message, self._onAnswer))
 
 	def _onAnswer(self, isOpening: bool) -> None:

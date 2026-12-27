@@ -43,12 +43,14 @@ class TestReminder(AddonTestCase):
 		super().setUp()
 		self.timers = []
 		self.clock, self.idleTime = types.SimpleNamespace(now=NOW, passed=0.0), 60.0
+		# Whether a key is pressed soon after the voice
+		self.isHeard = True
 		clock = types.SimpleNamespace(time=lambda: self.clock.now, monotonic=lambda: self.clock.passed)
 		for name, value in (
 			("getDataFolder", lambda: self.folder / "wortly"),
 			("core", types.SimpleNamespace(callLater=self.callLater)),
 			("time", clock),
-			("getIdleTime", lambda: self.idleTime),
+			("getIdleTime", self.getIdleTime),
 			("getMainFrame", lambda: None),
 			("isDialogOpen", lambda: False),
 			("date", types.SimpleNamespace(today=lambda: datetime.fromtimestamp(self.clock.now).date(), fromtimestamp=lambda value: datetime.fromtimestamp(value).date())),
@@ -60,6 +62,9 @@ class TestReminder(AddonTestCase):
 	def start(self):
 		self.reminder = reminder.Reminder(self.windows)
 		self.addCleanup(reminder.speech.extensions.pre_speech.handlers.clear)
+
+	def getIdleTime(self):
+		return 1 if self.isHeard and self.reminder._spokenTime is not None else self.idleTime
 
 	def callLater(self, delay, action):
 		self.timers.append(FakeTimer(delay, action))
@@ -140,7 +145,64 @@ class TestReminder(AddonTestCase):
 		self.assertEqual(messages, [])
 		self.tick()
 		self.assertEqual(len(messages), 1)
+		self.tick()
 		self.assertEqual(self.timers[-1].delay, reminder.TICK_INTERVAL)
+
+	def remindUnheard(self):
+		"""Let the voice remind when nobody is near the computer."""
+		self.tick()
+		self.isHeard = False
+		self.clock.now += 24 * HOUR
+		while not messages:
+			self.tick()
+
+	def test_nobody_has_heard(self):
+		self.remindUnheard()
+		self.assertEqual(self.timers[-1].delay, reminder.WAIT_INTERVAL)
+		self.tick(6)
+		self.assertEqual(self.timers[-1].delay, reminder.TICK_INTERVAL)
+		self.wait(0)
+		self.assertEqual(len(messages), 1)
+		self.isHeard = True
+		self.wait(0.5)
+		self.assertEqual(len(messages), 2)
+		# Now it is heard, so the next one comes as usual
+		self.wait(3)
+		self.assertEqual(len(messages), 2)
+		self.wait(20)
+		self.assertEqual(len(messages), 3)
+
+	def test_reaction_is_awaited_after_the_end_of_the_voice(self):
+		self.remindUnheard()
+		state.isSpeaking = True
+		self.tick(10)
+		state.isSpeaking = False
+		self.tick(3)
+		self.idleTime = 1
+		self.tick()
+		self.idleTime = 60
+		self.wait(3)
+		self.assertEqual(len(messages), 1)
+
+	def test_input_before_the_voice_is_not_a_reaction(self):
+		self.idleTime = 12
+		self.remindUnheard()
+		for _number in range(6):
+			self.idleTime += 2
+			self.tick()
+		self.wait(1)
+		self.assertEqual(len(messages), 2)
+
+	def test_unheard_after_a_restart_or_a_training(self):
+		self.remindUnheard()
+		self.tick(6)
+		self.reminder.terminate()
+		self.start()
+		self.wait(0)
+		self.assertEqual(len(messages), 2)
+		self.windows.lastAnswer = self.clock.now
+		self.wait(2)
+		self.assertEqual(len(messages), 2)
 
 	def test_user_types_or_is_away(self):
 		self.tick()

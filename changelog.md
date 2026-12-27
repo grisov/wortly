@@ -7,7 +7,7 @@
 - Twelve exercises: from German into Ukrainian by ear, missing letters, from Ukrainian into German, dictation by ear, nouns with the article by ear and from Ukrainian, plural of nouns, conjugation of verbs in four tenses, three forms of verbs.
 - Today's training over all word sets: it chooses the words to repeat and the exercises itself, adds new words and has a limit of questions, 40 by default. It can be started with one gesture.
 - A window with the words of a set: forms, translations, examples, pronunciation and the progress in each exercise.
-- A reminder of the training, once a day by default: by voice when NVDA is silent, or with a window. How often it comes can be chosen in the settings.
+- A reminder of the training, once a day by default: by voice when NVDA is silent, or with a window. How often it comes can be chosen in the settings. If nobody uses the computer for 10 seconds after the voice, it reminds again in an hour.
 - Daily copies of the progress and of the own right answers for the last seven days of training. A lost or damaged file is restored from them.
 - Statistics: the words started and learned, the answers of today and of the last 7 days, the hardest words and a training with them.
 - Hints letter by letter, the spelling of the right answer, and at the end the result with the hard words and a training with them.
