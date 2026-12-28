@@ -21,7 +21,7 @@ Die Erweiterung enthält 19 Lernsets mit insgesamt 444 Einträgen. Die Übersetz
 4. Drücken Sie die Eingabetaste, um die Antwort zu prüfen, und noch einmal die Eingabetaste, um zum nächsten Wort zu gehen. Wenn Sie die Antwort nicht wissen, lassen Sie das Feld leer und drücken Sie die Eingabetaste: Die richtige Antwort wird genannt und ein Fehler gezählt.
 5. Am Ende hören Sie das Ergebnis. Wenn es Fehler gab, gibt es auch eine Liste der schwierigen Wörter und den Schalter „Fehler noch einmal üben“. Schließen Sie das Fenster mit Escape und kommen Sie morgen wieder.
 
-Noch schneller geht es so: Öffnen Sie in NVDA den Dialog für die Tastenbefehle, Kategorie „Wortly“, und weisen Sie dem Befehl „Heutiges Training von Wortly starten“ oder „Wortly öffnen“ eine Tastenkombination zu.
+Mit NVDA+Windows+W öffnen Sie die Erweiterung sofort. Um diese Tastenkombination zu ändern oder noch schneller zu beginnen: Öffnen Sie in NVDA den Dialog für die Tastenbefehle, Kategorie „Wortly“, und weisen Sie dem Befehl „Heutiges Training von Wortly starten“ oder „Wortly öffnen“ eine Tastenkombination zu.
 
 ## Tasten im Trainingsfenster
 * Eingabetaste: die Antwort prüfen, danach zum nächsten Wort gehen.
@@ -147,7 +147,7 @@ Die Kategorie „Wortly“ in den NVDA-Einstellungen bietet diese Optionen:
 * Ordner mit den Wortaufnahmen: standardmäßig `%LOCALAPPDATA%\wortly\audio`, in einer portablen Version `wortly\audio` in der Benutzerkonfiguration von NVDA. Die Aufnahmen werden nur in den Standardordner heruntergeladen: Leeren Sie das Feld, um zu ihm zurückzukehren.
 * Wortaufnahmen automatisch herunterladen: ob die Erweiterung die Aufnahmen und ihre Änderungen selbst herunterlädt.
 * Aufnahmen jetzt herunterladen: ein Schalter, der fehlende und geänderte Aufnahmen sofort herunterlädt.
-* Stand der Aufnahmen: ein schreibgeschütztes Feld, das nennt, wann die Erweiterung zuletzt nach neuen Aufnahmen gesucht und wann sie zuletzt welche heruntergeladen hat.
+* Stand der Aufnahmen: ein schreibgeschütztes Feld, das nennt, wann die Erweiterung zuletzt nach neuen Aufnahmen gesucht und wann sie zuletzt welche heruntergeladen hat. Wenn Sie das Herunterladen abgelehnt oder einen anderen Ordner gewählt haben, weist es darauf hin.
 * Höchstzahl der neuen Wörter in einem Training: von 1 bis 20, standardmäßig 7. In der Konjugation ist es die Anzahl der neuen Formen.
 * Höchstzahl der Fragen im heutigen Training: von 10 bis 200, standardmäßig 40.
 * An das Training erinnern: nie, alle 3 oder 6 Stunden, einmal täglich, alle 2 oder 3 Tage, einmal wöchentlich. Standardmäßig einmal täglich.

@@ -263,6 +263,14 @@ class TestDownloader(WindowTestCase):
 		self.outdated = []
 		self.tick()
 		self.assertEqual(downloader.describeState(), "Last check: 27.12.2026 00:04. Last update: 26.12.2026 08:05.")
+		options["downloadRecordings"] = "no"
+		self.assertTrue(downloader.describeState().endswith("26.12.2026 08:05. The automatic download is switched off."))
+
+	def test_state_tells_why_nothing_is_downloaded(self):
+		options["downloadRecordings"] = "no"
+		self.assertIn("press the button “Download the recordings now”", downloader.describeState())
+		options["recordingsFolder"] = str(self.folder)
+		self.assertIn("Another folder is chosen", downloader.describeState())
 
 	def test_failures(self):
 		self.published = OSError("no connection")

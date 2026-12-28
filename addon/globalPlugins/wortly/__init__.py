@@ -47,13 +47,17 @@ def disableInSecureMode[PluginT: type[globalPluginHandler.GlobalPlugin]](decorat
 	return decoratedCls
 
 
-def describeScript[ScriptT: Callable[..., None]](description: str) -> Callable[[ScriptT], ScriptT]:
+def describeScript[ScriptT: Callable[..., None]](
+	description: str,
+	gesture: str | None = None,
+) -> Callable[[ScriptT], ScriptT]:
 	"""Make a method a command of NVDA. The decorator of NVDA has no type annotations.
 
 	:param description: the name of the command in the NVDA input gestures dialog
+	:param gesture: the default gesture, the user can change it in the same dialog
 	:return: the decorator
 	"""
-	return cast(Callable[[ScriptT], ScriptT], script(description=description))
+	return cast(Callable[[ScriptT], ScriptT], script(description=description, gesture=gesture))
 
 
 @disableInSecureMode
@@ -119,7 +123,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		wx.CallAfter(self._windows.startDaily)
 
 	# Translators: The name of the command in the NVDA input gestures dialog
-	@describeScript(_("Open Wortly"))
+	@describeScript(_("Open Wortly"), gesture="kb:NVDA+windows+w")
 	def script_openWortly(self, gesture: InputGesture) -> None:
 		"""Open the window of the add-on."""
 		wx.CallAfter(self._windows.open)

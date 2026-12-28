@@ -42,7 +42,7 @@ WAIT_INTERVAL = 30 * 1000
 
 
 def describeState() -> str:
-	"""Tell when the recordings were checked and changed last.
+	"""Tell when the recordings were checked and changed last, or why the add-on does not download them.
 
 	:return: the text for the settings
 	"""
@@ -50,14 +50,29 @@ def describeState() -> str:
 	def describe(moment: float | None, absent: str) -> str:
 		return absent if moment is None else datetime.fromtimestamp(moment).strftime("%d.%m.%Y %H:%M")
 
+	if getRecordingsFolder() != getDefaultRecordingsFolder():
+		# Translators: The state of the recordings in the settings panel if the user has chosen another folder
+		return _("Another folder is chosen, the add-on does not change the recordings in it.")
+	updateTime = getUpdateTime(getDefaultRecordingsFolder())
+	isRefused = getOption("downloadRecordings") == DownloadMode.NO.value
+	if isRefused and updateTime is None:
+		return _(
+			# Translators: The state of the recordings in the settings panel if the user has refused to download them
+			"The recordings are not downloaded, the words are spoken by a synthesizer. "
+			"To download them, press the button “Download the recordings now”.",
+		)
 	# Translators: The state of the recordings in the settings panel, {checked} and {updated} are dates with time
 	# or the texts "not completed yet" and "not downloaded yet"
-	return _("Last check: {checked}. Last update: {updated}.").format(
+	state = _("Last check: {checked}. Last update: {updated}.").format(
 		# Translators: Instead of the time of the last check of the recordings
 		checked=describe(TimeFile(getDataFolder() / STATE_FILE).read(), _("not completed yet")),
 		# Translators: Instead of the time of the last update of the recordings
-		updated=describe(getUpdateTime(getDefaultRecordingsFolder()), _("not downloaded yet")),
+		updated=describe(updateTime, _("not downloaded yet")),
 	)
+	if isRefused:
+		# Translators: Added to the state of the recordings if their automatic download is switched off
+		state += " " + _("The automatic download is switched off.")
+	return state
 
 
 class RecordingsDownloader(PeriodicTask):

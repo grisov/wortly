@@ -1059,3 +1059,15 @@ msgid "The recordings of words for Wortly are updated: {count} word set."
 msgid_plural "The recordings of words for Wortly are updated: {count} word sets."
 msgstr[0] "Die Wortaufnahmen für Wortly wurden aktualisiert: {count} Lernset."
 msgstr[1] "Die Wortaufnahmen für Wortly wurden aktualisiert: {count} Lernsets."
+
+#. Translators: The state of the recordings in the settings panel if the user has chosen another folder
+msgid "Another folder is chosen, the add-on does not change the recordings in it."
+msgstr "Ein anderer Ordner ist gewählt, die Erweiterung ändert die Aufnahmen darin nicht."
+
+#. Translators: The state of the recordings in the settings panel if the user has refused to download them
+msgid "The recordings are not downloaded, the words are spoken by a synthesizer. To download them, press the button “Download the recordings now”."
+msgstr "Die Aufnahmen sind nicht heruntergeladen, die Wörter spricht eine Sprachausgabe. Um sie herunterzuladen, drücken Sie den Schalter „Aufnahmen jetzt herunterladen“."
+
+#. Translators: Added to the state of the recordings if their automatic download is switched off
+msgid "The automatic download is switched off."
+msgstr "Das automatische Herunterladen ist ausgeschaltet."

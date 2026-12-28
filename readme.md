@@ -21,7 +21,7 @@ The add-on contains 19 word sets, 444 entries in total. The translations are in 
 4. Press Enter to check the answer, and Enter again to go to the next word. If you do not know the answer, leave the field empty and press Enter: the right answer is told and a mistake is counted.
 5. At the end you hear the result. If there were mistakes, there is also a list of the hard words and the button "Practise the mistakes again". Press Escape to close the window and come back tomorrow.
 
-To begin even faster, open the NVDA Input gestures dialog, category "Wortly", and assign a gesture to the command "Start today's training of Wortly" or "Open Wortly".
+To open the add-on at once, press NVDA+Windows+W. To change this gesture or to begin even faster, open the NVDA Input gestures dialog, category "Wortly", and assign a gesture to the command "Start today's training of Wortly" or "Open Wortly".
 
 ## Keys of the training window
 * Enter: check the answer, then go to the next word.
@@ -147,7 +147,7 @@ The panel "Wortly" in the NVDA settings has these options:
 * Folder with recordings of words: by default `%LOCALAPPDATA%\wortly\audio`, in a portable copy `wortly\audio` in the NVDA user configuration. The recordings are downloaded only into the default folder: clear the field to return to it.
 * Download the recordings of words automatically: whether the add-on downloads the recordings and their changes itself.
 * Download the recordings now: a button that downloads the absent and changed recordings at once.
-* State of the recordings: a read-only field that tells when the add-on last looked for new recordings and when it last downloaded any.
+* State of the recordings: a read-only field that tells when the add-on last looked for new recordings and when it last downloaded any. If you have refused the download or chosen another folder, it tells about this.
 * The largest number of new words in a training: from 1 to 20, 7 by default. In the conjugation it is the number of new forms.
 * The largest number of questions in today's training: from 10 to 200, 40 by default.
 * Remind of the training: never, every 3 or 6 hours, once a day, every 2 or 3 days, once a week. Once a day by default.

@@ -5,7 +5,7 @@
 - The first version with 19 word sets, 444 entries in total: 15 everyday situations of level A1 and irregular verbs of levels A1-A2 in four groups.
 - The start dialog remembers the last word set and exercise and tells how many words of each set are to be repeated today. If a set does not suit an exercise, it tells what to choose instead.
 - Twelve exercises: from German into Ukrainian by ear, missing letters, from Ukrainian into German, dictation by ear, nouns with the article by ear and from Ukrainian, plural of nouns, conjugation of verbs in four tenses, three forms of verbs.
-- Today's training over all word sets: it chooses the words to repeat and the exercises itself, adds new words and has a limit of questions, 40 by default. It can be started with one gesture.
+- Today's training over all word sets: it chooses the words to repeat and the exercises itself, adds new words and has a limit of questions, 40 by default. It can be started with one gesture. The add-on itself is opened with NVDA+Windows+W, both gestures can be changed in NVDA.
 - A window with the words of a set: forms, translations, examples, pronunciation and the progress in each exercise.
 - A reminder of the training, once a day by default: by voice when NVDA is silent, or with a window. How often it comes can be chosen in the settings. If nobody uses the computer for 10 seconds after the voice, it reminds again in an hour.
 - Daily copies of the progress and of the own right answers for the last seven days of training. A lost or damaged file is restored from them.
