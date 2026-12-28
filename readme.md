@@ -21,7 +21,7 @@ The add-on contains 19 word sets, 444 entries in total. The translations are in 
 4. Press Enter to check the answer, and Enter again to go to the next word. If you do not know the answer, leave the field empty and press Enter: the right answer is told and a mistake is counted.
 5. At the end you hear the result. If there were mistakes, there is also a list of the hard words and the button "Practise the mistakes again". Press Escape to close the window and come back tomorrow.
 
-To open the add-on at once, press NVDA+Windows+W. To change this gesture or to begin even faster, open the NVDA Input gestures dialog, category "Wortly", and assign a gesture to the command "Start today's training of Wortly" or "Open Wortly".
+To open the add-on at once, press NVDA+W. To change this gesture or to begin even faster, open the NVDA Input gestures dialog, category "Wortly", and assign a gesture to the command "Start today's training of Wortly" or "Open Wortly".
 
 ## Keys of the training window
 * Enter: check the answer, then go to the next word.

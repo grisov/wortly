@@ -123,7 +123,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		wx.CallAfter(self._windows.startDaily)
 
 	# Translators: The name of the command in the NVDA input gestures dialog
-	@describeScript(_("Open Wortly"), gesture="kb:NVDA+windows+w")
+	@describeScript(_("Open Wortly"), gesture="kb:NVDA+w")
 	def script_openWortly(self, gesture: InputGesture) -> None:
 		"""Open the window of the add-on."""
 		wx.CallAfter(self._windows.open)

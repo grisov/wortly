@@ -182,6 +182,7 @@ class _GlobalPlugin:
 def _script(description: str = "", **kwargs: Any) -> Any:
 	def decorate(function: Any) -> Any:
 		function.__doc__ = description
+		function.gesture = kwargs.get("gesture")
 		return function
 
 	return decorate
