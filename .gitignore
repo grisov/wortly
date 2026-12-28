@@ -13,3 +13,5 @@ manifest.ini
 *.egg-info
 dist/
 build/
+# Private, never publish it: the music has no free license
+greeting*.wav

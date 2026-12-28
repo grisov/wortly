@@ -22,6 +22,7 @@ from ..learning.repetition import Progress, countDueQuestions, selectExtraQuesti
 from ..learning.session import Session
 from ..learning.wordsets import WordSet, loadWordSets
 from ..sound.audio import GermanAudio
+from ..sound.greeting import Greeting
 from ..sound.recordings import RecordingVoice
 from ..sound.speaker import Speaker
 from ..storage import Storage
@@ -49,6 +50,7 @@ class WindowManager:
 		self._window: wx.Dialog | None = None
 		self._isTerminated = False
 		self._audio: GermanAudio | None = None
+		self._greeting = Greeting()
 		self._wordSets: Sequence[WordSet] = ()
 		self._storage = Storage(getDataFolder())
 		# The voices of the recordings continue to take turns in the next training
@@ -96,8 +98,12 @@ class WindowManager:
 
 	def open(self) -> None:
 		"""Open the start dialog or bring the window that is already open to the front."""
-		if not self._prepare():
-			return
+		if self._prepare():
+			self._showStart()
+			self._greeting.play()
+
+	def _showStart(self) -> None:
+		"""Show the start dialog with the current numbers of words."""
 		progress = self._storage.load()
 		plan = DailyPlan.create(progress, self._wordSets, date.today())
 
@@ -163,6 +169,7 @@ class WindowManager:
 	def terminate(self) -> None:
 		"""Close the window and stop the audio."""
 		self._isTerminated = True
+		self._greeting.stop()
 		if self._window:
 			self._window.Close(force=True)
 		self._window = None
@@ -175,6 +182,7 @@ class WindowManager:
 
 		:param window: the new window
 		"""
+		self._greeting.stop()
 		self._window = window
 		mainFrame = getMainFrame()
 		mainFrame.prePopup()
@@ -191,6 +199,7 @@ class WindowManager:
 
 	def release(self) -> None:
 		"""Forget the window, it is closed."""
+		self._greeting.stop()
 		self._window = None
 
 	@property
@@ -339,8 +348,8 @@ class WindowManager:
 	def _reopen(self) -> None:
 		"""Open the start dialog again when another window is closed."""
 		self._window = None
-		if not self._isTerminated:
-			self.open()
+		if not self._isTerminated and self._prepare():
+			self._showStart()
 
 	def _createSpeaker(self) -> Speaker:
 		if self._audio is None:

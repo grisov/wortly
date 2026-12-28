@@ -85,6 +85,8 @@ confspec: dict[str, str] = {
 	"newWords": f"integer(default=7,min={MIN_NEW_WORDS},max={MAX_NEW_WORDS})",
 	# The largest number of questions in a session of today's training
 	"dailyLimit": f"integer(default=40,min={MIN_DAILY_LIMIT},max={MAX_DAILY_LIMIT})",
+	# How many times the greeting was played
+	"greetingCount": "integer(default=0,min=0)",
 	# Whether to look for a newer version of the add-on once a day
 	"checkUpdates": "boolean(default=True)",
 	# How often and in what way to remind of the training

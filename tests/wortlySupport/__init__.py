@@ -362,7 +362,7 @@ def _installNvda() -> None:
 	_module("languageHandler", getLanguage=lambda: state.language)
 	_module("tones", beep=lambda pitch, length: beeps.append(pitch))
 	_module("ui", message=messages.append)
-	_module("nvwave", WavePlayer=FakePlayer)
+	_module("nvwave", WavePlayer=FakePlayer, playWaveFile=MagicMock(), fileWavePlayer=None)
 	extensions = _module("speech.extensions", pre_speechCanceled=_Action(), pre_speech=_Action())
 	commands = _module("speech.commands", LangChangeCommand=LangChangeCommand, RateCommand=RateCommand, SpeechCommand=_Command, CallbackCommand=CallbackCommand)
 	_module(

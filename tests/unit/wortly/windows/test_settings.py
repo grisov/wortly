@@ -34,7 +34,7 @@ class TestSettings(WindowTestCase):
 		self.assertEqual((panel.dailyLimitField.GetMin(), panel.dailyLimitField.GetMax()), (10, 200))
 		panel.dailyLimitField.SetValue(100)
 		panel.onSave()
-		self.assertEqual(options, {"voice": "id2", "recordingVoice": "male", "recordingsFolder": "", "downloadRecordings": "ask", "newWords": 12, "dailyLimit": 100, "checkUpdates": True, "reminderInterval": "day", "reminderKind": "voice"})
+		self.assertEqual(options, {"voice": "id2", "recordingVoice": "male", "recordingsFolder": "", "downloadRecordings": "ask", "newWords": 12, "dailyLimit": 100, "checkUpdates": True, "reminderInterval": "day", "reminderKind": "voice", "greetingCount": 0})
 		self.assertIs(controls(panel)[-1], panel.updatesCheckBox)
 		panel.updatesCheckBox.SetValue(False)
 		panel.onSave()
@@ -86,7 +86,7 @@ class TestSettings(WindowTestCase):
 		self.assertEqual(panel.voiceChoice.GetSelection(), 0)
 		self.assertEqual((panel.newWordsField.GetValue(), panel.dailyLimitField.GetValue()), (7, 40))
 		panel.onSave()
-		self.assertEqual(options, {"voice": "", "recordingVoice": "alternate", "recordingsFolder": "", "downloadRecordings": "ask", "newWords": 7, "dailyLimit": 40, "checkUpdates": True, "reminderInterval": "day", "reminderKind": "voice"})
+		self.assertEqual(options, {"voice": "", "recordingVoice": "alternate", "recordingsFolder": "", "downloadRecordings": "ask", "newWords": 7, "dailyLimit": 40, "checkUpdates": True, "reminderInterval": "day", "reminderKind": "voice", "greetingCount": 0})
 
 	def test_access_keys_are_unique(self):
 		"""Also with those of the settings dialog of NVDA: its list of categories and the button Apply."""

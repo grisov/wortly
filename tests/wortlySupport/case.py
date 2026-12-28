@@ -11,6 +11,7 @@ import tempfile
 import unittest
 from datetime import date, timedelta
 from pathlib import Path
+from unittest.mock import patch
 from typing import Any
 
 from . import (
@@ -120,10 +121,12 @@ class AddonTestCase(unittest.TestCase):
 			record.clear()
 		options.clear()
 		progressBars.update(progressBarOutputMode="beep", reportBackgroundProgressBars=False)
-		options.update(voice="", recordingVoice="alternate", recordingsFolder="", downloadRecordings="ask", newWords=7, dailyLimit=40, checkUpdates=True, reminderInterval="day", reminderKind="voice")
+		options.update(voice="", recordingVoice="alternate", recordingsFolder="", downloadRecordings="ask", newWords=7, dailyLimit=40, checkUpdates=True, reminderInterval="day", reminderKind="voice", greetingCount=0)
 		state.speechMode, state.callbacks, state.canWrite, state.isInstalled = 2, True, True, False
 		state.language, state.canCopy, state.isSpeaking = "uk", True, False
 		module("configuration").getDefaultRecordingsFolder.cache_clear()
 		self.addCleanup(module("configuration").getDefaultRecordingsFolder.cache_clear)
 		self.folder = Path(tempfile.mkdtemp(prefix="wortly-test-"))
 		self.addCleanup(shutil.rmtree, self.folder, ignore_errors=True)
+		# The real one is only on the computer of the author
+		self.enterContext(patch.object(module("greeting"), "GREETING_FILE", self.folder / "absent.wav"))
