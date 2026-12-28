@@ -57,7 +57,7 @@ One training over all word sets, enough for every day. The button tells how many
 
 * A new word goes from easy to hard exercises: from German into Ukrainian, missing letters, from Ukrainian into German, dictation (for nouns with the article), and then the plural of nouns or the three forms of irregular verbs. The next exercise begins on another day, after the previous one is answered right and nothing else about the word is to be repeated.
 * The first two exercises only prepare for the translation into German, so they are not repeated after a right answer. All the other exercises that you have started are repeated on their days, also those you train separately.
-* A word is asked about once a day. If the same German word is in several sets, it is asked once, and it is not new if you know it from another set.
+* Each word is asked only once a day, not counting the repeats after a mistake. If the same German word is in several sets, it is asked once, and it is not new if you know it from another set.
 * The conjugation is repeated only if you have started it separately, and it takes at most a quarter of a training. A verb that was asked only in the conjugation is still a new word.
 * The exercise may change with every question. Its short name is spoken when it changes, and the label of the answer field tells what to type. The answers in Ukrainian come last, so you change the keyboard layout only once.
 * A training has at most 40 questions. The words overdue for the longest time come first, new words are added only if there is room. If something is left, for example after a long pause, the result tells how many words, and the button "Continue the training" goes on with them.
@@ -180,6 +180,37 @@ Run the following commands from the root of the repository:
 3. `uv run python -m unittest discover -s tests -v` - run the unit tests;
 4. `uv run scons` - build the add-on, the created `.nvda-addon` file is placed in the root of the repository;
 5. `uv run scons pot` - generate the `.pot` file with all translatable strings of the add-on (optional).
+
+### Structure of the code
+The add-on is in the folder `addon/globalPlugins/wortly`, and `__init__.py` there connects it to NVDA. One package works in NVDA 2026.3 with Python 3.13 and in NVDA 2027.1 with Python 3.15, so use only what both of them have.
+
+* `learning` - the core: word sets, exercises, check of answers, repetition, a training session, today's training and statistics. It does not depend on NVDA or wxPython.
+* `learning/exercises` - each exercise is one class with everything about it: the words, the question, the check of the answer and all its texts.
+* `texts` - the other texts of the training and the texts about words and progress, also without NVDA and wxPython.
+* `sound` - the recordings, the German voice of Windows and the playback.
+* `windows` - the windows: each main one has its own module, the offers and the reminder are together in `offers.py`; `manager.py` decides which of them opens after which, `trainer.py` speaks and checks during the training.
+* `background` - what the add-on does itself: the updates, the download of the recordings and the reminder.
+* `configuration.py`, `storage.py`, `translation.py` - the options, the files of the user and the translation of the texts.
+
+The word sets are in the folder `words` in the root of the repository, the build copies them into the package. The tests in `tests/unit/wortly` repeat the structure of the code.
+
+### Adding an exercise
+1. Create a subclass of `Exercise` in `learning/exercises`, in a suitable module or in a new one. It needs only `id`, `skills`, `name`, `shortName` and `getText()`. By default the German word is typed; everything else, for example the suitable words, the hints, the sound or the check, is changed by overriding what is described in `base.py`. If the answer is not in German, for example in digits, set `isAnswerInGerman = False`. Import `_` from `translation.py` in every module with texts, otherwise they stay in English.
+2. Add it to the list `EXERCISES` in `learning/exercises/__init__.py`. The order is that of the window and of the path of a new word. A new word goes through the exercise in today's training only if its `isInPath()` allows it.
+3. Never change `id` and `skills` after a release: they are in the files of the users.
+4. Add the names to `test_saved_names_are_never_changed` in `tests/unit/wortly/learning/test_exercises.py`, and tests of the exercise itself. The same file has a small example, a sentence with a gap.
+5. Generate the `.pot` file, translate the new texts in `addon/locale` and describe the exercise in all three `readme.md` files.
+
+No other module has to be changed.
+
+An exercise asks only about words of the word sets: the progress and the repetition find a word by its set, so questions made up by the exercise itself, for example random numbers, would never be repeated. To learn numbers or times, add a word set with them, for example "siebenundvierzig" with the translation "47": the existing exercises work with it.
+
+### Adding a word set
+1. Create a file in the folder `words`, for example `words/a1/garten.json`, by the example of another set. Its `id` is the path without the extension: `a1/garten`. The title is given in Ukrainian and German. The `id` of each word is unique in the set and consists of small Latin letters, digits, `-` and `_`.
+2. Add the set to `words/index.json`: the same `id`, `version`, `level` and `title`, the path of the file and the number of words. The order is that of the list in the window.
+3. Run the tests: they check all sets. The add-on skips a set with an error and writes the reason to the NVDA log.
+4. Never change the `id` of a set or of a word after a release: the progress and the recordings are found by them.
+5. Update the number of sets and words and the list of topics in all three `readme.md` files. Recordings are not required: without them a German voice of Windows is used.
 
 ### Recordings of words
 The recordings are kept in the folder `wortly-words` next to this repository and are published in the pre-release `audio`, which always stays the same: only its files are replaced. [GitHub CLI](https://cli.github.com/) is required.

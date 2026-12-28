@@ -57,7 +57,7 @@ Ein Training über alle Lernsets, das für jeden Tag ausreicht. Der Schalter nen
 
 * Ein neues Wort durchläuft die Übungen von leicht bis schwer: vom Deutschen ins Ukrainische, fehlende Buchstaben, vom Ukrainischen ins Deutsche, Diktat (bei Substantiven mit Artikel) und danach der Plural der Substantive oder die drei Formen der unregelmäßigen Verben. Die nächste Übung beginnt an einem anderen Tag, nachdem die vorherige richtig beantwortet wurde und sonst nichts zu diesem Wort zu wiederholen ist.
 * Die ersten beiden Übungen bereiten nur auf die Übersetzung ins Deutsche vor, deshalb werden sie nach einer richtigen Antwort nicht wiederholt. Alle anderen Übungen, die Sie begonnen haben, werden an ihren Tagen wiederholt, auch die, die Sie einzeln trainieren.
-* Nach einem Wort wird etwa einmal am Tag gefragt. Wenn dasselbe deutsche Wort in mehreren Lernsets vorkommt, wird es nur einmal abgefragt, und es ist nicht neu, wenn Sie es aus einem anderen Lernset kennen.
+* Nach jedem Wort wird nur einmal am Tag gefragt, abgesehen von den Wiederholungen nach einem Fehler. Wenn dasselbe deutsche Wort in mehreren Lernsets vorkommt, wird es nur einmal abgefragt, und es ist nicht neu, wenn Sie es aus einem anderen Lernset kennen.
 * Die Konjugation wird nur wiederholt, wenn Sie sie einzeln begonnen haben, und sie nimmt höchstens ein Viertel des Trainings ein. Ein Verb, das nur in der Konjugation abgefragt wurde, ist weiterhin ein neues Wort.
 * Die Übung kann mit jeder Frage wechseln. Ihr kurzer Name wird beim Wechsel gesprochen, und die Beschriftung des Antwortfelds sagt, was einzugeben ist. Die Antworten auf Ukrainisch kommen zuletzt, sodass Sie die Tastaturbelegung nur einmal umschalten.
 * Ein Training hat höchstens 40 Fragen. Die am längsten überfälligen Wörter kommen zuerst, neue Wörter kommen nur hinzu, wenn Platz ist. Wenn etwas übrig bleibt, zum Beispiel nach einer langen Pause, nennt das Ergebnis die Anzahl der Wörter, und der Schalter „Training fortsetzen“ macht mit ihnen weiter.
@@ -180,6 +180,37 @@ Führen Sie die folgenden Befehle im Stammordner des Repositorys aus:
 3. `uv run python -m unittest discover -s tests -v` - die Unit-Tests ausführen;
 4. `uv run scons` - die Erweiterung erstellen, die erzeugte Datei `.nvda-addon` liegt danach im Stammordner des Repositorys;
 5. `uv run scons pot` - die Datei `.pot` mit allen übersetzbaren Texten der Erweiterung erzeugen (optional).
+
+### Aufbau des Codes
+Die Erweiterung liegt im Ordner `addon/globalPlugins/wortly`, und die Datei `__init__.py` darin verbindet sie mit NVDA. Ein Paket funktioniert in NVDA 2026.3 mit Python 3.13 und in NVDA 2027.1 mit Python 3.15, verwenden Sie deshalb nur, was es in beiden gibt.
+
+* `learning` - der Kern: Lernsets, Übungen, Prüfung der Antworten, Wiederholung, ein Trainingsdurchgang, das heutige Training und die Statistik. Er hängt nicht von NVDA oder wxPython ab.
+* `learning/exercises` - jede Übung ist eine Klasse mit allem, was zu ihr gehört: den Wörtern, der Frage, der Prüfung der Antwort und allen ihren Texten.
+* `texts` - die übrigen Texte des Trainings und die Texte über Wörter und Lernfortschritt, ebenfalls ohne NVDA und wxPython.
+* `sound` - die Aufnahmen, die deutsche Stimme von Windows und die Wiedergabe.
+* `windows` - die Fenster: Jedes der wichtigsten hat ein eigenes Modul, die Angebote und die Erinnerung stehen zusammen in `offers.py`; `manager.py` entscheidet, welches Fenster nach welchem geöffnet wird, `trainer.py` spricht und prüft während des Trainings.
+* `background` - was die Erweiterung selbst erledigt: die Aktualisierungen, das Herunterladen der Aufnahmen und die Erinnerung.
+* `configuration.py`, `storage.py`, `translation.py` - die Einstellungen, die Dateien des Benutzers und die Übersetzung der Texte.
+
+Die Lernsets liegen im Ordner `words` im Stammordner des Repositorys, beim Erstellen werden sie in das Paket kopiert. Die Tests in `tests/unit/wortly` folgen dem Aufbau des Codes.
+
+### Eine Übung hinzufügen
+1. Erstellen Sie eine Unterklasse von `Exercise` in `learning/exercises`, in einem passenden oder in einem neuen Modul. Erforderlich sind nur `id`, `skills`, `name`, `shortName` und `getText()`. Standardmäßig wird das deutsche Wort eingegeben; alles andere, zum Beispiel die passenden Wörter, die Hinweise, den Ton oder die Prüfung, ändern Sie durch Überschreiben dessen, was in `base.py` beschrieben ist. Wenn die Antwort nicht auf Deutsch eingegeben wird, zum Beispiel in Ziffern, setzen Sie `isAnswerInGerman = False`. Importieren Sie `_` in jedem Modul mit Texten aus `translation.py`, sonst bleiben sie auf Englisch.
+2. Fügen Sie sie der Liste `EXERCISES` in `learning/exercises/__init__.py` hinzu. Deren Reihenfolge gilt für das Fenster und für den Weg eines neuen Wortes. Ein neues Wort durchläuft die Übung im heutigen Training nur, wenn ihre Methode `isInPath()` es erlaubt.
+3. Ändern Sie `id` und `skills` nach einer Veröffentlichung nie: Sie stehen in den Dateien der Benutzer.
+4. Ergänzen Sie die Namen in `test_saved_names_are_never_changed` in `tests/unit/wortly/learning/test_exercises.py` und Tests der Übung selbst. Dieselbe Datei enthält ein kleines Beispiel, einen Satz mit einer Lücke.
+5. Erzeugen Sie die Datei `.pot`, übersetzen Sie die neuen Texte in `addon/locale` und beschreiben Sie die Übung in allen drei Dateien `readme.md`.
+
+Andere Module müssen nicht geändert werden.
+
+Eine Übung fragt nur nach Wörtern aus den Lernsets: Der Lernfortschritt und die Wiederholung finden ein Wort über sein Lernset, deshalb würden Fragen, die die Übung selbst erzeugt, zum Beispiel zufällige Zahlen, nie wiederholt. Um Zahlen oder Uhrzeiten zu lernen, fügen Sie ein Lernset damit hinzu, zum Beispiel „siebenundvierzig“ mit der Übersetzung „47“: Die vorhandenen Übungen funktionieren damit.
+
+### Ein Lernset hinzufügen
+1. Erstellen Sie eine Datei im Ordner `words`, zum Beispiel `words/a1/garten.json`, nach dem Vorbild eines anderen Lernsets. Seine `id` ist der Pfad ohne die Endung: `a1/garten`. Der Titel wird auf Ukrainisch und Deutsch angegeben. Die `id` jedes Wortes ist im Lernset eindeutig und besteht aus kleinen lateinischen Buchstaben, Ziffern, `-` und `_`.
+2. Fügen Sie das Lernset in `words/index.json` hinzu: dieselben Werte für `id`, `version`, `level` und `title`, den Pfad der Datei und die Anzahl der Wörter. Die Reihenfolge ist die der Liste im Fenster.
+3. Führen Sie die Tests aus: Sie prüfen alle Lernsets. Ein Lernset mit einem Fehler überspringt die Erweiterung und schreibt den Grund in das Protokoll von NVDA.
+4. Ändern Sie die `id` eines Lernsets oder eines Wortes nach einer Veröffentlichung nie: Über sie werden der Lernfortschritt und die Aufnahmen gefunden.
+5. Aktualisieren Sie die Anzahl der Lernsets und Wörter und die Liste der Themen in allen drei Dateien `readme.md`. Aufnahmen sind nicht erforderlich: Ohne sie wird eine deutsche Stimme von Windows verwendet.
 
 ### Wortaufnahmen
 Die Aufnahmen liegen im Ordner `wortly-words` neben diesem Repository und werden in der Vorabversion `audio` veröffentlicht, die immer dieselbe bleibt: Nur ihre Dateien werden ersetzt. Dafür ist [GitHub CLI](https://cli.github.com/) erforderlich.

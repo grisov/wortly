@@ -11,8 +11,8 @@ are used, so the tests also run on other systems. Set the environment variable W
 to use the stand-ins on Windows too. The tests show no windows and play no sound.
 """
 
-import builtins
 import enum
+import gettext
 import importlib.util
 import json
 import os
@@ -324,8 +324,8 @@ def _createSettingsPanel() -> Any:
 
 def _installNvda() -> None:
 	"""Replace the modules of NVDA used by the add-on."""
-	addon = types.SimpleNamespace(name=PACKAGE, manifest={"summary": "Wortly", "version": "0.1.0"}, isPendingRemove=False)
-	_module("addonHandler", initTranslation=lambda: None, AddonError=RuntimeError, getCodeAddon=lambda: addon, AddonBundle=_AddonBundle)
+	addon = types.SimpleNamespace(name=PACKAGE, manifest={"summary": "Wortly", "version": "0.1.0"}, isPendingRemove=False, getTranslationsInstance=gettext.NullTranslations)
+	_module("addonHandler", getCodeAddon=lambda: addon, AddonBundle=_AddonBundle)
 	if REAL_CONFIGOBJ:
 		from configobj.validate import Validator
 
@@ -403,8 +403,6 @@ def _installNvda() -> None:
 	)
 	_module("gui.addonGui", promptUserForRestart=MagicMock(name="promptUserForRestart"))
 	_module("addonStore", install=_module("addonStore.install", installAddon=MagicMock(name="installAddon")))
-	builtins.__dict__["_"] = lambda text: text
-	builtins.__dict__["ngettext"] = lambda one, many, count: one if count == 1 else many
 
 
 def _load() -> types.ModuleType:
@@ -427,5 +425,8 @@ addon = _load()
 
 
 def module(name: str) -> Any:
-	"""A module of the add-on, e.g. module("answers")."""
-	return sys.modules[f"{PACKAGE}.{name}"]
+	"""A module of the add-on by its name without the packages if it is unique, e.g. module("answers")
+	or module("texts.words")."""
+	found = [value for key, value in sys.modules.items() if f".{key}".endswith(f".{name}") and key.startswith(f"{PACKAGE}.")]
+	assert len(found) == 1, (name, found)
+	return found[0]

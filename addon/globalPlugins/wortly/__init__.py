@@ -20,18 +20,18 @@ from inputCore import InputGesture
 from logHandler import log
 from scriptHandler import script
 
+from . import translation
+from .background.downloader import RecordingsDownloader
+from .background.reminder import Reminder
+from .background.updater import Updater
 from .configuration import ADDON_NAME, ADDON_SUMMARY, confspec
-from .dialogs import WindowManager, getMainFrame
-from .downloader import RecordingsDownloader
-from .reminder import Reminder
-from .settings import WortlySettingsPanel
-from .updater import Updater
+from .translation import _
+from .windows.base import getMainFrame
+from .windows.manager import WindowManager
+from .windows.settings import WortlySettingsPanel
 
-try:
-	addonHandler.initTranslation()
-except addonHandler.AddonError:
-	log.warning("Unable to init translations. This may be because the addon is running from NVDA scratchpad.")
-_: Callable[[str], str]
+# The texts are translated only when they are used, so the modules above may be imported before this
+translation.load(cast(Any, addonHandler).getCodeAddon().getTranslationsInstance())
 
 
 def disableInSecureMode[PluginT: type[globalPluginHandler.GlobalPlugin]](decoratedCls: PluginT) -> PluginT:

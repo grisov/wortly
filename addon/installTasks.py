@@ -19,7 +19,7 @@ import config
 from logHandler import log
 from NVDAState import WritePaths
 
-# The same as in configuration.py, recordings.py, archives.py and downloader.py
+# The same as in configuration.py, sound/recordings.py, background/archives.py and background/downloader.py
 _ADDON_NAME = "wortly"
 _DESCRIPTION_FILE = "audio.json"
 _ORIGIN_FILE = "archive.json"

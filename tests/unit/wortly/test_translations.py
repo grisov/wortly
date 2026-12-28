@@ -17,7 +17,7 @@ from wortlySupport.case import LANGUAGES
 def findTexts():
 	"""Find the translatable texts in the source code: the plural by the singular, None if there is no plural."""
 	texts = {}
-	for file in (ROOT / "buildVars.py", *(ROOT / "addon/globalPlugins/wortly").glob("*.py")):
+	for file in (ROOT / "buildVars.py", *(ROOT / "addon/globalPlugins/wortly").rglob("*.py")):
 		for node in ast.walk(ast.parse(file.read_text(encoding="utf-8"))):
 			if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in ("_", "ngettext"):
 				values = [item.value for item in node.args if isinstance(item, ast.Constant)]
@@ -47,6 +47,23 @@ def describe(text):
 class TestTranslations(unittest.TestCase):
 	def test_every_language_is_tested(self):
 		self.assertEqual({folder.name for folder in (ROOT / "addon/locale").iterdir()}, set(LANGUAGES))
+
+	def test_functions_are_imported(self):
+		"""NVDA has its own functions with the same names in builtins, which do not know the texts of the add-on."""
+		package = ROOT / "addon/globalPlugins/wortly"
+		for file in package.rglob("*.py"):
+			if file == package / "translation.py":
+				continue
+			tree = ast.parse(file.read_bytes())
+			# The import relative to the folder of the module, only at the top level
+			level = len(file.relative_to(package).parts)
+			imported = {
+				name.asname or name.name for node in tree.body
+				if isinstance(node, ast.ImportFrom) and (node.module, node.level) == ("translation", level) for name in node.names
+			}
+			used = {node.id for node in ast.walk(tree) if isinstance(node, ast.Name)}
+			missing = used & {"_", "ngettext", "pgettext", "npgettext"} - imported
+			self.assertEqual(missing, set(), file.relative_to(package))
 
 	def test_interface(self):
 		texts = findTexts()

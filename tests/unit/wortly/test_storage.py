@@ -15,8 +15,8 @@ from wortlySupport import errors, module, state
 from wortlySupport.case import ARZT, TODAY, AddonTestCase
 
 storageModule, session = module("storage"), module("session")
-Progress, Skill = module("repetition").Progress, module("repetition").Skill
-KEY = ("s", "arzt", Skill.UK_TO_DE)
+Progress = module("repetition").Progress
+KEY = ("s", "arzt", "uk2de")
 
 
 class TestStorage(AddonTestCase):
@@ -98,7 +98,7 @@ class TestStorage(AddonTestCase):
 		self.assertEqual(self.file.read_bytes(), b"{")
 
 	def addAnswer(self, answer):
-		questions = module("exercises").Exercise.ARTICLE_BY_EAR.ask("s", [ARZT])
+		questions = module("exercises").ARTICLE_BY_EAR.ask("s", [ARZT])
 		outcome = session.Session(questions, self.progress).check(answer)
 		self.storage.addToHistory(outcome)
 
@@ -133,7 +133,7 @@ class TestBackups(AddonTestCase):
 		"""Answer about the words and close the training."""
 		progress = self.storage.load()
 		for wordId in wordIds:
-			progress.answer(("s", wordId, Skill.UK_TO_DE), True, False, self.today)
+			progress.answer(("s", wordId, "uk2de"), True, False, self.today)
 		self.storage.save(progress)
 		self.storage.backUp()
 		return progress.cards

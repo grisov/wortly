@@ -15,9 +15,9 @@ from typing import Any, Protocol, Self, cast
 from logHandler import log
 from NVDAState import shouldWriteToDisk
 
-from .ownanswers import OwnAnswers
-from .repetition import Progress
-from .session import Outcome
+from .learning.ownanswers import OwnAnswers
+from .learning.repetition import Progress
+from .learning.session import Outcome
 
 # The version of the format of the files
 FORMAT = 1
@@ -248,8 +248,8 @@ class Storage:
 				"time": time,
 				"set": outcome.question.setId,
 				"word": outcome.word.id,
-				"skill": mark.skill.value,
-				"exercise": outcome.question.exercise.value,
+				"skill": mark.skill,
+				"exercise": outcome.question.exercise.id,
 				"right": mark.right,
 				"hinted": mark.hinted,
 				"box": mark.card.box,
