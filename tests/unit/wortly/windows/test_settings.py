@@ -141,6 +141,20 @@ class TestSettings(WindowTestCase):
 			state.language, state.windowsLanguage = nvda, windowsLanguage
 			self.assertEqual(module("configuration").getTranslationLanguage(), expected, (nvda, windowsLanguage))
 
+	def test_automatic_language_of_the_texts(self):
+		"""NVDA has no Belarusian interface, so the language of Windows is used, but only for such languages."""
+		configuration = module("configuration")
+		for nvda, windowsLanguage, expected in (
+			("en", "be_BY", "be"), ("ru", "be_BY", "be"), ("uk", "be_BY", ""), ("de_CH", "be_BY", ""), ("en", "uk_UA", ""), ("en", "pl_PL", ""),
+		):
+			state.language, state.windowsLanguage = nvda, windowsLanguage
+			# The compiled translations exist only after the build
+			with patch.object(configuration.gettext, "find", lambda domain, folder, languages: languages[0].split("_")[0] in ("uk", "de", "be") or None):
+				self.assertEqual(configuration._getInterfaceLanguage(self.folder), expected, (nvda, windowsLanguage))
+				options["language"] = "uk"
+				self.assertEqual(configuration._getInterfaceLanguage(self.folder), "uk")
+				options["language"] = ""
+
 	def test_reminder(self):
 		for interval, kind, indexes in (("never", "window", (0, 1)), ("week", "voice", (6, 0)), ("day", "window", (3, 1))):
 			options.update(reminderInterval=interval, reminderKind=kind)

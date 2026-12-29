@@ -162,11 +162,28 @@ def getTranslationLanguage() -> str:
 	return next((code for code in codes if code in languages), BASE_LANGUAGE)
 
 
-def loadInterfaceTranslations() -> None:
-	"""Use the chosen language for the texts of the add-on. NVDA itself may have no translation into it."""
+def _getInterfaceLanguage(folder: Path) -> str:
+	"""Get the language of the texts of the add-on if it differs from that of NVDA.
+
+	NVDA has no translation into some languages of the add-on, e.g. Belarusian, so it is in English or in Russian
+	when Windows is in that language.
+
+	:param folder: the folder with the translations of the texts
+	:return: the code of the language, empty for that of NVDA
+	"""
 	language = getChosenLanguage()
+	if language or gettext.find("nvda", folder, [languageHandler.getLanguage()]):
+		return language
+	language = str(languageHandler.getWindowsLanguage()).split("_")[0]
+	isOnlyHere = language in findLanguages(WORDS_FOLDER) and language not in languageHandler.listNVDALocales()
+	return language if isOnlyHere else ""
+
+
+def loadInterfaceTranslations() -> None:
+	"""Load the texts of the add-on in the chosen or the automatic language."""
+	folder = Path(_addon.path) / "locale"
+	language = _getInterfaceLanguage(folder)
 	if language:
-		folder = Path(_addon.path) / "locale"
 		translation.load(gettext.translation("nvda", folder, [language], fallback=True))
 	else:
 		translation.load(_addon.getTranslationsInstance())

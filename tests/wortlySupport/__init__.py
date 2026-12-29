@@ -360,7 +360,7 @@ def _installNvda() -> None:
 	_module("api", getFocusObject=lambda: focus, copyToClip=lambda text: state.canCopy and not copied.append(text))
 	handler = types.SimpleNamespace(message=brailled.append, handleGainFocus=refreshed.append)
 	_module("braille", handler=handler)
-	_module("languageHandler", getLanguage=lambda: state.language, getWindowsLanguage=lambda: state.windowsLanguage, getLanguageDescription={"uk": "Ukrainian", "be": "Belarusian"}.get)
+	_module("languageHandler", getLanguage=lambda: state.language, getWindowsLanguage=lambda: state.windowsLanguage, listNVDALocales=lambda: ["Windows", "de", "de_CH", "en", "ru", "uk"], getLanguageDescription={"uk": "Ukrainian", "be": "Belarusian"}.get)
 	_module("tones", beep=lambda pitch, length: beeps.append(pitch))
 	_module("ui", message=messages.append)
 	_module("nvwave", WavePlayer=FakePlayer, playWaveFile=MagicMock(), fileWavePlayer=None)
