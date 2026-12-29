@@ -16,7 +16,7 @@ from unit.wortly.background.test_updater import FakeTimer, FakeWindows
 from wortlySupport import REAL_WX, messages, module, options, state
 from wortlySupport.case import AddonTestCase
 
-reminder, background = module("reminder"), module("tasks")
+reminder, background, TimeFile = module("reminder"), module("tasks"), module("storage").TimeFile
 Interval = module("configuration").ReminderInterval
 HOUR = 3600
 # A usual evening
@@ -282,6 +282,6 @@ class TestTime(AddonTestCase):
 		file = self.folder / "x.json"
 		for content in ("", "[]", '{"lastCheck": null}'):
 			file.write_text(content, encoding="utf-8")
-			self.assertIsNone(background.TimeFile(file).read())
-		background.TimeFile(file).write(5)
+			self.assertIsNone(TimeFile(file).read())
+		TimeFile(file).write(5)
 		self.assertEqual(json.loads(file.read_text(encoding="utf-8")), {"lastCheck": 5})

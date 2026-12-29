@@ -86,11 +86,12 @@ class TestExercises(unittest.TestCase):
 				self.assertTrue(module("exercises.words").chooseGaps(word.de), word.de)
 
 
+# The ids and the skills begin with "test", so a real exercise will never have the same ones
 class GapInSentence(exercises.Exercise):
 	"""A sentence with a gap: the answer is not the word itself, but its form in the example."""
 
-	id = "gapInSentence"
-	skills = ("sentence",)
+	id = "testGapInSentence"
+	skills = ("testSentence",)
 	name = "Sentences with a gap"
 	shortName = "Sentence"
 	answerLabel = "&Missing word:"
@@ -125,8 +126,8 @@ class GapInSentence(exercises.Exercise):
 class TimeByEar(exercises.Exercise):
 	"""A time is played in German and typed in digits, they are the translation in the word set."""
 
-	id = "timeByEar"
-	skills = ("time",)
+	id = "testTimeByEar"
+	skills = ("testTime",)
 	name = shortName = "Time"
 	isAnswerInGerman = False
 
@@ -172,7 +173,7 @@ class TestNewExercise(RegisteredMixin, TrainerTestCase):
 		# The progress and the history are saved and read like those of the other exercises
 		storage = Storage(self.folder / "wortly")
 		progress = storage.load()
-		self.assertEqual([key[1:] for key in progress.cards], [("kommen", "sentence")])
+		self.assertEqual([key[1:] for key in progress.cards], [("kommen", "testSentence")])
 		self.assertIn("Sentences with a gap: level 1 of 8", words.describeProgress(progress, "a1/arzt", KOMMEN, TODAY))
 		wordSet = module("wordsets").WordSet(id="a1/arzt", version=1, level="A1", title={"uk": "x"}, words=(KOMMEN,))
 		overview = module("overview")
@@ -188,7 +189,7 @@ class TestNewExercise(RegisteredMixin, TrainerTestCase):
 		self.assertNotIn(exercise, daily.getPath(HELFEN))
 		wordSet = module("wordsets").WordSet(id="s", version=1, level="A1", title={"uk": "x"}, words=(KOMMEN,))
 		progress = repetition.Progress()
-		progress.cards["s", "kommen", "sentence"] = repetition.Card(1, TODAY, TODAY.replace(day=1))
+		progress.cards["s", "kommen", "testSentence"] = repetition.Card(1, TODAY, TODAY.replace(day=1))
 		question, = daily.DailyPlan.create(progress, [wordSet], TODAY).due
 		self.assertIs(question.exercise, exercise)
 
@@ -221,7 +222,7 @@ class TestNewExercise(RegisteredMixin, TrainerTestCase):
 		self.assertEqual([question.word for question in due], [number])
 
 	def test_unknown_skill_is_still_damage(self):
-		data = {"s": {"kommen": {"sentence": {"box": 1, "due": "2026-12-24", "last": "2026-12-24"}}}}
+		data = {"s": {"kommen": {"testSentence": {"box": 1, "due": "2026-12-24", "last": "2026-12-24"}}}}
 		fromData = module("repetition").Progress.fromData
 		self.assertFalse(fromData(data)[1])
 		self.register(GapInSentence())
@@ -232,7 +233,7 @@ class TestNewExerciseInTheWindows(RegisteredMixin, WindowTestCase):
 	def test_choice_and_training(self):
 		exercise = self.register(GapInSentence())
 		self.startTraining(exercise, newWords=1)
-		self.assertEqual((self.window.GetTitle(), options["exercise"]), ("Sentences with a gap", "gapInSentence"))
+		self.assertEqual((self.window.GetTitle(), options["exercise"]), ("Sentences with a gap", "testGapInSentence"))
 		self.assertIn("...", self.window.questionField.GetValue())
 		self.press(wx.WXK_RETURN)
 		self.press(wx.WXK_RETURN)

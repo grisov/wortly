@@ -92,7 +92,8 @@ class Exercise(ABC):
 	# - these questions are the last in a session, so the keyboard layout is changed only once;
 	# - the right answer is spoken with the result instead of being played in German;
 	# - F5 spells getAnswer() instead of getFullAnswer(), which is always German and is played with F3;
-	# - if isTranslation is set too, the own right answer of the user is saved as a Ukrainian translation
+	# - if isTranslation is set too, the own right answer of the user is saved as a Ukrainian translation.
+	# Override answerLabel, getAnswer(), getRightAnswer() and check() too: by default they are about a German answer
 	isAnswerInGerman = True
 	# Whether another translation may be right: a synonym or an answer that the user saves as a right one.
 	# It may not if the user sees or hears the word itself
@@ -100,7 +101,8 @@ class Exercise(ABC):
 	# Whether the article is a part of the answer
 	withArticle = False
 
-	# The texts
+	# The texts. They are properties: a text translated in a class attribute stays in English, because the class
+	# is created before the translations are loaded
 
 	@property
 	@abstractmethod

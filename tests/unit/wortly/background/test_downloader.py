@@ -268,7 +268,11 @@ class TestDownloader(WindowTestCase):
 
 	def test_state_tells_why_nothing_is_downloaded(self):
 		options["downloadRecordings"] = "no"
-		self.assertIn("press the button “Download the recordings now”", downloader.describeState())
+		# Also true with the own recordings of the user in the default folder
+		self.assertEqual(
+			downloader.describeState(),
+			"The add-on has not downloaded any recordings. To download them, press the button “Download the recordings now”.",
+		)
 		options["recordingsFolder"] = str(self.folder)
 		self.assertIn("Another folder is chosen", downloader.describeState())
 

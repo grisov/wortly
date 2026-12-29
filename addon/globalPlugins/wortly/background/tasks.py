@@ -6,7 +6,6 @@
 """The common parts of the work that the add-on does itself: a timer, a separate thread for the network,
 a daily schedule and the check whether a window may be shown now."""
 
-import json
 import threading
 import time
 from abc import ABC, abstractmethod
@@ -17,10 +16,8 @@ from typing import Any, cast
 import core
 import wx
 from gui.message import MessageDialog, isModalMessageBoxActive
-from logHandler import log
-from NVDAState import shouldWriteToDisk
 
-from ..configuration import isAddonPendingRemove
+from ..storage import TimeFile
 
 # In seconds
 CHECK_INTERVAL = 24 * 60 * 60
@@ -65,11 +62,6 @@ def isDialogOpen() -> bool:
 	return bool(isModalOpen or isModalMessageBoxActive() or MessageDialog.blockingInstancesExist())
 
 
-def canSaveFiles() -> bool:
-	"""Whether this copy of NVDA may write files and the add-on stays installed."""
-	return bool(shouldWriteToDisk()) and not isAddonPendingRemove()
-
-
 class PeriodicTask(ABC):
 	"""Looks from time to time whether there is something to do. A frequent timer instead of a single long one
 	also works after sleep and after a change of the clock or of the options."""
@@ -108,49 +100,6 @@ class PeriodicTask(ABC):
 	@abstractmethod
 	def _getInterval(self) -> int:
 		"""Get the time until the next look in milliseconds, a shorter one if something waits for the user."""
-
-
-class TimeFile:
-	"""Keeps the time of an event in a file."""
-
-	def __init__(self, file: Path) -> None:
-		"""Remember the file.
-
-		:param file: the file, it may not exist yet
-		"""
-		super().__init__()
-		self._file = file
-
-	def read(self) -> float | None:
-		"""Get the saved time.
-
-		:return: the time by time.time(), None if there is none or the file is damaged
-		"""
-		try:
-			return float(json.loads(self._file.read_bytes())["lastCheck"])
-		except (OSError, ValueError, KeyError, TypeError, OverflowError, RecursionError):
-			return None
-
-	def write(self, value: float) -> bool:
-		"""Save the time.
-
-		:param value: the time by time.time()
-		:return: whether it is saved
-		"""
-		try:
-			self._file.parent.mkdir(parents=True, exist_ok=True)
-			self._file.write_text(json.dumps({"lastCheck": value}), encoding="utf-8")
-		except OSError as error:
-			log.warning(f"Unable to save {self._file}: {error}")
-			return False
-		return True
-
-	def delete(self) -> None:
-		"""Forget the time."""
-		try:
-			self._file.unlink(missing_ok=True)
-		except OSError as error:
-			log.warning(f"Unable to delete {self._file}: {error}")
 
 
 class DailySchedule:

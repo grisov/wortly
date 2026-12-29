@@ -26,6 +26,20 @@ def findTexts():
 	return texts
 
 
+def findImportTimeTexts(tree):
+	"""Find the texts translated while a module is imported: outside functions, but also in their decorators and defaults."""
+	texts, nodes = [], [tree]
+	while nodes:
+		node = nodes.pop(0)
+		if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in ("_", "ngettext"):
+			texts.append(ast.literal_eval(node.args[0]))
+		if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)):
+			nodes += [node.args, *getattr(node, "decorator_list", [])]
+		else:
+			nodes += ast.iter_child_nodes(node)
+	return texts
+
+
 def readTranslations(language):
 	"""Read all forms of the translated texts by the English ones."""
 	content = (ROOT / f"addon/locale/{language}/LC_MESSAGES/nvda.po").read_text(encoding="utf-8")
@@ -64,6 +78,28 @@ class TestTranslations(unittest.TestCase):
 			used = {node.id for node in ast.walk(tree) if isinstance(node, ast.Name)}
 			missing = used & {"_", "ngettext", "pgettext", "npgettext"} - imported
 			self.assertEqual(missing, set(), file.relative_to(package))
+
+	def test_nothing_is_translated_at_import(self):
+		"""The translations are not loaded yet then, so the text would stay in English."""
+		sample = """
+a = _("module")
+class Example:
+	name = _("class")
+	@decorate(_("decorator"))
+	def method(self, text=_("default")):
+		return _("function")
+	later = lambda text=ngettext("lambda default", "", 1): _("lambda")
+"""
+		expected = {"module", "class", "decorator", "default", "lambda default"}
+		self.assertEqual(set(findImportTimeTexts(ast.parse(sample))), expected)
+		package = ROOT / "addon/globalPlugins/wortly"
+		found = {file.relative_to(package).as_posix(): findImportTimeTexts(ast.parse(file.read_bytes())) for file in package.rglob("*.py")}
+		# The descriptions of the commands: __init__.py loads the translations before them
+		self.assertEqual(
+			{name: texts for name, texts in found.items() if texts},
+			{"__init__.py": ["Start today's training of Wortly", "Open Wortly"]},
+			"A translated text must be in a function or a property",
+		)
 
 	def test_interface(self):
 		texts = findTexts()

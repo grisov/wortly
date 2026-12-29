@@ -50,7 +50,7 @@ class WindowManager:
 		self._window: wx.Dialog | None = None
 		self._isTerminated = False
 		self._audio: GermanAudio | None = None
-		self._greeting = Greeting()
+		self._greeting = Greeting(getDataFolder())
 		self._wordSets: Sequence[WordSet] = ()
 		self._storage = Storage(getDataFolder())
 		# The voices of the recordings continue to take turns in the next training

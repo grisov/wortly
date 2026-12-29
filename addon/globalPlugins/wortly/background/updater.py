@@ -24,12 +24,13 @@ from ..configuration import (
 	getDataFolder,
 	getOption,
 )
+from ..storage import canSaveFiles
 from ..translation import _
 from ..windows.base import getMainFrame
 from ..windows.manager import WindowManager
 from ..windows.offers import UpdateDialog
 from .releases import RELEASES_PAGE, Release, UpdateError, download, findUpdate, parseVersion
-from .tasks import DailySchedule, PeriodicTask, canSaveFiles, isDialogOpen, runInBackground
+from .tasks import DailySchedule, PeriodicTask, isDialogOpen, runInBackground
 
 # The time of the last successful check, in the folder of the add-on
 STATE_FILE = "updates.json"

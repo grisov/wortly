@@ -15,11 +15,12 @@ import speech
 import ui
 
 from ..configuration import ReminderInterval, ReminderKind, getDataFolder, getOption
+from ..storage import TimeFile, canSaveFiles
 from ..translation import _
 from ..windows.base import getMainFrame
 from ..windows.manager import WindowManager
 from ..windows.offers import ReminderDialog
-from .tasks import PeriodicTask, TimeFile, canSaveFiles, isDialogOpen
+from .tasks import PeriodicTask, isDialogOpen
 
 # The time of the last reminder, in the folder of the add-on
 STATE_FILE = "reminder.json"

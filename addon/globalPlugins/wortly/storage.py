@@ -3,7 +3,7 @@
 # This file is covered by the GNU General Public License.
 # See the file COPYING for more details.
 
-"""The saved progress and the history of answers."""
+"""The files in the folder of the add-on: the progress, the answers, their history and the times of events."""
 
 import json
 import os
@@ -15,6 +15,7 @@ from typing import Any, Protocol, Self, cast
 from logHandler import log
 from NVDAState import shouldWriteToDisk
 
+from .configuration import isAddonPendingRemove
 from .learning.ownanswers import OwnAnswers
 from .learning.repetition import Progress
 from .learning.session import Outcome
@@ -27,6 +28,54 @@ HISTORY_FILE = "history.jsonl"
 # The copies of the files, one for each day of training
 BACKUP_FOLDER = "backups"
 BACKUP_COUNT = 7
+
+
+def canSaveFiles() -> bool:
+	"""Whether this copy of NVDA may write files and the add-on stays installed."""
+	return bool(shouldWriteToDisk()) and not isAddonPendingRemove()
+
+
+class TimeFile:
+	"""Keeps the time of an event in a file."""
+
+	def __init__(self, file: Path) -> None:
+		"""Remember the file.
+
+		:param file: the file, it may not exist yet
+		"""
+		super().__init__()
+		self._file = file
+
+	def read(self) -> float | None:
+		"""Get the saved time.
+
+		:return: the time by time.time(), None if there is none or the file is damaged
+		"""
+		try:
+			return float(json.loads(self._file.read_bytes())["lastCheck"])
+		except (OSError, ValueError, KeyError, TypeError, OverflowError, RecursionError):
+			return None
+
+	def write(self, value: float) -> bool:
+		"""Save the time.
+
+		:param value: the time by time.time()
+		:return: whether it is saved
+		"""
+		try:
+			self._file.parent.mkdir(parents=True, exist_ok=True)
+			self._file.write_text(json.dumps({"lastCheck": value}), encoding="utf-8")
+		except OSError as error:
+			log.warning(f"Unable to save {self._file}: {error}")
+			return False
+		return True
+
+	def delete(self) -> None:
+		"""Forget the time."""
+		try:
+			self._file.unlink(missing_ok=True)
+		except OSError as error:
+			log.warning(f"Unable to delete {self._file}: {error}")
 
 
 class _Savable(Protocol):

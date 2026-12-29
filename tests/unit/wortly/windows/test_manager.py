@@ -327,8 +327,11 @@ class TestWindows(WindowTestCase):
 		dialog = self.showStatistics()
 		self.assertEqual([type(control).__name__ for control in controls(dialog)], ["ListBox", "Button"])
 		text = dialog.GetChildren()[0].GetLabel()
-		self.assertRegex(text, r"^Words started: 0 of 4\d\d. Learned: 0.\nToday: no answers.\nLast 7 days: no answers.$")
-		self.assertEqual(dialog.setsList.GetCount(), 19)
+		wordSets = module("wordsets").loadWordSets(windows.WORDS_FOLDER)[0]
+		# A word that is in several sets is counted once
+		total = len({word.full for wordSet in wordSets for word in wordSet.words})
+		self.assertEqual(text, f"Words started: 0 of {total}. Learned: 0.\nToday: no answers.\nLast 7 days: no answers.")
+		self.assertEqual(dialog.setsList.GetCount(), len(wordSets))
 		self.assertEqual(dialog.setsList.GetStringSelection(), "Знайомство: not started, 24 words")
 		dialog.Close()
 		self.assertIsInstance(self.window, windows.StartDialog)
@@ -466,7 +469,8 @@ class TestWindows(WindowTestCase):
 		dialog.exerciseChoice.SetSelection(exercises.EXERCISES.index(exercises.PLURAL))
 		dialog.exerciseChoice.ProcessEvent(wx.CommandEvent(wx.wxEVT_CHOICE, dialog.exerciseChoice.GetId()))
 		texts = dialog.wordSetChoice.GetStrings()
-		self.assertEqual(sum("not for this exercise" in text for text in texts), 4)
+		unsuitable = [not exercises.PLURAL.getWords(wordSet.words) for wordSet in dialog._wordSets]
+		self.assertEqual(["not for this exercise" in text for text in texts], unsuitable)
 		self.assertTrue(texts[verbs].endswith(", not for this exercise"))
 		dialog.wordSetChoice.SetSelection(verbs)
 		self.click(dialog.startButton)

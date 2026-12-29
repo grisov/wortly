@@ -24,13 +24,14 @@ from ..configuration import (
 	getRecordingsFolder,
 )
 from ..learning.wordsets import loadWordSets
+from ..storage import TimeFile, canSaveFiles
 from ..translation import _, ngettext
 from ..windows.base import getMainFrame
 from ..windows.manager import WORDS_FOLDER, WindowManager
 from ..windows.offers import DownloadDialog, ProgressDialog
 from .archives import downloadAll, getUpdateTime, selectOutdated
 from .releases import RecordingsArchive, findArchives
-from .tasks import DailySchedule, PeriodicTask, TimeFile, canSaveFiles, isDialogOpen, runInBackground
+from .tasks import DailySchedule, PeriodicTask, isDialogOpen, runInBackground
 
 # The time of the last successful check, in the folder of the add-on
 STATE_FILE = "recordings.json"
@@ -58,7 +59,7 @@ def describeState() -> str:
 	if isRefused and updateTime is None:
 		return _(
 			# Translators: The state of the recordings in the settings panel if the user has refused to download them
-			"The recordings are not downloaded, the words are spoken by a synthesizer. "
+			"The add-on has not downloaded any recordings. "
 			"To download them, press the button “Download the recordings now”.",
 		)
 	# Translators: The state of the recordings in the settings panel, {checked} and {updated} are dates with time

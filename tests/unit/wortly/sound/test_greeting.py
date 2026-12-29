@@ -9,9 +9,9 @@ import wave
 from unittest.mock import MagicMock, patch
 
 from unit.wortly.windows.test_manager import WindowTestCase
-from wortlySupport import module, options
+from wortlySupport import module, state
 
-greeting = module("greeting")
+greeting, windows = module("greeting"), module("manager")
 
 
 class TestGreeting(WindowTestCase):
@@ -27,6 +27,10 @@ class TestGreeting(WindowTestCase):
 		self.enterContext(patch.object(greeting.nvwave, "fileWavePlayer", self.player))
 		self.enterContext(patch.object(greeting.wx, "CallLater", self.timer))
 
+	def restart(self):
+		"""Imitate the next start of NVDA."""
+		self.manager = windows.WindowManager()
+
 	def test_window_opens_a_second_after_the_only_greeting(self):
 		self.manager.open()
 		self.play.assert_called_once_with(str(self.file))
@@ -38,7 +42,54 @@ class TestGreeting(WindowTestCase):
 		self.window.Close()
 		self.assertFalse(self.manager.isBusy)
 		self.manager.open()
-		self.assertEqual((len(self.shown), self.play.call_count, options["isGreetingPlayed"]), (2, 1, True))
+		self.assertEqual((len(self.shown), self.play.call_count), (2, 1))
+		self.window.Close()
+		self.restart()
+		self.manager.open()
+		self.assertEqual((len(self.shown), self.play.call_count), (3, 1))
+
+	def test_greeting_is_not_repeated_until_the_restart_if_it_is_not_saved(self):
+		def openTwice():
+			self.manager.open()
+			self.manager.open()
+			self.window.Close()
+			self.manager.open()
+			self.window.Close()
+
+		state.canWrite = False
+		openTwice()
+		self.assertEqual((len(self.shown), self.play.call_count), (2, 1))
+		self.assertFalse((self.folder / "greeting.json").exists())
+		state.canWrite = True
+		self.restart()
+		with patch.object(greeting.TimeFile, "write", return_value=False):
+			openTwice()
+		self.assertEqual((len(self.shown), self.play.call_count), (4, 2))
+
+	def test_error_of_the_audio_device_does_not_stop_the_add_on(self):
+		self.player.stop.side_effect = OSError("the device is disconnected")
+		self.manager.open()
+		self.timer.call_args.args[1]()
+		self.assertEqual(len(self.shown), 1)
+		self.window.Close()
+		self.assertFalse(self.manager.isBusy)
+		(self.folder / "greeting.json").unlink()
+		self.restart()
+		self.manager.open()
+		self.manager.terminate()
+		self.assertEqual((self.player.stop.call_count, self.manager.isBusy), (2, False))
+
+	def test_message_of_nvda_at_the_end_of_the_greeting(self):
+		self.manager.open()
+		with (
+			patch.object(windows.MessageDialog, "blockingInstancesExist", return_value=True),
+			patch.object(windows.MessageDialog, "focusBlockingInstances", create=True) as focus,
+		):
+			self.timer.call_args.args[1]()
+		focus.assert_called_once()
+		self.assertEqual((len(self.shown), self.manager.isBusy), (0, False))
+		self.manager.open()
+		self.assertEqual((len(self.shown), self.play.call_count), (1, 1))
 
 	def test_second_press_skips_the_greeting(self):
 		self.manager.open()
@@ -76,4 +127,4 @@ class TestGreeting(WindowTestCase):
 		self.file.unlink()
 		openAndClose()
 		self.timer.assert_not_called()
-		self.assertFalse(options["isGreetingPlayed"])
+		self.assertFalse((self.folder / "greeting.json").exists())
