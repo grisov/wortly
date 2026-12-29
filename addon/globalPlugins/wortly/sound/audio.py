@@ -40,6 +40,20 @@ class _Request:
 	onUnavailable: Callable[[], None]
 
 
+def _readRecording(file: Path) -> Wave:
+	"""Read a recording in any supported format.
+
+	:raises OSError: if the file can't be read
+	:raises ValueError: if the format is not supported
+	"""
+	if file.suffix.lower() != ".mp3":
+		return readWave(file)
+	# Only here: it is not needed for WAV files and can't be imported without the real comtypes
+	from .mp3 import readMp3
+
+	return readMp3(file)
+
+
 class GermanAudio:
 	"""Plays German words. The public methods are called in the main thread and never wait for the playback.
 
@@ -145,7 +159,7 @@ class GermanAudio:
 	def _getAudio(request: _Request, renderer: VoiceRenderer) -> Wave | None:
 		for file in request.files:
 			try:
-				return readWave(file)
+				return _readRecording(file)
 			except (OSError, ValueError):
 				log.warning(f"The recording {file} is skipped", exc_info=True)
 		return renderer.render(request.text, request.voiceId)

@@ -28,7 +28,8 @@ RELEASES_PAGE = f"https://github.com/{REPOSITORY}/releases"
 _LATEST_RELEASE = f"https://api.github.com/repos/{REPOSITORY}/releases/latest"
 # The recordings are always in the same pre-release, its files are replaced when they are changed
 _RECORDINGS_RELEASE = f"https://api.github.com/repos/{REPOSITORY}/releases/tags/audio"
-_ARCHIVE_EXTENSION = ".zip"
+# The archives with only ".zip" have WAV files, they are for the versions before 0.1.3, which can't play MP3
+_ARCHIVE_EXTENSION = ".mp3.zip"
 _PACKAGES = f"/{REPOSITORY}/releases/download/"
 _PACKAGE_EXTENSION = ".nvda-addon"
 # GitHub redirects a download to one of its own hosts
@@ -274,7 +275,7 @@ def getArchiveName(setId: str) -> str:
 	"""Get the name of the archive with the recordings of a word set.
 
 	:param setId: the word set, e.g. "a1/arzt"
-	:return: the name, e.g. "a1.arzt.zip"; an identifier has no dots, so different sets have different names
+	:return: the name, e.g. "a1.arzt.mp3.zip"; an identifier has no dots, so different sets have different names
 	"""
 	return setId.replace("/", ".") + _ARCHIVE_EXTENSION
 

@@ -238,6 +238,8 @@ The recordings are kept in the folder `wortly-words` next to this repository and
 1. `uv run python tools/publish_recordings.py` - check the recordings and list the new and changed sets, nothing is sent;
 2. `uv run python tools/publish_recordings.py --publish` - upload them.
 
+The WAV files are the originals. `tools/voices/compress.py` makes MP3 files of them in `wortly-words/mp3`, and only these are published. Windows decodes them; in its editions "N" without the Media Feature Pack a German voice is used instead. The archives without `.mp3` in their names are for the versions before 0.1.3: do not delete them.
+
 New word sets are found by their files `audio.json`. The tools that create synthetic recordings are in the folder `tools/voices`, their usage is described at the beginning of each file.
 
 [1]: https://github.com/grisov/wortly/releases

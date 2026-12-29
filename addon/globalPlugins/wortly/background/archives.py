@@ -23,7 +23,7 @@ from .releases import RecordingsArchive, UpdateError, downloadArchive
 ORIGIN_FILE = "archive.json"
 # An identifier of a word set can't have a dot, so this folder is never one of a set
 _TEMPORARY_FOLDER = ".tmp"
-_RECORDING_EXTENSION = ".wav"
+_RECORDING_EXTENSIONS = (".mp3", ".wav")
 # The limits for one archive, it is not trusted
 _MAX_FILES = 5000
 _MAX_UNPACKED = 200 << 20
@@ -84,7 +84,7 @@ def _unpack(data: bytes, setId: str, target: Path) -> None:
 				raise UpdateError(f"The archive of {setId} is too large")
 			for item in items:
 				name = item.filename
-				isKnown = name == DESCRIPTION_FILE or name.lower().endswith(_RECORDING_EXTENSION)
+				isKnown = name == DESCRIPTION_FILE or name.lower().endswith(_RECORDING_EXTENSIONS)
 				if not isKnown or not isPlainName(name):
 					raise UpdateError(f"The archive of {setId} has a wrong file: {name!r}")
 			description = json.loads(archive.read(DESCRIPTION_FILE))

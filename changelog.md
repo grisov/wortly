@@ -3,6 +3,7 @@
 ### Changed
 
 - The example sentences are played with the recorded female and male voices: in the dictation of sentences, after the answers in all exercises with sentences and in the window with the words. The new recordings are downloaded like the others.
+- The recordings are published as MP3 files: 26 MB for the words and the sentences together, instead of 58 MB for the words alone. After the update they are downloaded once again.
 - After the check of the missing word only the whole sentence is played, without the word before it.
 
 ## Version 0.1.2

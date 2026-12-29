@@ -238,6 +238,8 @@ Die Aufnahmen liegen im Ordner `wortly-words` neben diesem Repository und werden
 1. `uv run python tools/publish_recordings.py` - die Aufnahmen prüfen und die neuen und geänderten Lernsets auflisten, nichts wird gesendet;
 2. `uv run python tools/publish_recordings.py --publish` - sie hochladen.
 
+Die WAV-Dateien sind die Originale. `tools/voices/compress.py` erstellt daraus MP3-Dateien im Ordner `wortly-words/mp3`, und nur diese werden veröffentlicht. Windows dekodiert sie; in den Editionen „N“ ohne Media Feature Pack wird stattdessen eine deutsche Stimme verwendet. Die Archive ohne `.mp3` im Namen sind für die Versionen vor 0.1.3: Löschen Sie sie nicht.
+
 Neue Lernsets werden anhand ihrer Dateien `audio.json` gefunden. Die Werkzeuge, die synthetische Aufnahmen erzeugen, liegen im Ordner `tools/voices`, ihre Verwendung ist am Anfang jeder Datei beschrieben.
 
 [1]: https://github.com/grisov/wortly/releases

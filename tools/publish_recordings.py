@@ -11,6 +11,9 @@ Without --publish nothing is sent: the archives are created and checked, and the
 Only the new and changed archives are uploaded. The word sets are found by their files audio.json, so nothing
 has to be changed here when there are more of them.
 
+The names of the archives end with ".mp3.zip". The others in the release have WAV files for the versions of the add-on
+before 0.1.3, which can't play MP3: do not delete them.
+
 Do not delete the tag "audio": GitHub builds the add-on for every new tag, so if this one is created again,
 the build may add the add-on to this release and replace its description. Then cancel the build in GitHub Actions
 or delete the add-on from the release and run this tool once more.
@@ -34,7 +37,8 @@ REPOSITORY = "grisov/wortly"
 TAG = "audio"
 TITLE = "Recordings of words"
 DESCRIPTION_FILE = "audio.json"
-DEFAULT_FOLDER = Path(__file__).resolve().parents[2] / "wortly-words"
+# Created by voices/compress.py
+DEFAULT_FOLDER = Path(__file__).resolve().parents[2] / "wortly-words" / "mp3"
 # The same files always give the same archive, so only real changes are uploaded
 _FILE_TIME = (2026, 1, 1, 0, 0, 0)
 
@@ -92,7 +96,7 @@ def createArchive(setFolder: Path, description: dict[str, Any]) -> bytes:
 
 def getArchiveName(setId: str) -> str:
 	"""Get the name of an archive, the same as in releases.py of the add-on."""
-	return setId.replace("/", ".") + ".zip"
+	return setId.replace("/", ".") + ".mp3.zip"
 
 
 def createNotes(sets: dict[str, dict[str, Any]]) -> str:

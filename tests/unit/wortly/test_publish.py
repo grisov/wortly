@@ -37,9 +37,9 @@ class TestPublish(AddonTestCase):
 	def addSet(self, setId, **changes):
 		folder = self.source / setId
 		folder.mkdir(parents=True)
-		(folder / "x.wav").write_bytes(b"sound")
-		(folder / "unused.wav").write_bytes(b"sound")
-		item = {"file": "x.wav", "kind": "generated", **changes}
+		(folder / "x.mp3").write_bytes(b"sound")
+		(folder / "unused.mp3").write_bytes(b"sound")
+		item = {"file": "x.mp3", "kind": "generated", **changes}
 		data = {"format": 1, "set": setId, "files": {"x": {"word": [item]}}}
 		(folder / "audio.json").write_text(json.dumps(data), encoding="utf-8")
 
@@ -64,28 +64,28 @@ class TestPublish(AddonTestCase):
 	def test_nothing_is_sent_by_default(self):
 		code, output = self.run_()
 		self.assertEqual((code, self.commands), (0, []))
-		self.assertIn("new: a2.new_level.zip", output)
+		self.assertIn("new: a2.new_level.mp3.zip", output)
 
 	def test_publish_only_changes(self):
 		self.assertEqual(self.run_("--publish")[0], 0)
 		command, = self.commands
 		self.assertEqual(command[:3], ("release", "create", "audio"))
 		self.assertLessEqual({"--prerelease", "--latest=false"}, set(command))
-		self.assertEqual(set(self.published), {"a1.arzt.zip", "a2.new_level.zip"})
+		self.assertEqual(set(self.published), {"a1.arzt.mp3.zip", "a2.new_level.mp3.zip"})
 		self.commands.clear()
 		self.assertIn("to upload: 0", self.run_("--publish")[1])
 		self.assertEqual([command[1] for command in self.commands], ["edit"])
 		self.commands.clear()
-		(self.source / "a1/arzt/x.wav").write_bytes(b"better")
+		(self.source / "a1/arzt/x.mp3").write_bytes(b"better")
 		self.addSet("b1/another")
 		self.run_("--publish")
-		self.assertEqual([Path(item).name for item in self.commands[0] if item.endswith(".zip")], ["a1.arzt.zip", "b1.another.zip"])
+		self.assertEqual([Path(item).name for item in self.commands[0] if item.endswith(".zip")], ["a1.arzt.mp3.zip", "b1.another.mp3.zip"])
 
 	def test_errors(self):
-		(self.source / "a1/arzt/x.wav").unlink()
+		(self.source / "a1/arzt/x.mp3").unlink()
 		self.assertIn("does not exist", self.run_("--publish")[1])
 		self.addSet("b1/x", kind="professional", author="Somebody")
-		(self.source / "a1/arzt/x.wav").write_bytes(b"x")
+		(self.source / "a1/arzt/x.mp3").write_bytes(b"x")
 		self.assertIn("the author or the license", self.run_("--publish")[1])
 		(self.source / "b1/x").rename(self.source / "b1/y")
 		self.assertIn("the set is 'b1/x'", self.run_("--publish")[1])
@@ -97,7 +97,7 @@ class TestPublish(AddonTestCase):
 		self.assertIn("synthetic", notes)
 		self.assertNotIn("icense", notes)
 		notes = tool.createNotes(sets)
-		self.assertIn("- `x.wav`: Somebody, [CC BY-SA 4.0](https://x.org); trimmed", notes)
+		self.assertIn("- `x.mp3`: Somebody, [CC BY-SA 4.0](https://x.org); trimmed", notes)
 
 	def test_the_add_on_can_use_the_archives(self):
 		for setId, description in tool.findSets(self.source).items():
@@ -108,4 +108,4 @@ class TestPublish(AddonTestCase):
 			with patch.object(archives, "downloadArchive", lambda *args: data):
 				archives.downloadAll(self.folder / "audio", [archive], "0.1.0", lambda: False)
 			files = {file.name for file in (self.folder / "audio" / setId).iterdir()}
-			self.assertEqual(files, {"x.wav", "audio.json", "archive.json"})
+			self.assertEqual(files, {"x.mp3", "audio.json", "archive.json"})

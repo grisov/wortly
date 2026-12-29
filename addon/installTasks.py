@@ -41,7 +41,7 @@ def _deleteSet(setFolder: Path) -> None:
 	}
 	for name in names:
 		# The description is not trusted: nothing outside this folder may be deleted
-		if Path(name).name == name and name.lower().endswith(".wav"):
+		if Path(name).name == name and name.lower().endswith((".mp3", ".wav")):
 			(setFolder / name).unlink(missing_ok=True)
 	(setFolder / _DESCRIPTION_FILE).unlink()
 	(setFolder / _ORIGIN_FILE).unlink()

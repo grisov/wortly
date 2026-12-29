@@ -66,10 +66,10 @@ class TestArchives(AddonTestCase):
 			[f"{setId}/{name}" for setId in ("a1/arzt", "verben/a") for name in ("archive.json", "arzt.word.female.wav", "audio.json")],
 		)
 		description = json.dumps({"format": 1, "set": "a1/arzt", "files": {}})
-		changed = self.publish(data=makeZip(files={"audio.json": description, "new.wav": "x"}))
+		changed = self.publish(data=makeZip(files={"audio.json": description, "new.mp3": "x"}))
 		self.assertEqual(self.select(changed, other), ["a1/arzt"])
 		self.install(changed)
-		self.assertEqual(self.files()[:3], ["a1/arzt/archive.json", "a1/arzt/audio.json", "a1/arzt/new.wav"])
+		self.assertEqual(self.files()[:3], ["a1/arzt/archive.json", "a1/arzt/audio.json", "a1/arzt/new.mp3"])
 		self.assertFalse((self.target / ".tmp").exists())
 
 	def test_files_of_the_user_are_never_changed(self):
@@ -94,7 +94,7 @@ class TestArchives(AddonTestCase):
 		for data in (
 			b"", b"not a zip", makeZip()[:-30], makeZip("a1/other"), makeZip(format=2), makeZip(files={}),
 			makeZip(files={"audio.json": "[]"}), makeZip(files={"audio.json": "{"}),
-			*(makeZip(files={"audio.json": good, name: "x"}) for name in ("../x.wav", "/x.wav", "C:/x.wav", "a/b.wav", "x.exe", "a/")),
+			*(makeZip(files={"audio.json": good, name: "x"}) for name in ("../x.mp3", "/x.wav", "C:/x.wav", "a/b.wav", "x.exe", "a/")),
 		):
 			with self.assertRaises(releases.UpdateError):
 				self.install(self.publish(data=data))

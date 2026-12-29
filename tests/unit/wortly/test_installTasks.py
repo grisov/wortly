@@ -40,7 +40,8 @@ class TestUninstall(AddonTestCase):
 		folder = self.data / "audio" / setId
 		folder.mkdir(parents=True)
 		(folder / "x.wav").write_bytes(b"sound")
-		data = {"format": 1, "set": setId, "files": {"x": {"word": [{"file": name}]}}}
+		(folder / "x.mp3").write_bytes(b"sound")
+		data = {"format": 1, "set": setId, "files": {"x": {"word": [{"file": name}, {"file": "x.mp3"}]}}}
 		(folder / "audio.json").write_text(json.dumps(data))
 		if isDownloaded:
 			(folder / "archive.json").write_text("{}")
@@ -91,7 +92,7 @@ class TestUninstall(AddonTestCase):
 		self.addSet("a1/mine", isDownloaded=False)
 		(self.data / "audio/a1/arzt/my.wav").write_bytes(b"x")
 		tasks.onUninstall()
-		self.assertEqual(self.files(), self.PROGRESS | {"audio/a1/mine/x.wav", "audio/a1/mine/audio.json", "audio/a1/arzt/my.wav"})
+		self.assertEqual(self.files(), self.PROGRESS | {"audio/a1/mine/x.wav", "audio/a1/mine/x.mp3", "audio/a1/mine/audio.json", "audio/a1/arzt/my.wav"})
 
 	def test_wrong_descriptions(self):
 		(self.data / "audio/a1/arzt/audio.json").write_text("[]")
