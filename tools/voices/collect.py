@@ -18,7 +18,7 @@ from pathlib import Path
 
 import soundfile
 from listen import VOICES, getKey, getSimilarity
-from sound import RATE, ROOT, isComplete, normalize
+from sound import MARGIN, RATE, ROOT, SENTENCE_END, isComplete, normalize
 
 
 def getForms(word: dict) -> dict[str, str]:
@@ -57,6 +57,7 @@ def main(wordsDir: Path, takesDir: Path, only: list[str]) -> None:
 		for word in words:
 			for form, text in getForms(word).items():
 				kept = old.get(word["id"], {}).get(form, [])
+				end = SENTENCE_END if form == "sentence" else MARGIN
 				added = []
 				for folder, voice in VOICES.items():
 					prefix = f"{folder}/{getKey(text)}."
@@ -86,7 +87,7 @@ def main(wordsDir: Path, takesDir: Path, only: list[str]) -> None:
 					samples, rate = soundfile.read(takesDir / f"rec_{best}")
 					name = f"{word['id']}.{form}.{voice}.wav"
 					target.mkdir(parents=True, exist_ok=True)
-					soundfile.write(target / name, normalize(samples, rate), RATE, subtype="PCM_16")
+					soundfile.write(target / name, normalize(samples, rate, end), RATE, subtype="PCM_16")
 					item = {"file": name, "kind": "generated", "voice": voice}
 					if form == "sentence":
 						# The add-on does not play it if the example was changed later
@@ -100,7 +101,7 @@ def main(wordsDir: Path, takesDir: Path, only: list[str]) -> None:
 					name = f"{word['id']}.{form}.professional.wav"
 					target.mkdir(parents=True, exist_ok=True)
 					samples, rate = soundfile.read(recording)
-					soundfile.write(target / name, normalize(samples, rate), RATE, subtype="PCM_16")
+					soundfile.write(target / name, normalize(samples, rate, end), RATE, subtype="PCM_16")
 					first.append({"file": name, "kind": "professional", **credits[recording.name]})
 				if first or added:
 					files.setdefault(word["id"], {})[form] = first + added

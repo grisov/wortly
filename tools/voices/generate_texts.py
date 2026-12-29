@@ -22,14 +22,25 @@ import soundfile
 import torch
 from huggingface_hub import snapshot_download
 from qwen_tts import Qwen3TTSModel
+from sound import cutFollower
 
 MODEL = "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
 VOICES = ("frau", "mann")
+# The quiet last sound of a sentence is often broken off, so one more word is spoken after it and cut off
+FOLLOWER = " ... Gut."
+
+
+def isSentence(text: str) -> bool:
+	"""Not a word, not a noun with its article and not the three forms of a verb."""
+	isNoun = text.count(" ") == 1 and text.startswith(("Der ", "Die ", "Das "))
+	return " " in text and not isNoun and text.count(", ") < 2
 
 
 def getSpoken(text: str) -> str:
 	"""Get the text for the synthesizer. After a full stop it often breaks off the last sound of a short text,
 	but not after an ellipsis. In the three forms of a verb the ellipses also make clear pauses."""
+	if isSentence(text):
+		return text + FOLLOWER
 	# A sentence has at most one comma
 	if text.count(", ") == 2:
 		text = text.replace(", ", " ... ")
@@ -78,6 +89,11 @@ def main(take: int, batchSize: int, lists: list[str]) -> None:
 			max_new_tokens=120 if len(texts[-1]) > 15 or "," in texts[-1] else 50,
 		)
 		for text, clip in zip(texts, clips):
+			if isSentence(text):
+				clip = cutFollower(clip, rate)
+				if clip is None:
+					print("no pause, record once more:", voice, text, flush=True)
+					continue
 			soundfile.write(getFile(voice, text), clip, rate)
 		count += len(texts)
 		print(voice, count, "/", total, round((time.time() - start) / count, 1), "s per clip", flush=True)
