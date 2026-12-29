@@ -85,7 +85,11 @@ class GermanAudio:
 		self._number += 1
 		player = self._player
 		if player is not None:
-			player.stop()
+			try:
+				player.stop()
+			except OSError as error:
+				# E.g. the audio device is disconnected. The training goes on without the sound.
+				log.warning(f"Unable to stop the audio: {error}")
 
 	def terminate(self) -> None:
 		"""Stop the playback and the thread."""
@@ -130,6 +134,8 @@ class GermanAudio:
 			except Exception:
 				# Not an error: e.g. the audio device is disconnected
 				log.warning(f"Unable to play {request.text!r}", exc_info=True)
+				# The next word gets a new player
+				self._player = None
 
 	def _reportUnavailable(self, request: _Request) -> None:
 		if request.number == self._number:

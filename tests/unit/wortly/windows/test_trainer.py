@@ -429,6 +429,26 @@ class TestFeedback(TrainerTestCase):
 			self.do(self.trainer.proceed)
 			self.assertNotIn("can't be saved", self.answer("helfen")[0])
 
+	def test_last_answers_are_saved_again_at_the_end(self):
+		self.start(exercises.DE_TO_UK, ARZT)
+		storage = module("storage").Storage(self.folder / "wortly")
+		with patch.object(Storage, "_write", side_effect=PermissionError("locked")):
+			self.answer("знахар")
+			self.do(self.trainer.changeOwnAnswer)
+		self.assertEqual((storage.load().toData(), storage.loadOwnAnswers().toData()), ({}, {}))
+		self.trainer.close()
+		self.assertEqual(storage.load().toData(), self.progress.toData())
+		self.assertEqual(storage.loadOwnAnswers().toData(), self.session.own.toData())
+		self.assertTrue(self.session.own.toData())
+
+	def test_files_are_written_only_when_needed(self):
+		self.start(exercises.UK_TO_DE, ARZT)
+		with patch.object(Storage, "_write") as write:
+			self.answer("Arzt")
+			self.assertEqual([call.args[0].name for call in write.call_args_list], ["progress.json"])
+			self.trainer.close()
+			write.assert_called_once()
+
 
 class TestFlow(TrainerTestCase):
 	def test_progress_is_saved_after_every_answer(self):

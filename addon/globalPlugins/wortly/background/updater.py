@@ -110,10 +110,11 @@ class Updater(PeriodicTask):
 			self._release = release
 			return
 		self._release = None
-		self._isOffering = True
 		self._windows.show(
 			UpdateDialog(getMainFrame(), release, lambda: self._update(release), self._endOffer),
 		)
+		# Not before: if the window fails, the offer is made again later
+		self._isOffering = True
 
 	def _endOffer(self) -> None:
 		"""Allow the other windows and the checks. The next one is in a day from now, however long the offer

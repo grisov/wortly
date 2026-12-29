@@ -16,6 +16,7 @@ from typing import Any, cast
 import core
 import wx
 from gui.message import MessageDialog, isModalMessageBoxActive
+from logHandler import log
 
 from ..storage import TimeFile
 
@@ -84,7 +85,11 @@ class PeriodicTask(ABC):
 
 	def _tick(self) -> None:
 		if not self._isTerminated.is_set():
-			self._look()
+			try:
+				self._look()
+			except Exception:
+				# Otherwise nothing would be done until the restart of NVDA
+				log.error(f"{type(self).__name__} of Wortly failed", exc_info=True)
 			self._plan()
 
 	def _plan(self) -> None:

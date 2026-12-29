@@ -281,10 +281,11 @@ class RecordingsDownloader(PeriodicTask):
 			self._offered = archives
 			return
 		self._offered = ()
-		self._isOffering = True
 		self._windows.show(
 			DownloadDialog(getMainFrame(), archives, self._onAnswer),
 		)
+		# Not before: if the window fails, the offer is made again later
+		self._isOffering = True
 
 	def _onAnswer(self, mode: DownloadMode) -> None:
 		self._windows.release()

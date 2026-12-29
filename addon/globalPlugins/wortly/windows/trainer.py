@@ -90,6 +90,10 @@ class Trainer:
 		# Whether the user may act: not while the trainer waits to speak after a change of the focus
 		self.isReady = False
 		self._isSaveFailureTold = False
+		# Whether the progress and the own answers are saved, otherwise they are written again at the end
+		self._isSaved = True
+		# Whether the own answers of the user are changed and not saved yet
+		self._isOwnChanged = False
 		# The exercise is named when it changes and when the question is repeated
 		self._isExerciseChanging = toldExercise is None
 		self._toldExercise = toldExercise
@@ -119,6 +123,9 @@ class Trainer:
 		"""Stop the audio and keep a copy of the progress, the window is closed."""
 		self._isClosed = True
 		self._speaker.close()
+		if not self._isSaved:
+			# The files may have been locked only for a moment, e.g. by an antivirus program
+			self._save()
 		self._storage.backUp()
 
 	def proceed(self, isFocusMoving: bool = False) -> None:
@@ -202,13 +209,20 @@ class Trainer:
 		self._speaker.interrupt()
 		self._speaker.say(getSessionProgress(self._session))
 
+	def _save(self) -> None:
+		"""Save the progress, and the own answers of the user if they are changed."""
+		isProgressSaved = self._storage.save(self._progress)
+		if self._isOwnChanged:
+			self._isOwnChanged = not self._storage.saveOwnAnswers(self._session.own)
+		self._isSaved = isProgressSaved and not self._isOwnChanged
+
 	def _check(self) -> None:
 		self._speaker.interrupt()
 		session = self._session
 		outcome = session.check(self._view.getAnswer())
-		isSaved = self._storage.save(self._progress)
+		self._save()
 		self._storage.addToHistory(outcome)
-		self._tellResult(outcome, isSaved)
+		self._tellResult(outcome)
 
 	def changeOwnAnswer(self) -> None:
 		"""Save the answer as a right translation, or take this back."""
@@ -220,10 +234,10 @@ class Trainer:
 		if outcome is None or change not in (OwnChange.ADDED, OwnChange.REMOVED):
 			self._speaker.say(text)
 			return
-		isSaved = self._storage.saveOwnAnswers(session.own)
-		isSaved = self._storage.save(self._progress) and isSaved
+		self._isOwnChanged = True
+		self._save()
 		self._storage.addToHistory(outcome, isCorrected=True)
-		self._tellResult(outcome, isSaved, text)
+		self._tellResult(outcome, text)
 
 	def copyReport(self) -> None:
 		"""Copy the word and the answer, so the user can tell the author about a mistake."""
@@ -240,18 +254,17 @@ class Trainer:
 			text = _("The word could not be copied.")
 		self._speaker.say(text)
 
-	def _tellResult(self, outcome: Outcome, isSaved: bool, introduction: str = "") -> None:
+	def _tellResult(self, outcome: Outcome, introduction: str = "") -> None:
 		"""Show and speak the result of the answer.
 
 		:param outcome: the result
-		:param isSaved: whether the progress is saved
 		:param introduction: the text before the result
 		"""
 		isAnswerPlayed = outcome.question.exercise.isAnswerInGerman
 		feedback = Message(
 			*(f"{introduction} {text}".strip() for text in getFeedback(outcome, isAnswerPlayed)),
 		)
-		if not isSaved and not self._isSaveFailureTold:
+		if not self._isSaved and not self._isSaveFailureTold:
 			self._isSaveFailureTold = True
 			# Translators: A warning spoken once before the result of an answer
 			warning = _("Attention: the progress can't be saved.")

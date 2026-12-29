@@ -8,7 +8,7 @@
 import sys
 from unittest.mock import patch
 
-from wortlySupport import addon, module
+from wortlySupport import addon, errors, module
 from wortlySupport.case import AddonTestCase
 
 settingsDialog = sys.modules["gui.settingsDialogs"].NVDASettingsDialog
@@ -33,6 +33,17 @@ class TestPlugin(AddonTestCase):
 		trayIcon.toolsMenu.Remove.assert_called_once_with(item)
 		self.assertTrue(plugin.isTerminated)
 		self.assertEqual(module("audio").pre_speechCanceled.handlers, [])
+
+	def test_failure_of_one_part_does_not_leave_the_others(self):
+		plugin = addon.GlobalPlugin()
+		with patch.object(plugin._reminder, "terminate", side_effect=RuntimeError("deleted")):
+			plugin.terminate()
+		plugin._reminder.terminate()
+		self.assertTrue(plugin._updater._isTerminated.is_set())
+		self.assertEqual(settingsDialog.categoryClasses, [])
+		trayIcon.toolsMenu.Remove.assert_called_once()
+		self.assertTrue(plugin.isTerminated)
+		self.assertEqual(errors, ["Unable to remove a part of Wortly"])
 
 	def test_the_command_and_the_menu_item_open_the_window(self):
 		plugin = addon.GlobalPlugin()

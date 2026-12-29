@@ -93,20 +93,30 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
 	@override
 	def terminate(self) -> None:
-		"""Remove everything added to NVDA."""
-		self._reminder.terminate()
-		self._updater.terminate()
-		self._downloader.terminate()
-		WortlySettingsPanel.onDownload = None
-		self._windows.terminate()
+		"""Remove everything added to NVDA. A failure of one part does not leave the others there."""
+		for remove in (
+			self._reminder.terminate,
+			self._updater.terminate,
+			self._downloader.terminate,
+			self._windows.terminate,
+			self._removeMenuItem,
+			self._removeSettings,
+		):
+			try:
+				remove()
+			except Exception:
+				log.error("Unable to remove a part of Wortly", exc_info=True)
+		super().terminate()
+
+	def _removeMenuItem(self) -> None:
 		self._trayIcon.Unbind(wx.EVT_MENU, source=self._menuItem)
 		self._trayIcon.toolsMenu.Remove(self._menuItem)
 		self._menuItem.Destroy()
-		try:
-			NVDASettingsDialog.categoryClasses.remove(WortlySettingsPanel)
-		except ValueError:
-			log.warning("The settings panel of Wortly is already removed")
-		super().terminate()
+
+	@staticmethod
+	def _removeSettings() -> None:
+		WortlySettingsPanel.onDownload = None
+		NVDASettingsDialog.categoryClasses.remove(WortlySettingsPanel)
 
 	def onMenuItem(self, event: wx.CommandEvent) -> None:
 		"""Open the add-on from the NVDA menu.

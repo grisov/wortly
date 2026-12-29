@@ -210,6 +210,15 @@ class TestPlayback(AddonTestCase):
 			self.assertTrue(failed.wait(5))
 		self.play()
 		self.finish()
+		self.assertEqual((len(players), players[1].data), (2, FakeRenderer.result.data))
+
+	def test_failure_to_stop_the_device_does_not_reach_the_training(self):
+		self.audio._player = player = Mock()
+		player.stop.side_effect = OSError("no device")
+		self.audio.stop()
+		self.play()
+		self.finish()
+		self.assertGreaterEqual(player.stop.call_count, 2)
 		self.assertEqual(players[0].data, FakeRenderer.result.data)
 
 	def test_terminate_unregisters(self):
