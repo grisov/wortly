@@ -66,7 +66,8 @@
 			},
 			"example": {
 				"de": "Ich nehme einen Apfel.",
-				"uk": "Я беру яблуко."
+				"uk": "Я беру яблуко.",
+				"form": "nehme"
 			}
 		},
 		{
@@ -127,7 +128,11 @@
 			},
 			"example": {
 				"de": "Gib mir bitte das Salz.",
-				"uk": "Дай мені, будь ласка, сіль."
+				"uk": "Дай мені, будь ласка, сіль.",
+				"form": "Gib",
+				"orders": [
+					"Gib mir das Salz, bitte."
+				]
 			}
 		},
 		{
@@ -192,7 +197,8 @@
 			},
 			"example": {
 				"de": "Ich sehe dich nicht.",
-				"uk": "Я тебе не бачу."
+				"uk": "Я тебе не бачу.",
+				"form": "sehe"
 			}
 		},
 		{
@@ -317,7 +323,8 @@
 			},
 			"example": {
 				"de": "Er liest die Zeitung.",
-				"uk": "Він читає газету."
+				"uk": "Він читає газету.",
+				"form": "liest"
 			}
 		},
 		{
@@ -445,7 +452,11 @@
 			},
 			"example": {
 				"de": "Sie spricht leise.",
-				"uk": "Вона говорить тихо."
+				"uk": "Вона говорить тихо.",
+				"form": "spricht",
+				"also": [
+					"redet"
+				]
 			}
 		},
 		{
@@ -510,7 +521,8 @@
 			},
 			"example": {
 				"de": "Er hilft seiner Mutter.",
-				"uk": "Він допомагає матері."
+				"uk": "Він допомагає матері.",
+				"form": "hilft"
 			}
 		},
 		{
@@ -638,7 +650,8 @@
 			},
 			"example": {
 				"de": "Das Kind wirft den Ball.",
-				"uk": "Дитина кидає м’яч."
+				"uk": "Дитина кидає м’яч.",
+				"form": "wirft"
 			}
 		},
 		{
@@ -703,8 +716,9 @@
 				]
 			},
 			"example": {
-				"de": "Er ist 1990 gestorben.",
-				"uk": "Він помер у 1990 році."
+				"de": "Er ist im Mai gestorben.",
+				"uk": "Він помер у травні.",
+				"form": "gestorben"
 			}
 		},
 		{
@@ -767,7 +781,8 @@
 			},
 			"example": {
 				"de": "Ich finde meine Brille nicht.",
-				"uk": "Я не знаходжу своїх окулярів."
+				"uk": "Я не знаходжу своїх окулярів.",
+				"form": "finde"
 			}
 		},
 		{
@@ -829,7 +844,8 @@
 			},
 			"example": {
 				"de": "Er trinkt Milch.",
-				"uk": "Він п’є молоко."
+				"uk": "Він п’є молоко.",
+				"form": "trinkt"
 			}
 		},
 		{
@@ -952,7 +968,8 @@
 			},
 			"example": {
 				"de": "Die Katze springt vom Tisch.",
-				"uk": "Кішка стрибає зі столу."
+				"uk": "Кішка стрибає зі столу.",
+				"form": "springt"
 			}
 		},
 		{
@@ -1085,7 +1102,8 @@
 			},
 			"example": {
 				"de": "Er schwimmt im See.",
-				"uk": "Він плаває в озері."
+				"uk": "Він плаває в озері.",
+				"form": "schwimmt"
 			}
 		},
 		{
@@ -1147,7 +1165,8 @@
 			},
 			"example": {
 				"de": "Ich bitte um Hilfe.",
-				"uk": "Я прошу про допомогу."
+				"uk": "Я прошу про допомогу.",
+				"form": "bitte"
 			}
 		},
 		{
@@ -1208,7 +1227,8 @@
 			},
 			"example": {
 				"de": "Sie sitzt am Fenster.",
-				"uk": "Вона сидить біля вікна."
+				"uk": "Вона сидить біля вікна.",
+				"form": "sitzt"
 			}
 		},
 		{
@@ -1268,7 +1288,8 @@
 			},
 			"example": {
 				"de": "Das Buch liegt hier.",
-				"uk": "Книжка лежить тут."
+				"uk": "Книжка лежить тут.",
+				"form": "liegt"
 			}
 		}
 	]

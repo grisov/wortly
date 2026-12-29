@@ -43,7 +43,7 @@ class _VerbExercise(Exercise):
 		return _("The exercise “{exercise}” needs verbs, but the word set “{wordSet}” has none.")
 
 	@override
-	def getSound(self, question: Question) -> Pronunciation:
+	def getSound(self, question: Question, puzzle: str) -> Pronunciation:
 		return Pronunciation(question.word.de, RecordingKind.WORD)
 
 	@override

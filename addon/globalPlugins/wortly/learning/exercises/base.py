@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from typing import NamedTuple
 
 from ...translation import _
-from ..answers import ArticleMatch, Match, PartMatch, checkGerman
+from ..answers import ArticleMatch, Match, PartMatch, SentenceMatch, checkGerman
 from ..letters import Message
 from ..pronunciation import Pronunciation, RecordingKind
 from ..wordsets import Word
@@ -25,6 +25,8 @@ class Check(NamedTuple):
 	article: ArticleMatch | None = None
 	# The parts of an answer about a verb, empty if the answer is not similar to the right one
 	verbParts: tuple[PartMatch, ...] = ()
+	# What is wrong in a whole sentence, None if the answer is not a sentence
+	sentence: SentenceMatch | None = None
 
 
 class Grade(NamedTuple):
@@ -85,6 +87,10 @@ class Exercise(ABC):
 	isProgressShared = False
 	# The harder exercise that replaces this one on another day when it is answered right, None if it is repeated
 	harder: "Exercise | None" = None
+	# Whether today's training asks about a word only until the first right answer. Such questions wait for
+	# the repetitions and take a small part of the training: after an update that adds an exercise
+	# it begins for all the words learned before at once
+	isOnce = False
 	# Whether the exercise only accompanies the learning of a word: there are many questions about each word, so they
 	# take a small part of today's training, wait for the other exercises, and the word is still new after them
 	isSideline = False
@@ -130,6 +136,12 @@ class Exercise(ABC):
 		"""The translated message with a hint that does not tell the whole answer yet, {text} is what it tells."""
 		# Translators: A hint, {text} is the beginning of the answer
 		return _("Begins with: {text}")
+
+	@property
+	def lastHintTemplate(self) -> str:
+		"""The translated message with the last hint, after it the whole answer is known."""
+		# Translators: A hint that reveals the whole answer
+		return _("The whole answer: {text}")
 
 	@property
 	def unsuitableTemplate(self) -> str:
@@ -188,7 +200,7 @@ class Exercise(ABC):
 		It stays the same while the question is repeated or the hints are given.
 
 		:param question: the question
-		:return: the text passed to getText() and getHints(), empty if nothing is random
+		:return: the text passed to getText(), getSound() and getHints(), empty if nothing is random
 		"""
 		return ""
 
@@ -202,10 +214,11 @@ class Exercise(ABC):
 			without the German word that is played after it
 		"""
 
-	def getSound(self, question: Question) -> Pronunciation | None:
+	def getSound(self, question: Question, puzzle: str) -> Pronunciation | None:
 		"""Get what is played after the text of a question.
 
 		:param question: the question
+		:param puzzle: the result of makePuzzle()
 		:return: a German text that does not give away the answer, None if nothing is played
 		"""
 		return None

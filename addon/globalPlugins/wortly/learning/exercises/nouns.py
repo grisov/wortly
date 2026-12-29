@@ -101,7 +101,7 @@ class ArticleByEar(_ArticleExercise):
 		return Message("", _("Listen and type the noun with its article."))
 
 	@override
-	def getSound(self, question: Question) -> Pronunciation:
+	def getSound(self, question: Question, puzzle: str) -> Pronunciation:
 		return Pronunciation(question.word.de, RecordingKind.WORD)
 
 
@@ -169,7 +169,7 @@ class Plural(_NounExercise):
 		return Message(f"{translation}.", f"{translation}. {question.word.full}")
 
 	@override
-	def getSound(self, question: Question) -> Pronunciation:
+	def getSound(self, question: Question, puzzle: str) -> Pronunciation:
 		return Pronunciation(question.word.full, RecordingKind.ARTICLE)
 
 	@override

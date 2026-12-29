@@ -334,7 +334,8 @@
 			},
 			"example": {
 				"de": "Er spielt Gitarre.",
-				"uk": "Він грає на гітарі."
+				"uk": "Він грає на гітарі.",
+				"form": "spielt"
 			}
 		},
 		{
@@ -396,7 +397,8 @@
 			},
 			"example": {
 				"de": "Ich schwimme jeden Tag.",
-				"uk": "Я плаваю щодня."
+				"uk": "Я плаваю щодня.",
+				"form": "schwimme"
 			}
 		},
 		{
@@ -457,7 +459,8 @@
 			},
 			"example": {
 				"de": "Sie singt im Chor.",
-				"uk": "Вона співає в хорі."
+				"uk": "Вона співає в хорі.",
+				"form": "singt"
 			}
 		},
 		{
@@ -654,7 +657,8 @@
 			},
 			"example": {
 				"de": "Heute koche ich.",
-				"uk": "Сьогодні готую я."
+				"uk": "Сьогодні готую я.",
+				"form": "koche"
 			}
 		},
 		{
@@ -721,7 +725,8 @@
 			},
 			"example": {
 				"de": "Ich treffe meine Freunde.",
-				"uk": "Я зустрічаюся з друзями."
+				"uk": "Я зустрічаюся з друзями.",
+				"form": "treffe"
 			}
 		},
 		{
@@ -783,7 +788,8 @@
 			},
 			"example": {
 				"de": "Wir laden euch ein.",
-				"uk": "Ми вас запрошуємо."
+				"uk": "Ми вас запрошуємо.",
+				"form": "laden ein"
 			}
 		},
 		{

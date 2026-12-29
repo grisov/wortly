@@ -10,10 +10,11 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
 from datetime import date
 
-from .answers import ArticleMatch, Match, PartMatch, clean
+from .answers import ArticleMatch, Match, PartMatch, SentenceMatch, clean
 from .exercises import Exercise, Grade, Question
 from .letters import Message
 from .ownanswers import OwnAnswers, OwnChange
+from .pronunciation import Pronunciation
 from .repetition import Card, CardKey, Progress, spreadWords
 from .wordsets import Word
 
@@ -44,6 +45,8 @@ class Outcome:
 	article: ArticleMatch | None
 	# The parts of an answer about a verb, empty if the answer is not similar to the right one
 	verbParts: tuple[PartMatch, ...]
+	# What is wrong in a whole sentence, None if the answer is not a sentence
+	sentence: SentenceMatch | None
 	marks: tuple[Mark, ...]
 
 	@property
@@ -158,6 +161,11 @@ class Session:
 		"""The text of the current question, it never contains the answer."""
 		return self.exercise.getText(self.question, self._puzzle)
 
+	@property
+	def sound(self) -> Pronunciation | None:
+		"""What is played after the text of the current question."""
+		return self.exercise.getSound(self.question, self._puzzle)
+
 	def hint(self) -> tuple[str, bool]:
 		"""Reveal the next part of the answer.
 
@@ -186,6 +194,7 @@ class Session:
 			check.match,
 			check.article,
 			check.verbParts,
+			check.sentence,
 			marks,
 		)
 		if outcome.right:

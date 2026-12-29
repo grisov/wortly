@@ -1,3 +1,16 @@
+## Version 0.2.0
+
+### Added
+
+- Missing word in a sentence: NVDA speaks the translation, the German sentence is played without one word, and this word is typed in the form that the sentence needs. Today's training asks it after the other exercises with the word, until the first right answer.
+- Sentence from mixed words: the words of a sentence are played in a random order, the whole sentence is typed.
+- Dictation of sentences by ear.
+- Explanations of mistakes in sentences: a missing, extra or wrong word, wrong letters in it, a wrong order of words.
+
+### Note
+
+- If you return to version 0.1.0 after training with sentences, it takes the new file of the progress for a damaged one: it keeps it under another name and forgets only the progress in the new exercises.
+
 ## Version 0.1.0
 
 ### Added

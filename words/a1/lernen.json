@@ -356,7 +356,8 @@
 			},
 			"example": {
 				"de": "Ich lerne Deutsch.",
-				"uk": "Я вчу німецьку."
+				"uk": "Я вчу німецьку.",
+				"form": "lerne"
 			}
 		},
 		{
@@ -418,7 +419,8 @@
 			},
 			"example": {
 				"de": "Sie liest ein Buch.",
-				"uk": "Вона читає книгу."
+				"uk": "Вона читає книгу.",
+				"form": "liest"
 			}
 		},
 		{
@@ -479,7 +481,8 @@
 			},
 			"example": {
 				"de": "Schreib mir bitte!",
-				"uk": "Напиши мені, будь ласка!"
+				"uk": "Напиши мені, будь ласка!",
+				"form": "Schreib"
 			}
 		},
 		{
@@ -667,7 +670,11 @@
 			},
 			"example": {
 				"de": "Ich vergesse das Wort immer.",
-				"uk": "Я завжди забуваю це слово."
+				"uk": "Я завжди забуваю це слово.",
+				"form": "vergesse",
+				"orders": [
+					"Ich vergesse immer das Wort."
+				]
 			}
 		},
 		{

@@ -276,7 +276,10 @@
 			],
 			"example": {
 				"de": "Zeigen Sie bitte Ihren Pass.",
-				"uk": "Покажіть, будь ласка, ваш паспорт."
+				"uk": "Покажіть, будь ласка, ваш паспорт.",
+				"orders": [
+					"Zeigen Sie Ihren Pass, bitte."
+				]
 			}
 		},
 		{
@@ -468,7 +471,8 @@
 			},
 			"example": {
 				"de": "Sie fliegt nach Wien.",
-				"uk": "Вона летить до Відня."
+				"uk": "Вона летить до Відня.",
+				"form": "fliegt"
 			}
 		},
 		{
@@ -529,7 +533,8 @@
 			},
 			"example": {
 				"de": "Er reist gern.",
-				"uk": "Він любить подорожувати."
+				"uk": "Він любить подорожувати.",
+				"form": "reist"
 			}
 		},
 		{
@@ -665,7 +670,8 @@
 			},
 			"example": {
 				"de": "Wir steigen hier aus.",
-				"uk": "Ми тут виходимо."
+				"uk": "Ми тут виходимо.",
+				"form": "steigen aus"
 			}
 		},
 		{
@@ -819,7 +825,8 @@
 			},
 			"example": {
 				"de": "Der Zug kommt um neun an.",
-				"uk": "Потяг прибуває о дев’ятій."
+				"uk": "Потяг прибуває о дев’ятій.",
+				"form": "kommt an"
 			}
 		},
 		{
@@ -887,7 +894,8 @@
 			},
 			"example": {
 				"de": "Der Bus fährt gleich ab.",
-				"uk": "Автобус зараз відправляється."
+				"uk": "Автобус зараз відправляється.",
+				"form": "fährt ab"
 			}
 		}
 	]

@@ -76,7 +76,12 @@ class Word:
 		default_factory=dict[str, tuple[tuple[str, ...], ...]],
 		hash=False,
 	)
+	# A sentence "de", its translation "uk" and "form": how the word is written in the sentence, if not as de
 	example: Mapping[str, str] = field(default_factory=dict[str, str], hash=False)
+	# Other words that fit into the gap in the sentence and have the same meaning there, in the form it needs
+	exampleAlso: tuple[str, ...] = ()
+	# The same sentence with other right orders of its words, the first word is the same
+	exampleOrders: tuple[str, ...] = ()
 
 	@property
 	def isNoun(self) -> bool:
@@ -178,6 +183,17 @@ def _parseConjugation(data: object, where: str) -> dict[str, tuple[tuple[str, ..
 	return result
 
 
+def _parseExample(data: object, where: str) -> dict[str, str]:
+	where = f"{where}: 'example'"
+	example = _getDict(data, where)
+	names = ("de", "uk", "form") if "form" in example else ("de", "uk")
+	return {name: _getText(example, name, where) for name in names}
+
+
+def _getExampleTexts(item: Mapping[str, Any], key: str, where: str) -> tuple[str, ...]:
+	return _getTexts(item.get("example", {}), key, f"{where}: 'example'", optional=True)
+
+
 def parseWord(data: object, where: str) -> Word:
 	"""Validate a word of a set.
 
@@ -221,7 +237,9 @@ def parseWord(data: object, where: str) -> Word:
 		hint=_getText(item, "hint", where, optional=True),
 		forms=_getTextDict(item, "forms", VERB_FORMS, where) if wordType == "verb" else {},
 		conjugation=_parseConjugation(item["conjugation"], where) if "conjugation" in item else {},
-		example=_getTextDict(item, "example", ("de", "uk"), where) if "example" in item else {},
+		example=_parseExample(item["example"], where) if "example" in item else {},
+		exampleAlso=_getExampleTexts(item, "also", where),
+		exampleOrders=_getExampleTexts(item, "orders", where),
 	)
 
 

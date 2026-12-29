@@ -249,7 +249,8 @@
 			},
 			"example": {
 				"de": "Ich schlafe acht Stunden.",
-				"uk": "Я сплю вісім годин."
+				"uk": "Я сплю вісім годин.",
+				"form": "schlafe"
 			}
 		},
 		{
@@ -317,7 +318,8 @@
 			},
 			"example": {
 				"de": "Ich stehe um sieben auf.",
-				"uk": "Я встаю о сьомій."
+				"uk": "Я встаю о сьомій.",
+				"form": "stehe auf"
 			}
 		},
 		{
@@ -388,7 +390,8 @@
 			},
 			"example": {
 				"de": "Der Film beginnt um acht.",
-				"uk": "Фільм починається о восьмій."
+				"uk": "Фільм починається о восьмій.",
+				"form": "beginnt"
 			}
 		},
 		{
@@ -456,7 +459,8 @@
 			},
 			"example": {
 				"de": "Ich ziehe die Jacke an.",
-				"uk": "Я одягаю куртку."
+				"uk": "Я одягаю куртку.",
+				"form": "ziehe an"
 			}
 		},
 		{
@@ -521,7 +525,8 @@
 			},
 			"example": {
 				"de": "Er duscht jeden Morgen.",
-				"uk": "Він щоранку приймає душ."
+				"uk": "Він щоранку приймає душ.",
+				"form": "duscht"
 			}
 		},
 		{

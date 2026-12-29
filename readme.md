@@ -27,7 +27,7 @@ To open the add-on at once, press NVDA+W. To change this gesture or to begin eve
 * Enter: check the answer, then go to the next word.
 * F2: repeat the question. If the exercises change during the training, the name of the exercise is told too.
 * F3: pronunciation. Press F3 again to hear the same slowly. Before the answer is checked it works only if the question itself is a German word.
-* F4: hint, one more letter each time. In the exercises with articles the first hint is the whole article, in missing letters a hint fills the next gap, in three forms of verbs it tells the next form.
+* F4: hint, one more letter each time. In the exercises with articles the first hint is the whole article, in missing letters a hint fills the next gap, in three forms of verbs it tells the next form, in whole sentences the next word.
 * F5: spell the right answer after your answer is checked.
 * F6: progress of the training.
 * F7: your answer is right too. The add-on saves your translation and accepts it from now on. Press F7 again to take it back.
@@ -55,8 +55,8 @@ If a word, its translation or its pronunciation is wrong, press F8 after the ans
 ## Today's training
 One training over all word sets, enough for every day. The button tells how many words are to be repeated and how many new ones will be added from the chosen set. If the set has no new words left, the add-on suggests another one.
 
-* A new word goes from easy to hard exercises: from German into Ukrainian, missing letters, from Ukrainian into German, dictation (for nouns with the article), and then the plural of nouns or the three forms of irregular verbs. The next exercise begins on another day, after the previous one is answered right and nothing else about the word is to be repeated.
-* The first two exercises only prepare for the translation into German, so they are not repeated after a right answer. All the other exercises that you have started are repeated on their days, also those you train separately.
+* A new word goes from easy to hard exercises: from German into Ukrainian, missing letters, from Ukrainian into German, dictation (for nouns with the article), and then the plural of nouns or the three forms of irregular verbs, and at the end the missing word in a sentence. The next exercise begins on another day, after the previous one is answered right and nothing else about the word is to be repeated.
+* The first two exercises only prepare for the translation into German, so they are not repeated after a right answer. The missing word in a sentence is not repeated either, to leave more room for new words; to repeat it, train it separately. It waits until the other repetitions of the same word are done, and together with the conjugation it takes at most a quarter of a training, so after an update to the version with this exercise the words you already know come to it gradually, although the button counts them all at once. All the other exercises that you have started are repeated on their days, also those you train separately.
 * Each word is asked only once a day, not counting the repeats after a mistake. If the same German word is in several sets, it is asked once, and it is not new if you know it from another set.
 * The conjugation is repeated only if you have started it separately, and it takes at most a quarter of a training. A verb that was asked only in the conjugation is still a new word.
 * The exercise may change with every question. Its short name is spoken when it changes, and the label of the answer field tells what to type. The answers in Ukrainian come last, so you change the keyboard layout only once.
@@ -72,7 +72,7 @@ Choose a word set and an exercise in the start dialog and press Start. The add-o
 * The training contains all words to be repeated today and several new ones. If there is nothing to repeat, you can practise anyway; right answers then do not change the dates of the next repetitions.
 
 ## Exercises
-There are twelve exercises, from the easiest to the hardest.
+There are fifteen exercises, from the easiest to the hardest.
 
 * From German into Ukrainian, by ear: the German word is played, you type any of its Ukrainian translations. Rarer translations are accepted too, although the right answer does not list them.
 * Missing letters: NVDA speaks the Ukrainian translation and spells the German word with gaps instead of some letters, you type the whole word. The window and a braille display show the gaps as "_".
@@ -83,6 +83,11 @@ There are twelve exercises, from the easiest to the hardest.
 * Plural of nouns: NVDA speaks the translation, then the noun is played with its article, for example "der Arzt"; you type the plural, "Ärzte" or "die Ärzte". A wrong article is only a remark, but if the plural looks like the singular, as in "die Enkel", it is a mistake: "der Enkel" is the singular.
 * Conjugation of verbs, four exercises: present (Präsens), future (Futur I), perfect (Perfekt) and preterite (Präteritum). NVDA speaks the translation, the tense and the person, then the infinitive is played. For "gehen, Präteritum, du" you type "gingst" or "du gingst"; for "er/sie/es" and "sie/Sie" any of the pronouns is accepted. Different verbs and persons are mixed, so that you remember every form instead of copying the previous one.
 * Three forms of verbs: the question is the translation and the infinitive, you type the present, the preterite and the perfect, for example "geht, ging, ist gegangen". Separate them with commas or spaces. "ist" or "hat" may be omitted, but if it is typed, it must be right. For a separable verb type "steigt ein, stieg ein, ist eingestiegen". If there is a mistake, the add-on tells which form is wrong and why.
+* Missing word in a sentence: NVDA speaks the translation of a sentence and tells which word is missing, then the German sentence is played with a pause instead of it. You type the word in the form that the sentence needs, for example "Sprachen" and not "Sprache". For a separable verb type both parts: "fülle aus" for "Ich ... das Formular ...". In the window and on a braille display the gap is "___".
+* Sentence from mixed words: NVDA speaks the translation, then the words of the sentence are played in a random order, only the first one is in its place. You type the whole sentence. Only sentences of at least four words are asked.
+* Dictation of sentences, by ear: a sentence is played, you type it.
+
+In sentences the punctuation does not matter, numbers are typed in words, and a noun without its capital letter brings only a remark. After a mistake the add-on tells which word is missing, extra or wrong, or that only the order of the words is wrong. If more than three words are wrong, it tells only the right answer. The sentences are the examples of the words, a German voice of Windows speaks them.
 
 Some words are not asked in every exercise: nouns without a plural in the plural of nouns, nouns used only in the plural, such as "Eltern", there and in the exercises with articles, impersonal verbs, such as "regnen", in the conjugation.
 
@@ -198,7 +203,7 @@ The word sets are in the folder `words` in the root of the repository, the build
 1. Create a subclass of `Exercise` in `learning/exercises`, in a suitable module or in a new one. It needs only `id`, `skills`, `name`, `shortName` and `getText()`. By default the German word is typed; everything else, for example the suitable words, the hints, the sound or the check, is changed by overriding what is described in `base.py`. If the answer is not in German, for example in digits, set `isAnswerInGerman = False`. Import `_` from `translation.py` in every module with texts, otherwise they stay in English. Make translated texts properties (`@property`), as in the other exercises: a class attribute is computed before the translations are loaded, so its text stays in English.
 2. Add it to the list `EXERCISES` in `learning/exercises/__init__.py`. The order is that of the window and of the path of a new word. A new word goes through the exercise in today's training only if its `isInPath()` allows it.
 3. Never change `id` and `skills` after a release: they are in the files of the users.
-4. Add the names to `test_saved_names_are_never_changed` in `tests/unit/wortly/learning/test_exercises.py`, and tests of the exercise itself. The same file has a small example, a sentence with a gap.
+4. Add the names to `test_saved_names_are_never_changed` in `tests/unit/wortly/learning/test_exercises.py`, and tests of the exercise itself. The same file has small examples.
 5. Generate the `.pot` file, translate the new texts in `addon/locale` and describe the exercise in all three `readme.md` files.
 
 No other module has to be changed.
@@ -208,9 +213,10 @@ An exercise asks only about words of the word sets: the progress and the repetit
 ### Adding a word set
 1. Create a file in the folder `words`, for example `words/a1/garten.json`, by the example of another set. Its `id` is the path without the extension: `a1/garten`. The title is given in Ukrainian and German. The `id` of each word is unique in the set and consists of small Latin letters, digits, `-` and `_`.
 2. Add the set to `words/index.json`: the same `id`, `version`, `level` and `title`, the path of the file and the number of words. The order is that of the list in the window.
-3. Run the tests: they check all sets. The add-on skips a set with an error and writes the reason to the NVDA log.
-4. Never change the `id` of a set or of a word after a release: the progress and the recordings are found by them.
-5. Update the number of sets and words and the list of topics in all three `readme.md` files. Recordings are not required: without them a German voice of Windows is used.
+3. Each word has an example sentence: `de` and its translation `uk`. If the word is written there in another form, give it in `form`, for example "Sprachen" or "fülle aus". `also` lists other words that fit into the same place, `orders` the same sentence with other right orders of words that begins with the same word. In `orders` and `also` every variant must be right German: the exercises with sentences accept them.
+4. Run the tests: they check all sets. The add-on skips a set with an error and writes the reason to the NVDA log.
+5. Never change the `id` of a set or of a word after a release: the progress and the recordings are found by them.
+6. Update the number of sets and words and the list of topics in all three `readme.md` files. Recordings are not required: without them a German voice of Windows is used.
 
 ### Recordings of words
 The recordings are kept in the folder `wortly-words` next to this repository and are published in the pre-release `audio`, which always stays the same: only its files are replaced. [GitHub CLI](https://cli.github.com/) is required.

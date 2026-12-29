@@ -47,8 +47,8 @@
 			],
 			"hint": "жінка, яка має дитину",
 			"example": {
-				"de": "Meine Mutter heißt Olha.",
-				"uk": "Мою матір звати Ольга."
+				"de": "Meine Mutter heißt Maria.",
+				"uk": "Мою матір звати Марія."
 			}
 		},
 		{
@@ -90,8 +90,8 @@
 			],
 			"hint": "мати й тато, лише множина",
 			"example": {
-				"de": "Meine Eltern leben in Lwiw.",
-				"uk": "Мої батьки живуть у Львові."
+				"de": "Meine Eltern leben in Berlin.",
+				"uk": "Мої батьки живуть у Берліні."
 			}
 		},
 		{
@@ -438,7 +438,8 @@
 			},
 			"example": {
 				"de": "Ich liebe meine Kinder.",
-				"uk": "Я люблю своїх дітей."
+				"uk": "Я люблю своїх дітей.",
+				"form": "liebe"
 			}
 		},
 		{

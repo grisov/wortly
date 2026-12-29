@@ -15,7 +15,8 @@ from .exercises import EXERCISES, Exercise, Question
 from .repetition import Card, Progress
 from .wordsets import Word, WordSet
 
-# The conjugation has 24 cards for each verb: without their own limit such exercises would crowd out the other ones
+# The conjugation has 24 cards for each verb: without their own limit such exercises would crowd out the other ones,
+# and so would the exercises that are asked once, when an update adds one for all the words learned before
 SIDELINE_SHARE = 0.25
 
 
@@ -110,14 +111,18 @@ class _Learned:
 		isAsked = self.isAsked(today)
 		due: list[tuple[date, Question]] = []
 		sidelines: list[tuple[date, Question]] = []
+		once: list[tuple[date, Question]] = []
 		for exercise in EXERCISES:
-			if exercise.isProgressShared or (exercise.harder and self._isPassed(exercise)):
+			if exercise.isProgressShared or (
+				(exercise.harder or exercise.isOnce) and self._isPassed(exercise)
+			):
 				continue
 			for question, found in self._getStarted(exercise):
 				dueCard = min(found, key=lambda card: card.due)
 				# After a mistake that was not corrected the question is due again on the same day
 				if dueCard.due <= today and (not isAsked or dueCard.last >= today):
-					(sidelines if exercise.isSideline else due).append((dueCard.due, question))
+					target = sidelines if exercise.isSideline else once if exercise.isOnce else due
+					target.append((dueCard.due, question))
 		if not due and not isAsked and not self.isNew():
 			# Nothing is to be repeated, so the word goes on along its path
 			last, entry = max(self._cards.values(), key=lambda found: found[0].last)
@@ -125,9 +130,9 @@ class _Learned:
 			following = next((exercise for exercise in path if not self._isPassed(exercise)), None)
 			if following and not self._isStarted(following):
 				question = following.ask(entry.setId, [entry.word])[0]
-				due.append((last.last + timedelta(days=1), question))
-		# The sidelines wait for the exercises about the word itself
-		return min(due or sidelines, key=lambda item: item[0], default=None)
+				(once if following.isOnce else due).append((last.last + timedelta(days=1), question))
+		# The sidelines wait for the exercises about the word itself, and what is asked once waits for all repetitions
+		return min(due or sidelines or once, key=lambda item: item[0], default=None)
 
 
 @dataclass(frozen=True)
@@ -193,9 +198,14 @@ class DailyPlan:
 		:param newLimit: the largest number of new words
 		:return: the longest overdue questions, then the new words if there is room for them
 		"""
-		sidelines = [question for question in self.due if question.exercise.isSideline]
+
+		def isLimited(question: Question) -> bool:
+			return question.exercise.isSideline or question.exercise.isOnce
+
+		# The exercises that are asked once wait for the repetitions
+		sidelines = sorted(filter(isLimited, self.due), key=lambda question: question.exercise.isOnce)
 		sidelines = sidelines[: int(limit * SIDELINE_SHARE)]
-		others = [question for question in self.due if not question.exercise.isSideline]
+		others = [question for question in self.due if not isLimited(question)]
 		chosen = {*others[: limit - len(sidelines)], *sidelines}
 		due = [question for question in self.due if question in chosen]
 		room = min(newLimit, limit - len(due))

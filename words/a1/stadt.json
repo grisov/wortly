@@ -367,7 +367,11 @@
 			},
 			"example": {
 				"de": "Ich gehe nach Hause.",
-				"uk": "Я йду додому."
+				"uk": "Я йду додому.",
+				"form": "gehe",
+				"also": [
+					"laufe"
+				]
 			}
 		},
 		{
@@ -427,7 +431,8 @@
 			},
 			"example": {
 				"de": "Ich suche die Post.",
-				"uk": "Я шукаю пошту."
+				"uk": "Я шукаю пошту.",
+				"form": "suche"
 			}
 		},
 		{
@@ -490,7 +495,8 @@
 			},
 			"example": {
 				"de": "Ich finde den Weg nicht.",
-				"uk": "Я не знаходжу дороги."
+				"uk": "Я не знаходжу дороги.",
+				"form": "finde"
 			}
 		},
 		{

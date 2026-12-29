@@ -384,7 +384,8 @@
 			},
 			"example": {
 				"de": "Ich arbeite von acht bis fünf.",
-				"uk": "Я працюю з восьмої до п’ятої."
+				"uk": "Я працюю з восьмої до п’ятої.",
+				"form": "arbeite"
 			}
 		},
 		{
@@ -446,7 +447,8 @@
 			},
 			"example": {
 				"de": "Sie verdient gut.",
-				"uk": "Вона добре заробляє."
+				"uk": "Вона добре заробляє.",
+				"form": "verdient"
 			}
 		},
 		{
@@ -513,7 +515,8 @@
 			},
 			"example": {
 				"de": "Er telefoniert gerade.",
-				"uk": "Він саме розмовляє по телефону."
+				"uk": "Він саме розмовляє по телефону.",
+				"form": "telefoniert"
 			}
 		},
 		{

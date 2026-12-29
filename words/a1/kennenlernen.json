@@ -70,8 +70,8 @@
 				}
 			],
 			"example": {
-				"de": "Mein Nachname ist Koval.",
-				"uk": "Моє прізвище Коваль."
+				"de": "Wie ist Ihr Nachname?",
+				"uk": "Яке у вас прізвище?"
 			}
 		},
 		{
@@ -127,7 +127,8 @@
 			],
 			"example": {
 				"de": "Welche Sprachen sprichst du?",
-				"uk": "Якими мовами ти розмовляєш?"
+				"uk": "Якими мовами ти розмовляєш?",
+				"form": "Sprachen"
 			}
 		},
 		{
@@ -197,7 +198,10 @@
 			],
 			"example": {
 				"de": "Das ist mein Freund Paul.",
-				"uk": "Це мій друг Пауль."
+				"uk": "Це мій друг Пауль.",
+				"orders": [
+					"Das ist Paul, mein Freund."
+				]
 			}
 		},
 		{
@@ -214,8 +218,8 @@
 				"дівчина"
 			],
 			"example": {
-				"de": "Meine Freundin wohnt in Kyjiw.",
-				"uk": "Моя подруга живе в Києві."
+				"de": "Meine Freundin wohnt in Wien.",
+				"uk": "Моя подруга живе у Відні."
 			}
 		},
 		{
@@ -315,7 +319,8 @@
 			},
 			"example": {
 				"de": "Ich heiße Maria.",
-				"uk": "Мене звати Марія."
+				"uk": "Мене звати Марія.",
+				"form": "heiße"
 			}
 		},
 		{
@@ -382,7 +387,11 @@
 			},
 			"example": {
 				"de": "Ich komme aus der Ukraine.",
-				"uk": "Я з України."
+				"uk": "Я з України.",
+				"form": "komme",
+				"also": [
+					"bin"
+				]
 			}
 		},
 		{
@@ -450,7 +459,10 @@
 			},
 			"example": {
 				"de": "Wir wohnen in Berlin.",
-				"uk": "Ми живемо в Берліні."
+				"uk": "Ми живемо в Берліні.",
+				"also": [
+					"leben"
+				]
 			}
 		},
 		{
@@ -583,7 +595,8 @@
 			},
 			"example": {
 				"de": "Ich verstehe Sie nicht.",
-				"uk": "Я вас не розумію."
+				"uk": "Я вас не розумію.",
+				"form": "verstehe"
 			}
 		},
 		{
@@ -709,7 +722,8 @@
 			},
 			"example": {
 				"de": "Er antwortet schnell.",
-				"uk": "Він швидко відповідає."
+				"uk": "Він швидко відповідає.",
+				"form": "antwortet"
 			}
 		},
 		{
@@ -726,7 +740,10 @@
 			],
 			"example": {
 				"de": "Ich bin neu hier.",
-				"uk": "Я тут новенький."
+				"uk": "Я тут новенький.",
+				"orders": [
+					"Ich bin hier neu."
+				]
 			}
 		},
 		{

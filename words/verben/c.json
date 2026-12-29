@@ -67,7 +67,8 @@
 			},
 			"example": {
 				"de": "Er fährt nach Hause.",
-				"uk": "Він їде додому."
+				"uk": "Він їде додому.",
+				"form": "fährt"
 			}
 		},
 		{
@@ -128,7 +129,8 @@
 			},
 			"example": {
 				"de": "Ich trage die Tasche.",
-				"uk": "Я несу сумку."
+				"uk": "Я несу сумку.",
+				"form": "trage"
 			}
 		},
 		{
@@ -194,7 +196,8 @@
 			},
 			"example": {
 				"de": "Sie wäscht das Auto.",
-				"uk": "Вона миє машину."
+				"uk": "Вона миє машину.",
+				"form": "wäscht"
 			}
 		},
 		{
@@ -260,7 +263,8 @@
 			},
 			"example": {
 				"de": "Man schlägt keine Tiere.",
-				"uk": "Тварин не б’ють."
+				"uk": "Тварин не б’ють.",
+				"form": "schlägt"
 			}
 		},
 		{
@@ -323,7 +327,8 @@
 			},
 			"example": {
 				"de": "Der Baum wächst schnell.",
-				"uk": "Дерево швидко росте."
+				"uk": "Дерево швидко росте.",
+				"form": "wächst"
 			}
 		},
 		{
@@ -385,7 +390,8 @@
 			},
 			"example": {
 				"de": "Er lädt uns ein.",
-				"uk": "Він нас запрошує."
+				"uk": "Він нас запрошує.",
+				"form": "lädt ein"
 			}
 		},
 		{
@@ -445,7 +451,8 @@
 			},
 			"example": {
 				"de": "Das Baby schläft.",
-				"uk": "Немовля спить."
+				"uk": "Немовля спить.",
+				"form": "schläft"
 			}
 		},
 		{
@@ -513,7 +520,8 @@
 			},
 			"example": {
 				"de": "Lass das Fenster offen.",
-				"uk": "Залиш вікно відчиненим."
+				"uk": "Залиш вікно відчиненим.",
+				"form": "Lass"
 			}
 		},
 		{
@@ -575,7 +583,8 @@
 			},
 			"example": {
 				"de": "Das Glas fällt vom Tisch.",
-				"uk": "Склянка падає зі столу."
+				"uk": "Склянка падає зі столу.",
+				"form": "fällt"
 			}
 		},
 		{
@@ -640,7 +649,11 @@
 			},
 			"example": {
 				"de": "Halt bitte die Tür!",
-				"uk": "Притримай, будь ласка, двері!"
+				"uk": "Притримай, будь ласка, двері!",
+				"form": "Halt",
+				"orders": [
+					"Halt die Tür, bitte!"
+				]
 			}
 		},
 		{
@@ -705,7 +718,8 @@
 			},
 			"example": {
 				"de": "Das gefällt mir.",
-				"uk": "Це мені подобається."
+				"uk": "Це мені подобається.",
+				"form": "gefällt"
 			}
 		},
 		{
@@ -779,7 +793,11 @@
 			},
 			"example": {
 				"de": "Er läuft jeden Morgen.",
-				"uk": "Він бігає щоранку."
+				"uk": "Він бігає щоранку.",
+				"form": "läuft",
+				"also": [
+					"joggt"
+				]
 			}
 		},
 		{
@@ -845,7 +863,8 @@
 			},
 			"example": {
 				"de": "Die Mutter ruft die Kinder.",
-				"uk": "Мати кличе дітей."
+				"uk": "Мати кличе дітей.",
+				"form": "ruft"
 			}
 		},
 		{
@@ -911,7 +930,8 @@
 			},
 			"example": {
 				"de": "Die Katze fängt eine Maus.",
-				"uk": "Кішка ловить мишу."
+				"uk": "Кішка ловить мишу.",
+				"form": "fängt"
 			}
 		},
 		{
@@ -981,7 +1001,8 @@
 			},
 			"example": {
 				"de": "Der Film fängt gleich an.",
-				"uk": "Фільм зараз почнеться."
+				"uk": "Фільм зараз почнеться.",
+				"form": "fängt an"
 			}
 		},
 		{
@@ -1053,7 +1074,11 @@
 			},
 			"example": {
 				"de": "Was rätst du mir?",
-				"uk": "Що ти мені порадиш?"
+				"uk": "Що ти мені порадиш?",
+				"form": "rätst",
+				"also": [
+					"empfiehlst"
+				]
 			}
 		}
 	]

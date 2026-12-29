@@ -156,7 +156,11 @@
 			],
 			"example": {
 				"de": "Mach bitte die Tür zu.",
-				"uk": "Зачини, будь ласка, двері."
+				"uk": "Зачини, будь ласка, двері.",
+				"orders": [
+					"Mach die Tür bitte zu.",
+					"Mach die Tür zu, bitte."
+				]
 			}
 		},
 		{
@@ -466,7 +470,8 @@
 			},
 			"example": {
 				"de": "Ich putze das Bad.",
-				"uk": "Я чищу ванну кімнату."
+				"uk": "Я чищу ванну кімнату.",
+				"form": "putze"
 			}
 		},
 		{

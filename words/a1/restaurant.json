@@ -465,7 +465,11 @@
 			},
 			"example": {
 				"de": "Ich trinke gern Tee.",
-				"uk": "Я люблю пити чай."
+				"uk": "Я люблю пити чай.",
+				"form": "trinke",
+				"orders": [
+					"Ich trinke Tee gern."
+				]
 			}
 		},
 		{
@@ -588,7 +592,8 @@
 			},
 			"example": {
 				"de": "Das schmeckt mir sehr.",
-				"uk": "Мені це дуже смакує."
+				"uk": "Мені це дуже смакує.",
+				"form": "schmeckt"
 			}
 		},
 		{

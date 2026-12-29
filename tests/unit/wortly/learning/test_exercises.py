@@ -63,11 +63,13 @@ class TestExercises(unittest.TestCase):
 			[exercise.id for exercise in exercises.EXERCISES], [
 				"de2uk", "missingLetters", "uk2de", "wordByEar", "articleByEar", "articleTranslation", "plural",
 				*(f"conjugation{tense.capitalize()}" for tense in tenses), "verbForms",
+				"sentenceGap", "sentenceFromWords", "sentenceByEar",
 			],
 		)
 		self.assertEqual(
 			{skill for exercise in exercises.EXERCISES for skill in exercise.skills}, {
 				"de2uk", "missingLetters", "uk2de", "wordByEar", "article", "dictation", "plural", "verbForms",
+				"sentenceGap", "sentenceFromWords", "sentenceByEar",
 				*(f"{tense}{person}" for tense in tenses for person in range(1, 7)),
 			},
 		)
@@ -134,7 +136,7 @@ class TimeByEar(exercises.Exercise):
 	def getText(self, question, puzzle):
 		return Message("", "Listen and type the time.")
 
-	def getSound(self, question):
+	def getSound(self, question, puzzle):
 		return module("pronunciation").Pronunciation(question.word.de)
 
 	def getAnswer(self, question):

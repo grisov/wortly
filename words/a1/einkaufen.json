@@ -378,7 +378,8 @@
 			},
 			"example": {
 				"de": "Ich kaufe heute Brot.",
-				"uk": "Я куплю сьогодні хліб."
+				"uk": "Я куплю сьогодні хліб.",
+				"form": "kaufe"
 			}
 		},
 		{
@@ -438,7 +439,8 @@
 			},
 			"example": {
 				"de": "Was kostet das?",
-				"uk": "Скільки це коштує?"
+				"uk": "Скільки це коштує?",
+				"form": "kostet"
 			}
 		},
 		{
@@ -510,7 +512,10 @@
 			},
 			"example": {
 				"de": "Kann ich mit Karte bezahlen?",
-				"uk": "Можна заплатити карткою?"
+				"uk": "Можна заплатити карткою?",
+				"also": [
+					"zahlen"
+				]
 			}
 		},
 		{

@@ -7,13 +7,25 @@
 
 from collections.abc import Callable
 
-from ..learning.answers import ArticleFlaw, ArticleMatch, Edit, Flaw, PartMatch, clean
+from ..learning.answers import (
+	ArticleFlaw,
+	ArticleMatch,
+	Edit,
+	Flaw,
+	PartMatch,
+	SentenceMatch,
+	WordMatch,
+	clean,
+)
 from ..learning.conjugation import Part
 from ..learning.exercises import Exercise
 from ..learning.letters import Message, getLetterName, showLetter, spell
 from ..learning.ownanswers import OwnChange
 from ..learning.session import Outcome, Session
 from ..translation import _, ngettext
+
+# If there are more wrong words in a sentence, only the right answer is told
+MAX_WRONG_WORDS = 3
 
 
 def getIntroduction(count: int) -> str:
@@ -37,8 +49,7 @@ def getHint(exercise: Exercise, revealed: str, isWhole: bool) -> Message:
 	:param isWhole: whether it is the whole answer
 	:return: the message
 	"""
-	# Translators: A hint that reveals the whole answer
-	template = _("The whole answer: {text}") if isWhole else exercise.hintTemplate
+	template = exercise.lastHintTemplate if isWhole else exercise.hintTemplate
 	return Message(template.format(text=spell(revealed).speech), template.format(text=revealed))
 
 
@@ -116,6 +127,35 @@ def _explainPart(item: PartMatch, name: Callable[[str], str]) -> str:
 	return f"{_getPartName(item.part)}. {explanation}"
 
 
+def _explainWord(item: WordMatch, name: Callable[[str], str]) -> str:
+	"""Explain a mistake in one word of a sentence."""
+	if not item.expected:
+		# Translators: A mistake in a German sentence: a word that is not needed is typed
+		return _("Extra word: {typed}.").format(typed=item.typed)
+	if not item.typed:
+		# Translators: A mistake in a German sentence: a word is not typed, {number} is its place
+		return _("Word {number} is missing: {right}.").format(number=item.number, right=item.expected)
+	if not item.edits:
+		# Translators: A mistake in a German sentence: another word is typed, {number} is its place
+		return _("Word {number}: {right} is needed instead of {typed}.").format(
+			number=item.number,
+			right=item.expected,
+			typed=item.typed,
+		)
+	explanation = " ".join(_explainEdit(edit, name) for edit in item.edits)
+	# Translators: Precedes the mistakes in the letters of a word in a German sentence, {number} is its place
+	return f"{_('Word {number}, {right}.').format(number=item.number, right=item.expected)} {explanation}"
+
+
+def _explainSentence(sentence: SentenceMatch, name: Callable[[str], str]) -> list[str]:
+	if sentence.isOrderWrong:
+		# Translators: A mistake in a German sentence
+		return [_("All words are right, but their order is different in this sentence.")]
+	if len(sentence.mistakes) > MAX_WRONG_WORDS:
+		return []
+	return [_explainWord(item, name) for item in sentence.mistakes]
+
+
 def _getVerdict(outcome: Outcome) -> str:
 	if outcome.typedRight:
 		# Translators: The answer is right
@@ -170,6 +210,8 @@ def getFeedback(outcome: Outcome, isAnswerPlayed: bool) -> Message:
 			parts.append(_explainArticle(article))
 		parts += [_explainEdit(edit, name) for edit in match.edits]
 		parts += [_explainPart(item, name) for item in outcome.verbParts if not item.match.right]
+		if outcome.sentence is not None:
+			parts += _explainSentence(outcome.sentence, name)
 		# The answer is the last part: it may be played instead of being spoken
 		isSynonym = exercise.isTranslation and exercise.isAnswerInGerman and match.expected != word.de
 		if match.right and isSynonym:

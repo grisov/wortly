@@ -120,8 +120,8 @@
 				}
 			],
 			"example": {
-				"de": "Ich habe einen Termin beim Arzt.",
-				"uk": "У мене запис на прийом до лікаря."
+				"de": "Ich brauche einen Termin.",
+				"uk": "Мені потрібен запис на прийом."
 			}
 		},
 		{
@@ -250,8 +250,11 @@
 				}
 			],
 			"example": {
-				"de": "Nehmen Sie eine Tablette am Abend.",
-				"uk": "Приймайте одну таблетку ввечері."
+				"de": "Nehmen Sie am Abend eine Tablette.",
+				"uk": "Приймайте одну таблетку ввечері.",
+				"orders": [
+					"Nehmen Sie eine Tablette am Abend."
+				]
 			}
 		},
 		{
@@ -315,7 +318,10 @@
 			"hint": "підвищена температура тіла",
 			"example": {
 				"de": "Das Kind hat Fieber.",
-				"uk": "У дитини температура."
+				"uk": "У дитини температура.",
+				"also": [
+					"Temperatur"
+				]
 			}
 		},
 		{
@@ -571,7 +577,8 @@
 			},
 			"example": {
 				"de": "Die Ärztin untersucht das Kind.",
-				"uk": "Лікарка оглядає дитину."
+				"uk": "Лікарка оглядає дитину.",
+				"form": "untersucht"
 			}
 		},
 		{
@@ -641,7 +648,11 @@
 			},
 			"example": {
 				"de": "Ich brauche Hilfe.",
-				"uk": "Мені потрібна допомога."
+				"uk": "Мені потрібна допомога.",
+				"form": "brauche",
+				"also": [
+					"benötige"
+				]
 			}
 		},
 		{

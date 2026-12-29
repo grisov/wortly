@@ -157,7 +157,10 @@
 			],
 			"example": {
 				"de": "Im Frühling blühen die Bäume.",
-				"uk": "Навесні цвітуть дерева."
+				"uk": "Навесні цвітуть дерева.",
+				"also": [
+					"Frühjahr"
+				]
 			}
 		},
 		{
@@ -344,7 +347,8 @@
 			},
 			"example": {
 				"de": "Es regnet seit gestern.",
-				"uk": "Дощ іде від учора."
+				"uk": "Дощ іде від учора.",
+				"form": "regnet"
 			}
 		},
 		{
@@ -411,7 +415,8 @@
 			},
 			"example": {
 				"de": "Sie trägt eine Brille.",
-				"uk": "Вона носить окуляри."
+				"uk": "Вона носить окуляри.",
+				"form": "trägt"
 			}
 		},
 		{

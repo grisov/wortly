@@ -10,6 +10,7 @@ Only the statistics name an exercise: a word is learned when it is translated in
 from ..conjugation import Tense
 from .base import Exercise, Grade, Question
 from .nouns import ArticleByEar, ArticleTranslation, Plural
+from .sentences import SentenceByEar, SentenceFromWords, SentenceGap
 from .verbs import Conjugation, VerbForms
 from .words import IntoGerman, IntoUkrainian, MissingLetters, WordByEar
 
@@ -25,6 +26,9 @@ CONJUGATION_FUTURE = Conjugation(Tense.FUTURE)
 CONJUGATION_PERFECT = Conjugation(Tense.PERFECT)
 CONJUGATION_PRETERITE = Conjugation(Tense.PRETERITE)
 VERB_FORMS = VerbForms()
+SENTENCE_FROM_WORDS = SentenceFromWords()
+SENTENCE_BY_EAR = SentenceByEar()
+SENTENCE_GAP = SentenceGap()
 
 # From the easiest to the hardest: the order in the window and in the path of a new word in today's training
 EXERCISES: list[Exercise] = [
@@ -40,6 +44,9 @@ EXERCISES: list[Exercise] = [
 	CONJUGATION_PERFECT,
 	CONJUGATION_PRETERITE,
 	VERB_FORMS,
+	SENTENCE_GAP,
+	SENTENCE_FROM_WORDS,
+	SENTENCE_BY_EAR,
 ]
 
 

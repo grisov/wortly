@@ -537,8 +537,8 @@ msgid "Questions left: {remaining}. Right: {right}. Mistakes: {mistakes}."
 msgstr "Verbleibende Fragen: {remaining}. Richtig: {right}. Fehler: {mistakes}."
 
 #. Translators: what's new content for the add-on version to be shown in the add-on store
-msgid "The first version: twelve exercises with spaced repetition and 19 word sets."
-msgstr "Die erste Version: zwölf Übungen mit zeitlich verteilter Wiederholung und 19 Lernsets."
+msgid "Three exercises with sentences: a missing word, a sentence from mixed words and a dictation."
+msgstr "Drei Übungen mit Sätzen: ein fehlendes Wort, ein Satz aus gemischten Wörtern und ein Diktat."
 
 #. Translators: The button that shows the words of the chosen set
 msgid "&Get to know the words"
@@ -1071,3 +1071,90 @@ msgstr "Die Erweiterung hat keine Aufnahmen heruntergeladen. Um sie herunterzula
 #. Translators: Added to the state of the recordings if their automatic download is switched off
 msgid "The automatic download is switched off."
 msgstr "Das automatische Herunterladen ist ausgeschaltet."
+
+#. Translators: Shown when no word of the word set has a suitable example sentence for the exercise
+#, python-brace-format
+msgid "The exercise “{exercise}” needs example sentences, but the word set “{wordSet}” has no suitable ones."
+msgstr "Für die Übung „{exercise}“ werden Beispielsätze gebraucht, aber das Lernset „{wordSet}“ hat keine passenden."
+
+#. Translators: The label of the field where a whole German sentence is typed
+msgid "&Answer, the whole sentence:"
+msgstr "&Antwort, der ganze Satz:"
+
+#. Translators: A hint, {text} is the next word of a German sentence
+#, python-brace-format
+msgid "Next word: {text}"
+msgstr "Nächstes Wort: {text}"
+
+#. Translators: The name of an exercise: a German sentence is played without one word, this word is typed
+msgid "Missing word in a sentence"
+msgstr "Fehlendes Wort im Satz"
+
+#. Translators: The short name of an exercise: the word that is missing in a German sentence is typed
+msgid "Missing word"
+msgstr "Fehlendes Wort"
+
+#. Translators: The label of the field where the word that is missing in a German sentence is typed
+msgid "&Answer, the missing word:"
+msgstr "&Antwort, das fehlende Wort:"
+
+#. Translators: The name of an exercise: a German sentence is played and typed
+msgid "Dictation of sentences, by ear"
+msgstr "Satzdiktat, nach Gehör"
+
+#. Translators: The short name of an exercise: a German sentence is played and typed
+msgid "Dictation of a sentence"
+msgstr "Satzdiktat"
+
+#. Translators: The question of the exercise in which a German sentence is only played
+msgid "Listen and type the sentence."
+msgstr "Hören Sie zu und geben Sie den Satz ein."
+
+#. Translators: The name of an exercise: the words of a German sentence are played in a random order
+msgid "Sentence from mixed words"
+msgstr "Satz aus gemischten Wörtern"
+
+#. Translators: The short name of an exercise: a German sentence is made of the played words
+msgid "Sentence from words"
+msgstr "Satz aus Wörtern"
+
+#. Translators: Spoken before the words of a German sentence are played in a random order
+msgid "The first word is in its place."
+msgstr "Das erste Wort steht an seinem Platz."
+
+#. Translators: A mistake in a German sentence: a word that is not needed is typed
+#, python-brace-format
+msgid "Extra word: {typed}."
+msgstr "Überflüssiges Wort: {typed}."
+
+#. Translators: A mistake in a German sentence: a word is not typed, {number} is its place
+#, python-brace-format
+msgid "Word {number} is missing: {right}."
+msgstr "Wort {number} fehlt: {right}."
+
+#. Translators: A mistake in a German sentence: another word is typed, {number} is its place
+#, python-brace-format
+msgid "Word {number}: {right} is needed instead of {typed}."
+msgstr "Wort {number}: {right} statt {typed}."
+
+#. Translators: Precedes the mistakes in the letters of a word in a German sentence, {number} is its place
+#, python-brace-format
+msgid "Word {number}, {right}."
+msgstr "Wort {number}, {right}."
+
+#. Translators: A mistake in a German sentence
+msgid "All words are right, but their order is different in this sentence."
+msgstr "Alle Wörter sind richtig, aber in diesem Satz ist die Reihenfolge anders."
+
+#. Translators: Spoken in the question with a German sentence. {places} is the number of the missing word
+#. in the sentence, or two numbers for a verb of two parts, {total} is the number of all words
+#, python-brace-format
+msgid "Word {places} of {total} is missing."
+msgid_plural "Words {places} of {total} are missing."
+msgstr[0] "Wort {places} von {total} fehlt."
+msgstr[1] "Die Wörter {places} von {total} fehlen."
+
+#. Translators: The last hint, {text} is the last word of a German sentence
+#, python-brace-format
+msgid "Last word: {text}"
+msgstr "Letztes Wort: {text}"

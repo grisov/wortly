@@ -166,7 +166,7 @@ class IntoUkrainian(Exercise):
 		return Message("", question.word.de)
 
 	@override
-	def getSound(self, question: Question) -> Pronunciation:
+	def getSound(self, question: Question, puzzle: str) -> Pronunciation:
 		return Pronunciation(question.word.de, RecordingKind.WORD)
 
 	@override
@@ -212,5 +212,5 @@ class WordByEar(Exercise):
 		return Message("", _("Listen and type the word."))
 
 	@override
-	def getSound(self, question: Question) -> Pronunciation:
+	def getSound(self, question: Question, puzzle: str) -> Pronunciation:
 		return Pronunciation(question.word.de, RecordingKind.WORD)

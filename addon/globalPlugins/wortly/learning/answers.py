@@ -7,10 +7,12 @@
 
 import re
 import unicodedata
+from collections.abc import Iterable
 from dataclasses import dataclass
 from enum import Enum, auto
 from functools import cache
 from itertools import combinations_with_replacement
+from typing import NamedTuple
 
 from .conjugation import AUXILIARIES, PERSONS, THIRD_PERSON, Part, VerbParts
 from .wordsets import ARTICLES, Word
@@ -37,6 +39,15 @@ PERFECT_AUXILIARIES = frozenset(AUXILIARIES[name][THIRD_PERSON] for name in ("ha
 # Added to the number of mistakes if an auxiliary verb would be taken for another form: more than the longest
 # possible difference between leaving the form out with a wrong auxiliary verb and comparing the two words
 MISPLACED_AUXILIARY = 7
+# Two ways to write the same, they sound alike
+SPELLINGS = (
+	("zu Hause", "zuhause"),
+	("nach Hause", "nachhause"),
+	("selbstständig", "selbständig"),
+	("E-Mail", "Email"),
+)
+# The capital letter of these words is not that of a noun
+POLITE_PRONOUNS = frozenset(("Sie", "Ihnen", "Ihr", "Ihre", "Ihren", "Ihrem", "Ihrer", "Ihres"))
 
 
 class Flaw(Enum):
@@ -108,6 +119,29 @@ class PartMatch:
 	# Empty if the part is missing
 	typed: str
 	match: Match
+
+
+@dataclass(frozen=True)
+class WordMatch:
+	"""A mistake in one word of a sentence."""
+
+	# The number of the word in the right sentence from 1, 0 for an extra word
+	number: int
+	# Empty for an extra word
+	expected: str
+	# Empty for a missing word
+	typed: str
+	# The mistakes in the letters, empty if another word is typed
+	edits: tuple[Edit, ...] = ()
+
+
+@dataclass(frozen=True)
+class SentenceMatch:
+	"""What is wrong in a typed sentence."""
+
+	mistakes: tuple[WordMatch, ...] = ()
+	# Whether all words are right, but their order is not; then there are no mistakes in the words
+	isOrderWrong: bool = False
 
 
 def clean(text: str) -> str:
@@ -427,3 +461,93 @@ def _matchParts(
 			match = Match(True, forms[0])
 		result.append(PartMatch(part, typed, match))
 	return tuple(result)
+
+
+def splitSentence(text: str) -> list[str]:
+	"""Divide a sentence into words without the punctuation.
+
+	:param text: the sentence
+	:return: the words
+	"""
+	words: list[str] = re.findall(r"[^\s.,;:!?…\"„“”«»()]+", unicodedata.normalize("NFC", text))
+	# A dash between words is punctuation too
+	return [word for word in words if any(map(str.isalnum, word))]
+
+
+def checkSentence(answer: str, sentence: str, others: Iterable[str] = ()) -> tuple[Match, SentenceMatch]:
+	"""Check a whole sentence. The punctuation does not matter, and the capital letters only bring a remark.
+
+	:param answer: the typed answer
+	:param sentence: the right sentence
+	:param others: the same sentence with other right orders of its words
+	:return: the result for the whole answer, and what is wrong in it
+	"""
+	typed, expected = splitSentence(answer), splitSentence(sentence)
+	right = " ".join(expected)
+	# Comparing e.g. a whole pasted text would freeze NVDA, and the message would repeat it
+	if not typed or len(" ".join(typed)) > len(right) * 2 + MAX_EDITS:
+		return Match(False, right), SentenceMatch()
+	respelled = [sentence.replace(*spelling) for spelling in SPELLINGS if spelling[0] in sentence]
+	variants = map(splitSentence, (sentence, *others, *respelled))
+	# The mistakes are explained by the closest variant, although the right answer is always the main one
+	results = [(_compareWords(typed, variant), variant) for variant in variants]
+	mistakes, matched = min(results, key=lambda result: len(result[0]))
+	if mistakes:
+		isOrderWrong = _isSameWords(typed, expected)
+		return Match(False, right), SentenceMatch(() if isOrderWrong else mistakes, isOrderWrong)
+	isCapitalMissing = any(
+		word.isalpha() and word[0].isupper() and other[0].islower() and word not in POLITE_PRONOUNS
+		# The first word has a capital letter even if it is not a noun
+		for word, other in zip(matched[1:], typed[1:], strict=True)
+	)
+	return Match(True, right, capitalMissing=isCapitalMissing), SentenceMatch()
+
+
+class _Mistakes(NamedTuple):
+	"""The mistakes in the beginning of a sentence and how serious they are together."""
+
+	price: float = 0
+	words: tuple[WordMatch, ...] = ()
+
+	def add(self, word: WordMatch, price: float = 1) -> "_Mistakes":
+		return _Mistakes(self.price + price, (*self.words, word))
+
+
+def _compareWords(typed: list[str], expected: list[str]) -> tuple[WordMatch, ...]:
+	"""Find the smallest set of mistakes in the words of a sentence, in the order of the words."""
+
+	def compare(before: _Mistakes, word: str, right: str, number: int) -> _Mistakes:
+		match = _matchBest(word.lower(), {right.lower(): right})
+		if match.right:
+			return before
+		# Another word instead of the right one is cheaper than a missing and an extra one,
+		# but more expensive than a word with a mistake in it
+		return before.add(WordMatch(number, right, word, match.edits), 1 if match.edits else 1.5)
+
+	# Each row is for the typed words up to the current one, each item for the right words up to its number
+	rows: list[list[_Mistakes]] = [[_Mistakes()]]
+	for number, right in enumerate(expected, 1):
+		rows[0].append(rows[0][-1].add(WordMatch(number, right, "")))
+	for word in typed:
+		previous = rows[-1]
+		row = [previous[0].add(WordMatch(0, "", word))]
+		for number, right in enumerate(expected, 1):
+			variants = (
+				compare(previous[number - 1], word, right, number),
+				previous[number].add(WordMatch(0, "", word)),
+				row[-1].add(WordMatch(number, right, "")),
+			)
+			row.append(min(variants, key=lambda variant: variant.price))
+		rows.append(row)
+	return rows[-1][-1].words
+
+
+def _isSameWords(typed: list[str], expected: list[str]) -> bool:
+	"""Whether the words are the same in any order, also typed without a German keyboard layout."""
+	rest = [word.lower() for word in expected]
+	for word in typed:
+		found = next((item for item in rest if _matchBest(word.lower(), {item: item}).right), None)
+		if found is None:
+			return False
+		rest.remove(found)
+	return not rest

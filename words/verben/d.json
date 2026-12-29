@@ -65,7 +65,8 @@
 			},
 			"example": {
 				"de": "Ich bin müde.",
-				"uk": "Я втомлений."
+				"uk": "Я втомлений.",
+				"form": "bin"
 			}
 		},
 		{
@@ -126,7 +127,8 @@
 			},
 			"example": {
 				"de": "Ich habe Zeit.",
-				"uk": "Я маю час."
+				"uk": "Я маю час.",
+				"form": "habe"
 			}
 		},
 		{
@@ -187,7 +189,8 @@
 			},
 			"example": {
 				"de": "Er wird Arzt.",
-				"uk": "Він стане лікарем."
+				"uk": "Він стане лікарем.",
+				"form": "wird"
 			}
 		},
 		{
@@ -319,7 +322,8 @@
 			},
 			"example": {
 				"de": "Der Bus steht dort.",
-				"uk": "Автобус стоїть там."
+				"uk": "Автобус стоїть там.",
+				"form": "steht"
 			}
 		},
 		{
@@ -386,7 +390,11 @@
 			},
 			"example": {
 				"de": "Verstehst du das?",
-				"uk": "Ти це розумієш?"
+				"uk": "Ти це розумієш?",
+				"form": "verstehst",
+				"also": [
+					"begreifst"
+				]
 			}
 		},
 		{
@@ -453,7 +461,8 @@
 			},
 			"example": {
 				"de": "Er kommt heute.",
-				"uk": "Він сьогодні прийде."
+				"uk": "Він сьогодні прийде.",
+				"form": "kommt"
 			}
 		},
 		{
@@ -526,7 +535,12 @@
 			},
 			"example": {
 				"de": "Sie bekommt Post.",
-				"uk": "Вона отримує пошту."
+				"uk": "Вона отримує пошту.",
+				"form": "bekommt",
+				"also": [
+					"erhält",
+					"kriegt"
+				]
 			}
 		},
 		{
@@ -595,7 +609,10 @@
 			},
 			"example": {
 				"de": "Was kann ich für Sie tun?",
-				"uk": "Що я можу для вас зробити?"
+				"uk": "Що я можу для вас зробити?",
+				"also": [
+					"machen"
+				]
 			}
 		},
 		{
@@ -661,7 +678,11 @@
 			},
 			"example": {
 				"de": "Bring mir bitte Wasser.",
-				"uk": "Принеси мені, будь ласка, води."
+				"uk": "Принеси мені, будь ласка, води.",
+				"form": "Bring",
+				"orders": [
+					"Bring mir Wasser, bitte."
+				]
 			}
 		},
 		{
@@ -723,7 +744,8 @@
 			},
 			"example": {
 				"de": "Ich denke an dich.",
-				"uk": "Я думаю про тебе."
+				"uk": "Я думаю про тебе.",
+				"form": "denke"
 			}
 		},
 		{
@@ -785,7 +807,8 @@
 			},
 			"example": {
 				"de": "Kennst du ihn?",
-				"uk": "Ти його знаєш?"
+				"uk": "Ти його знаєш?",
+				"form": "kennst"
 			}
 		},
 		{
@@ -846,7 +869,8 @@
 			},
 			"example": {
 				"de": "Ich weiß es nicht.",
-				"uk": "Я цього не знаю."
+				"uk": "Я цього не знаю.",
+				"form": "weiß"
 			}
 		},
 		{
@@ -907,7 +931,7 @@
 			},
 			"example": {
 				"de": "Wir nennen ihn Max.",
-				"uk": "Ми називаємо його Макс."
+				"uk": "Ми називаємо його Максом."
 			}
 		},
 		{
@@ -975,7 +999,11 @@
 			},
 			"example": {
 				"de": "Das Kind rennt zur Tür.",
-				"uk": "Дитина мчить до дверей."
+				"uk": "Дитина мчить до дверей.",
+				"form": "rennt",
+				"also": [
+					"läuft"
+				]
 			}
 		},
 		{
@@ -1041,7 +1069,8 @@
 			},
 			"example": {
 				"de": "Ich kann schwimmen.",
-				"uk": "Я вмію плавати."
+				"uk": "Я вмію плавати.",
+				"form": "kann"
 			}
 		},
 		{
@@ -1108,7 +1137,8 @@
 			},
 			"example": {
 				"de": "Ich muss arbeiten.",
-				"uk": "Я мушу працювати."
+				"uk": "Я мушу працювати.",
+				"form": "muss"
 			}
 		},
 		{
@@ -1175,7 +1205,11 @@
 			},
 			"example": {
 				"de": "Darf ich rein?",
-				"uk": "Можна ввійти?"
+				"uk": "Можна ввійти?",
+				"form": "darf",
+				"also": [
+					"kann"
+				]
 			}
 		},
 		{
@@ -1238,7 +1272,11 @@
 			},
 			"example": {
 				"de": "Ich will nach Hause.",
-				"uk": "Я хочу додому."
+				"uk": "Я хочу додому.",
+				"form": "will",
+				"also": [
+					"möchte"
+				]
 			}
 		},
 		{
@@ -1303,7 +1341,11 @@
 			},
 			"example": {
 				"de": "Ich mag Kaffee.",
-				"uk": "Я люблю каву."
+				"uk": "Я люблю каву.",
+				"form": "mag",
+				"also": [
+					"liebe"
+				]
 			}
 		},
 		{
@@ -1369,8 +1411,9 @@
 				]
 			},
 			"example": {
-				"de": "Du sollst mehr trinken.",
-				"uk": "Тобі слід більше пити."
+				"de": "Was soll ich tun?",
+				"uk": "Що мені робити?",
+				"form": "soll"
 			}
 		}
 	]

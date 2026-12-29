@@ -49,7 +49,11 @@
 			],
 			"example": {
 				"de": "Füllen Sie bitte das Formular aus.",
-				"uk": "Заповніть, будь ласка, бланк."
+				"uk": "Заповніть, будь ласка, бланк.",
+				"orders": [
+					"Füllen Sie das Formular bitte aus.",
+					"Füllen Sie das Formular aus, bitte."
+				]
 			}
 		},
 		{
@@ -198,7 +202,10 @@
 			"hint": "у банку",
 			"example": {
 				"de": "Ich habe ein Konto bei der Bank.",
-				"uk": "У мене є рахунок у банку."
+				"uk": "У мене є рахунок у банку.",
+				"orders": [
+					"Ich habe bei der Bank ein Konto."
+				]
 			}
 		},
 		{
@@ -360,7 +367,8 @@
 			},
 			"example": {
 				"de": "Ich fülle das Formular aus.",
-				"uk": "Я заповнюю бланк."
+				"uk": "Я заповнюю бланк.",
+				"form": "fülle aus"
 			}
 		},
 		{
@@ -566,7 +574,11 @@
 			},
 			"example": {
 				"de": "Ich schicke ein Paket.",
-				"uk": "Я надсилаю посилку."
+				"uk": "Я надсилаю посилку.",
+				"form": "schicke",
+				"also": [
+					"sende"
+				]
 			}
 		},
 		{
@@ -639,7 +651,12 @@
 			},
 			"example": {
 				"de": "Ich bekomme einen Brief.",
-				"uk": "Я отримую лист."
+				"uk": "Я отримую лист.",
+				"form": "bekomme",
+				"also": [
+					"erhalte",
+					"kriege"
+				]
 			}
 		},
 		{

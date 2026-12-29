@@ -551,10 +551,8 @@ msgid "Questions left: {remaining}. Right: {right}. Mistakes: {mistakes}."
 msgstr "Залишилося запитань: {remaining}. Правильно: {right}. Помилок: {mistakes}."
 
 #. Translators: what's new content for the add-on version to be shown in the add-on store
-msgid ""
-"The first version: twelve exercises with spaced repetition and "
-"19 word sets."
-msgstr "Перша версія: дванадцять вправ з інтервальним повторенням і 19 наборів слів."
+msgid "Three exercises with sentences: a missing word, a sentence from mixed words and a dictation."
+msgstr "Три вправи з реченнями: пропущене слово, речення з перемішаних слів і диктант."
 
 #. Translators: The button that shows the words of the chosen set
 msgid "&Get to know the words"
@@ -1099,3 +1097,91 @@ msgstr "Додаток не завантажував записів. Щоб за
 #. Translators: Added to the state of the recordings if their automatic download is switched off
 msgid "The automatic download is switched off."
 msgstr "Автоматичне завантаження вимкнено."
+
+#. Translators: Shown when no word of the word set has a suitable example sentence for the exercise
+#, python-brace-format
+msgid "The exercise “{exercise}” needs example sentences, but the word set “{wordSet}” has no suitable ones."
+msgstr "Для вправи «{exercise}» потрібні приклади речень, але в наборі «{wordSet}» немає придатних."
+
+#. Translators: The label of the field where a whole German sentence is typed
+msgid "&Answer, the whole sentence:"
+msgstr "&Відповідь, усе речення:"
+
+#. Translators: A hint, {text} is the next word of a German sentence
+#, python-brace-format
+msgid "Next word: {text}"
+msgstr "Наступне слово: {text}"
+
+#. Translators: The name of an exercise: a German sentence is played without one word, this word is typed
+msgid "Missing word in a sentence"
+msgstr "Пропущене слово в реченні"
+
+#. Translators: The short name of an exercise: the word that is missing in a German sentence is typed
+msgid "Missing word"
+msgstr "Пропущене слово"
+
+#. Translators: The label of the field where the word that is missing in a German sentence is typed
+msgid "&Answer, the missing word:"
+msgstr "&Відповідь, пропущене слово:"
+
+#. Translators: The name of an exercise: a German sentence is played and typed
+msgid "Dictation of sentences, by ear"
+msgstr "Диктант речень, на слух"
+
+#. Translators: The short name of an exercise: a German sentence is played and typed
+msgid "Dictation of a sentence"
+msgstr "Диктант речення"
+
+#. Translators: The question of the exercise in which a German sentence is only played
+msgid "Listen and type the sentence."
+msgstr "Прослухайте та введіть речення."
+
+#. Translators: The name of an exercise: the words of a German sentence are played in a random order
+msgid "Sentence from mixed words"
+msgstr "Речення з перемішаних слів"
+
+#. Translators: The short name of an exercise: a German sentence is made of the played words
+msgid "Sentence from words"
+msgstr "Речення зі слів"
+
+#. Translators: Spoken before the words of a German sentence are played in a random order
+msgid "The first word is in its place."
+msgstr "Перше слово стоїть на своєму місці."
+
+#. Translators: A mistake in a German sentence: a word that is not needed is typed
+#, python-brace-format
+msgid "Extra word: {typed}."
+msgstr "Зайве слово: {typed}."
+
+#. Translators: A mistake in a German sentence: a word is not typed, {number} is its place
+#, python-brace-format
+msgid "Word {number} is missing: {right}."
+msgstr "Пропущено слово {number}: {right}."
+
+#. Translators: A mistake in a German sentence: another word is typed, {number} is its place
+#, python-brace-format
+msgid "Word {number}: {right} is needed instead of {typed}."
+msgstr "Слово {number}: потрібно {right} замість {typed}."
+
+#. Translators: Precedes the mistakes in the letters of a word in a German sentence, {number} is its place
+#, python-brace-format
+msgid "Word {number}, {right}."
+msgstr "Слово {number}, {right}."
+
+#. Translators: A mistake in a German sentence
+msgid "All words are right, but their order is different in this sentence."
+msgstr "Усі слова правильні, але в цьому реченні інший порядок."
+
+#. Translators: Spoken in the question with a German sentence. {places} is the number of the missing word
+#. in the sentence, or two numbers for a verb of two parts, {total} is the number of all words
+#, python-brace-format
+msgid "Word {places} of {total} is missing."
+msgid_plural "Words {places} of {total} are missing."
+msgstr[0] "Пропущено слово {places} з {total}."
+msgstr[1] "Пропущено слова {places} з {total}."
+msgstr[2] "Пропущено слова {places} з {total}."
+
+#. Translators: The last hint, {text} is the last word of a German sentence
+#, python-brace-format
+msgid "Last word: {text}"
+msgstr "Останнє слово: {text}"

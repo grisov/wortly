@@ -175,7 +175,7 @@ class Trainer:
 	def pronounce(self) -> None:
 		"""Play the German word, unless it gives away the answer. When asked again, it is played slowly."""
 		isChecked = self._session.outcome is not None
-		sound = self._getAnswerSound() if isChecked else self._getQuestionSound()
+		sound = self._getAnswerSound() if isChecked else self._session.sound
 		if sound:
 			self._speaker.pronounce(self._session.question.setId, self._session.word.id, sound)
 		else:
@@ -283,15 +283,12 @@ class Trainer:
 			self._toldExercise = exercise
 			introduction = f"{introduction} {exercise.shortName}."
 		message = Message(*(f"{introduction} {text}".strip() for text in self._session.text))
-		self._say(message, self._getQuestionSound())
+		self._say(message, self._session.sound)
 
 	def _say(self, message: Message, sound: Pronunciation | None) -> None:
 		"""Speak a message and then play a German text about the current word."""
 		setId, wordId = self._session.question.setId, self._session.word.id
 		self._speaker.say(message, partial(self._speaker.play, setId, wordId, sound) if sound else None)
-
-	def _getQuestionSound(self) -> Pronunciation | None:
-		return self._session.exercise.getSound(self._session.question)
 
 	def _getAnswerSound(self) -> Pronunciation:
 		return self._session.exercise.getAnswerSound(self._session.question)

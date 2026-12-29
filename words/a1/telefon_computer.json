@@ -173,7 +173,10 @@
 			],
 			"example": {
 				"de": "Öffne bitte die Datei.",
-				"uk": "Відкрий, будь ласка, файл."
+				"uk": "Відкрий, будь ласка, файл.",
+				"orders": [
+					"Öffne die Datei, bitte."
+				]
 			}
 		},
 		{
@@ -394,7 +397,8 @@
 			},
 			"example": {
 				"de": "Ich rufe dich morgen an.",
-				"uk": "Я зателефоную тобі завтра."
+				"uk": "Я зателефоную тобі завтра.",
+				"form": "rufe an"
 			}
 		},
 		{
@@ -455,8 +459,8 @@
 				]
 			},
 			"example": {
-				"de": "Drücken Sie die Taste F2.",
-				"uk": "Натисніть клавішу F2."
+				"de": "Bitte drücken Sie hier.",
+				"uk": "Натисніть, будь ласка, тут."
 			}
 		},
 		{
@@ -526,7 +530,8 @@
 			},
 			"example": {
 				"de": "Ich öffne die Datei.",
-				"uk": "Я відкриваю файл."
+				"uk": "Я відкриваю файл.",
+				"form": "öffne"
 			}
 		},
 		{
@@ -729,7 +734,11 @@
 			},
 			"example": {
 				"de": "Ich lösche die Nachricht.",
-				"uk": "Я видаляю повідомлення."
+				"uk": "Я видаляю повідомлення.",
+				"form": "lösche",
+				"also": [
+					"entferne"
+				]
 			}
 		},
 		{
@@ -804,7 +813,11 @@
 			},
 			"example": {
 				"de": "Er lädt das Programm herunter.",
-				"uk": "Він завантажує програму."
+				"uk": "Він завантажує програму.",
+				"form": "lädt herunter",
+				"also": [
+					"lädt runter"
+				]
 			}
 		},
 		{
