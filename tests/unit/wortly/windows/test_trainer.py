@@ -187,7 +187,7 @@ class TestFeedback(TrainerTestCase):
 	def test_three_forms(self):
 		kinds = []
 
-		def find(_folder, _setId, _wordId, kind, _voice):
+		def find(_folder, _setId, _wordId, kind, _voice, _text):
 			kinds.append(kind.value)
 			return []
 
@@ -503,7 +503,7 @@ class TestCorrection(TrainerTestCase):
 		speech, braille, played = self.startMistake(exercises.SENTENCE_GAP, word)
 		self.assertEqual(speech, "Wrong. Type the right answer, the missing word:")
 		self.assertTrue(braille.endswith("the missing word: Sprachen. Ich lerne Sprachen."), braille)
-		self.assertEqual((played, self.view.label), (["Sprachen. Ich lerne Sprachen."], "Type the right &answer, the missing word:"))
+		self.assertEqual((played, self.view.label), (["Ich lerne Sprachen."], "Type the right &answer, the missing word:"))
 		self.assertEqual(self.answer("Sprachen")[0], "Right.")
 
 	def test_nothing_typed_at_first(self):
@@ -739,7 +739,7 @@ class TestVoicesOfRecordings(TrainerTestCase):
 		"""The voices asked for in several questions, each with a repetition and the checked answer."""
 		found = []
 
-		def find(_folder, _setId, wordId, _kind, voice):
+		def find(_folder, _setId, wordId, _kind, voice, _text):
 			found.append((wordId, voice.value))
 			return []
 

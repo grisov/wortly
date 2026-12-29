@@ -1,7 +1,7 @@
 # Wortly
 
 * Author: Oleksandr Gryshchenko
-* Version: 0.1.2
+* Version: 0.1.3
 * NVDA compatibility: 2026.3 and beyond
 * Download: [releases of the add-on][1]
 
@@ -98,7 +98,7 @@ There are fifteen exercises, from the easiest to the hardest.
 * Sentence from mixed words: NVDA speaks the translation, then the words of the sentence are played in a random order, only the first one is in its place. You type the whole sentence. Only sentences of at least four words are asked.
 * Dictation of sentences, by ear: a sentence is played, you type it.
 
-In sentences the punctuation does not matter, numbers are typed in words, and a noun without its capital letter brings only a remark. After a mistake the add-on tells which word is missing, extra or wrong, or that only the order of the words is wrong. If more than three words are wrong, it tells only the right answer. The sentences are the examples of the words, a German voice of Windows speaks them.
+In sentences the punctuation does not matter, numbers are typed in words, and a noun without its capital letter brings only a remark. After a mistake the add-on tells which word is missing, extra or wrong, or that only the order of the words is wrong. If more than three words are wrong, it tells only the right answer. The sentences are the examples of the words, recorded with both voices like the words. Only the sentence with a gap and the mixed words are spoken by a German voice of Windows.
 
 Some words are not asked in every exercise: nouns without a plural in the plural of nouns, nouns used only in the plural, such as "Eltern", there and in the exercises with articles, impersonal verbs, such as "regnen", in the conjugation.
 
@@ -147,7 +147,7 @@ The recordings of the word sets are not a part of the add-on, it downloads them 
 
 The recordings are saved in the folder `%LOCALAPPDATA%\wortly\audio`, so NVDA does not copy them to the logon screen together with its settings. A portable copy of NVDA keeps them in the folder `wortly\audio` of its user configuration. After the download no Internet connection is needed for them. If you have put your own files into the folder of a word set, the add-on does not change this folder; to get the published recordings, delete it. When the add-on is removed, the downloaded recordings are deleted, but your progress and your own files stay. An update deletes nothing. The voices are synthetic.
 
-Until the recordings are downloaded, or if a word is not recorded, a German voice of Windows is used, and if there is none, NVDA speaks the word itself. The synthesizer of NVDA is not changed. The conjugated forms and the examples are never recorded.
+Until the recordings are downloaded, or if a word is not recorded, a German voice of Windows is used, and if there is none, NVDA speaks the word itself. The synthesizer of NVDA is not changed. The conjugated forms and the plural are never recorded.
 
 ## Reminder
 If you have not trained for the time chosen in the settings and there is something to learn, the add-on reminds you and tells how many words are waiting. A day begins at 5 o'clock in the morning, so nothing disturbs you at midnight.

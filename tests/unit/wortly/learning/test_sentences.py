@@ -125,7 +125,7 @@ class TestExercises(TrainerTestCase):
 		speech, braille, played = self.answer("fülle an")
 		self.assertEqual(speech, "Wrong. Missing letter: u, letter 8. Wrong letter: s is needed instead of n, letter 9. The right answer:")
 		self.assertTrue(braille.endswith("The right answer: fülle aus. Ich fülle das Formular aus."))
-		self.assertEqual(played, ["fülle aus. Ich fülle das Formular aus."])
+		self.assertEqual(played, ["Ich fülle das Formular aus."])
 		self.assertEqual(self.do(self.trainer.spellAnswer)[1], "fülle aus")
 
 	def test_accepted_missing_words(self):
@@ -157,6 +157,16 @@ class TestExercises(TrainerTestCase):
 		self.assertEqual(self.answer("Der Mann geht")[0], "Wrong. The right answer:")
 		self.do(self.trainer.proceed)
 		self.assertEqual(self.answer("das amt öffnet um acht")[0], "Right. But German nouns begin with a capital letter.")
+
+	def test_only_whole_sentences_are_recorded(self):
+		pronunciation = module("pronunciation")
+		recorded = pronunciation.Pronunciation("Ich fülle das Formular aus.", pronunciation.RecordingKind.SENTENCE)
+		for exercise in SENTENCES:
+			question, = exercise.ask("s", [AUSFUELLEN])
+			self.assertEqual(exercise.getAnswerSound(question), recorded)
+			sound = exercise.getSound(question, exercise.makePuzzle(question))
+			self.assertEqual(sound == recorded, exercise is exercises.SENTENCE_BY_EAR)
+			self.assertEqual(sound.kind is None, exercise is not exercises.SENTENCE_BY_EAR)
 
 	def test_mixed_words(self):
 		self.assertEqual(exercises.SENTENCE_FROM_WORDS.getWords([AUSFUELLEN, HEUTE]), [AUSFUELLEN])

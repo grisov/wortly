@@ -113,8 +113,8 @@ class WordsDialog(ActionDialog):
 			self._speaker.say(_("There are no plural or verb forms for this word."))
 
 	def pronounceExample(self) -> None:
-		"""Play the German example, it is never recorded."""
-		self._play(Pronunciation(self._word.example["de"]))
+		"""Play the German example."""
+		self._play(Pronunciation(self._word.example["de"], RecordingKind.SENTENCE))
 
 	def _play(self, sound: Pronunciation, isVoiceChanging: bool = False) -> None:
 		self._speaker.pronounce(self._wordSet.id, self._word.id, sound, isVoiceChanging)

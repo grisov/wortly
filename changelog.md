@@ -1,3 +1,10 @@
+## Version 0.1.3
+
+### Changed
+
+- The example sentences are played with the recorded female and male voices: in the dictation of sentences, after the answers in all exercises with sentences and in the window with the words. The new recordings are downloaded like the others.
+- After the check of the missing word only the whole sentence is played, without the word before it.
+
 ## Version 0.1.2
 
 ### Added

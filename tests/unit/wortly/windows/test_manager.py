@@ -431,7 +431,7 @@ class TestWindows(WindowTestCase):
 	def test_voices_alternate_when_a_word_is_repeated(self):
 		voices = []
 
-		def find(_folder, _setId, _wordId, _kind, voice):
+		def find(_folder, _setId, _wordId, _kind, voice, _text):
 			voices.append(voice)
 			return []
 
@@ -544,7 +544,7 @@ class TestWindows(WindowTestCase):
 	def test_voices_continue_when_the_mistakes_are_practised(self):
 		speaker, voices = module("speaker"), []
 
-		def find(_folder, _setId, _wordId, _kind, voice):
+		def find(_folder, _setId, _wordId, _kind, voice, _text):
 			voices.append(voice)
 			return []
 

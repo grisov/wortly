@@ -35,8 +35,8 @@ class TestRecordings(AddonTestCase):
 		data = {"format": 1, "set": "a1/arzt", "version": 1, "files": files, **changes}
 		(self.setFolder / "audio.json").write_text(json.dumps(data), encoding="utf-8")
 
-	def find(self, wordId="arzt", kind=Kind.WORD, voice=Voice.FEMALE):
-		return recordings.findRecordings(self.folder, "a1/arzt", wordId, kind, voice)
+	def find(self, wordId="arzt", kind=Kind.WORD, voice=Voice.FEMALE, text="Arzt"):
+		return recordings.findRecordings(self.folder, "a1/arzt", wordId, kind, voice, text)
 
 	def test_order_is_kept(self):
 		self.describe("b.wav", "a.wav")
@@ -54,6 +54,10 @@ class TestRecordings(AddonTestCase):
 		self.describe(files={"arzt": {"word": candidates}})
 		self.assertEqual([file.name for file in self.find()], ["f.wav", "x.wav", "m.wav"])
 		self.assertEqual([file.name for file in self.find(voice=Voice.MALE)], ["m.wav", "x.wav", "f.wav"])
+
+	def test_recording_of_a_changed_sentence_is_not_played(self):
+		self.describe(files={"arzt": {"sentence": [{"file": "old.wav", "text": "Alt."}, {"file": "new.wav", "text": "Neu."}]}})
+		self.assertEqual([file.name for file in self.find(kind=Kind.SENTENCE, text="Neu.")], ["new.wav"])
 
 	def test_names_cannot_leave_the_folder(self):
 		bad = ("../x.wav", "..\\x.wav", "C:\\x.wav", "C:x.wav", "/x.wav", "\\\\host\\x.wav", "x/y.wav", "..", "", ". .", 5, None)

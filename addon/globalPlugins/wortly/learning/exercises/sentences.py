@@ -14,7 +14,7 @@ from typing import override
 from ...translation import _, ngettext
 from ..answers import checkGerman, checkSentence, splitSentence
 from ..letters import GAP, Message
-from ..pronunciation import Pronunciation
+from ..pronunciation import Pronunciation, RecordingKind
 from ..wordsets import Synonym, Word
 from .base import Check, Exercise, Question
 
@@ -60,7 +60,7 @@ class _SentenceExercise(Exercise):
 
 	@override
 	def getAnswerSound(self, question: Question) -> Pronunciation:
-		return Pronunciation(question.word.example["de"])
+		return Pronunciation(question.word.example["de"], RecordingKind.SENTENCE)
 
 
 class _WholeSentence(_SentenceExercise):
@@ -148,9 +148,9 @@ class SentenceGap(_SentenceExercise):
 	@property
 	@override
 	def correctionLabel(self) -> str:
-		"""The right answer is told together with the sentence, but only the word is to be typed."""
+		"""The whole sentence is played, but only the word is to be typed."""
 		# Translators: The label of the answer field after a mistake in a missing word. It is also spoken,
-		# then this word and the whole sentence follow
+		# then the whole sentence is played
 		return _("Type the right &answer, the missing word:")
 
 	@override
@@ -202,10 +202,6 @@ class SentenceGap(_SentenceExercise):
 		return f"{getForm(question.word)}. {question.word.example['de']}"
 
 	@override
-	def getAnswerSound(self, question: Question) -> Pronunciation:
-		return Pronunciation(self.getRightAnswer(question))
-
-	@override
 	def check(self, question: Question, answer: str) -> Check:
 		"""Check the form. An article typed with it is ignored: it may have another case than in the word set.
 		A synonym is right only if it fits into the same sentence without a change: not a verb,
@@ -254,7 +250,7 @@ class SentenceByEar(_WholeSentence):
 
 	@override
 	def getSound(self, question: Question, puzzle: str) -> Pronunciation:
-		return Pronunciation(question.word.example["de"])
+		return Pronunciation(question.word.example["de"], RecordingKind.SENTENCE)
 
 
 class SentenceFromWords(_WholeSentence):

@@ -77,6 +77,7 @@ def findRecordings(
 	wordId: str,
 	kind: RecordingKind,
 	voice: RecordingVoice,
+	text: str,
 ) -> list[Path]:
 	"""Find the recordings of a word.
 
@@ -86,20 +87,23 @@ def findRecordings(
 	:param kind: what is to be played
 	:param voice: the preferred voice; the other recordings follow in the order of the description,
 		because another voice is better than none, even if only one kind of the recordings lacks the preferred one
+	:param text: the text to be played. A recording described with another one is skipped: the example sentence
+		of the word was changed after it was recorded
 	:return: the files that may be played, the best one first; some of them may be missing or broken
 	:raises OSError: if the description can't be read, except when it does not exist
 	:raises ValueError: if the description is not valid
 	"""
 	setFolder = folder / setId
 	try:
-		text = (setFolder / DESCRIPTION_FILE).read_text(encoding="utf-8")
+		description = (setFolder / DESCRIPTION_FILE).read_text(encoding="utf-8")
 	except (FileNotFoundError, NotADirectoryError):
 		return []
 	try:
-		data = cast(dict[str, Any], json.loads(text))
+		data = cast(dict[str, Any], json.loads(description))
 		if data["format"] != FORMAT or data["set"] != setId:
 			raise ValueError("another format or set")
 		candidates = data["files"].get(wordId, {}).get(kind.value, [])
+		candidates = [candidate for candidate in candidates if candidate.get("text", text) == text]
 		# The sorting is stable: the order of the description is kept within each group
 		candidates = sorted(candidates, key=lambda candidate: candidate.get("voice") != voice.value)
 		names: list[object] = [candidate["file"] for candidate in candidates]

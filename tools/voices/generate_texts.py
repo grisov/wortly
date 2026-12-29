@@ -30,7 +30,10 @@ VOICES = ("frau", "mann")
 def getSpoken(text: str) -> str:
 	"""Get the text for the synthesizer. After a full stop it often breaks off the last sound of a short text,
 	but not after an ellipsis. In the three forms of a verb the ellipses also make clear pauses."""
-	return text.removesuffix(".").replace(", ", " ... ") + " ..."
+	# A sentence has at most one comma
+	if text.count(", ") == 2:
+		text = text.replace(", ", " ... ")
+	return text.removesuffix(".") + " ..."
 
 
 def main(take: int, batchSize: int, lists: list[str]) -> None:
@@ -71,8 +74,8 @@ def main(take: int, batchSize: int, lists: list[str]) -> None:
 			text=[getSpoken(text) for text in texts],
 			language=["German"] * len(texts),
 			voice_clone_prompt=prompts[voice],
-			# The three forms of a verb are longer
-			max_new_tokens=120 if "," in texts[-1] else 50,
+			# The three forms of a verb and the sentences are longer
+			max_new_tokens=120 if len(texts[-1]) > 15 or "," in texts[-1] else 50,
 		)
 		for text, clip in zip(texts, clips):
 			soundfile.write(getFile(voice, text), clip, rate)

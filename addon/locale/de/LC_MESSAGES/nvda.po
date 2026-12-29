@@ -537,8 +537,8 @@ msgid "Questions left: {remaining}. Right: {right}. Mistakes: {mistakes}."
 msgstr "Verbleibende Fragen: {remaining}. Richtig: {right}. Fehler: {mistakes}."
 
 #. Translators: what's new content for the add-on version to be shown in the add-on store
-msgid "After a mistake you type the right answer, and words with several mistakes are repeated more often."
-msgstr "Nach einem Fehler geben Sie die richtige Antwort ein, und Wörter mit mehreren Fehlern werden öfter wiederholt."
+msgid "The example sentences are played with the recorded female and male voices."
+msgstr "Die Beispielsätze werden mit der aufgenommenen Frauen- und Männerstimme abgespielt."
 
 #. Translators: The button that shows the words of the chosen set
 msgid "&Get to know the words"
@@ -1164,7 +1164,7 @@ msgid "Type the right &answer:"
 msgstr "Richtige &Antwort eingeben:"
 
 #. Translators: The label of the answer field after a mistake in a missing word. It is also spoken,
-#. then this word and the whole sentence follow
+#. then the whole sentence is played
 msgid "Type the right &answer, the missing word:"
 msgstr "Richtige &Antwort eingeben, das fehlende Wort:"
 

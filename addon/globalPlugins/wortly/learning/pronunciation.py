@@ -10,12 +10,14 @@ from typing import NamedTuple
 
 
 class RecordingKind(StrEnum):
-	"""What is recorded: the word alone, with its article, in the plural or the three forms of a verb."""
+	"""What is recorded: the word alone, with its article, in the plural, the three forms of a verb
+	or the example sentence."""
 
 	WORD = "word"
 	ARTICLE = "article"
 	PLURAL = "plural"
 	FORMS = "forms"
+	SENTENCE = "sentence"
 
 
 class Pronunciation(NamedTuple):

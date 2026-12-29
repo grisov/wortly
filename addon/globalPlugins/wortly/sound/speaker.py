@@ -154,7 +154,7 @@ class Speaker:
 		voice = self._turn if chosen == ALTERNATE_VOICES else RecordingVoice(chosen)
 		try:
 			folder = getRecordingsFolder()
-			files = findRecordings(folder, setId, wordId, sound.kind, voice) if sound.kind else []
+			files = findRecordings(folder, setId, wordId, sound.kind, voice, sound.text) if sound.kind else []
 		except (OSError, ValueError):
 			log.warning("The recordings are not used", exc_info=True)
 			files = []

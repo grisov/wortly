@@ -7,9 +7,9 @@
 
 Usage: python collect.py <words/ folder of wortly> <folder with rec_frau, rec_mann and heard.json> [set id ...]
 Requires: soundfile, numpy, scipy. Run listen.py first. Without set ids all sets with recorded texts are collected.
-Professional recordings are taken from professional/<set id>/<word id>.<word, article or forms>.wav, their authors and
+Professional recordings are taken from professional/<set id>/<word id>.<word, article, forms or sentence>.wav, their authors and
 licenses from credits.json in the same folder: {"arzt.word.wav": {"author": "...", "license": "...", "source": "...",
-"voice": "female"}}. They go first; "voice" lets them take turns like the generated ones.
+"voice": "female"}}. For a sentence "text" is required too: what is really spoken. They go first; "voice" lets them take turns like the generated ones.
 """
 
 import json
@@ -32,6 +32,8 @@ def getForms(word: dict) -> dict[str, str]:
 		forms["forms"] = (
 			f"{verb['present3'].capitalize()}, {verb['preterite']}, {auxiliary} {verb['participle']}."
 		)
+	if "example" in word:
+		forms["sentence"] = word["example"]["de"]
 	return forms
 
 
@@ -69,21 +71,32 @@ def main(wordsDir: Path, takesDir: Path, only: list[str]) -> None:
 						if name.startswith(prefix)
 					]
 					if not takes:
-						missing += 1
+						# The earlier recording with this voice stays
+						earlier = [
+							item
+							for item in kept
+							if item["kind"] == "generated"
+							and item.get("voice") == voice
+							and item.get("text", text) == text
+						]
+						added += earlier
+						missing += not earlier
 						continue
 					complete, similarity, _confidence, best = max(takes)
 					samples, rate = soundfile.read(takesDir / f"rec_{best}")
 					name = f"{word['id']}.{form}.{voice}.wav"
 					target.mkdir(parents=True, exist_ok=True)
 					soundfile.write(target / name, normalize(samples, rate), RATE, subtype="PCM_16")
-					added.append({"file": name, "kind": "generated", "voice": voice})
+					item = {"file": name, "kind": "generated", "voice": voice}
+					if form == "sentence":
+						# The add-on does not play it if the example was changed later
+						item["text"] = text
+					added.append(item)
 					if similarity < 1 or not complete:
 						doubtful[f"{setId}/{name}"] = [text, *(heard[take[3]][0] for take in takes)]
-				if not added:
-					added = [item for item in kept if item["kind"] == "generated"]
 				first = []
 				recording = professional / f"{word['id']}.{form}.wav"
-				if recording.is_file():
+				if recording.is_file() and (form != "sentence" or credits[recording.name]["text"] == text):
 					name = f"{word['id']}.{form}.professional.wav"
 					target.mkdir(parents=True, exist_ok=True)
 					samples, rate = soundfile.read(recording)

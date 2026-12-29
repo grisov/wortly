@@ -1,7 +1,7 @@
 # Wortly
 
 * Autor: Oleksandr Gryshchenko
-* Version: 0.1.2
+* Version: 0.1.3
 * NVDA-Kompatibilität: 2026.3 und neuer
 * Download: [Versionen der Erweiterung][1]
 
@@ -98,7 +98,7 @@ Es gibt fünfzehn Übungen, von der leichtesten bis zur schwersten.
 * Satz aus gemischten Wörtern: NVDA spricht die Übersetzung, dann werden die Wörter des Satzes in zufälliger Reihenfolge abgespielt, nur das erste steht an seinem Platz. Sie geben den ganzen Satz ein. Abgefragt werden nur Sätze mit mindestens vier Wörtern.
 * Satzdiktat, nach Gehör: Ein Satz wird abgespielt, Sie geben ihn ein.
 
-In Sätzen spielen die Satzzeichen keine Rolle, Zahlen werden als Wörter geschrieben, und ein kleingeschriebenes Substantiv führt nur zu einer Anmerkung. Nach einem Fehler sagt die Erweiterung, welches Wort fehlt, überflüssig oder falsch ist oder dass nur die Reihenfolge der Wörter nicht stimmt. Sind mehr als drei Wörter falsch, nennt sie nur die richtige Antwort. Die Sätze sind die Beispiele zu den Wörtern, eine deutsche Stimme von Windows spricht sie.
+In Sätzen spielen die Satzzeichen keine Rolle, Zahlen werden als Wörter geschrieben, und ein kleingeschriebenes Substantiv führt nur zu einer Anmerkung. Nach einem Fehler sagt die Erweiterung, welches Wort fehlt, überflüssig oder falsch ist oder dass nur die Reihenfolge der Wörter nicht stimmt. Sind mehr als drei Wörter falsch, nennt sie nur die richtige Antwort. Die Sätze sind die Beispiele zu den Wörtern, sie sind wie die Wörter mit beiden Stimmen aufgenommen. Nur den Satz mit der Lücke und die gemischten Wörter spricht eine deutsche Stimme von Windows.
 
 Manche Wörter werden nicht in jeder Übung abgefragt: Substantive ohne Plural nicht beim Plural der Substantive, Substantive, die nur im Plural verwendet werden, wie „Eltern“, weder dort noch in den Übungen mit Artikel, und unpersönliche Verben wie „regnen“ nicht in der Konjugation.
 
@@ -147,7 +147,7 @@ Die Aufnahmen der Wörter gehören nicht zur Erweiterung, sie lädt sie getrennt
 
 Die Aufnahmen werden im Ordner `%LOCALAPPDATA%\wortly\audio` gespeichert, deshalb kopiert NVDA sie nicht zusammen mit seinen Einstellungen auf den Anmeldebildschirm. Eine portable Version von NVDA speichert sie im Ordner `wortly\audio` ihrer Benutzerkonfiguration. Nach dem Herunterladen ist für sie keine Internetverbindung mehr nötig. Wenn Sie eigene Dateien in den Ordner eines Lernsets gelegt haben, ändert die Erweiterung diesen Ordner nicht; um die veröffentlichten Aufnahmen zu erhalten, löschen Sie ihn. Beim Entfernen der Erweiterung werden die heruntergeladenen Aufnahmen gelöscht, Ihr Lernfortschritt und Ihre eigenen Dateien bleiben jedoch erhalten. Eine Aktualisierung löscht nichts. Die Stimmen sind synthetisch.
 
-Solange die Aufnahmen nicht heruntergeladen sind oder wenn es für ein Wort keine Aufnahme gibt, wird eine deutsche Stimme von Windows verwendet, und wenn auch diese fehlt, spricht NVDA das Wort selbst. Die Sprachausgabe von NVDA wird dabei nicht geändert. Für die konjugierten Formen und die Beispiele gibt es nie Aufnahmen.
+Solange die Aufnahmen nicht heruntergeladen sind oder wenn es für ein Wort keine Aufnahme gibt, wird eine deutsche Stimme von Windows verwendet, und wenn auch diese fehlt, spricht NVDA das Wort selbst. Die Sprachausgabe von NVDA wird dabei nicht geändert. Für die konjugierten Formen und den Plural gibt es nie Aufnahmen.
 
 ## Erinnerung
 Wenn Sie in der Zeit, die in den Einstellungen gewählt ist, nicht trainiert haben und es etwas zu lernen gibt, erinnert Sie die Erweiterung daran und nennt die Anzahl der wartenden Wörter. Ein neuer Tag beginnt um 5 Uhr morgens, damit Sie um Mitternacht nicht gestört werden.
