@@ -22,7 +22,7 @@ addon_info = AddonInfo(
 	# Translators: Long description to be shown for this add-on on add-on information from add-on store
 	addon_description=_("""Learn German words with flashcards and spaced repetition."""),
 	# version
-	addon_version="0.2.0",
+	addon_version="0.1.1",
 	# Brief changelog for this version
 	# Translators: what's new content for the add-on version to be shown in the add-on store
 	addon_changelog=_("""Three exercises with sentences: a missing word, a sentence from mixed words and a dictation."""),
