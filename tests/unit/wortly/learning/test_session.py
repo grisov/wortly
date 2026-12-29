@@ -6,13 +6,16 @@
 """The flow of a training session."""
 
 import unittest
+from dataclasses import replace
+from datetime import timedelta
 from unittest.mock import patch
 
-from wortlySupport import module
+from wortlySupport import WORDS_DIR, module
 from wortlySupport.case import ARZT, FIEBER, GEHEN, HELFEN, JOGHURT, KOEPFE, STRASSE, WORDS, Clock, makeWord
 
 Session, exercises = module("session").Session, module("exercises")
-Progress = module("repetition").Progress
+Card, Progress = module("repetition").Card, module("repetition").Progress
+OwnAnswers, OwnChange = module("ownanswers").OwnAnswers, module("ownanswers").OwnChange
 
 
 class SessionTestCase(unittest.TestCase):
@@ -58,8 +61,8 @@ class TestSession(SessionTestCase):
 
 	def test_the_last_word_is_asked_until_it_is_right(self):
 		session = self.start(exercises.UK_TO_DE, ARZT)
-		for _number in range(3):
-			session.check("")
+		for answer in ("", "", "", "Arzt", "Arzt"):
+			session.check(answer)
 			self.assertTrue(session.next())
 			self.assertIs(session.word, ARZT)
 		session.check("Arzt")
@@ -68,11 +71,11 @@ class TestSession(SessionTestCase):
 	def test_summary(self):
 		session = self.start(exercises.UK_TO_DE, ARZT, HELFEN, FIEBER)
 		self.assertEqual(session.remaining, 3)
-		for answer in ("x", "x", "Fieber", "x", "Arzt", "helfen"):
+		for answer, left in (("x", 3), ("x", 3), ("Fieber", 2), ("x", 3), ("helfen", 2), ("Arzt", 1), ("Arzt", 0)):
 			if session.outcome:
 				session.next()
-			# The order: arzt, helfen, fieber, arzt, helfen, arzt
 			session.check(session.word.de if answer != "x" else "x")
+			self.assertEqual((session.outcome.answer, session.remaining), (answer, left))
 		self.assertFalse(session.next())
 		self.assertEqual((session.rightCount, session.mistakeCount, session.remaining), (1, 3, 0))
 		self.assertEqual([(question.word.id, count) for question, count in session.hardQuestions], [("arzt", 2), ("helfen", 1)])
@@ -227,6 +230,252 @@ class TestSession(SessionTestCase):
 		self.clock.advance(1)
 		session.check("Arzt")
 		self.assertEqual((self.progress.cards["s", "arzt", "uk2de"].due - self.clock.today).days, 1)
+
+
+class TestRecalls(SessionTestCase):
+	"""The more mistakes, the more often a question is to be recalled."""
+
+	def train(self, session, wrong):
+		"""Answer to the end, the given number of times wrong about the first word. Return the order of the words."""
+		first, order = session.word, []
+		while True:
+			order.append(session.word.id)
+			isWrong = session.word is first and wrong > 0
+			wrong -= isWrong
+			session.check("x" if isWrong else session.question.answer)
+			if not session.next():
+				return order
+
+	def test_pauses_grow(self):
+		words = [makeWord(f"w{number}", f"wort{number}", "x") for number in range(40)]
+		for wrong, expected in (
+			(1, [0, 4]), (2, [0, 4, 8, 15]), (3, [0, 4, 8, 12, 19, 30]), (4, [0, 4, 8, 12, 16, 23, 34]),
+			# Put off after the sixth one
+			(6, [0, 4, 8, 12, 16, 20]),
+		):
+			order = self.train(self.start(exercises.UK_TO_DE, *words), wrong)
+			self.assertEqual([place for place, wordId in enumerate(order) if wordId == "w0"], expected, wrong)
+			self.assertEqual(len(order), 39 + len(expected))
+
+	def test_a_mistake_in_a_recall_begins_again(self):
+		session = self.start(exercises.UK_TO_DE, ARZT)
+		for answer, left in (("x", 1), ("x", 2), ("Arzt", 1), ("x", 3), ("Arzt", 2), ("Arzt", 1), ("Arzt", 0)):
+			session.check(answer)
+			self.assertEqual(session.remaining, left)
+			self.assertEqual(session.next(), left > 0)
+
+	def test_right_answer_with_a_hint_is_not_a_recall(self):
+		words = [makeWord(f"w{number}", f"wort{number}", "x") for number in range(30)]
+		session, places = self.start(exercises.UK_TO_DE, *words), []
+		first, steps = session.word, ["wrong", "wrong", "hint", "right", "hint", "hint", "right"]
+		for place in range(100):
+			step = "right"
+			if session.word is first:
+				places.append(place)
+				step = steps.pop(0)
+			if step == "hint":
+				session.hint()
+			left = session.remaining
+			self.assertEqual(session.check("x" if step == "wrong" else session.question.answer).right, step != "wrong")
+			self.assertEqual(session.isRecallHinted, step == "hint")
+			self.assertEqual(session.remaining, {"wrong": left if len(places) == 1 else left + 1, "hint": left}.get(step, left - 1))
+			if not session.next():
+				break
+		self.assertEqual((places, steps, session.mistakeCount), ([0, 4, 8, 12, 19, 26, 33], [], 2))
+		card = self.progress.cards["s", "w0", "uk2de"]
+		self.assertEqual((card.due - self.clock.today).days, 1)
+		# Without a mistake a hint is enough
+		session = self.start(exercises.UK_TO_DE, ARZT)
+		session.hint()
+		session.check("Arzt")
+		self.assertEqual((session.isRecallHinted, session.next()), (False, False))
+
+	def test_recalls_stay_among_the_answers_in_the_same_language(self):
+		german, ukrainian = exercises.UK_TO_DE.ask("s", [ARZT, FIEBER]), exercises.DE_TO_UK.ask("s", WORDS)
+		session = Session([*german, *ukrainian], self.progress, self.clock)
+		isGerman = []
+		wrong = 3
+		while True:
+			isGerman.append(session.exercise.isAnswerInGerman)
+			isWrong = wrong > 0
+			wrong -= isWrong
+			session.check("x" if isWrong else session.question.answer)
+			if not session.next():
+				break
+		self.assertEqual(isGerman, sorted(isGerman, reverse=True))
+		self.assertEqual(isGerman.count(False), len(WORDS))
+
+	def test_put_off_after_six_mistakes(self):
+		session = self.start(exercises.ARTICLE_BY_EAR, ARZT)
+		for number in range(1, 7):
+			session.check("die Arzt")
+			self.assertEqual((session.isPostponed, session.remaining), (number == 6, min(number, 3) if number < 6 else 0))
+			self.assertEqual(session.next(), number < 6)
+		for skill in ("article", "dictation"):
+			self.assertEqual((self.progress.cards["s", "arzt", skill].due - self.clock.today).days, 1)
+		self.assertEqual((session.mistakeCount, session.rightCount), (6, 0))
+
+	def test_answers_revealed_by_hints_are_mistakes_too(self):
+		session = self.start(exercises.UK_TO_DE, ARZT)
+		for number in range(1, 7):
+			while not session.hint()[1]:
+				pass
+			session.check("Arzt")
+			self.assertEqual(session.isPostponed, number == 6)
+			session.next()
+
+
+class TestCorrection(SessionTestCase):
+	def start(self, exercise, *words, own=None):
+		return Session(exercise.ask("s", words), self.progress, self.clock, own, withCorrection=True)
+
+	def test_only_after_a_wrong_answer(self):
+		session = self.start(exercises.UK_TO_DE, ARZT, FIEBER)
+		self.assertFalse(session.isCorrecting)
+		session.check("Arzt")
+		self.assertFalse(session.isCorrecting)
+		session.next()
+		while not session.hint()[1]:
+			pass
+		# Typed right, although it is a mistake
+		self.assertFalse(session.check("Fieber").right)
+		self.assertFalse(session.isCorrecting)
+		session.next()
+		session.check("")
+		self.assertTrue(session.isCorrecting)
+		self.assertFalse(super().start(exercises.UK_TO_DE, ARZT).isCorrecting)
+
+	def test_option_is_off(self):
+		session = super().start(exercises.UK_TO_DE, ARZT)
+		session.check("x")
+		self.assertFalse(session.isCorrecting)
+
+	def test_copy_changes_nothing(self):
+		session = self.start(exercises.UK_TO_DE, ARZT, FIEBER)
+		outcome = session.check("x")
+		cards, remaining = dict(self.progress.cards), session.remaining
+		self.assertTrue(session.correct(" ").isEmpty)
+		self.assertTrue(session.isCorrecting)
+		self.assertTrue(session.correct("Arzt").typedRight)
+		self.assertFalse(session.isCorrecting)
+		self.assertIs(session.outcome, outcome)
+		self.assertEqual((self.progress.cards, session.remaining), (cards, remaining))
+		self.assertEqual((session.mistakeCount, session.rightCount), (1, 0))
+
+	def test_wrong_copy_is_one_more_mistake(self):
+		session = self.start(exercises.UK_TO_DE, ARZT, FIEBER)
+		session.check("x")
+		card = self.progress.cards["s", "arzt", "uk2de"]
+		self.assertEqual((card.mistakes, session.remaining), (1, 2))
+		for mistakes, left in ((2, 3), (3, 4), (3, 4)):
+			self.assertFalse(session.correct("Azt").typedRight)
+			self.assertEqual(self.progress.cards["s", "arzt", "uk2de"], replace(card, mistakes=mistakes))
+			self.assertEqual((session.remaining, session.isCorrecting), (left, True))
+		self.assertEqual(session.hardQuestions, [(session.question, 4)])
+
+	def test_put_off_during_the_correction(self):
+		session = self.start(exercises.UK_TO_DE, ARZT, FIEBER)
+		session.check("x")
+		for _number in range(5):
+			self.assertFalse(session.isPostponed)
+			session.correct("x")
+		self.assertEqual((session.isPostponed, session.isCorrecting, session.remaining), (True, True, 1))
+		# Also if the window is closed now
+		self.assertEqual((self.progress.cards["s", "arzt", "uk2de"].due - self.clock.today).days, 1)
+		session.correct("x")
+		session.correct("")
+		self.assertTrue(session.isCorrecting)
+		session.correct("Arzt")
+		self.assertFalse(session.isCorrecting)
+		self.assertTrue(session.next())
+		self.assertIs(session.word, FIEBER)
+		session.check("Fieber")
+		self.assertFalse(session.next())
+
+	def test_what_is_accepted(self):
+		doctor = makeWord("arzt", "Arzt", "лікар", article=("der",), deAlso=ARZT.deAlso)
+		for exercise, word, wrong, right in (
+			(exercises.UK_TO_DE, doctor, ("Arz",), ("Arzt", "der Arzt", "die Arzt", "doktor")),
+			(exercises.ARTICLE_TRANSLATION, doctor, ("Arzt", "die Arzt", "der Arz"), ("der Arzt", "der Doktor")),
+			(exercises.WORD_BY_EAR, doctor, ("Doktor",), ("Arzt",)),
+			(exercises.DE_TO_UK, ARZT, ("лікар, стіл",), ("доктор", "лікар, доктор")),
+			(exercises.VERB_FORMS, GEHEN, ("geht, ging", "geht ging hat gegangen"), ("geht ging gegangen", "geht, ging, ist gegangen")),
+		):
+			for answer in (*wrong, *right):
+				self.progress = Progress()
+				session = self.start(exercise, word)
+				session.check("x")
+				session.correct(answer)
+				self.assertEqual(session.isCorrecting, answer in wrong, (exercise.id, answer))
+
+	def test_every_exercise(self):
+		wordSets, _errors = module("wordsets").loadWordSets(WORDS_DIR)
+		for exercise in exercises.EXERCISES:
+			for wordSet in wordSets:
+				questions = exercise.ask(wordSet.id, wordSet.words)
+				for question in questions:
+					session = Session([question], self.progress, self.clock, withCorrection=True)
+					session.check("")
+					before = {key: (card.box, card.due, card.last) for key, card in self.progress.cards.items()}
+					session.correct("x")
+					self.assertTrue(session.isCorrecting)
+					self.assertEqual(before, {key: (card.box, card.due, card.last) for key, card in self.progress.cards.items()})
+					# What the user is told to type
+					session.correct(question.fullAnswer if exercise.isAnswerInGerman else exercise.getRightAnswer(question))
+					self.assertFalse(session.isCorrecting, (exercise.id, question.word.id))
+					after = {key: (card.box, card.due, card.last) for key, card in self.progress.cards.items()}
+					self.assertEqual(after, before)
+					self.progress.cards.clear()
+
+	def test_only_the_wrong_skill_is_counted(self):
+		session = self.start(exercises.ARTICLE_BY_EAR, ARZT)
+		session.check("die Arzt")
+		session.correct("die Arzt")
+		cards = self.progress.cards
+		self.assertEqual((cards["s", "arzt", "article"].mistakes, cards["s", "arzt", "dictation"].mistakes), (2, 0))
+
+	def test_skill_that_was_not_judged_at_first(self):
+		"""A synonym without an article: the article is judged only in the correction."""
+		word = replace(ARZT, deAlso=(module("wordsets").Synonym("Mediziner", ()),))
+		session = self.start(exercises.ARTICLE_TRANSLATION, word)
+		session.check("Medizine")
+		self.assertIsNone(self.box(ARZT, "article"))
+		session.correct("die Arzt")
+		self.assertTrue(session.isCorrecting)
+		session.correct("der Arzt")
+		self.assertFalse(session.isCorrecting)
+		self.assertIsNone(self.box(ARZT, "article"))
+
+	def test_own_answer_ends_the_correction(self):
+		key, wrongCopies = ("s", "arzt", "uk2de"), ("x", "Azt", "x", "x", "x", "x")
+		for count in range(len(wrongCopies) + 1):
+			self.progress.cards[key] = card = Card(3, self.clock.today, self.clock.today - timedelta(days=7))
+			own = OwnAnswers()
+			session = self.start(exercises.UK_TO_DE, ARZT, FIEBER, own=own)
+			session.check("Mediziner")
+			for answer in wrongCopies[:count]:
+				session.correct(answer)
+			self.assertIs(session.changeOwnAnswer(), OwnChange.ADDED)
+			self.assertEqual((session.isCorrecting, session.isPostponed, session.outcome.right), (False, False, True))
+			self.assertEqual(own.toData(), {"der Arzt": {"de": ["Mediziner"]}})
+			self.assertEqual(self.progress.cards[key], Card(4, self.clock.today + timedelta(days=14), self.clock.today))
+			self.assertEqual((session.remaining, session.mistakeCount, session.rightCount), (1, 0, 1))
+			# Taken back: the correction begins again
+			self.assertIs(session.changeOwnAnswer(), OwnChange.REMOVED)
+			self.assertEqual((session.isCorrecting, session.mistakeCount, session.remaining), (True, 1, 2))
+			self.assertNotEqual(card, self.progress.cards[key])
+
+	def test_own_answer_in_a_recall(self):
+		session = self.start(exercises.UK_TO_DE, ARZT)
+		session.check("x")
+		session.correct("x")
+		session.correct("Arzt")
+		session.next()
+		session.check("Mediziner")
+		session.correct("x")
+		session.changeOwnAnswer()
+		# One of the two recalls is done
+		self.assertEqual((session.mistakeCount, session.remaining), (2, 1))
 
 
 class TestVerbs(SessionTestCase):

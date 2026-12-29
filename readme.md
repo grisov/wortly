@@ -1,7 +1,7 @@
 # Wortly
 
 * Author: Oleksandr Gryshchenko
-* Version: 0.1.0
+* Version: 0.1.2
 * NVDA compatibility: 2026.3 and beyond
 * Download: [releases of the add-on][1]
 
@@ -18,20 +18,20 @@ The add-on contains 19 word sets, 444 entries in total. The translations are in 
 1. Open the NVDA menu, Tools, Wortly. The focus is on the button "Today's training".
 2. Press Enter. The add-on chooses the words and the exercises itself. New words are taken from the word set chosen in the list after this button.
 3. Listen to the question. New words begin with the easiest exercise: a German word is played, and you type its Ukrainian translation. The focus is already in the answer field.
-4. Press Enter to check the answer, and Enter again to go to the next word. If you do not know the answer, leave the field empty and press Enter: the right answer is told and a mistake is counted.
+4. Press Enter to check the answer, and Enter again to go to the next word. If you do not know the answer, leave the field empty and press Enter: the right answer is told and a mistake is counted. After a mistake the add-on asks you to type the right answer, only then does Enter go on.
 5. At the end you hear the result. If there were mistakes, there is also a list of the hard words and the button "Practise the mistakes again". Press Escape to close the window and come back tomorrow.
 
 To open the add-on at once, press NVDA+W. To change this gesture or to begin even faster, open the NVDA Input gestures dialog, category "Wortly", and assign a gesture to the command "Start today's training of Wortly" or "Open Wortly".
 
 ## Keys of the training window
-* Enter: check the answer, then go to the next word.
+* Enter: check the answer, then go to the next word. After a mistake first type the right answer; Enter in the empty field tells it again.
 * F2: repeat the question. If the exercises change during the training, the name of the exercise is told too.
 * F3: pronunciation. Press F3 again to hear the same slowly. Before the answer is checked it works only if the question itself is a German word.
-* F4: hint, one more letter each time. In the exercises with articles the first hint is the whole article, in missing letters a hint fills the next gap, in three forms of verbs it tells the next form, in whole sentences the next word.
+* F4: hint, one more letter each time. In the exercises with articles the first hint is the whole article, in missing letters a hint fills the next gap, in three forms of verbs it tells the next form, in whole sentences the next word. While you type the right answer after a mistake, F4 tells it again.
 * F5: spell the right answer after your answer is checked.
 * F6: progress of the training.
-* F7: your answer is right too. The add-on saves your translation and accepts it from now on. Press F7 again to take it back.
-* F8: copy the word and your answer to report a mistake.
+* F7: your answer is right too. The add-on saves your translation and accepts it from now on. Press F7 again to take it back. After a mistake it is about your first answer, and there is no need to type the right one any more.
+* F8: copy the word and your answer to report a mistake. After a mistake it is your first answer too.
 * Escape: close the window. All checked answers are already saved.
 
 The same actions are available as buttons. The window also has read-only fields with the question and with the result, where you can review the text letter by letter.
@@ -46,6 +46,17 @@ If the add-on does not know your translation, but you are sure that it is right,
 
 If a word, its translation or its pronunciation is wrong, press F8 after the answer is checked. The word, the exercise, the question, the right answer and your answer are copied to the clipboard. Paste them into a message to the author of the add-on or to the person who gave it to you, and tell what is wrong. The add-on itself sends nothing.
 
+## After a mistake
+The add-on explains the mistake, tells the right answer and asks you to type it. The answer field is empty then, and its label is "Type the right answer".
+
+* Everything that the exercise accepts is right here too, for example a synonym. If the word that is missing in a sentence was asked, type only this word.
+* If there is a mistake again, it is explained, and the right answer is told once more. Enter in the empty field repeats the explanation if you have not heard it to the end, and after that only the right answer. F4 tells it too, and F5 spells it. F3 plays the German word, so if the answer is in Ukrainian, use F4 and F5.
+* Typing the right answer is only practice: it does not count as a right answer and is not in the statistics. But every new mistake in it counts, so the word comes back more often, see "Repetition".
+* If the hints revealed the whole answer and you typed it right, you do not have to type it again.
+* If you close the window before the right answer is typed, the word is asked again in the next training of the same day, unless it is already put off until tomorrow.
+
+To go on right after the explanation, clear the check box "Type the right answer after a mistake" in the settings.
+
 ## Typing the answers
 * Without a German keyboard layout type ae, oe, ue and ss instead of ä, ö, ü and ß. A plain a, o or u instead of a letter with an umlaut is a mistake.
 * A noun without its capital letter is accepted with a remark.
@@ -55,12 +66,12 @@ If a word, its translation or its pronunciation is wrong, press F8 after the ans
 ## Today's training
 One training over all word sets, enough for every day. The button tells how many words are to be repeated and how many new ones will be added from the chosen set. If the set has no new words left, the add-on suggests another one.
 
-* A new word goes from easy to hard exercises: from German into Ukrainian, missing letters, from Ukrainian into German, dictation (for nouns with the article), and then the plural of nouns or the three forms of irregular verbs, and at the end the missing word in a sentence. The next exercise begins on another day, after the previous one is answered right and nothing else about the word is to be repeated.
-* The first two exercises only prepare for the translation into German, so they are not repeated after a right answer. The missing word in a sentence is not repeated either, to leave more room for new words; to repeat it, train it separately. It waits until the other repetitions of the same word are done, and together with the conjugation it takes at most a quarter of a training, so after an update to the version with this exercise the words you already know come to it gradually, although the button counts them all at once. All the other exercises that you have started are repeated on their days, also those you train separately.
+* A new word goes from easy to hard exercises: from German into Ukrainian, missing letters, from Ukrainian into German, dictation (for nouns with the article), and then the plural of nouns or the three forms of irregular verbs, and at the end the missing word in a sentence. The next exercise begins on another day, after the previous one is answered right, its mistakes are overcome (see "Repetition") and nothing else about the word is to be repeated.
+* The first two exercises only prepare for the translation into German, so they are not repeated after a right answer. If there were mistakes, they are asked again the next day or on several days in a row, and only then the word goes on. The same is true of the missing word in a sentence: it is not repeated after a right answer either, to leave more room for new words; to repeat it, train it separately. It waits until the other repetitions of the same word are done, and together with the conjugation it takes at most a quarter of a training, so after an update to the version with this exercise the words you already know come to it gradually, although the button counts them all at once. All the other exercises that you have started are repeated on their days, also those you train separately.
 * Each word is asked only once a day, not counting the repeats after a mistake. If the same German word is in several sets, it is asked once, and it is not new if you know it from another set.
 * The conjugation is repeated only if you have started it separately, and it takes at most a quarter of a training. A verb that was asked only in the conjugation is still a new word.
 * The exercise may change with every question. Its short name is spoken when it changes, and the label of the answer field tells what to type. The answers in Ukrainian come last, so you change the keyboard layout only once.
-* A training has at most 40 questions. The words overdue for the longest time come first, new words are added only if there is room. If something is left, for example after a long pause, the result tells how many words, and the button "Continue the training" goes on with them.
+* A training has at most 40 questions. The words overdue for the longest time come first, new words are added only if there is room. If something is left, for example after a long pause, the result tells how many words, and the button "Continue the training" goes on with them. The repeats after mistakes are not counted in this limit.
 
 You can change the limit of questions in the settings. Every new word brings repetitions on the following days, so the limit of 40 leaves room for about 2 new words a day, and 120 for about 6.
 
@@ -93,8 +104,10 @@ Some words are not asked in every exercise: nouns without a plural in the plural
 
 ## Repetition
 * A right answer moves the next repetition to 1, 3, 7, 14, 30, 60, 120 and then 240 days later.
-* After a mistake the word comes back in the same training after about three other words, until you answer it right, and then the next day.
-* A word that you know well, from level 5, does not begin again after one mistake: it goes three levels down, is asked the next day, and then continues from there. If the answer is wrong again before you correct it, the word returns to level 0.
+* After a mistake the word comes back in the same training after about three other words, and then the next day. After two mistakes you have to remember it twice in the same training, after three or more three times, and the pauses grow: about three, six and ten other words. An answer with a hint does not count as remembered. A new mistake begins this again. The mistakes in typing the right answer count too.
+* After six mistakes in a word it is put off until tomorrow, and the add-on tells about it.
+* After two mistakes the word is repeated on the next two days, after three or more on the next three days, and only then after 3, 7 and more days. A right answer with a hint does not count as one of these days.
+* A word that you know well, from level 5, does not begin again after one mistake: it goes three levels down, is asked the next day, and then continues from there. If the answer is wrong again before you have remembered the word right, it returns to level 0.
 * An answer given with a hint does not increase the interval. If the hints revealed the whole answer, it counts as a mistake even when it is typed right.
 * Every exercise has its own progress for each word, and the conjugation has it for each verb, tense and person.
 * The two exercises with articles share their progress, but the article and the word are judged and repeated separately, also after hints: the first hint is the whole article, so after it the article counts as a mistake.
@@ -155,6 +168,7 @@ The panel "Wortly" in the NVDA settings has these options:
 * State of the recordings: a read-only field that tells when the add-on last looked for new recordings and when it last downloaded any. If you have refused the download or chosen another folder, it tells about this.
 * The largest number of new words in a training: from 1 to 20, 7 by default. In the conjugation it is the number of new forms.
 * The largest number of questions in today's training: from 10 to 200, 40 by default.
+* Type the right answer after a mistake: on by default. If it is off, Enter goes on to the next word right after the explanation.
 * Remind of the training: never, every 3 or 6 hours, once a day, every 2 or 3 days, once a week. Once a day by default.
 * Kind of the reminder: by voice when NVDA is silent, or with a window. By voice by default.
 * Check for updates once a day: on by default, see below.

@@ -128,12 +128,29 @@ class TrainingDialog(ActionDialog):
 		:param question: the text of the question, without the answer
 		:param answerLabel: the label of the answer field, it tells what to type
 		"""
-		if answerLabel != self._answerLabel.GetLabel():
-			self._answerLabel.SetLabel(answerLabel)
-			self.Fit()
+		self.setAnswerLabel(answerLabel)
 		self.questionField.ChangeValue(question)
 		self.resultField.ChangeValue("")
-		self.answerField.ChangeValue("")
+		self.setAnswer("")
+
+	def setAnswerLabel(self, answerLabel: str) -> bool:
+		"""Change the label of the answer field.
+
+		:param answerLabel: the label, it tells what to type
+		:return: whether it was another one
+		"""
+		if answerLabel == self._answerLabel.GetLabel():
+			return False
+		self._answerLabel.SetLabel(answerLabel)
+		self.Fit()
+		return True
+
+	def setAnswer(self, answer: str) -> None:
+		"""Change the text of the answer field.
+
+		:param answer: the text, empty to clear the field
+		"""
+		self.answerField.ChangeValue(answer)
 
 	def setChecked(self, isChecked: bool) -> None:
 		"""Change the button to the next action. NVDA announces a new label only if the button is focused.

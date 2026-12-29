@@ -8,7 +8,7 @@
 import random
 from collections import Counter
 from collections.abc import Callable, Iterable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, timedelta
 from typing import Any, cast
 
@@ -22,6 +22,8 @@ INTERVALS = (1, 1, 3, 7, 14, 30, 60, 120, 240)
 # instead of returning to the first one
 WELL_KNOWN_BOX = 5
 SLIP_BOXES = 3
+# After several mistakes a card is repeated on as many days in succession, but not more than this
+MAX_MISTAKES = 3
 # The largest number of questions in a session of extra practice, when nothing is due
 EXTRA_LIMIT = 20
 
@@ -34,6 +36,8 @@ class Card:
 	due: date
 	# The day of the last answer
 	last: date
+	# On how many days a right answer is still needed after the mistakes, before the card goes on
+	mistakes: int = 0
 
 	@property
 	def isMistaken(self) -> bool:
@@ -58,8 +62,10 @@ class Progress:
 		"""Move the card after an answer.
 
 		A mistake returns the card to the first box. A well-known card goes down only by several boxes,
-		but the second mistake in succession returns it to the first box too.
+		but the second mistake in succession, or one more after several mistakes, returns it to the first box too.
 		A right answer after a mistake makes the card due tomorrow, however high it is.
+		The card stays in its box and is due every day until it is answered right without a hint on as many
+		later days as there were mistakes, the last of these answers moves it as usual.
 		Other right answers move the card one box up, but only if it is due: so extra practice does not raise it.
 		A due card answered with a hint stays in its box.
 
@@ -70,20 +76,44 @@ class Progress:
 		:return: the new state of the card
 		"""
 		card = self.cards.get(key, Card(0, today, today))
-		box, due = card.box, card.due
+		box, due, mistakes = card.box, card.due, card.mistakes
 		if not right:
-			isSlip = box >= WELL_KNOWN_BOX and not card.isMistaken
+			# Many mistakes, e.g. before the card was put off, are not a slip any more
+			isSlip = box >= WELL_KNOWN_BOX and not card.isMistaken and mistakes < MAX_MISTAKES
 			box, due = box - SLIP_BOXES if isSlip else 0, today
-		elif card.isMistaken:
-			if not hinted:
-				box = max(box, 1)
-			due = today + timedelta(days=1)
-		elif due <= today:
-			if not hinted:
-				box = min(box + 1, len(INTERVALS) - 1)
-			due = today + timedelta(days=INTERVALS[box])
-		self.cards[key] = card = Card(box, due, today)
+			mistakes = min(mistakes + 1, MAX_MISTAKES)
+		elif card.isMistaken or due <= today:
+			if not hinted and today > card.last:
+				mistakes = max(mistakes - 1, 0)
+			if card.isMistaken or mistakes:
+				if not hinted:
+					box = max(box, 1)
+				due = today + timedelta(days=1)
+			else:
+				if not hinted:
+					box = min(box + 1, len(INTERVALS) - 1)
+				due = today + timedelta(days=INTERVALS[box])
+		self.cards[key] = card = Card(box, due, today, mistakes)
 		return card
+
+	def countMistake(self, key: CardKey) -> None:
+		"""Count one more mistake, made while the right answer was only copied: the box and the dates stay.
+
+		:param key: the set, the word and the skill
+		"""
+		card = self.cards.get(key)
+		if card:
+			self.cards[key] = replace(card, mistakes=min(card.mistakes + 1, MAX_MISTAKES))
+
+	def postpone(self, key: CardKey, today: date) -> None:
+		"""Put a card off until tomorrow if it is due.
+
+		:param key: the set, the word and the skill
+		:param today: the current day
+		"""
+		card = self.cards.get(key)
+		if card and card.due <= today:
+			self.cards[key] = replace(card, due=today + timedelta(days=1))
 
 	def merge(self, other: "Progress") -> None:
 		"""Take over the cards of another progress, they replace the own ones.
@@ -103,6 +133,8 @@ class Progress:
 				"box": card.box,
 				"due": card.due.isoformat(),
 				"last": card.last.isoformat(),
+				# Only when needed, so the file stays small and the same as that of the older versions
+				**({"mistakes": card.mistakes} if card.mistakes else {}),
 			}
 		return data
 
@@ -132,12 +164,16 @@ class Progress:
 						box = card["box"]
 						if type(box) is not int or not 0 <= box < len(INTERVALS):
 							raise ValueError(f"wrong box {box!r}")
+						mistakes = card.get("mistakes", 0)
+						if type(mistakes) is not int or not 0 <= mistakes <= MAX_MISTAKES:
+							raise ValueError(f"wrong number of mistakes {mistakes!r}")
 						if skill not in known:
 							raise ValueError(f"unknown skill {skill!r}")
 						progress.cards[setId, wordId, skill] = Card(
 							box,
 							date.fromisoformat(card["due"]),
 							date.fromisoformat(card["last"]),
+							mistakes,
 						)
 					except (KeyError, TypeError, ValueError):
 						valid = False

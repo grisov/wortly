@@ -92,7 +92,127 @@ class TestBoxes(unittest.TestCase):
 		self.assertEqual(self.answer(True, TODAY, hinted=True), (0, 1))
 
 
+class TestSeveralMistakes(unittest.TestCase):
+	"""A card with mistakes is repeated on several days in succession before it goes on."""
+
+	def setUp(self):
+		self.progress = Progress()
+
+	def answer(self, right, today, hinted=False):
+		card = self.progress.answer(KEY, right, hinted, today)
+		return card.box, (card.due - today).days, card.mistakes
+
+	def follow(self, start, count=5):
+		"""Answer right on the days when the card is due."""
+		today, results = start, []
+		for _number in range(count):
+			results.append(self.answer(True, today))
+			today += timedelta(days=results[-1][1])
+		return results
+
+	def test_days_after_the_mistakes(self):
+		for mistakes, expected in (
+			(0, [(1, 1, 0), (2, 3, 0), (3, 7, 0)]),
+			(1, [(1, 1, 1), (2, 3, 0), (3, 7, 0), (4, 14, 0)]),
+			(2, [(1, 1, 2), (1, 1, 1), (2, 3, 0), (3, 7, 0)]),
+			(3, [(1, 1, 3), (1, 1, 2), (1, 1, 1), (2, 3, 0), (3, 7, 0)]),
+			(5, [(1, 1, 3), (1, 1, 2), (1, 1, 1), (2, 3, 0), (3, 7, 0)]),
+		):
+			self.progress = Progress()
+			for number in range(1, mistakes + 1):
+				self.assertEqual(self.answer(False, TODAY), (0, 0, min(number, 3)))
+			self.assertEqual(self.follow(TODAY, len(expected)), expected)
+
+	def test_more_recalls_on_the_same_day_change_nothing(self):
+		self.answer(False, TODAY)
+		self.answer(False, TODAY)
+		for _number in range(3):
+			self.assertEqual(self.answer(True, TODAY), (1, 1, 2))
+
+	def test_not_recalled_on_the_day_of_the_mistakes(self):
+		"""The window was closed, so the first right answer is on another day."""
+		for mistakes, expected in ((1, [(1, 1, 0), (2, 3, 0)]), (2, [(1, 1, 1), (2, 3, 0)]), (3, [(1, 1, 2), (1, 1, 1), (2, 3, 0)])):
+			self.progress = Progress()
+			for _number in range(mistakes):
+				self.answer(False, TODAY)
+			self.assertEqual(self.follow(day(2), len(expected)), expected)
+
+	def test_put_off(self):
+		for _number in range(6):
+			self.answer(False, TODAY)
+		self.progress.postpone(KEY, TODAY)
+		self.assertEqual(self.progress.cards[KEY], Card(0, day(1), TODAY, 3))
+		self.progress.postpone(KEY, TODAY)
+		self.assertEqual(self.follow(day(1), 4), [(1, 1, 2), (1, 1, 1), (2, 3, 0), (3, 7, 0)])
+
+	def test_well_known_word_is_put_off(self):
+		def putOff():
+			self.progress.cards[KEY] = Card(8, TODAY, day(-240))
+			self.answer(False, TODAY)
+			for _number in range(5):
+				self.progress.countMistake(KEY)
+			self.progress.postpone(KEY, TODAY)
+
+		putOff()
+		self.assertEqual(self.answer(False, day(1)), (0, 0, 3))
+		self.assertEqual(self.follow(day(1), 4), [(1, 1, 3), (1, 1, 2), (1, 1, 1), (2, 3, 0)])
+		putOff()
+		self.assertEqual(self.follow(day(1), 3), [(5, 1, 2), (5, 1, 1), (6, 60, 0)])
+		# After a single mistake, recalled on the same day, it is still a slip
+		self.progress.cards[KEY] = Card(8, TODAY, day(-240))
+		self.answer(False, TODAY)
+		self.answer(True, TODAY)
+		self.assertEqual(self.answer(False, day(1)), (2, 0, 2))
+
+	def test_only_a_due_card_is_put_off(self):
+		self.progress.cards[KEY] = card = Card(3, day(5), TODAY)
+		self.progress.postpone(KEY, TODAY)
+		self.progress.postpone(("s", "absent", "uk2de"), TODAY)
+		self.assertEqual(self.progress.cards, {KEY: card})
+
+	def test_mistake_in_a_copy(self):
+		self.progress.cards[KEY] = card = Card(5, TODAY, TODAY, 1)
+		for mistakes in (2, 3, 3):
+			self.progress.countMistake(KEY)
+			self.assertEqual(self.progress.cards[KEY], replace(card, mistakes=mistakes))
+		self.progress.countMistake(("s", "absent", "uk2de"))
+		self.assertEqual(list(self.progress.cards), [KEY])
+
+	def test_well_known_word_goes_on_from_its_box(self):
+		self.progress.cards[KEY] = Card(8, TODAY, day(-240))
+		self.assertEqual(self.answer(False, TODAY), (5, 0, 1))
+		self.progress.countMistake(KEY)
+		self.assertEqual(self.follow(TODAY, 3), [(5, 1, 2), (5, 1, 1), (6, 60, 0)])
+
+	def test_new_mistake_on_a_later_day(self):
+		for _number in range(2):
+			self.answer(False, TODAY)
+		self.follow(TODAY, 2)
+		self.assertEqual(self.answer(False, day(2)), (0, 0, 2))
+
+	def test_hint_does_not_replace_a_right_answer(self):
+		for mistakes in (1, 2, 3):
+			self.progress.cards[KEY] = Card(1, TODAY, day(-1), mistakes)
+			self.assertEqual(self.answer(True, TODAY, hinted=True), (1, 1, mistakes))
+
+	def test_extra_practice_changes_nothing(self):
+		self.progress.cards[KEY] = Card(1, day(1), day(-1), 2)
+		self.assertEqual(self.answer(True, TODAY), (1, 1, 2))
+
+
 class TestData(unittest.TestCase):
+	def test_mistakes_are_saved_only_if_there_are_any(self):
+		progress = Progress()
+		progress.cards[KEY] = Card(1, day(1), TODAY)
+		saved = {"box": 1, "due": day(1).isoformat(), "last": TODAY.isoformat()}
+		self.assertEqual(progress.toData(), {"a1/test": {"arzt": {"uk2de": saved}}})
+		self.assertEqual(Progress.fromData(progress.toData())[0].cards, progress.cards)
+		progress.cards[KEY] = card = Card(1, day(1), TODAY, 2)
+		data = progress.toData()
+		self.assertEqual(data, {"a1/test": {"arzt": {"uk2de": {**saved, "mistakes": 2}}}})
+		loaded, valid = Progress.fromData(data)
+		self.assertEqual((loaded.cards, valid), ({KEY: card}, True))
+
 	def test_round_trip(self):
 		progress = Progress()
 		progress.answer(KEY, True, False, TODAY)
@@ -105,7 +225,7 @@ class TestData(unittest.TestCase):
 		progress = Progress()
 		progress.answer(KEY, True, False, TODAY)
 		good = progress.toData()["a1/test"]["arzt"]["uk2de"]
-		for bad in ({"uk2de": {**good, "box": 9}}, {"uk2de": {**good, "due": "x"}}, {"x": good}, {"uk2de": 1}, []):
+		for bad in ({"uk2de": {**good, "box": 9}}, {"uk2de": {**good, "due": "x"}}, *({"uk2de": {**good, "mistakes": wrong}} for wrong in (4, -1, "1", True, 1.0, None)), {"x": good}, {"uk2de": 1}, []):
 			loaded, valid = Progress.fromData({"a1/test": {"arzt": {"uk2de": good}, "kopf": bad}})
 			self.assertFalse(valid, bad)
 			self.assertEqual(list(loaded.cards), [KEY], bad)

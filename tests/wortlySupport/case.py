@@ -121,7 +121,7 @@ class AddonTestCase(unittest.TestCase):
 			record.clear()
 		options.clear()
 		progressBars.update(progressBarOutputMode="beep", reportBackgroundProgressBars=False)
-		options.update(voice="", recordingVoice="alternate", recordingsFolder="", downloadRecordings="ask", newWords=7, dailyLimit=40, checkUpdates=True, reminderInterval="day", reminderKind="voice")
+		options.update(voice="", recordingVoice="alternate", recordingsFolder="", downloadRecordings="ask", newWords=7, dailyLimit=40, correctMistakes=True, checkUpdates=True, reminderInterval="day", reminderKind="voice")
 		state.speechMode, state.callbacks, state.canWrite, state.isInstalled = 2, True, True, False
 		state.language, state.canCopy, state.isSpeaking = "uk", True, False
 		module("configuration").getDefaultRecordingsFolder.cache_clear()

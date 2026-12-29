@@ -282,12 +282,12 @@ msgid "Wrong."
 msgstr "Falsch."
 
 #. Translators: Told when the noun is typed with its article after a hint with the article
-msgid "But the hint told the article, so the word will come back once more."
-msgstr "Aber der Hinweis hat den Artikel verraten, deshalb kommt das Wort noch einmal."
+msgid "But the hint told the article, so the word will come back."
+msgstr "Aber der Hinweis hat den Artikel verraten, deshalb kommt das Wort wieder."
 
 #. Translators: Told after a right answer when the user has revealed all its letters with hints
-msgid "But the hints told the whole answer, so the word will come back once more."
-msgstr "Aber die Hinweise haben die ganze Antwort verraten, deshalb kommt das Wort noch einmal."
+msgid "But the hints told the whole answer, so the word will come back."
+msgstr "Aber die Hinweise haben die ganze Antwort verraten, deshalb kommt das Wort wieder."
 
 #. Translators: The right answer after a mistake; the answer itself follows
 msgid "The right answer:"
@@ -537,8 +537,8 @@ msgid "Questions left: {remaining}. Right: {right}. Mistakes: {mistakes}."
 msgstr "Verbleibende Fragen: {remaining}. Richtig: {right}. Fehler: {mistakes}."
 
 #. Translators: what's new content for the add-on version to be shown in the add-on store
-msgid "Three exercises with sentences: a missing word, a sentence from mixed words and a dictation."
-msgstr "Drei Übungen mit Sätzen: ein fehlendes Wort, ein Satz aus gemischten Wörtern und ein Diktat."
+msgid "After a mistake you type the right answer, and words with several mistakes are repeated more often."
+msgstr "Nach einem Fehler geben Sie die richtige Antwort ein, und Wörter mit mehreren Fehlern werden öfter wiederholt."
 
 #. Translators: The button that shows the words of the chosen set
 msgid "&Get to know the words"
@@ -1158,3 +1158,24 @@ msgstr[1] "Die Wörter {places} von {total} fehlen."
 #, python-brace-format
 msgid "Last word: {text}"
 msgstr "Letztes Wort: {text}"
+
+#. Translators: The label of the answer field after a mistake. It is also spoken, then the right answer follows
+msgid "Type the right &answer:"
+msgstr "Richtige &Antwort eingeben:"
+
+#. Translators: The label of the answer field after a mistake in a missing word. It is also spoken,
+#. then this word and the whole sentence follow
+msgid "Type the right &answer, the missing word:"
+msgstr "Richtige &Antwort eingeben, das fehlende Wort:"
+
+#. Translators: Told after many mistakes in one question
+msgid "Enough for today: this question will come back tomorrow."
+msgstr "Genug für heute: Diese Frage kommt morgen wieder."
+
+#. Translators: A check box in the settings panel
+msgid "&Type the right answer after a mistake"
+msgstr "Nach einem Fehler die richtige Antwort ein&geben"
+
+#. Translators: Told after a right answer with a hint, when the word is to be remembered after a mistake
+msgid "But with a hint, so the word will come back."
+msgstr "Aber mit einem Hinweis, deshalb kommt das Wort wieder."

@@ -291,13 +291,12 @@ msgid "Wrong."
 msgstr "Неправильно."
 
 #. Translators: Told when the noun is typed with its article after a hint with the article
-msgid "But the hint told the article, so the word will come back once more."
-msgstr "Але артикль назвала підказка, тому слово ще раз повернеться."
+msgid "But the hint told the article, so the word will come back."
+msgstr "Але артикль назвала підказка, тому слово ще повернеться."
 
 #. Translators: Told after a right answer when the user has revealed all its letters with hints
-msgid ""
-"But the hints told the whole answer, so the word will come back once more."
-msgstr "Але всю відповідь відкрили підказки, тому слово ще раз повернеться."
+msgid "But the hints told the whole answer, so the word will come back."
+msgstr "Але всю відповідь відкрили підказки, тому слово ще повернеться."
 
 #. Translators: The right answer after a mistake; the answer itself follows
 msgid "The right answer:"
@@ -551,8 +550,8 @@ msgid "Questions left: {remaining}. Right: {right}. Mistakes: {mistakes}."
 msgstr "Залишилося запитань: {remaining}. Правильно: {right}. Помилок: {mistakes}."
 
 #. Translators: what's new content for the add-on version to be shown in the add-on store
-msgid "Three exercises with sentences: a missing word, a sentence from mixed words and a dictation."
-msgstr "Три вправи з реченнями: пропущене слово, речення з перемішаних слів і диктант."
+msgid "After a mistake you type the right answer, and words with several mistakes are repeated more often."
+msgstr "Після помилки ви вводите правильну відповідь, а слова з кількома помилками повторюються частіше."
 
 #. Translators: The button that shows the words of the chosen set
 msgid "&Get to know the words"
@@ -1185,3 +1184,24 @@ msgstr[2] "Пропущено слова {places} з {total}."
 #, python-brace-format
 msgid "Last word: {text}"
 msgstr "Останнє слово: {text}"
+
+#. Translators: The label of the answer field after a mistake. It is also spoken, then the right answer follows
+msgid "Type the right &answer:"
+msgstr "Введіть правильну &відповідь:"
+
+#. Translators: The label of the answer field after a mistake in a missing word. It is also spoken,
+#. then this word and the whole sentence follow
+msgid "Type the right &answer, the missing word:"
+msgstr "Введіть правильну &відповідь, пропущене слово:"
+
+#. Translators: Told after many mistakes in one question
+msgid "Enough for today: this question will come back tomorrow."
+msgstr "На сьогодні досить: це запитання повернеться завтра."
+
+#. Translators: A check box in the settings panel
+msgid "&Type the right answer after a mistake"
+msgstr "Після помилки &вводити правильну відповідь"
+
+#. Translators: Told after a right answer with a hint, when the word is to be remembered after a mistake
+msgid "But with a hint, so the word will come back."
+msgstr "Але з підказкою, тому слово ще повернеться."

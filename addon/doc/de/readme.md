@@ -1,7 +1,7 @@
 # Wortly
 
 * Autor: Oleksandr Gryshchenko
-* Version: 0.1.0
+* Version: 0.1.2
 * NVDA-Kompatibilität: 2026.3 und neuer
 * Download: [Versionen der Erweiterung][1]
 
@@ -18,20 +18,20 @@ Die Erweiterung enthält 19 Lernsets mit insgesamt 444 Einträgen. Die Übersetz
 1. Öffnen Sie das NVDA-Menü, Werkzeuge, Wortly. Der Fokus steht auf dem Schalter „Heutiges Training“.
 2. Drücken Sie die Eingabetaste. Die Erweiterung wählt die Wörter und die Übungen selbst aus. Neue Wörter stammen aus dem Lernset, das in der Liste nach diesem Schalter gewählt ist.
 3. Hören Sie sich die Frage an. Neue Wörter beginnen mit der leichtesten Übung: Ein deutsches Wort wird abgespielt, und Sie geben seine ukrainische Übersetzung ein. Der Fokus steht bereits im Antwortfeld.
-4. Drücken Sie die Eingabetaste, um die Antwort zu prüfen, und noch einmal die Eingabetaste, um zum nächsten Wort zu gehen. Wenn Sie die Antwort nicht wissen, lassen Sie das Feld leer und drücken Sie die Eingabetaste: Die richtige Antwort wird genannt und ein Fehler gezählt.
+4. Drücken Sie die Eingabetaste, um die Antwort zu prüfen, und noch einmal die Eingabetaste, um zum nächsten Wort zu gehen. Wenn Sie die Antwort nicht wissen, lassen Sie das Feld leer und drücken Sie die Eingabetaste: Die richtige Antwort wird genannt und ein Fehler gezählt. Nach einem Fehler bittet die Erweiterung Sie, die richtige Antwort einzugeben, erst dann geht es mit der Eingabetaste weiter.
 5. Am Ende hören Sie das Ergebnis. Wenn es Fehler gab, gibt es auch eine Liste der schwierigen Wörter und den Schalter „Fehler noch einmal üben“. Schließen Sie das Fenster mit Escape und kommen Sie morgen wieder.
 
 Mit NVDA+W öffnen Sie die Erweiterung sofort. Um diese Tastenkombination zu ändern oder noch schneller zu beginnen: Öffnen Sie in NVDA den Dialog für die Tastenbefehle, Kategorie „Wortly“, und weisen Sie dem Befehl „Heutiges Training von Wortly starten“ oder „Wortly öffnen“ eine Tastenkombination zu.
 
 ## Tasten im Trainingsfenster
-* Eingabetaste: die Antwort prüfen, danach zum nächsten Wort gehen.
+* Eingabetaste: die Antwort prüfen, danach zum nächsten Wort gehen. Nach einem Fehler geben Sie zuerst die richtige Antwort ein; die Eingabetaste im leeren Feld nennt sie noch einmal.
 * F2: die Frage wiederholen. Wenn die Übungen während des Trainings wechseln, wird auch der Name der Übung genannt.
 * F3: Aussprache. Drücken Sie F3 noch einmal, um dasselbe langsam zu hören. Vor dem Prüfen der Antwort funktioniert sie nur, wenn die Frage selbst ein deutsches Wort ist.
-* F4: Hinweis, jedes Mal ein Buchstabe mehr. In den Übungen mit Artikel ist der erste Hinweis der ganze Artikel, bei den fehlenden Buchstaben füllt ein Hinweis die nächste Lücke, bei den drei Formen der Verben nennt er die nächste Form, bei ganzen Sätzen das nächste Wort.
+* F4: Hinweis, jedes Mal ein Buchstabe mehr. In den Übungen mit Artikel ist der erste Hinweis der ganze Artikel, bei den fehlenden Buchstaben füllt ein Hinweis die nächste Lücke, bei den drei Formen der Verben nennt er die nächste Form, bei ganzen Sätzen das nächste Wort. Während Sie nach einem Fehler die richtige Antwort eingeben, nennt F4 sie noch einmal.
 * F5: die richtige Antwort buchstabieren, nachdem Ihre Antwort geprüft wurde.
 * F6: Stand des Trainings.
-* F7: Ihre Antwort ist auch richtig. Die Erweiterung speichert Ihre Übersetzung und akzeptiert sie von nun an. Ein weiterer Druck auf F7 nimmt das zurück.
-* F8: das Wort und Ihre Antwort kopieren, um einen Fehler zu melden.
+* F7: Ihre Antwort ist auch richtig. Die Erweiterung speichert Ihre Übersetzung und akzeptiert sie von nun an. Ein weiterer Druck auf F7 nimmt das zurück. Nach einem Fehler geht es um Ihre erste Antwort, und die richtige muss nicht mehr eingegeben werden.
+* F8: das Wort und Ihre Antwort kopieren, um einen Fehler zu melden. Nach einem Fehler ist das ebenfalls Ihre erste Antwort.
 * Escape: das Fenster schließen. Alle geprüften Antworten sind bereits gespeichert.
 
 Dieselben Aktionen gibt es auch als Schalter. Das Fenster enthält außerdem schreibgeschützte Felder mit der Frage und mit dem Ergebnis, in denen Sie den Text Buchstabe für Buchstabe lesen können.
@@ -46,6 +46,17 @@ Wenn die Erweiterung Ihre Übersetzung nicht kennt, Sie aber sicher sind, dass s
 
 Wenn ein Wort, seine Übersetzung oder seine Aussprache falsch ist, drücken Sie nach dem Prüfen der Antwort F8. Das Wort, die Übung, die Frage, die richtige Antwort und Ihre Antwort werden in die Zwischenablage kopiert. Fügen Sie sie in eine Nachricht an den Autor der Erweiterung oder an die Person ein, von der Sie sie erhalten haben, und schreiben Sie, was falsch ist. Die Erweiterung selbst sendet nichts.
 
+## Nach einem Fehler
+Die Erweiterung erklärt den Fehler, nennt die richtige Antwort und bittet Sie, sie einzugeben. Das Antwortfeld ist dann leer und heißt „Richtige Antwort eingeben“.
+
+* Alles, was die Übung akzeptiert, ist auch hier richtig, zum Beispiel ein Synonym. Wenn nach dem fehlenden Wort im Satz gefragt wurde, geben Sie nur dieses Wort ein.
+* Ein neuer Fehler wird wieder erklärt und die richtige Antwort noch einmal genannt. Die Eingabetaste im leeren Feld wiederholt die Erklärung, wenn Sie sie nicht zu Ende gehört haben, und danach nur die richtige Antwort. Auch F4 nennt sie, und F5 buchstabiert sie. F3 spielt das deutsche Wort ab, bei einer Antwort auf Ukrainisch benutzen Sie also F4 und F5.
+* Das Eingeben der richtigen Antwort ist nur eine Übung: Es zählt nicht als richtige Antwort und erscheint nicht in der Statistik. Jeder neue Fehler dabei zählt aber, das Wort kommt dann öfter wieder, siehe „Wiederholung“.
+* Wenn die Hinweise die ganze Antwort verraten haben und Sie sie richtig eingegeben haben, müssen Sie sie nicht noch einmal eingeben.
+* Wenn Sie das Fenster schließen, bevor die richtige Antwort eingegeben ist, wird das Wort im nächsten Training desselben Tages noch einmal abgefragt, sofern es nicht schon auf morgen verschoben ist.
+
+Um gleich nach der Erklärung weiterzugehen, deaktivieren Sie in den Einstellungen das Kontrollkästchen „Nach einem Fehler die richtige Antwort eingeben“.
+
 ## Eingabe der Antworten
 * Ohne deutsche Tastaturbelegung geben Sie ae, oe, ue und ss statt ä, ö, ü und ß ein. Ein einfaches a, o oder u statt eines Umlauts ist ein Fehler.
 * Ein kleingeschriebenes Substantiv wird mit einer Anmerkung akzeptiert.
@@ -55,12 +66,12 @@ Wenn ein Wort, seine Übersetzung oder seine Aussprache falsch ist, drücken Sie
 ## Heutiges Training
 Ein Training über alle Lernsets, das für jeden Tag ausreicht. Der Schalter nennt, wie viele Wörter zu wiederholen sind und wie viele neue aus dem gewählten Lernset hinzukommen. Wenn das Lernset keine neuen Wörter mehr hat, schlägt die Erweiterung ein anderes vor.
 
-* Ein neues Wort durchläuft die Übungen von leicht bis schwer: vom Deutschen ins Ukrainische, fehlende Buchstaben, vom Ukrainischen ins Deutsche, Diktat (bei Substantiven mit Artikel) und danach der Plural der Substantive oder die drei Formen der unregelmäßigen Verben und am Ende das fehlende Wort im Satz. Die nächste Übung beginnt an einem anderen Tag, nachdem die vorherige richtig beantwortet wurde und sonst nichts zu diesem Wort zu wiederholen ist.
-* Die ersten beiden Übungen bereiten nur auf die Übersetzung ins Deutsche vor, deshalb werden sie nach einer richtigen Antwort nicht wiederholt. Auch das fehlende Wort im Satz wird nicht wiederholt, damit mehr Platz für neue Wörter bleibt; um es zu wiederholen, trainieren Sie diese Übung einzeln. Es wartet, bis die anderen Wiederholungen desselben Wortes erledigt sind, und nimmt zusammen mit der Konjugation höchstens ein Viertel des Trainings ein. Nach der Aktualisierung auf die Version mit dieser Übung kommen die schon gelernten Wörter deshalb nach und nach an die Reihe, obwohl der Schalter sie alle auf einmal zählt. Alle anderen Übungen, die Sie begonnen haben, werden an ihren Tagen wiederholt, auch die, die Sie einzeln trainieren.
+* Ein neues Wort durchläuft die Übungen von leicht bis schwer: vom Deutschen ins Ukrainische, fehlende Buchstaben, vom Ukrainischen ins Deutsche, Diktat (bei Substantiven mit Artikel) und danach der Plural der Substantive oder die drei Formen der unregelmäßigen Verben und am Ende das fehlende Wort im Satz. Die nächste Übung beginnt an einem anderen Tag, nachdem die vorherige richtig beantwortet wurde, ihre Fehler überwunden sind (siehe „Wiederholung“) und sonst nichts zu diesem Wort zu wiederholen ist.
+* Die ersten beiden Übungen bereiten nur auf die Übersetzung ins Deutsche vor, deshalb werden sie nach einer richtigen Antwort nicht wiederholt. Gab es Fehler, werden sie am nächsten Tag oder an mehreren Tagen hintereinander noch einmal abgefragt, und erst dann geht das Wort weiter. Dasselbe gilt für das fehlende Wort im Satz: Auch dieses wird nach einer richtigen Antwort nicht wiederholt, damit mehr Platz für neue Wörter bleibt; um es zu wiederholen, trainieren Sie diese Übung einzeln. Es wartet, bis die anderen Wiederholungen desselben Wortes erledigt sind, und nimmt zusammen mit der Konjugation höchstens ein Viertel des Trainings ein. Nach der Aktualisierung auf die Version mit dieser Übung kommen die schon gelernten Wörter deshalb nach und nach an die Reihe, obwohl der Schalter sie alle auf einmal zählt. Alle anderen Übungen, die Sie begonnen haben, werden an ihren Tagen wiederholt, auch die, die Sie einzeln trainieren.
 * Nach jedem Wort wird nur einmal am Tag gefragt, abgesehen von den Wiederholungen nach einem Fehler. Wenn dasselbe deutsche Wort in mehreren Lernsets vorkommt, wird es nur einmal abgefragt, und es ist nicht neu, wenn Sie es aus einem anderen Lernset kennen.
 * Die Konjugation wird nur wiederholt, wenn Sie sie einzeln begonnen haben, und sie nimmt höchstens ein Viertel des Trainings ein. Ein Verb, das nur in der Konjugation abgefragt wurde, ist weiterhin ein neues Wort.
 * Die Übung kann mit jeder Frage wechseln. Ihr kurzer Name wird beim Wechsel gesprochen, und die Beschriftung des Antwortfelds sagt, was einzugeben ist. Die Antworten auf Ukrainisch kommen zuletzt, sodass Sie die Tastaturbelegung nur einmal umschalten.
-* Ein Training hat höchstens 40 Fragen. Die am längsten überfälligen Wörter kommen zuerst, neue Wörter kommen nur hinzu, wenn Platz ist. Wenn etwas übrig bleibt, zum Beispiel nach einer langen Pause, nennt das Ergebnis die Anzahl der Wörter, und der Schalter „Training fortsetzen“ macht mit ihnen weiter.
+* Ein Training hat höchstens 40 Fragen. Die am längsten überfälligen Wörter kommen zuerst, neue Wörter kommen nur hinzu, wenn Platz ist. Wenn etwas übrig bleibt, zum Beispiel nach einer langen Pause, nennt das Ergebnis die Anzahl der Wörter, und der Schalter „Training fortsetzen“ macht mit ihnen weiter. Die Wiederholungen nach Fehlern zählen nicht zu dieser Grenze.
 
 Die Höchstzahl der Fragen können Sie in den Einstellungen ändern. Jedes neue Wort bringt an den folgenden Tagen Wiederholungen mit sich, deshalb lässt die Grenze von 40 Platz für etwa 2 neue Wörter am Tag und die Grenze von 120 für etwa 6.
 
@@ -93,8 +104,10 @@ Manche Wörter werden nicht in jeder Übung abgefragt: Substantive ohne Plural n
 
 ## Wiederholung
 * Eine richtige Antwort verschiebt die nächste Wiederholung um 1, 3, 7, 14, 30, 60, 120 und dann 240 Tage.
-* Nach einem Fehler kommt das Wort im selben Training nach etwa drei anderen Wörtern wieder, bis Sie es richtig beantworten, und dann am nächsten Tag.
-* Ein Wort, das Sie gut kennen, also ab Stufe 5, beginnt nach einem einzelnen Fehler nicht von vorn: Es fällt um drei Stufen, wird am nächsten Tag abgefragt und geht von dort aus weiter. Ist die Antwort noch einmal falsch, bevor Sie sie berichtigt haben, kehrt das Wort auf Stufe 0 zurück.
+* Nach einem Fehler kommt das Wort im selben Training nach etwa drei anderen Wörtern wieder und dann am nächsten Tag. Nach zwei Fehlern müssen Sie sich im selben Training zweimal daran erinnern, nach drei oder mehr dreimal, und die Pausen wachsen: etwa drei, sechs und zehn andere Wörter. Eine Antwort mit Hinweis zählt dabei nicht. Mit einem neuen Fehler beginnt das von vorn. Auch die Fehler beim Eingeben der richtigen Antwort zählen.
+* Nach sechs Fehlern in einem Wort wird es auf morgen verschoben, und die Erweiterung sagt es Ihnen.
+* Nach zwei Fehlern wird das Wort an den nächsten zwei Tagen wiederholt, nach drei oder mehr an den nächsten drei Tagen, und erst dann nach 3, 7 und mehr Tagen. Eine richtige Antwort mit Hinweis zählt nicht als ein solcher Tag.
+* Ein Wort, das Sie gut kennen, also ab Stufe 5, beginnt nach einem einzelnen Fehler nicht von vorn: Es fällt um drei Stufen, wird am nächsten Tag abgefragt und geht von dort aus weiter. Ist die Antwort noch einmal falsch, bevor Sie sich richtig an das Wort erinnert haben, kehrt es auf Stufe 0 zurück.
 * Eine Antwort mit Hinweis verlängert den Abstand nicht. Wenn die Hinweise die ganze Antwort verraten haben, zählt sie als Fehler, auch wenn sie richtig eingegeben wird.
 * Jede Übung hat für jedes Wort einen eigenen Lernfortschritt, die Konjugation für jedes Verb, jede Zeitform und jede Person.
 * Die beiden Übungen mit Artikel teilen sich den Lernfortschritt, aber Artikel und Wort werden getrennt bewertet und wiederholt, auch nach Hinweisen: Der erste Hinweis ist der ganze Artikel, danach zählt der Artikel also als Fehler.
@@ -155,6 +168,7 @@ Die Kategorie „Wortly“ in den NVDA-Einstellungen bietet diese Optionen:
 * Stand der Aufnahmen: ein schreibgeschütztes Feld, das nennt, wann die Erweiterung zuletzt nach neuen Aufnahmen gesucht und wann sie zuletzt welche heruntergeladen hat. Wenn Sie das Herunterladen abgelehnt oder einen anderen Ordner gewählt haben, weist es darauf hin.
 * Höchstzahl der neuen Wörter in einem Training: von 1 bis 20, standardmäßig 7. In der Konjugation ist es die Anzahl der neuen Formen.
 * Höchstzahl der Fragen im heutigen Training: von 10 bis 200, standardmäßig 40.
+* Nach einem Fehler die richtige Antwort eingeben: standardmäßig eingeschaltet. Wenn es ausgeschaltet ist, geht die Eingabetaste gleich nach der Erklärung zum nächsten Wort.
 * An das Training erinnern: nie, alle 3 oder 6 Stunden, einmal täglich, alle 2 oder 3 Tage, einmal wöchentlich. Standardmäßig einmal täglich.
 * Art der Erinnerung: per Sprachausgabe, wenn NVDA schweigt, oder mit einem Fenster. Standardmäßig per Sprachausgabe.
 * Einmal täglich nach Aktualisierungen suchen: standardmäßig eingeschaltet, siehe unten.

@@ -85,7 +85,13 @@ class _Learned:
 
 	def _isPassed(self, exercise: Exercise) -> bool:
 		"""Whether the next exercise of the path may begin."""
-		if any(all(card.box for card in cards) for _question, cards in self._getStarted(exercise)):
+		# An exercise that is not repeated later is asked again until all its mistakes are overcome. The other ones
+		# are repeated anyway, and one of their two cards may have a mistake, but be due only in several months
+		isLeft = exercise.harder or exercise.isOnce
+		if any(
+			all(card.box and not (isLeft and card.mistakes) for card in cards)
+			for _question, cards in self._getStarted(exercise)
+		):
 			return True
 		harder = exercise.harder
 		while harder:

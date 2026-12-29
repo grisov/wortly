@@ -237,6 +237,91 @@ class TestPlan(DailyTestCase):
 		self.clock.advance(1)
 		self.assertEqual(self.due(wordSet), [("s", "neu", exercises.UK_TO_DE)])
 
+	def follow(self, wordSet, mistakes, days):
+		"""Make mistakes in what is asked first, then answer right. Return what is asked on each day."""
+		asked = []
+		for _day in range(days):
+			questions = self.plan(wordSet).choose("s", 40, 7)
+			self.assertLessEqual(len(questions), 1)
+			asked.append(questions[0].exercise if questions else None)
+			if questions:
+				session = Session(questions, self.progress, self.clock)
+				while True:
+					session.check("x" if mistakes > 0 else session.question.answer)
+					mistakes -= 1
+					if not session.next():
+						break
+				# Not twice a day
+				self.assertEqual(self.plan(wordSet).choose("s", 40, 7), [])
+			self.clock.advance(1)
+		return asked
+
+	def test_exercise_is_not_passed_while_there_are_mistakes(self):
+		wordSet, first, second = makeSet("s", NEU), exercises.DE_TO_UK, exercises.MISSING_LETTERS
+		for mistakes, count in ((0, 1), (1, 2), (2, 3), (3, 4), (5, 4)):
+			self.progress = repetition.Progress()
+			asked = self.follow(wordSet, mistakes, 7)
+			self.assertEqual(asked[:count + 2], [first] * count + [second, exercises.UK_TO_DE], mistakes)
+		self.progress = repetition.Progress()
+		self.card("s", "neu", "de2uk", 1, due=1)
+		self.assertEqual(self.follow(wordSet, 2, 4), [second] * 3 + [exercises.UK_TO_DE])
+
+	def test_harder_exercise_replaces_an_easier_one_with_mistakes(self):
+		wordSet = makeSet("s", NEU)
+		self.progress.cards["s", "neu", "de2uk"] = Card(1, self.clock.today, self.clock.today - timedelta(days=1), 2)
+		self.assertEqual(self.due(wordSet), [("s", "neu", exercises.DE_TO_UK)])
+		self.card("s", "neu", "uk2de", 2, due=2)
+		self.assertEqual(self.due(wordSet), [("s", "neu", exercises.WORD_BY_EAR)])
+
+	def test_missing_word_with_mistakes_waits_for_the_repetitions(self):
+		word = replace(NEU, example={"de": "Das ist neu.", "uk": "Це нове."})
+		wordSet, gap = makeSet("s", word), exercises.SENTENCE_GAP
+		self.enterContext(patch.object(daily, "EXERCISES", [*KNOWN, gap]))
+		for skill in ("uk2de", "wordByEar"):
+			self.card("s", "neu", skill, 4, due=2 if skill == "uk2de" else 9)
+		asked = self.follow(wordSet, 2, 12)
+		# The due repetition takes one of the days
+		self.assertEqual(asked[:5], [gap, gap, exercises.UK_TO_DE, gap, None])
+		self.assertNotIn(gap, asked[4:])
+
+	def test_mistake_in_a_copy_does_not_stop_the_path(self):
+		"""The noun was typed right and is due much later, only the copy had a mistake in it."""
+		wordSet = makeSet("s", NOUN)
+		self.card("s", "arzt", "uk2de", 5, due=9)
+		self.card("s", "arzt", "article", 5, due=9)
+		self.progress.cards["s", "arzt", "dictation"] = Card(5, self.clock.today + timedelta(days=30), self.clock.today - timedelta(days=1), 1)
+		self.assertEqual(self.due(wordSet), [("s", "arzt", exercises.PLURAL)])
+
+	def test_closed_in_the_middle_of_a_correction(self):
+		wordSet = makeSet("s", NEU)
+		self.card("s", "neu", "uk2de", 2)
+
+		def start():
+			questions = self.plan(wordSet).choose("s", 40, 7)
+			return Session(questions, self.progress, self.clock, withCorrection=True)
+
+		session = start()
+		session.check("x")
+		session.correct("x")
+		self.assertTrue(session.isCorrecting)
+		# The question is asked again on the same day, but not after too many mistakes
+		session = start()
+		self.assertEqual((session.word.id, session.isCorrecting), ("neu", False))
+		session.check("x")
+		for _number in range(5):
+			session.correct("x")
+		self.assertTrue(session.isCorrecting)
+		self.assertEqual(self.due(wordSet), [])
+		asked = []
+		for _day in range(8):
+			self.clock.advance(1)
+			isDue = bool(self.due(wordSet))
+			asked.append(isDue)
+			if isDue:
+				start().check("neu")
+		# Three days in succession after three or more mistakes, then as usual
+		self.assertEqual(asked[:4], [True] * 4)
+
 	def test_new_words_after_the_others(self):
 		words = [replace(NEU, id=f"n{number}", de=f"neu{number}") for number in range(20)]
 		self.card("s", "n0", "de2uk", 0, due=-5)

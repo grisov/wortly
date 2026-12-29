@@ -18,7 +18,7 @@ from ..learning.answers import (
 	clean,
 )
 from ..learning.conjugation import Part
-from ..learning.exercises import Exercise
+from ..learning.exercises import Exercise, Question
 from ..learning.letters import Message, getLetterName, showLetter, spell
 from ..learning.ownanswers import OwnChange
 from ..learning.session import Outcome, Session
@@ -81,8 +81,9 @@ def _explainEdit(edit: Edit, name: Callable[[str], str]) -> str:
 	return template.format(expected=name(edit.expected), typed=name(edit.typed), position=edit.position)
 
 
-def _explainArticle(article: ArticleMatch) -> str:
-	right = " / ".join(article.expected)
+def _explainArticle(article: ArticleMatch, noun: str) -> str:
+	"""Explain a mistake in the article, together with its noun if it is not the one that is played."""
+	right = f"{' / '.join(article.expected)} {noun}".strip()
 	if article.flaw is ArticleFlaw.MISSING:
 		# Translators: A mistake: the noun is typed without its article
 		return _("The article is missing: {right}.").format(right=right)
@@ -175,31 +176,62 @@ def _explainRevealed(exercise: Exercise, outcome: Outcome) -> str:
 	# The last mark is about the word itself
 	if exercise.withArticle and not outcome.marks[-1].revealed:
 		# Translators: Told when the noun is typed with its article after a hint with the article
-		return _("But the hint told the article, so the word will come back once more.")
+		return _("But the hint told the article, so the word will come back.")
 	# Translators: Told after a right answer when the user has revealed all its letters with hints
-	return _("But the hints told the whole answer, so the word will come back once more.")
+	return _("But the hints told the whole answer, so the word will come back.")
 
 
-def getFeedback(outcome: Outcome, isAnswerPlayed: bool) -> Message:
+def getRightAnswer(question: Question, isAnswerPlayed: bool, isCorrecting: bool) -> Message:
+	"""Tell the right answer after a mistake.
+
+	:param question: the question
+	:param isAnswerPlayed: whether the German answer is played after the message, so it is not spoken in it
+	:param isCorrecting: whether the user is to type it now
+	:return: the message
+	"""
+	if isCorrecting:
+		label = question.exercise.correctionLabel.replace("&", "")
+	else:
+		# Translators: The right answer after a mistake; the answer itself follows
+		label = _("The right answer:")
+	text = f"{label} {question.exercise.getRightAnswer(question)}"
+	return Message(label if isAnswerPlayed else text, text)
+
+
+def getFeedback(
+	outcome: Outcome,
+	isAnswerPlayed: bool,
+	isCorrecting: bool = False,
+	isPostponed: bool = False,
+	isRecallHinted: bool = False,
+) -> Message:
 	"""Explain the result of an answer.
 
 	:param outcome: the result
 	:param isAnswerPlayed: whether the German answer is played after the message, so it is not spoken in it
+	:param isCorrecting: whether the user is to type the right answer now
+	:param isPostponed: whether to tell that the question is put off until tomorrow
+	:param isRecallHinted: whether to tell that the question is to be recalled once more without a hint
 	:return: the message
 	"""
 	word, match, article = outcome.word, outcome.match, outcome.article
 	question, exercise = outcome.question, outcome.question.exercise
 	rightAnswer = exercise.getRightAnswer(question)
-	# Translators: The right answer after a mistake; the answer itself follows
-	rightLabel = _("The right answer:")
+	rightMessage = getRightAnswer(question, isAnswerPlayed, isCorrecting)
+	# Translators: Told after many mistakes in one question
+	postponed = _("Enough for today: this question will come back tomorrow.") if isPostponed else ""
 	if outcome.isEmpty:
-		speech = rightLabel if isAnswerPlayed else f"{rightLabel} {rightAnswer}"
-		return Message(speech, f"{rightLabel} {rightAnswer}")
+		return Message(*(f"{postponed} {text}".strip() for text in rightMessage))
+
+	isSynonym = exercise.isTranslation and exercise.isAnswerInGerman and match.expected != word.de
 
 	def build(name: Callable[[str], str], withAnswer: bool) -> str:
-		parts = [_getVerdict(outcome)]
-		if outcome.revealed:
+		parts = [_getVerdict(outcome), postponed]
+		if outcome.revealed and not isPostponed:
 			parts.append(_explainRevealed(exercise, outcome))
+		if isRecallHinted:
+			# Translators: Told after a right answer with a hint, when the word is to be remembered after a mistake
+			parts.append(_("But with a hint, so the word will come back."))
 		if match.capitalMissing:
 			# Translators: A remark to a right answer typed without the capital letter
 			parts.append(_("But German nouns begin with a capital letter."))
@@ -207,18 +239,17 @@ def getFeedback(outcome: Outcome, isAnswerPlayed: bool) -> Message:
 			# Translators: Precedes the mistakes in one of several accepted words
 			parts.append(_("It seems you mean {word}.").format(word=match.expected))
 		if article is not None and not article.right and (exercise.withArticle or article.typed):
-			parts.append(_explainArticle(article))
+			parts.append(_explainArticle(article, match.expected if match.right and isSynonym else ""))
 		parts += [_explainEdit(edit, name) for edit in match.edits]
 		parts += [_explainPart(item, name) for item in outcome.verbParts if not item.match.right]
 		if outcome.sentence is not None:
 			parts += _explainSentence(outcome.sentence, name)
 		# The answer is the last part: it may be played instead of being spoken
-		isSynonym = exercise.isTranslation and exercise.isAnswerInGerman and match.expected != word.de
-		if match.right and isSynonym:
+		if match.right and isSynonym and not isCorrecting:
 			# Translators: A remark when a synonym of the word being learned is typed; the word itself follows
 			parts += [_("It is a synonym, the word being learned:"), rightAnswer if withAnswer else ""]
 		elif not outcome.typedRight:
-			parts += [rightLabel, rightAnswer if withAnswer else ""]
+			parts.append(rightMessage.braille if withAnswer else rightMessage.speech)
 		return " ".join(part for part in parts if part)
 
 	return Message(build(getLetterName, not isAnswerPlayed), build(showLetter, withAnswer=True))

@@ -9,7 +9,7 @@ import unittest
 from dataclasses import replace
 from unittest.mock import patch
 
-from wortlySupport import REAL_CONFIGOBJ, CallbackCommand, LangChangeCommand, RateCommand, brailled, finishSpeaking, module, options, runDelayed, spoken, state
+from wortlySupport import REAL_CONFIGOBJ, CallbackCommand, LangChangeCommand, RateCommand, brailled, copied, finishSpeaking, module, options, refreshed, runDelayed, spoken, state
 from wortlySupport.case import ARZT, FIEBER, GEHEN, HELFEN, KOEPFE, PRAXIS, AddonTestCase, FakeAudio, makeWord
 
 trainerModule, speakerModule, words = module("trainer"), module("speaker"), module("texts.words")
@@ -34,6 +34,13 @@ class FakeView:
 	def showResult(self, result):
 		self.result = result
 
+	def setAnswerLabel(self, answerLabel):
+		isChanged, self.label = answerLabel != self.label, answerLabel
+		return isChanged
+
+	def setAnswer(self, answer):
+		self.answer = answer
+
 	def getAnswer(self):
 		return self.answer
 
@@ -42,9 +49,9 @@ class FakeView:
 
 
 class TrainerTestCase(AddonTestCase):
-	def start(self, exercise, *words, finish=True, isDaily=False):
+	def start(self, exercise, *words, finish=True, isDaily=False, withCorrection=False):
 		self.view, self.audio, self.progress = FakeView(), FakeAudio(), Progress()
-		self.session = Session(exercise.ask("a1/arzt", words), self.progress)
+		self.session = Session(exercise.ask("a1/arzt", words), self.progress, withCorrection=withCorrection)
 		storage = Storage(self.folder / "wortly")
 		self.trainer = trainerModule.Trainer(
 			self.session, self.view, speakerModule.Speaker(self.audio, {}), storage, self.progress, None if isDaily else exercise,
@@ -251,12 +258,12 @@ class TestFeedback(TrainerTestCase):
 			("die Ordination", "Right. It is a synonym, the word being learned:"),
 			(
 				"das Ordination",
-				"The word is right, the article is not. Wrong article: die is needed instead of das. "
+				"The word is right, the article is not. Wrong article: die Ordination is needed instead of das. "
 				"It is a synonym, the word being learned:",
 			),
 			(
 				"Ordination",
-				"The word is right, the article is not. The article is missing: die. "
+				"The word is right, the article is not. The article is missing: die Ordination. "
 				"It is a synonym, the word being learned:",
 			),
 		):
@@ -282,11 +289,11 @@ class TestFeedback(TrainerTestCase):
 		self.start(exercises.UK_TO_DE, ARZT)
 		for _number in range(4):
 			self.do(self.trainer.hint)
-		text = "Right. But the hints told the whole answer, so the word will come back once more."
+		text = "Right. But the hints told the whole answer, so the word will come back."
 		self.assertEqual(self.answer("Arzt"), (text, text, ["der Arzt"]))
 		self.start(exercises.ARTICLE_BY_EAR, ARZT)
 		self.do(self.trainer.hint)
-		text = "Right. But the hint told the article, so the word will come back once more."
+		text = "Right. But the hint told the article, so the word will come back."
 		self.assertEqual(self.answer("der Arzt")[0], text)
 		self.start(exercises.ARTICLE_BY_EAR, ARZT)
 		self.do(self.trainer.hint)
@@ -448,6 +455,186 @@ class TestFeedback(TrainerTestCase):
 			self.assertEqual([call.args[0].name for call in write.call_args_list], ["progress.json"])
 			self.trainer.close()
 			write.assert_called_once()
+
+
+class TestCorrection(TrainerTestCase):
+	"""The right answer is typed after a mistake."""
+
+	LABEL = "Type the right &answer:"
+
+	def startMistake(self, exercise, *words, answer="x"):
+		self.start(exercise, *words, withCorrection=True)
+		return self.answer(answer)
+
+	def history(self):
+		return (self.folder / "wortly" / "history.jsonl").read_text(encoding="utf-8").splitlines()
+
+	def test_german_answer(self):
+		result = self.startMistake(exercises.ARTICLE_BY_EAR, ARZT, FIEBER, answer="der Arz")
+		text = "The article is right, the word is not. Missing letter: t, letter 4. Type the right answer:"
+		self.assertEqual(result, (text, f"{text} der Arzt", ["der Arzt"]))
+		self.assertEqual((self.view.label, self.view.answer, self.view.isChecked), (self.LABEL, "", False))
+		self.assertEqual(self.view.result, f"{text} der Arzt")
+		self.assertEqual(len(refreshed), 1)
+		# Empty: it is only told again, the explanation stays
+		again = ("Type the right answer:", "Type the right answer: der Arzt", ["der Arzt"])
+		self.assertEqual(self.answer(" "), again)
+		self.assertEqual((self.view.result, self.view.answer), (f"{text} der Arzt", ""))
+		wrong = "The word is right, the article is not. Wrong article: der is needed instead of die. Type the right answer:"
+		self.assertEqual(self.answer("die Arzt"), (wrong, f"{wrong} der Arzt", ["der Arzt"]))
+		self.assertEqual((self.view.result, self.view.label, self.view.answer), (f"{wrong} der Arzt", self.LABEL, ""))
+		self.assertEqual(self.answer("der Arzt"), ("Right.", "Right.", ["der Arzt"]))
+		self.assertEqual((self.view.label, self.view.isChecked), (exercises.ARTICLE_BY_EAR.answerLabel, True))
+		self.assertEqual(len(refreshed), 2)
+		self.do(self.trainer.proceed)
+		self.assertEqual((self.session.word, self.view.label), (FIEBER, exercises.ARTICLE_BY_EAR.answerLabel))
+		self.assertEqual(len(self.history()), 2)
+
+	def test_ukrainian_answer_is_spoken(self):
+		text = "Wrong. Type the right answer: лікар, доктор"
+		self.assertEqual(self.startMistake(exercises.DE_TO_UK, ARZT), (text, text, []))
+		again = "Type the right answer: лікар, доктор"
+		self.assertEqual(self.answer(""), (again, again, []))
+		self.assertEqual(self.answer("доктор"), ("Right.", "Right.", []))
+
+	def test_missing_word(self):
+		"""The right answer is told with the sentence, so the message tells that only the word is to be typed."""
+		word = replace(HELFEN, de="Sprache", type="noun", article=("die",), example={"de": "Ich lerne Sprachen.", "uk": "Я вчу мови.", "form": "Sprachen"})
+		speech, braille, played = self.startMistake(exercises.SENTENCE_GAP, word)
+		self.assertEqual(speech, "Wrong. Type the right answer, the missing word:")
+		self.assertTrue(braille.endswith("the missing word: Sprachen. Ich lerne Sprachen."), braille)
+		self.assertEqual((played, self.view.label), (["Sprachen. Ich lerne Sprachen."], "Type the right &answer, the missing word:"))
+		self.assertEqual(self.answer("Sprachen")[0], "Right.")
+
+	def test_nothing_typed_at_first(self):
+		self.assertEqual(
+			self.startMistake(exercises.UK_TO_DE, ARZT, answer=""),
+			("Type the right answer:", "Type the right answer: der Arzt", ["der Arzt"]),
+		)
+		self.assertEqual(self.session.mistakeCount, 1)
+
+	def test_audio_waits_for_the_message(self):
+		self.startMistake(exercises.UK_TO_DE, ARZT)
+		for answer in ("Azt", ""):
+			self.audio.played.clear()
+			self.view.answer = answer
+			self.trainer.proceed()
+			self.assertEqual(self.audio.played, [])
+			finishSpeaking()
+			self.assertEqual(self.audio.played, ["der Arzt"])
+
+	def test_explanation_that_was_not_heard_is_repeated(self):
+		"""Enter pressed twice: NVDA stops the speech with every key."""
+		for exercise, answer, text, played in (
+			(exercises.UK_TO_DE, "Arz", "Wrong. Missing letter: t, letter 4. Type the right answer:", ["der Arzt"]),
+			(exercises.DE_TO_UK, "x", "Wrong. Type the right answer: лікар, доктор", []),
+		):
+			self.start(exercise, ARZT, withCorrection=True)
+			self.view.answer = answer
+			self.trainer.proceed()
+			callback = spoken[-1][-1]
+			for _number in range(2):
+				spoken.clear()
+				self.view.answer = ""
+				self.trainer.proceed()
+				callback.run()
+				self.assertEqual((self.speech(), self.audio.played), (text, []) if played else (text, ["Arzt"]))
+			finishSpeaking()
+			self.assertEqual(self.audio.played[-len(played):] if played else [], played)
+			self.assertEqual((self.session.mistakeCount, self.session.isCorrecting), (1, True))
+			# Heard to the end, so only the answer is told now
+			self.assertTrue(self.answer("")[0].startswith("Type the right answer:"))
+			self.view.answer = "x"
+			self.trainer.proceed()
+			# Asked for the answer itself
+			self.do(self.trainer.hint)
+			self.assertTrue(self.answer("")[0].startswith("Type the right answer:"))
+
+	def test_recall_with_a_hint(self):
+		self.startMistake(exercises.UK_TO_DE, ARZT)
+		self.answer("Arzt")
+		self.do(self.trainer.proceed)
+		self.do(self.trainer.hint)
+		text = "Right. But with a hint, so the word will come back."
+		self.assertEqual(self.answer("Arzt")[:2], (text, text))
+		self.do(self.trainer.proceed)
+		self.assertEqual(self.answer("Arzt")[0], "Right.")
+		self.do(self.trainer.proceed)
+		self.assertTrue(self.view.isFinished)
+
+	def test_synonym_with_a_wrong_article(self):
+		speech, braille, _played = self.startMistake(exercises.ARTICLE_TRANSLATION, PRAXIS, answer="das Ordination")
+		self.assertTrue(speech.endswith("die Ordination is needed instead of das. Type the right answer:"), speech)
+		self.assertTrue(braille.endswith("Type the right answer: die Praxis"), braille)
+		self.assertTrue(self.answer("die Ordination")[0].startswith("Right. It is a synonym"))
+
+	def test_keys(self):
+		self.startMistake(exercises.MISSING_LETTERS, KOEPFE, answer="Kopfe")
+		result = self.view.result
+		self.view.answer = "Kö"
+		self.assertEqual(self.do(self.trainer.repeatQuestion)[1], self.view.question)
+		self.assertEqual(self.do(self.trainer.pronounce)[2], ["die Köpfe"])
+		self.assertEqual(
+			self.do(self.trainer.hint), ("Type the right answer:", "Type the right answer: die Köpfe", ["die Köpfe"]),
+		)
+		self.assertEqual(self.do(self.trainer.spellAnswer)[1], "die Köpfe")
+		self.assertIn("Mistakes: 1.", self.do(self.trainer.reportProgress)[0])
+		self.do(self.trainer.copyReport)
+		self.assertIn("My answer: Kopfe\r\n", copied[0])
+		self.assertIn("Only another translation", self.do(self.trainer.changeOwnAnswer)[0])
+		# What is already typed stays
+		self.assertEqual((self.view.answer, self.view.result, self.session.isCorrecting), ("Kö", result, True))
+
+	def test_own_answer(self):
+		self.startMistake(exercises.DE_TO_UK, ARZT, answer="медик")
+		self.answer("лкар")
+		self.view.answer = "лік"
+		self.assertEqual(self.do(self.trainer.changeOwnAnswer)[0], "Saved as a right answer: медик. Right.")
+		self.assertEqual(self.view.answer, "медик")
+		self.assertEqual((self.view.label, self.view.isChecked), (exercises.DE_TO_UK.answerLabel, True))
+		saved = Storage(self.folder / "wortly").load().cards
+		self.assertEqual([(card.box, card.mistakes) for card in saved.values()], [(1, 0)])
+		speech = self.do(self.trainer.changeOwnAnswer)[0]
+		self.assertTrue(speech.endswith("Wrong. Type the right answer: лікар, доктор"), speech)
+		self.assertEqual((self.view.label, self.view.isChecked, self.view.answer), (self.LABEL, False, ""))
+		self.do(self.trainer.changeOwnAnswer)
+		self.do(self.trainer.proceed)
+		self.assertTrue(self.view.isFinished)
+
+	def test_put_off_is_told_after_the_correction(self):
+		text = "Enough for today: this question will come back tomorrow."
+		self.startMistake(exercises.UK_TO_DE, ARZT)
+		for _number in range(5):
+			self.assertNotIn(text, self.answer("x")[0])
+		self.assertEqual(self.answer("Arzt"), (f"Right. {text}", f"Right. {text}", ["der Arzt"]))
+		self.do(self.trainer.proceed)
+		self.assertTrue(self.view.isFinished)
+
+	def test_put_off_without_the_correction(self):
+		text = "Enough for today: this question will come back tomorrow."
+		for answer, expected in (("x", f"Wrong. {text} The right answer:"), ("", f"{text} The right answer:")):
+			self.start(exercises.UK_TO_DE, ARZT)
+			for _number in range(5):
+				self.assertNotIn(text, self.answer(answer)[0])
+				self.do(self.trainer.proceed)
+			self.assertEqual(self.answer(answer), (expected, f"{expected} der Arzt", ["der Arzt"]))
+
+	def test_put_off_after_hints(self):
+		self.start(exercises.UK_TO_DE, ARZT)
+		for _number in range(6):
+			for _letter in "Arzt":
+				self.trainer.hint()
+			speech = self.answer("Arzt")[0]
+			self.do(self.trainer.proceed)
+		self.assertEqual(speech, "Right. Enough for today: this question will come back tomorrow.")
+
+	def test_wrong_copy_is_saved_and_the_window_is_closed(self):
+		self.startMistake(exercises.UK_TO_DE, ARZT)
+		self.answer("Azt")
+		self.trainer.close()
+		card, = Storage(self.folder / "wortly").load().cards.values()
+		self.assertEqual((card.box, card.isMistaken, card.mistakes), (0, True, 2))
+		self.assertEqual(len(self.history()), 1)
 
 
 class TestFlow(TrainerTestCase):

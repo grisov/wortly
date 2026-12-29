@@ -1,3 +1,15 @@
+## Version 0.1.2
+
+### Added
+
+- Correction of mistakes: after a wrong answer you type the right one before the next question. Enter in the empty field or F4 tells it again. A check box in the settings turns this off.
+
+### Changed
+
+- The more mistakes in a word, the more often it comes back in the same training: once, twice or three times, after longer and longer pauses. After six mistakes it is put off until tomorrow.
+- A word with two mistakes is repeated on the next two days, with three or more on the next three days, and only then its intervals grow as usual.
+- After a mistake the first two exercises with a new word and the missing word in a sentence are asked again on the following days too, before the word goes on to the next exercise.
+
 ## Version 0.1.1
 
 ### Added

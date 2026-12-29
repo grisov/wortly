@@ -396,7 +396,12 @@ class WindowManager:
 		:param exercise: the only exercise, None if it may change with every question
 		:param title: the title of the window if there is no only exercise, today's training by default
 		"""
-		session = Session(questions, progress, own=self._storage.loadOwnAnswers())
+		session = Session(
+			questions,
+			progress,
+			own=self._storage.loadOwnAnswers(),
+			withCorrection=getOption("correctMistakes"),
+		)
 		speaker = self._createSpeaker()
 		window = TrainingDialog(
 			getMainFrame(),

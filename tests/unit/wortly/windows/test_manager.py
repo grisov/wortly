@@ -158,13 +158,14 @@ class TestWindows(WindowTestCase):
 		runDelayed()
 		return self.window
 
-	def answerRight(self):
-		"""Answer the current question and go to the next one."""
+	def answerRight(self, isNext=True):
+		"""Answer the current question, or type the right answer after a mistake, and go to the next one."""
 		dialog = self.window
 		question = dialog._trainer._session.question
 		dialog.answerField.SetValue(question.answer if question.exercise is exercises.DE_TO_UK else question.fullAnswer)
 		self.press(wx.WXK_RETURN)
-		self.press(wx.WXK_RETURN)
+		if isNext:
+			self.press(wx.WXK_RETURN)
 
 	def setCard(self, wordId, skill, days, setId="a1/arzt", isAskedToday=False):
 		"""Save a card that is due the given number of days ago."""
@@ -339,10 +340,11 @@ class TestWindows(WindowTestCase):
 
 	def test_statistics_and_the_hard_words(self):
 		self.startTraining(exercises.UK_TO_DE, newWords=1)
-		for answer in ("x", "x", "Arzt"):
+		for answer in ("x", "Arzt", "x", "Arzt", "Arzt"):
 			self.window.answerField.SetValue(answer)
 			self.press(wx.WXK_RETURN)
-			self.press(wx.WXK_RETURN)
+			if self.window.proceedButton.GetLabel() == "&Next":
+				self.press(wx.WXK_RETURN)
 		self.window.Close()
 		dialog = self.showStatistics()
 		text = dialog.GetChildren()[0].GetLabel()
@@ -356,7 +358,7 @@ class TestWindows(WindowTestCase):
 		runDelayed()
 		self.assertIn("Into German. лікар", spoken[-1][0])
 		self.press(wx.WXK_RETURN)
-		self.press(wx.WXK_RETURN)
+		self.answerRight()
 		self.answerRight()
 		self.click(self.window.practiseButton)
 		self.assertEqual(self.window.GetTitle(), "Hard words")
@@ -490,7 +492,7 @@ class TestWindows(WindowTestCase):
 		self.startTraining(exercises.CONJUGATION_PRESENT)
 		self.assertRegex(self.window.questionField.GetValue(), r"^.+\. \w+, Präsens, [\w/]+$")
 		self.press(wx.WXK_RETURN)
-		self.assertIn("The right answer:", self.window.resultField.GetValue())
+		self.assertIn("Type the right answer:", self.window.resultField.GetValue())
 
 	def test_training_window(self):
 		self.startTraining()
@@ -519,11 +521,19 @@ class TestWindows(WindowTestCase):
 		self.assertEqual(dialog.questionField.GetValue(), "лікарка")
 		self.assertEqual((dialog.resultField.GetValue(), dialog.answerField.GetValue()), ("", ""))
 		self.assertEqual(dialog.proceedButton.GetLabel(), "Chec&k")
+		label = dialog.answerField.GetPrevSibling()
+		dialog.answerField.SetValue("Arztin")
 		self.press(wx.WXK_RETURN)
-		self.press(wx.WXK_RETURN)
-		dialog.answerField.SetValue("Aerztin")
-		self.press(wx.WXK_NUMPAD_ENTER)
-		self.press(wx.WXK_NUMPAD_ENTER)
+		for _number in range(2):
+			self.assertEqual((label.GetLabel(), dialog.answerField.GetValue()), ("Type the right &answer:", ""))
+			self.assertEqual((dialog.questionField.GetValue(), dialog.proceedButton.GetLabel()), ("лікарка", "Chec&k"))
+			self.assertIn("Forgotten umlaut", dialog.resultField.GetValue())
+			self.press(wx.WXK_RETURN)
+		for _number in range(2):
+			dialog.answerField.SetValue("Aerztin")
+			self.press(wx.WXK_NUMPAD_ENTER)
+			self.assertEqual((label.GetLabel(), dialog.proceedButton.GetLabel()), ("&Answer in German:", "&Next"))
+			self.press(wx.WXK_NUMPAD_ENTER)
 		summary = self.window
 		self.assertIsInstance(summary, windows.SummaryDialog)
 		self.assertEqual(summary.hardWordsList.GetStrings(), ["die Ärztin - лікарка, 1 mistake"])
@@ -542,10 +552,10 @@ class TestWindows(WindowTestCase):
 			self.startTraining(exercises.DE_TO_UK, newWords=1)
 			trained = self.window
 			self.press(wx.WXK_RETURN)
-			self.press(wx.WXK_RETURN)
-			trained.answerField.SetValue(trained._trainer._session.word.uk[0])
-			self.press(wx.WXK_RETURN)
-			self.press(wx.WXK_RETURN)
+			for _number in range(2):
+				trained.answerField.SetValue(trained._trainer._session.word.uk[0])
+				self.press(wx.WXK_RETURN)
+				self.press(wx.WXK_RETURN)
 			last = voices[-1]
 			voices.clear()
 			# A new training that begins by chance would repeat the last voice
@@ -582,7 +592,9 @@ class TestWindows(WindowTestCase):
 				self.startTraining(newWords=1)
 				self.assertUniqueAccessKeys(close)
 				self.press(wx.WXK_RETURN)
-				# The button Check has become Next
+				# The label of the answer field has changed, then the button Check becomes Next
+				self.assertUniqueAccessKeys(close)
+				self.answerRight(isNext=False)
 				self.assertUniqueAccessKeys(close)
 				self.window._closeWith(self.window._onFinished)
 				self.assertTrue(self.window.practiseButton)
@@ -639,6 +651,38 @@ class TestWindows(WindowTestCase):
 		self.press(wx.WXK_RETURN, isRepeated=True)
 		self.assertFalse(self.press(wx.WXK_RETURN, focus=self.window.proceedButton, isRepeated=True))
 		self.assertEqual(self.window.resultField.GetValue(), "")
+
+	def test_correction_is_an_option(self):
+		options["correctMistakes"] = False
+		self.startTraining()
+		self.press(wx.WXK_RETURN)
+		self.assertEqual((self.window.resultField.GetValue(), self.window.proceedButton.GetLabel()), ("The right answer: der Arzt", "&Next"))
+		self.press(wx.WXK_RETURN)
+		self.assertEqual(self.window.questionField.GetValue(), "лікарка")
+
+	def test_correction_with_buttons(self):
+		"""The focus returns to the answer field, and nothing is told until NVDA has announced it."""
+		self.startTraining(exercises.ARTICLE_BY_EAR)
+		dialog, played = self.window, self.manager._audio.played
+		for answer, label in (("x", "Chec&k"), ("", "Chec&k"), ("der Arzt", "&Next")):
+			finishSpeaking()
+			played.clear()
+			dialog.answerField.SetValue(answer)
+			self.click(dialog.proceedButton)
+			self.assertIs(self.focus, dialog.answerField)
+			self.assertEqual(played, [])
+			runDelayed()
+			finishSpeaking()
+			self.assertEqual((played, dialog.proceedButton.GetLabel()), (["der Arzt"], label))
+
+	def test_window_closed_in_the_middle_of_a_correction(self):
+		self.startDaily(newWords=1)
+		self.press(wx.WXK_RETURN)
+		self.window.answerField.SetValue("x")
+		self.press(wx.WXK_RETURN)
+		self.window.Close()
+		self.manager.open()
+		self.assertEqual(self.window.dailyButton.GetLabel(), "&Today's training, to repeat: 1, new words: 1")
 
 	def test_training_with_buttons(self):
 		self.startTraining(exercises.ARTICLE_BY_EAR)

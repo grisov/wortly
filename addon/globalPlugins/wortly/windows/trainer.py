@@ -27,6 +27,7 @@ from ..texts.feedback import (
 	getIntroduction,
 	getOwnChange,
 	getReport,
+	getRightAnswer,
 	getSessionProgress,
 )
 from ..translation import _
@@ -48,6 +49,14 @@ class TrainingView(Protocol):
 
 	def showResult(self, result: str) -> None:
 		"""Show the result of the checked answer."""
+		...
+
+	def setAnswerLabel(self, answerLabel: str) -> bool:
+		"""Change the label of the answer field, return whether it was another one."""
+		...
+
+	def setAnswer(self, answer: str) -> None:
+		"""Change the text of the answer field."""
 		...
 
 	def getAnswer(self) -> str:
@@ -90,6 +99,9 @@ class Trainer:
 		# Whether the user may act: not while the trainer waits to speak after a change of the focus
 		self.isReady = False
 		self._isSaveFailureTold = False
+		# The explanation of the last mistake until it is spoken to the end. Every key stops the speech of NVDA,
+		# so Enter pressed twice would leave the user without it: then it is spoken again
+		self._unheard: Message | None = None
 		# Whether the progress and the own answers are saved, otherwise they are written again at the end
 		self._isSaved = True
 		# Whether the own answers of the user are changed and not saved yet
@@ -129,14 +141,14 @@ class Trainer:
 		self._storage.backUp()
 
 	def proceed(self, isFocusMoving: bool = False) -> None:
-		"""Check the answer or go to the next question if it is already checked.
+		"""Check the answer, or go to the next question if it is already checked and corrected.
 
 		:param isFocusMoving: whether the focus has just moved to the answer field, so NVDA is going to announce it.
 			Its announcement would be spoken over the German audio, so the trainer speaks later.
 		"""
 		# The audio waiting for the end of the old message would be played over the new one
 		self._speaker.interrupt()
-		if self._session.outcome is None:
+		if self._session.outcome is None or self._session.isCorrecting:
 			if isFocusMoving:
 				self._callAfterFocus(self._check)
 			else:
@@ -184,10 +196,12 @@ class Trainer:
 			self._speaker.say(_("The pronunciation is available after the answer is checked."))
 
 	def hint(self) -> None:
-		"""Reveal the next letter of the answer."""
+		"""Reveal the next letter of the answer, or tell the right answer again while it is to be typed."""
 		self._speaker.interrupt()
 		if self._session.outcome is None:
 			self._speaker.say(getHint(self._session.exercise, *self._session.hint()))
+		elif self._session.isCorrecting:
+			self._tellRightAnswer()
 		else:
 			# Translators: Spoken when the user asks for a hint after the answer is checked
 			self._speaker.say(_("The answer is already checked."))
@@ -219,10 +233,38 @@ class Trainer:
 	def _check(self) -> None:
 		self._speaker.interrupt()
 		session = self._session
+		if session.isCorrecting:
+			self._correct()
+			return
 		outcome = session.check(self._view.getAnswer())
 		self._save()
 		self._storage.addToHistory(outcome)
 		self._tellResult(outcome)
+
+	def _correct(self) -> None:
+		"""Check the right answer typed after a mistake. It is not remembered, so it is not in the history."""
+		outcome = self._session.correct(self._view.getAnswer())
+		if outcome.isEmpty:
+			# The explanation of the mistake stays in the window
+			self._view.setAnswer("")
+			if self._unheard:
+				self._sayResult(self._unheard)
+			else:
+				self._tellRightAnswer()
+			return
+		if not outcome.typedRight:
+			self._save()
+		self._tellResult(outcome)
+
+	def _tellRightAnswer(self) -> None:
+		"""Tell or play the right answer again while it is to be typed."""
+		self._unheard = None
+		question = self._session.question
+		isAnswerPlayed = question.exercise.isAnswerInGerman
+		self._say(
+			getRightAnswer(question, isAnswerPlayed, isCorrecting=True),
+			self._getAnswerSound() if isAnswerPlayed else None,
+		)
 
 	def changeOwnAnswer(self) -> None:
 		"""Save the answer as a right translation, or take this back."""
@@ -237,6 +279,9 @@ class Trainer:
 		self._isOwnChanged = True
 		self._save()
 		self._storage.addToHistory(outcome, isCorrected=True)
+		if self._view.getAnswer() != outcome.answer:
+			# Instead of the right answer typed after the mistake: the first one is judged again
+			self._view.setAnswer(outcome.answer)
 		self._tellResult(outcome, text)
 
 	def copyReport(self) -> None:
@@ -260,9 +305,21 @@ class Trainer:
 		:param outcome: the result
 		:param introduction: the text before the result
 		"""
-		isAnswerPlayed = outcome.question.exercise.isAnswerInGerman
+		session = self._session
+		isAnswerPlayed, isCorrecting = session.exercise.isAnswerInGerman, session.isCorrecting
+		# Told at the end of the correction
+		isPostponed = session.isPostponed and not isCorrecting
 		feedback = Message(
-			*(f"{introduction} {text}".strip() for text in getFeedback(outcome, isAnswerPlayed)),
+			*(
+				f"{introduction} {text}".strip()
+				for text in getFeedback(
+					outcome,
+					isAnswerPlayed,
+					isCorrecting,
+					isPostponed,
+					session.isRecallHinted,
+				)
+			),
 		)
 		if not self._isSaved and not self._isSaveFailureTold:
 			self._isSaveFailureTold = True
@@ -270,8 +327,25 @@ class Trainer:
 			warning = _("Attention: the progress can't be saved.")
 			feedback = Message(f"{warning} {feedback.speech}", f"{warning} {feedback.braille}")
 		self._view.showResult(feedback.braille)
-		self._view.setChecked(True)
-		self._say(feedback, self._getAnswerSound() if isAnswerPlayed else None)
+		self._view.setChecked(not isCorrecting)
+		if isCorrecting:
+			self._view.setAnswer("")
+		exercise = session.exercise
+		if self._view.setAnswerLabel(exercise.correctionLabel if isCorrecting else exercise.answerLabel):
+			self._speaker.refreshBraille()
+		self._unheard = feedback if isCorrecting else None
+		self._sayResult(feedback)
+
+	def _sayResult(self, feedback: Message) -> None:
+		"""Speak the result of the answer and then play the German one."""
+		sound = self._getAnswerSound() if self._session.exercise.isAnswerInGerman else None
+
+		def onSpoken() -> None:
+			self._unheard = None
+			if sound:
+				self._speaker.play(self._session.question.setId, self._session.word.id, sound)
+
+		self._speaker.say(feedback, onSpoken)
 
 	def _ask(self, introduction: str = "") -> None:
 		"""Ask the current question.

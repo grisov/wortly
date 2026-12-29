@@ -54,7 +54,7 @@ class WortlySettingsPanel(SettingsPanel):
 		self._choices: dict[str, tuple[wx.Choice, list[str]]] = {}
 		self._addVoices()
 		self._addRecordings()
-		self._addLimits()
+		self._addTraining()
 		self._addReminder()
 		self.updatesCheckBox: wx.CheckBox = self._helper.addItem(
 			# Translators: A check box in the settings panel
@@ -135,7 +135,7 @@ class WortlySettingsPanel(SettingsPanel):
 		)
 		self.stateField.Bind(wx.EVT_SET_FOCUS, self.onStateFocus)
 
-	def _addLimits(self) -> None:
+	def _addTraining(self) -> None:
 		self.newWordsField = self._helper.addLabeledControl(
 			# Translators: The label of a number in the settings panel
 			_("The largest number of &new words in a training:"),
@@ -152,6 +152,11 @@ class WortlySettingsPanel(SettingsPanel):
 			max=MAX_DAILY_LIMIT,
 			initial=getOption("dailyLimit"),
 		)
+		self.correctionCheckBox: wx.CheckBox = self._helper.addItem(
+			# Translators: A check box in the settings panel
+			wx.CheckBox(self, label=_("&Type the right answer after a mistake")),
+		)
+		self.correctionCheckBox.SetValue(getOption("correctMistakes"))
 
 	def _addReminder(self) -> None:
 		self.reminderIntervalChoice = self._addChoice(
@@ -233,6 +238,7 @@ class WortlySettingsPanel(SettingsPanel):
 		options["recordingsFolder"] = "" if Path(folder) == getDefaultRecordingsFolder() else folder
 		options["newWords"] = self.newWordsField.GetValue()
 		options["dailyLimit"] = self.dailyLimitField.GetValue()
+		options["correctMistakes"] = self.correctionCheckBox.GetValue()
 		options["checkUpdates"] = self.updatesCheckBox.GetValue()
 		isChecked: bool = self.downloadCheckBox.GetValue()
 		if isChecked != (getOption("downloadRecordings") == DownloadMode.YES.value):

@@ -145,6 +145,14 @@ class SentenceGap(_SentenceExercise):
 		# Translators: The label of the field where the word that is missing in a German sentence is typed
 		return _("&Answer, the missing word:")
 
+	@property
+	@override
+	def correctionLabel(self) -> str:
+		"""The right answer is told together with the sentence, but only the word is to be typed."""
+		# Translators: The label of the answer field after a mistake in a missing word. It is also spoken,
+		# then this word and the whole sentence follow
+		return _("Type the right &answer, the missing word:")
+
 	@override
 	def getWords(self, words: Iterable[Word]) -> list[Word]:
 		return [word for word in words if findForm(word)]

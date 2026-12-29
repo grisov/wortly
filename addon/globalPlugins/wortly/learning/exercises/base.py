@@ -132,6 +132,13 @@ class Exercise(ABC):
 		return _("&Answer in German:")
 
 	@property
+	def correctionLabel(self) -> str:
+		"""The translated label of the answer field after a mistake, while the right answer is to be typed.
+		Without its access key it is also told before the right answer."""
+		# Translators: The label of the answer field after a mistake. It is also spoken, then the right answer follows
+		return _("Type the right &answer:")
+
+	@property
 	def hintTemplate(self) -> str:
 		"""The translated message with a hint that does not tell the whole answer yet, {text} is what it tells."""
 		# Translators: A hint, {text} is the beginning of the answer
