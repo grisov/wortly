@@ -28,7 +28,7 @@ RELEASES_PAGE = f"https://github.com/{REPOSITORY}/releases"
 _LATEST_RELEASE = f"https://api.github.com/repos/{REPOSITORY}/releases/latest"
 # The recordings are always in the same pre-release, its files are replaced when they are changed
 _RECORDINGS_RELEASE = f"https://api.github.com/repos/{REPOSITORY}/releases/tags/audio"
-# The archives with only ".zip" have WAV files, they are for the versions before 0.1.3, which can't play MP3
+# The versions before 0.2.0 looked for archives with only ".zip" and can't play MP3
 _ARCHIVE_EXTENSION = ".mp3.zip"
 _PACKAGES = f"/{REPOSITORY}/releases/download/"
 _PACKAGE_EXTENSION = ".nvda-addon"

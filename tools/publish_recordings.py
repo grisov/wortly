@@ -11,8 +11,8 @@ Without --publish nothing is sent: the archives are created and checked, and the
 Only the new and changed archives are uploaded. The word sets are found by their files audio.json, so nothing
 has to be changed here when there are more of them.
 
-The names of the archives end with ".mp3.zip". The others in the release have WAV files for the versions of the add-on
-before 0.1.3, which can't play MP3: do not delete them.
+The names of the archives end with ".mp3.zip", so the versions of the add-on before 0.2.0, which can't play MP3,
+do not download them.
 
 Do not delete the tag "audio": GitHub builds the add-on for every new tag, so if this one is created again,
 the build may add the add-on to this release and replace its description. Then cancel the build in GitHub Actions
