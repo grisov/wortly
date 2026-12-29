@@ -39,7 +39,7 @@ def getHardWords(questions: Iterable[tuple[Question, int]]) -> list[str]:
 		# Translators: A word in the list of hard words, e.g. "der Arzt - doctor, 2 mistakes"
 		text = ngettext("{german} - {word}, {count} mistake", "{german} - {word}, {count} mistakes", count)
 		german = question.exercise.getTitle(question)
-		return text.format(german=german, word=question.word.uk[0], count=count)
+		return text.format(german=german, word=question.word.translations[0], count=count)
 
 	return [describe(question, count) for question, count in questions]
 
@@ -50,7 +50,7 @@ def getWordTitle(word: Word) -> str:
 	:param word: the word
 	:return: the German word with its article and its main translation
 	"""
-	return f"{word.full} - {word.uk[0]}"
+	return f"{word.full} - {word.translations[0]}"
 
 
 def _describeForms(word: Word) -> str:
@@ -78,10 +78,10 @@ def describeWord(word: Word) -> str:
 
 	lines = [word.full, _describeForms(word)]
 	# Translators: A line about a German word with all its main translations
-	lines.append(_("Translation: {words}").format(words=", ".join(word.uk)))
-	if word.ukAlso:
+	lines.append(_("Translation: {words}").format(words=", ".join(word.translations)))
+	if word.translationsAlso:
 		# Translators: A line about a German word with its rarer translations
-		lines.append(_("Also accepted: {words}").format(words=", ".join(word.ukAlso)))
+		lines.append(_("Also accepted: {words}").format(words=", ".join(word.translationsAlso)))
 	if word.hint:
 		# Translators: A line about a German word with a clarification of its meaning
 		lines.append(_("Note: {text}").format(text=word.hint))
@@ -91,7 +91,7 @@ def describeWord(word: Word) -> str:
 	if word.example:
 		# Translators: A line with a German sentence and its translation
 		template = _("Example: {german} - {translation}")
-		lines.append(template.format(german=word.example["de"], translation=word.example["uk"]))
+		lines.append(template.format(german=word.example["de"], translation=word.example["translation"]))
 	return "\n".join(line for line in lines if line)
 
 

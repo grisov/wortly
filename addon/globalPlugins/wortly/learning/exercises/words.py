@@ -9,11 +9,11 @@ import random
 from typing import override
 
 from ...translation import _
-from ..answers import checkUkrainian
+from ..answers import checkTranslation
 from ..letters import GAP, Message, spell
 from ..pronunciation import Pronunciation, RecordingKind
 from ..wordsets import Word
-from .base import Check, Exercise, Question, askInUkrainian
+from .base import Check, Exercise, Question, getPrompt
 from .nouns import hasArticleToLearn
 
 # The part of the letters replaced with gaps
@@ -33,7 +33,7 @@ def chooseGaps(text: str) -> tuple[int, ...]:
 
 
 class IntoGerman(Exercise):
-	"""A Ukrainian word is spoken, its German translation is typed."""
+	"""The translation of a word is spoken, the German word is typed."""
 
 	id = "uk2de"
 	skills = ("uk2de",)
@@ -42,8 +42,8 @@ class IntoGerman(Exercise):
 	@property
 	@override
 	def name(self) -> str:
-		# Translators: The name of an exercise: a Ukrainian word is spoken, its German translation is typed
-		return _("From Ukrainian into German")
+		# Translators: The name of an exercise: the translation of a word is spoken, the German word is typed
+		return _("Translation into German")
 
 	@property
 	@override
@@ -57,12 +57,12 @@ class IntoGerman(Exercise):
 
 	@override
 	def getText(self, question: Question, puzzle: str) -> Message:
-		translation = askInUkrainian(question.word)
+		translation = getPrompt(question.word)
 		return Message(translation, translation)
 
 
 class MissingLetters(Exercise):
-	"""A Ukrainian word and the German one with gaps instead of some letters, the whole German word is typed."""
+	"""The translation of a word and the German word with gaps instead of some letters, the whole German word is typed."""
 
 	id = "missingLetters"
 	skills = ("missingLetters",)
@@ -78,7 +78,7 @@ class MissingLetters(Exercise):
 	@property
 	@override
 	def name(self) -> str:
-		# Translators: The name of an exercise: a Ukrainian word and the German one with gaps instead of some letters
+		# Translators: The name of an exercise: the translation of a word and the German word with gaps
 		return _("Missing letters")
 
 	@property
@@ -111,7 +111,7 @@ class MissingLetters(Exercise):
 
 	@override
 	def getText(self, question: Question, puzzle: str) -> Message:
-		translation, spelled = askInUkrainian(question.word), spell(puzzle)
+		translation, spelled = getPrompt(question.word), spell(puzzle)
 		return Message(f"{translation}. {spelled.speech}", f"{translation}. {spelled.braille}")
 
 	@override
@@ -123,8 +123,8 @@ class MissingLetters(Exercise):
 		return [word[: gap + 1] + puzzle[gap + 1 :] for gap in gaps] or super().getHints(question, puzzle)
 
 
-class IntoUkrainian(Exercise):
-	"""A German word is played, its Ukrainian translation is typed."""
+class FromGerman(Exercise):
+	"""A German word is played, its translation is typed."""
 
 	id = "de2uk"
 	skills = ("de2uk",)
@@ -142,20 +142,20 @@ class IntoUkrainian(Exercise):
 	@property
 	@override
 	def name(self) -> str:
-		# Translators: The name of an exercise: a German word is played, its Ukrainian translation is typed
-		return _("From German into Ukrainian, by ear")
+		# Translators: The name of an exercise: a German word is played, its translation is typed
+		return _("Translation from German, by ear")
 
 	@property
 	@override
 	def shortName(self) -> str:
-		# Translators: The short name of an exercise: the Ukrainian translation is typed
-		return _("Into Ukrainian")
+		# Translators: The short name of an exercise: the translation of a German word is typed
+		return _("From German")
 
 	@property
 	@override
 	def answerLabel(self) -> str:
-		# Translators: The label of the field where the Ukrainian translation of a German word is typed
-		return _("&Answer in Ukrainian:")
+		# Translators: The label of the field where the translation of a German word is typed
+		return _("&Answer, the translation:")
 
 	@override
 	def isInPath(self, word: Word) -> bool:
@@ -171,16 +171,16 @@ class IntoUkrainian(Exercise):
 
 	@override
 	def getAnswer(self, question: Question) -> str:
-		return question.word.uk[0]
+		return question.word.translations[0]
 
 	@override
 	def getRightAnswer(self, question: Question) -> str:
 		"""Get all main translations."""
-		return ", ".join(question.word.uk)
+		return ", ".join(question.word.translations)
 
 	@override
 	def check(self, question: Question, answer: str) -> Check:
-		return Check(checkUkrainian(answer, question.word))
+		return Check(checkTranslation(answer, question.word))
 
 
 class WordByEar(Exercise):

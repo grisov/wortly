@@ -71,8 +71,8 @@ def _explainEdit(edit: Edit, name: Callable[[str], str]) -> str:
 		Flaw.EXTRA: _("Extra letter: {typed}, letter {position}."),
 		# Translators: A mistake in a word: another letter is typed
 		Flaw.DIFFERENT: _("Wrong letter: {expected} is needed instead of {typed}, letter {position}."),
-		# Translators: A mistake in a Ukrainian word: a Latin letter is typed, it may look the same, e.g. i
-		Flaw.LATIN: _("Latin keyboard layout: letter {position} must be the Ukrainian {expected}."),
+		# Translators: A mistake in a translation: a Latin letter is typed, it may look the same, e.g. i
+		Flaw.LATIN: _("Latin keyboard layout: letter {position} must be the Cyrillic {expected}."),
 		# Translators: A mistake in a German word: a Cyrillic letter is typed, it may look the same, e.g. a
 		Flaw.CYRILLIC: _("Cyrillic keyboard layout: letter {position} must be the German {expected}."),
 		# Translators: A mistake: the article and the noun are typed as one word, e.g. "derArzt"

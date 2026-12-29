@@ -6,7 +6,7 @@
 """The settings panel."""
 
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from unit.wortly.windows.test_manager import WindowTestCase, controls
 from wortlySupport import REAL_CONFIGOBJ, REAL_WX, module, options, state
@@ -34,7 +34,7 @@ class TestSettings(WindowTestCase):
 		self.assertEqual((panel.dailyLimitField.GetMin(), panel.dailyLimitField.GetMax()), (10, 200))
 		panel.dailyLimitField.SetValue(100)
 		panel.onSave()
-		self.assertEqual(options, {"voice": "id2", "recordingVoice": "male", "recordingsFolder": "", "downloadRecordings": "ask", "newWords": 12, "dailyLimit": 100, "correctMistakes": True, "checkUpdates": True, "reminderInterval": "day", "reminderKind": "voice"})
+		self.assertEqual(options, {"language": "", "voice": "id2", "recordingVoice": "male", "recordingsFolder": "", "downloadRecordings": "ask", "newWords": 12, "dailyLimit": 100, "correctMistakes": True, "checkUpdates": True, "reminderInterval": "day", "reminderKind": "voice"})
 		self.assertIs(controls(panel)[-1], panel.updatesCheckBox)
 		panel.updatesCheckBox.SetValue(False)
 		panel.onSave()
@@ -94,7 +94,7 @@ class TestSettings(WindowTestCase):
 		self.assertEqual(panel.voiceChoice.GetSelection(), 0)
 		self.assertEqual((panel.newWordsField.GetValue(), panel.dailyLimitField.GetValue()), (7, 40))
 		panel.onSave()
-		self.assertEqual(options, {"voice": "", "recordingVoice": "alternate", "recordingsFolder": "", "downloadRecordings": "ask", "newWords": 7, "dailyLimit": 40, "correctMistakes": True, "checkUpdates": True, "reminderInterval": "day", "reminderKind": "voice"})
+		self.assertEqual(options, {"language": "", "voice": "", "recordingVoice": "alternate", "recordingsFolder": "", "downloadRecordings": "ask", "newWords": 7, "dailyLimit": 40, "correctMistakes": True, "checkUpdates": True, "reminderInterval": "day", "reminderKind": "voice"})
 
 	def test_access_keys_are_unique(self):
 		"""Also with those of the settings dialog of NVDA: its list of categories and the button Apply."""
@@ -102,13 +102,44 @@ class TestSettings(WindowTestCase):
 			return [label[label.index("&") + 1].lower() for label in labels if "&" in label]
 
 		labels = [child.GetLabel() for child in self.createPanel().GetChildren() if isinstance(child, (wx.StaticText, wx.Button, wx.CheckBox))]
-		self.assertEqual(len(findKeys(labels)), 12)
+		self.assertEqual(len(findKeys(labels)), 13)
 		for keys in (
 			findKeys([*labels, "&Categories:", "&Apply"]),
 			findKeys([*map(loadTranslations("uk").__getitem__, labels), "&Категорії:", "&Застосувати"]),
 			findKeys([*map(loadTranslations("de").__getitem__, labels), "&Kategorien:", "&Übernehmen"]),
+			# NVDA has no Belarusian interface: its own labels are in English or Russian
+			findKeys([*map(loadTranslations("be").__getitem__, labels), "&Categories:", "&Apply"]),
+			findKeys([*map(loadTranslations("be").__getitem__, labels), "&Категории:", "&Применить"]),
 		):
 			self.assertEqual(len(set(keys)), len(keys), keys)
+
+	def test_language(self):
+		configuration = module("configuration")
+		panel = self.createPanel()
+		self.assertEqual(panel.languageChoice.GetStrings(), ["Automatic, as in NVDA", "Ukrainian", "Belarusian"])
+		self.assertEqual(panel.languageChoice.GetSelection(), 0)
+		panel.languageChoice.SetSelection(2)
+		translations = MagicMock()
+		with (
+			patch.object(module("translation"), "_translations"),
+			patch.object(configuration.gettext, "translation", return_value=translations) as found,
+		):
+			panel.onSave()
+			self.assertIs(module("translation")._translations, translations)
+		self.assertEqual((options["language"], found.call_args.args[2]), ("be", ["be"]))
+		self.assertEqual(configuration.getTranslationLanguage(), "be")
+		# It was chosen, but the add-on does not have it any more
+		options["language"] = "xx"
+		panel = self.createPanel()
+		self.assertEqual(panel.languageChoice.GetStringSelection(), "xx")
+		self.assertEqual((configuration.getChosenLanguage(), configuration.getTranslationLanguage()), ("", "uk"))
+
+	def test_automatic_language(self):
+		for nvda, windowsLanguage, expected in (
+			("uk", "be_BY", "uk"), ("be", "en_US", "be"), ("ru", "be_BY", "be"), ("en", "uk_UA", "uk"), ("de_CH", "de_CH", "uk"),
+		):
+			state.language, state.windowsLanguage = nvda, windowsLanguage
+			self.assertEqual(module("configuration").getTranslationLanguage(), expected, (nvda, windowsLanguage))
 
 	def test_reminder(self):
 		for interval, kind, indexes in (("never", "window", (0, 1)), ("week", "voice", (6, 0)), ("day", "window", (3, 1))):

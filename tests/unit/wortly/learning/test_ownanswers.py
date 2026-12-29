@@ -124,7 +124,7 @@ class TestFile(AddonTestCase):
 	def test_damaged_answers_are_skipped(self):
 		self.assertEqual(self.storage.loadOwnAnswers().toData(), {})
 		good = {"der Arzt": {"uk": ["медик"]}}
-		self.file.write_text(json.dumps({"format": 1, "answers": {**good, "x": {"uk": [1, ""], "fr": ["y"]}, "z": []}}), encoding="utf-8")
+		self.file.write_text(json.dumps({"format": 1, "answers": {**good, "x": {"uk": [1, ""], "x1": ["y"]}, "z": []}}), encoding="utf-8")
 		self.assertEqual(self.storage.loadOwnAnswers().toData(), good)
 		self.assertEqual(len(list(self.folder.glob("answers.damaged-*.json"))), 1)
 		self.assertEqual(len(errors), 1)
@@ -187,7 +187,7 @@ class TestTraining(TrainerTestCase):
 			[
 				"Wortly 0.1.0, a1/arzt, fieber",
 				"Word: das Fieber",
-				"Exercise: From Ukrainian into German",
+				"Exercise: Translation into German",
 				"Question: температура (підвищена)",
 				"Right answer: das Fieber",
 				"My answer: die Hitze",

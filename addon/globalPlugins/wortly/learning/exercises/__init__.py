@@ -12,11 +12,11 @@ from .base import Check, Exercise, Grade, Question
 from .nouns import ArticleByEar, ArticleTranslation, Plural
 from .sentences import SentenceByEar, SentenceFromWords, SentenceGap
 from .verbs import Conjugation, VerbForms
-from .words import IntoGerman, IntoUkrainian, MissingLetters, WordByEar
+from .words import IntoGerman, FromGerman, MissingLetters, WordByEar
 
 UK_TO_DE = IntoGerman()
 MISSING_LETTERS = MissingLetters(harder=UK_TO_DE)
-DE_TO_UK = IntoUkrainian(harder=MISSING_LETTERS)
+DE_TO_UK = FromGerman(harder=MISSING_LETTERS)
 WORD_BY_EAR = WordByEar()
 ARTICLE_BY_EAR = ArticleByEar()
 ARTICLE_TRANSLATION = ArticleTranslation()

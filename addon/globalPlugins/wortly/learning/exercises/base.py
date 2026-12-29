@@ -94,11 +94,11 @@ class Exercise(ABC):
 	# Whether the exercise only accompanies the learning of a word: there are many questions about each word, so they
 	# take a small part of today's training, wait for the other exercises, and the word is still new after them
 	isSideline = False
-	# Whether the answer is typed in German. If not, i.e. it is in Ukrainian or in digits:
+	# Whether the answer is typed in German. If not, i.e. it is a translation or in digits:
 	# - these questions are the last in a session, so the keyboard layout is changed only once;
 	# - the right answer is spoken with the result instead of being played in German;
 	# - F5 spells getAnswer() instead of getFullAnswer(), which is always German and is played with F3;
-	# - if isTranslation is set too, the own right answer of the user is saved as a Ukrainian translation.
+	# - if isTranslation is set too, the own right answer of the user is saved as a translation.
 	# Override answerLabel, getAnswer(), getRightAnswer() and check() too: by default they are about a German answer
 	isAnswerInGerman = True
 	# Whether another translation may be right: a synonym or an answer that the user saves as a right one.
@@ -306,10 +306,10 @@ class Exercise(ABC):
 		return [Grade(skill, check.match.right, hintCount > 0, isRevealed)]
 
 
-def askInUkrainian(word: Word) -> str:
-	"""Get the Ukrainian text of a question about a German word.
+def getPrompt(word: Word) -> str:
+	"""Get the text of a question about a German word.
 
 	:param word: the word
 	:return: the main translation, with a clarification if there is one
 	"""
-	return f"{word.uk[0]} ({word.hint})" if word.hint else word.uk[0]
+	return f"{word.translations[0]} ({word.hint})" if word.hint else word.translations[0]

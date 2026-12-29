@@ -104,7 +104,7 @@ class Example:
 	def test_interface(self):
 		texts = findTexts()
 		self.assertGreater(len(texts), 200)
-		for language, forms in (("uk", 3), ("de", 2)):
+		for language, forms in (("uk", 3), ("de", 2), ("be", 3)):
 			translations = readTranslations(language)
 			self.assertEqual(set(texts), set(translations), language)
 			for text, plural in texts.items():

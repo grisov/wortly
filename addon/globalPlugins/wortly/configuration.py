@@ -5,6 +5,7 @@
 
 """The name, the summary, the options and the folders of the add-on."""
 
+import gettext
 import os
 from collections.abc import MutableMapping
 from enum import StrEnum
@@ -14,9 +15,13 @@ from typing import Any, cast
 
 import addonHandler
 import config
+import languageHandler
 from configobj.validate import ValidateError
 from logHandler import log
 from NVDAState import WritePaths
+
+from . import translation
+from .learning.wordsets import BASE_LANGUAGE, findLanguages
 
 # The manifest of the add-on has no type annotations
 _addon = cast(Any, addonHandler).getCodeAddon()
@@ -24,6 +29,8 @@ ADDON_NAME: str = _addon.name
 ADDON_SUMMARY: str = _addon.manifest["summary"]
 ADDON_VERSION: str = _addon.manifest["version"]
 
+# The word sets of the add-on
+WORDS_FOLDER = Path(__file__).parent / "words"
 # The limits of the option "newWords"
 MIN_NEW_WORDS = 1
 MAX_NEW_WORDS = 20
@@ -70,6 +77,8 @@ def _getChoiceSpec(values: type[StrEnum], default: StrEnum) -> str:
 
 # The options of the add-on in the NVDA configuration
 confspec: dict[str, str] = {
+	# The language of the add-on and of the translations of the words, empty to choose it automatically
+	"language": 'string(default="")',
 	# The identifier of the German voice, empty to choose it automatically
 	"voice": 'string(default="")',
 	# The voice of the recordings
@@ -93,6 +102,11 @@ confspec: dict[str, str] = {
 	"reminderInterval": _getChoiceSpec(ReminderInterval, ReminderInterval.DAY),
 	"reminderKind": _getChoiceSpec(ReminderKind, ReminderKind.VOICE),
 }
+
+
+def registerOptions() -> None:
+	"""Describe the options to NVDA, before any of them is read."""
+	cast(Any, config.conf).spec[ADDON_NAME] = confspec
 
 
 def getNvdaConfig(section: str) -> MutableMapping[str, Any]:
@@ -126,6 +140,36 @@ def getOption(name: str) -> Any:
 	except ValidateError as error:
 		log.warning(f"The default value of the option {name} is used: {error}")
 		return cast(Any, config.conf).validator.get_default_value(confspec[name])
+
+
+def getChosenLanguage() -> str:
+	"""Get the language chosen in the settings for the add-on: its texts and the translations of the words.
+
+	:return: the code of the language, empty to choose it automatically
+	"""
+	language: str = getOption("language")
+	return language if language in findLanguages(WORDS_FOLDER) else ""
+
+
+def getTranslationLanguage() -> str:
+	"""Get the language into which the words are translated.
+
+	:return: the chosen one, or that of NVDA or Windows; Ukrainian if there are no translations into them
+	"""
+	languages = findLanguages(WORDS_FOLDER)
+	wanted = getChosenLanguage(), languageHandler.getLanguage(), languageHandler.getWindowsLanguage()
+	codes = (language.split("_")[0] for language in wanted)
+	return next((code for code in codes if code in languages), BASE_LANGUAGE)
+
+
+def loadInterfaceTranslations() -> None:
+	"""Use the chosen language for the texts of the add-on. NVDA itself may have no translation into it."""
+	language = getChosenLanguage()
+	if language:
+		folder = Path(_addon.path) / "locale"
+		translation.load(gettext.translation("nvda", folder, [language], fallback=True))
+	else:
+		translation.load(_addon.getTranslationsInstance())
 
 
 def isAddonPendingRemove() -> bool:

@@ -58,7 +58,7 @@ class Flaw(Enum):
 	EXTRA = auto()
 	DIFFERENT = auto()
 	SWAPPED = auto()
-	# A letter of another alphabet, e.g. a Latin "i" in a Ukrainian word: it may look and sound the same
+	# A letter of another alphabet, e.g. a Latin "i" in a Cyrillic word: it may look and sound the same
 	LATIN = auto()
 	CYRILLIC = auto()
 	# The space between the article and the noun is not typed
@@ -153,8 +153,8 @@ def clean(text: str) -> str:
 	return " ".join(unicodedata.normalize("NFC", text).split()).rstrip(TRAILING_PUNCTUATION)
 
 
-def cleanUkrainian(text: str) -> str:
-	"""Prepare a Ukrainian text for comparing: also without stress marks, with one kind of apostrophe and case.
+def cleanTranslation(text: str) -> str:
+	"""Prepare a translation for comparing: also without stress marks, with one kind of apostrophe and case.
 
 	:param text: the typed answer or an expected translation
 	:return: the text to compare
@@ -248,16 +248,16 @@ def _matchBest(typed: str, accepted: dict[str, str]) -> Match:
 	return Match(False, main)
 
 
-def checkUkrainian(answer: str, word: Word) -> Match:
-	"""Check a Ukrainian translation, any of the accepted ones is right, also several of them separated by commas.
+def checkTranslation(answer: str, word: Word) -> Match:
+	"""Check a translation, any of the accepted ones is right, also several of them separated by commas.
 
 	:param answer: the typed answer
 	:param word: the word in question
 	:return: the result, for several translations that of the first wrong one
 	"""
-	accepted = {cleanUkrainian(text): text for text in (*word.uk, *word.ukAlso)}
-	match = _matchBest(cleanUkrainian(answer), accepted)
-	parts = [part for part in map(cleanUkrainian, SEPARATORS.split(answer)) if part]
+	accepted = {cleanTranslation(text): text for text in (*word.translations, *word.translationsAlso)}
+	match = _matchBest(cleanTranslation(answer), accepted)
+	parts = [part for part in map(cleanTranslation, SEPARATORS.split(answer)) if part]
 	if match.right or not 1 < len(parts) <= len(accepted):
 		return match
 	matches = [_matchBest(part, accepted) for part in parts]

@@ -13,7 +13,7 @@ from ..answers import checkPlural
 from ..letters import Message
 from ..pronunciation import Pronunciation, RecordingKind
 from ..wordsets import Word
-from .base import Check, Exercise, Grade, Question, askInUkrainian
+from .base import Check, Exercise, Grade, Question, getPrompt
 
 
 def hasArticleToLearn(word: Word) -> bool:
@@ -106,7 +106,7 @@ class ArticleByEar(_ArticleExercise):
 
 
 class ArticleTranslation(_ArticleExercise):
-	"""A Ukrainian word is spoken, its German translation is typed with the article."""
+	"""The translation of a noun is spoken, the German noun is typed with the article."""
 
 	id = "articleTranslation"
 	isProgressShared = True
@@ -115,8 +115,8 @@ class ArticleTranslation(_ArticleExercise):
 	@property
 	@override
 	def name(self) -> str:
-		# Translators: The name of an exercise: a Ukrainian word is spoken, a German noun is typed with its article
-		return _("Nouns with the article, from Ukrainian")
+		# Translators: The name of an exercise: the translation is spoken, a German noun is typed with its article
+		return _("Nouns with the article, by the translation")
 
 	@property
 	@override
@@ -126,7 +126,7 @@ class ArticleTranslation(_ArticleExercise):
 
 	@override
 	def getText(self, question: Question, puzzle: str) -> Message:
-		translation = askInUkrainian(question.word)
+		translation = getPrompt(question.word)
 		return Message(translation, translation)
 
 
@@ -165,7 +165,7 @@ class Plural(_NounExercise):
 
 	@override
 	def getText(self, question: Question, puzzle: str) -> Message:
-		translation = askInUkrainian(question.word)
+		translation = getPrompt(question.word)
 		return Message(f"{translation}.", f"{translation}. {question.word.full}")
 
 	@override

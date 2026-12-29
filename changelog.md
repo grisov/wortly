@@ -1,3 +1,16 @@
+## Version 0.3.0
+
+### Added
+
+- Belarusian: the translations of all words and example sentences, the interface and the guide. The recordings are only German, as before.
+- The language of the add-on and of the translations can be chosen in the settings. By default it is that of NVDA. The progress is common for all languages.
+- NVDA+I begins today's training. It can be changed in the Input gestures dialog, a gesture assigned there earlier stays.
+
+### Changed
+
+- The questions "любити" (lieben) and "рахунок" (Rechnung) have a clarification.
+- The names of the exercises do not mention Ukrainian any more, for example "Translation into German" instead of "From Ukrainian into German".
+
 ## Version 0.2.0
 
 ### Changed

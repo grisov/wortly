@@ -165,8 +165,8 @@ class TestGerman(unittest.TestCase):
 		findEdits = answers.findEdits
 		with patch.object(answers, "findEdits", findShortEdits):
 			self.assertFalse(self.check("Arzt " * 10000, ARZT)[0].right)
-			self.assertFalse(answers.checkUkrainian("лікар" * 10000, ARZT).right)
-			self.assertFalse(answers.checkUkrainian("лікар " * 5000 + "," + "x" * 5000, ARZT).right)
+			self.assertFalse(answers.checkTranslation("лікар" * 10000, ARZT).right)
+			self.assertFalse(answers.checkTranslation("лікар " * 5000 + "," + "x" * 5000, ARZT).right)
 		self.assertRight("AEAEAE", makeWord("w", "äää", "x"))
 
 	def test_only_an_article_or_nothing_is_wrong(self):
@@ -177,43 +177,43 @@ class TestGerman(unittest.TestCase):
 class TestUkrainian(unittest.TestCase):
 	def test_any_translation_in_any_case(self):
 		for answer in ("лікар", "Доктор", " ЛІКАР. ", "лі\u0301кар"):
-			self.assertTrue(answers.checkUkrainian(answer, ARZT).right, answer)
+			self.assertTrue(answers.checkTranslation(answer, ARZT).right, answer)
 
 	def test_letters_with_marks_are_kept(self):
 		word = makeWord("w", "Joghurt", "йогурт", "їжа")
-		self.assertTrue(answers.checkUkrainian("и\u0306огурт", word).right)
-		self.assertFalse(answers.checkUkrainian("иогурт", word).right)
-		self.assertFalse(answers.checkUkrainian("іжа", word).right)
+		self.assertTrue(answers.checkTranslation("и\u0306огурт", word).right)
+		self.assertFalse(answers.checkTranslation("иогурт", word).right)
+		self.assertFalse(answers.checkTranslation("іжа", word).right)
 
 	def test_apostrophes(self):
 		word = makeWord("w", "Gesundheit", "здоров’я")
 		for apostrophe in "'’ʼ‘`´":
-			self.assertTrue(answers.checkUkrainian(f"здоров{apostrophe}я", word).right, apostrophe)
-		self.assertFalse(answers.checkUkrainian("здоровя", word).right)
+			self.assertTrue(answers.checkTranslation(f"здоров{apostrophe}я", word).right, apostrophe)
+		self.assertFalse(answers.checkTranslation("здоровя", word).right)
 
 	def test_mistake_in_the_closest_translation(self):
-		match = answers.checkUkrainian("дктор", ARZT)
+		match = answers.checkTranslation("дктор", ARZT)
 		self.assertEqual((match.expected, match.edits[0].flaw, match.edits[0].expected), ("доктор", Flaw.MISSING, "о"))
 
 	def test_several_translations(self):
 		for answer in ("лікар, доктор", "Доктор,лікар.", "лікар; доктор", "лікар / доктор", "лікар,"):
-			self.assertTrue(answers.checkUkrainian(answer, ARZT).right, answer)
-		match = answers.checkUkrainian("лікар, дктор", ARZT)
+			self.assertTrue(answers.checkTranslation(answer, ARZT).right, answer)
+		match = answers.checkTranslation("лікар, дктор", ARZT)
 		self.assertEqual((match.right, match.expected, len(match.edits)), (False, "доктор", 1))
-		self.assertFalse(answers.checkUkrainian("лікар, стіл", ARZT).right)
-		self.assertFalse(answers.checkUkrainian("лікар, стіл, доктор", ARZT).right)
-		self.assertFalse(answers.checkUkrainian(",", ARZT).right)
+		self.assertFalse(answers.checkTranslation("лікар, стіл", ARZT).right)
+		self.assertFalse(answers.checkTranslation("лікар, стіл, доктор", ARZT).right)
+		self.assertFalse(answers.checkTranslation(",", ARZT).right)
 
 	def test_latin_letter(self):
-		edits = answers.checkUkrainian("лiкар", ARZT).edits
+		edits = answers.checkTranslation("лiкар", ARZT).edits
 		self.assertEqual([(e.flaw, e.position, e.expected) for e in edits], [(Flaw.LATIN, 2, "і")])
 
 	def test_rare_translation(self):
-		word = makeWord("w", "Freund", "друг", ukAlso=("товариш",))
-		self.assertTrue(answers.checkUkrainian("Товариш", word).right)
-		self.assertTrue(answers.checkUkrainian("друг, товариш", word).right)
-		self.assertEqual(answers.checkUkrainian("товарш", word).expected, "товариш")
-		self.assertEqual(answers.checkUkrainian("стіл", word).expected, "друг")
+		word = makeWord("w", "Freund", "друг", translationsAlso=("товариш",))
+		self.assertTrue(answers.checkTranslation("Товариш", word).right)
+		self.assertTrue(answers.checkTranslation("друг, товариш", word).right)
+		self.assertEqual(answers.checkTranslation("товарш", word).expected, "товариш")
+		self.assertEqual(answers.checkTranslation("стіл", word).expected, "друг")
 
 
 class TestVerbs(unittest.TestCase):

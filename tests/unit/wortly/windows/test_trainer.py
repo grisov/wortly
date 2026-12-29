@@ -81,7 +81,7 @@ class TrainerTestCase(AddonTestCase):
 
 class TestRepeatedQuestion(TrainerTestCase):
 	def test_exercise_is_named_only_in_the_daily_training(self):
-		names = {exercises.WORD_BY_EAR: "Dictation.", exercises.ARTICLE_BY_EAR: "Dictation with the article.", exercises.DE_TO_UK: "Into Ukrainian."}
+		names = {exercises.WORD_BY_EAR: "Dictation.", exercises.ARTICLE_BY_EAR: "Dictation with the article.", exercises.DE_TO_UK: "From German."}
 		for exercise, name in names.items():
 			self.start(exercise, ARZT, FIEBER, isDaily=True)
 			for _number in range(2):
@@ -281,7 +281,7 @@ class TestFeedback(TrainerTestCase):
 
 	def test_letter_of_another_alphabet(self):
 		self.start(exercises.DE_TO_UK, ARZT)
-		self.assertIn("Latin keyboard layout: letter 2 must be the Ukrainian і.", self.answer("лiкар")[0])
+		self.assertIn("Latin keyboard layout: letter 2 must be the Cyrillic і.", self.answer("лiкар")[0])
 		self.start(exercises.UK_TO_DE, ARZT)
 		self.assertIn("Cyrillic keyboard layout: letter 1 must be the German a.", self.answer("\u0410rzt")[0])
 
@@ -376,7 +376,7 @@ class TestFeedback(TrainerTestCase):
 		self.assertEqual(self.answer("Arzt"), ("Right.", "Right.", ["der Arzt"]))
 
 	def test_rare_translation_is_not_told(self):
-		word = makeWord("w", "Freund", "друг", "приятель", article=("der",), ukAlso=("товариш",))
+		word = makeWord("w", "Freund", "друг", "приятель", article=("der",), translationsAlso=("товариш",))
 		for answer, expected in (
 			("товариш", "Right."),
 			("стіл", "Wrong. The right answer: друг, приятель"),
@@ -499,7 +499,7 @@ class TestCorrection(TrainerTestCase):
 
 	def test_missing_word(self):
 		"""The right answer is told with the sentence, so the message tells that only the word is to be typed."""
-		word = replace(HELFEN, de="Sprache", type="noun", article=("die",), example={"de": "Ich lerne Sprachen.", "uk": "Я вчу мови.", "form": "Sprachen"})
+		word = replace(HELFEN, de="Sprache", type="noun", article=("die",), example={"de": "Ich lerne Sprachen.", "translation": "Я вчу мови.", "form": "Sprachen"})
 		speech, braille, played = self.startMistake(exercises.SENTENCE_GAP, word)
 		self.assertEqual(speech, "Wrong. Type the right answer, the missing word:")
 		self.assertTrue(braille.endswith("the missing word: Sprachen. Ich lerne Sprachen."), braille)

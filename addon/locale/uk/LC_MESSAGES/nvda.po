@@ -107,21 +107,21 @@ msgstr "Сьогодні в цій вправі немає слів для по�
 msgid "&Practise"
 msgstr "&Тренуватися"
 
-#. Translators: The name of an exercise: a Ukrainian word is spoken, its German translation is typed
-msgid "From Ukrainian into German"
-msgstr "З української на німецьку"
+#. Translators: The name of an exercise: the translation of a word is spoken, the German word is typed
+msgid "Translation into German"
+msgstr "Переклад німецькою"
 
-#. Translators: The name of an exercise: a German word is played, its Ukrainian translation is typed
-msgid "From German into Ukrainian, by ear"
-msgstr "З німецької на українську, на слух"
+#. Translators: The name of an exercise: a German word is played, its translation is typed
+msgid "Translation from German, by ear"
+msgstr "Переклад з німецької, на слух"
 
 #. Translators: The name of an exercise: a German noun is played, it is typed with its article
 msgid "Nouns with the article, by ear"
 msgstr "Іменники з артиклем, на слух"
 
-#. Translators: The name of an exercise: a Ukrainian word is spoken, a German noun is typed with its article
-msgid "Nouns with the article, from Ukrainian"
-msgstr "Іменники з артиклем, з української"
+#. Translators: The name of an exercise: the translation is spoken, a German noun is typed with its article
+msgid "Nouns with the article, by the translation"
+msgstr "Іменники з артиклем, за перекладом"
 
 #. Translators: The name of an exercise: a Ukrainian word and the German one with gaps instead of some letters
 msgid "Missing letters"
@@ -156,9 +156,9 @@ msgstr "Заповнено ще один пропуск: {text}"
 msgid "gap"
 msgstr "пропуск"
 
-#. Translators: The label of the field where the Ukrainian translation of a German word is typed
-msgid "&Answer in Ukrainian:"
-msgstr "&Відповідь українською:"
+#. Translators: The label of the field where the translation of a German word is typed
+msgid "&Answer, the translation:"
+msgstr "&Відповідь, переклад:"
 
 #. Translators: The label of the field where a German noun is typed with its article
 msgid "&Answer, article and noun:"
@@ -193,6 +193,10 @@ msgstr "у умлаут"
 #. Translators: The name of the German letter ß
 msgid "eszett"
 msgstr "есцет"
+
+#. Translators: The name of the Belarusian letter ў, it sounds like the usual u
+msgid "short u"
+msgstr "у нескладове"
 
 #. Translators: The name of the space character in the explanation of a mistake
 msgid "space"
@@ -248,11 +252,10 @@ msgid ""
 "Wrong letter: {expected} is needed instead of {typed}, letter {position}."
 msgstr "Неправильна літера: потрібно {expected} замість {typed}, літера {position}."
 
-#. Translators: A mistake in a Ukrainian word: a Latin letter is typed, it may look the same, e.g. i
+#. Translators: A mistake in a translation: a Latin letter is typed, it may look the same, e.g. i
 #, python-brace-format
-msgid ""
-"Latin keyboard layout: letter {position} must be the Ukrainian {expected}."
-msgstr "Латинська розкладка: літера {position} має бути українською {expected}."
+msgid "Latin keyboard layout: letter {position} must be the Cyrillic {expected}."
+msgstr "Латинська розкладка: літера {position} має бути кириличною {expected}."
 
 #. Translators: A mistake in a German word: a Cyrillic letter is typed, it may look the same, e.g. a
 #, python-brace-format
@@ -549,9 +552,10 @@ msgstr "{part}: потрібно {right} замість {typed}."
 msgid "Questions left: {remaining}. Right: {right}. Mistakes: {mistakes}."
 msgstr "Залишилося запитань: {remaining}. Правильно: {right}. Помилок: {mistakes}."
 
+#. Brief changelog for this version
 #. Translators: what's new content for the add-on version to be shown in the add-on store
-msgid "The example sentences are played with the recorded female and male voices."
-msgstr "Приклади речень звучать записаними жіночим і чоловічим голосами."
+msgid "Belarusian: the interface, the guide and the translations of all words and sentences. The language can be chosen in the settings."
+msgstr "Білоруська мова: інтерфейс, інструкція та переклади всіх слів і речень. Мову можна вибрати в налаштуваннях."
 
 #. Translators: The button that shows the words of the chosen set
 msgid "&Get to know the words"
@@ -701,9 +705,9 @@ msgstr "Сьогоднішнє тренування"
 msgid "Conjugation"
 msgstr "Відмінювання"
 
-#. Translators: The short name of an exercise: the Ukrainian translation is typed
-msgid "Into Ukrainian"
-msgstr "Українською"
+#. Translators: The short name of an exercise: the translation of a German word is typed
+msgid "From German"
+msgstr "З німецької"
 
 #. Translators: The short name of an exercise: the German translation is typed
 msgid "Into German"
@@ -811,6 +815,15 @@ msgstr "{title}: розпочато {started} з {total}, вивчено {learne
 #. Translators: A check box in the settings panel
 msgid "Check for &updates once a day"
 msgstr "&Щодня перевіряти оновлення"
+
+#. Translators: The first item in the list of languages of the add-on: the same language as in NVDA
+msgid "Automatic, as in NVDA"
+msgstr "Автоматично, як у NVDA"
+
+#. Translators: The label of the list in the settings panel with the languages of the add-on:
+#. its texts and the translations of the words
+msgid "Lan&guage of Wortly and of the translations:"
+msgstr "&Мова Wortly і перекладів:"
 
 #. Translators: The title of the window that offers a newer version of the add-on
 #. Translators: The title of the window with the progress of the update

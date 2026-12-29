@@ -20,7 +20,7 @@ if REAL_WX:
 exercises, Message = module("exercises"), module("letters").Message
 answers, words = module("answers"), module("texts.words")
 Storage = module("storage").Storage
-KOMMEN = makeWord("kommen", "kommen", "приходити", example={"de": "Der Arzt kommt gleich.", "uk": "Лікар зараз прийде."})
+KOMMEN = makeWord("kommen", "kommen", "приходити", example={"de": "Der Arzt kommt gleich.", "translation": "Лікар зараз прийде."})
 
 
 class TestExercises(unittest.TestCase):
@@ -112,7 +112,7 @@ class GapInSentence(exercises.Exercise):
 
 	def getText(self, question, puzzle):
 		sentence = question.word.example["de"]
-		return Message(question.word.example["uk"], sentence.replace(self.getAnswer(question), "..."))
+		return Message(question.word.example["translation"], sentence.replace(self.getAnswer(question), "..."))
 
 	def getAnswer(self, question):
 		return self.findForm(question.word)
@@ -140,13 +140,13 @@ class TimeByEar(exercises.Exercise):
 		return module("pronunciation").Pronunciation(question.word.de)
 
 	def getAnswer(self, question):
-		return question.word.uk[0]
+		return question.word.translations[0]
 
 	def getRightAnswer(self, question):
-		return question.word.uk[0]
+		return question.word.translations[0]
 
 	def check(self, question, answer):
-		return module("exercises.base").Check(answers.checkUkrainian(answer, question.word))
+		return module("exercises.base").Check(answers.checkTranslation(answer, question.word))
 
 
 class RegisteredMixin:

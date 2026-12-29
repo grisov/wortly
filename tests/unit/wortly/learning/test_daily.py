@@ -191,7 +191,7 @@ class TestPlan(DailyTestCase):
 					session = Session(plan.choose("s", 40, 7), self.progress, self.clock)
 					asked.append(session.exercise)
 					isUkrainian = session.exercise is exercises.DE_TO_UK
-					self.assertTrue(session.check(word.uk[0] if isUkrainian else session.question.fullAnswer).right)
+					self.assertTrue(session.check(word.translations[0] if isUkrainian else session.question.fullAnswer).right)
 					self.assertEqual(self.plan(wordSet).due, ())
 			self.assertEqual(asked[:3], [exercise, exercises.DE_TO_UK, exercises.MISSING_LETTERS])
 			self.assertLessEqual({*daily.getPath(word), exercise}, {*asked})
@@ -274,7 +274,7 @@ class TestPlan(DailyTestCase):
 		self.assertEqual(self.due(wordSet), [("s", "neu", exercises.WORD_BY_EAR)])
 
 	def test_missing_word_with_mistakes_waits_for_the_repetitions(self):
-		word = replace(NEU, example={"de": "Das ist neu.", "uk": "Це нове."})
+		word = replace(NEU, example={"de": "Das ist neu.", "translation": "Це нове."})
 		wordSet, gap = makeSet("s", word), exercises.SENTENCE_GAP
 		self.enterContext(patch.object(daily, "EXERCISES", [*KNOWN, gap]))
 		for skill in ("uk2de", "wordByEar"):

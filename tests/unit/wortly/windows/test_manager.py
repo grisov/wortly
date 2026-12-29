@@ -5,11 +5,12 @@
 
 """The windows with the real wxPython, never shown on the screen."""
 
+import sys
 import types
 import unittest
 from dataclasses import replace
 from datetime import timedelta
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from wortlySupport import REAL_CONFIGOBJ, REAL_WX, WORDS_DIR, delayed, dialogAnswers, dialogs, errors, finishSpeaking, module, options, pump, refreshed, runDelayed, spoken, state
 from wortlySupport.case import AddonTestCase, FakeAudio, loadTranslations
@@ -214,14 +215,14 @@ class TestWindows(WindowTestCase):
 			self.answerRight()
 		self.assertEqual(
       [item[0] for item in seen], [
-       "&Answer in German:", "&Answer in German:", "&Answer, present, preterite and perfect:", "&Answer in Ukrainian:",
+       "&Answer in German:", "&Answer in German:", "&Answer, present, preterite and perfect:", "&Answer, the translation:",
       ],
   )
 		self.assertEqual(counts, [0, 0, 1, 2])
 		texts = [item for sequence in spoken for item in sequence if isinstance(item, str)]
 		self.assertTrue(next(text for text in texts if "4 questions" in text).endswith("Into German. лікар"))
 		self.assertTrue(any(text.startswith("Three forms. ") for text in texts))
-		self.assertIn("Into Ukrainian.", [text.strip() for text in texts])
+		self.assertIn("From German.", [text.strip() for text in texts])
 		self.assertIsInstance(self.window, windows.SummaryDialog)
 		self.assertEqual((options["exercise"], options["wordSet"]), ("plural", "a1/arzt"))
 		history = (self.folder / "history.jsonl").read_text(encoding="utf-8")
@@ -553,7 +554,7 @@ class TestWindows(WindowTestCase):
 			trained = self.window
 			self.press(wx.WXK_RETURN)
 			for _number in range(2):
-				trained.answerField.SetValue(trained._trainer._session.word.uk[0])
+				trained.answerField.SetValue(trained._trainer._session.word.translations[0])
 				self.press(wx.WXK_RETURN)
 				self.press(wx.WXK_RETURN)
 			last = voices[-1]
@@ -576,14 +577,16 @@ class TestWindows(WindowTestCase):
 		self.assertEqual(len(set(keys)), len(keys), labels)
 
 	def test_access_keys_are_unique_in_every_window(self):
-		ukrainian, german = loadTranslations("uk"), loadTranslations("de")
+		ukrainian, german, belarusian = map(loadTranslations, ("uk", "de", "be"))
 		for close, translate in (
 			("&Close", str),
 			("&Закрити", lambda text: ukrainian.get(text, text)),
 			("&Schließen", lambda text: german.get(text, text)),
+			("&Close", lambda text: belarusian.get(text, text)),
+			("&Закрыть", lambda text: belarusian.get(text, text)),
 		):
 			translations = types.SimpleNamespace(gettext=translate, ngettext=lambda one, many, count: one if count == 1 else many)
-			with patch.object(module("translation"), "_translations", translations):
+			with patch.object(sys.modules["addonHandler"].getCodeAddon(), "getTranslationsInstance", lambda translations=translations: translations):
 				self.browse()
 				self.assertUniqueAccessKeys(close)
 				self.window.Close()
@@ -819,7 +822,7 @@ class TestWindows(WindowTestCase):
 				file.unlink()
 		self.manager._browse(next(item for item in windows.loadWordSets(windows.WORDS_FOLDER)[0] if item.id == "a1/arzt"), exercises.DE_TO_UK)
 		described = next(item for item in self.window._wordSet.words if item.id == word.id)
-		self.assertIn("моє слово", described.ukAlso)
+		self.assertIn("моє слово", described.translationsAlso)
 
 	def test_lost_progress_is_restored_and_told_once(self):
 		self.startTraining(newWords=1)
@@ -841,6 +844,25 @@ class TestWindows(WindowTestCase):
 		for language, title in (("uk", "У лікаря"), ("de", "Beim Arzt"), ("de_CH", "Beim Arzt"), ("en", "У лікаря")):
 			state.language = language
 			self.assertEqual(windows.getSetTitle(wordSet), title)
+		options["language"], state.language = "be", "de"
+		translated = windows.loadWordSets(windows.WORDS_FOLDER, "be")[0][0]
+		self.assertEqual(windows.getSetTitle(translated), translated.title["be"])
+
+	def test_words_are_in_the_chosen_language(self):
+		options["language"] = "be"
+		self.manager.open()
+		self.assertEqual({item.language for item in self.window._wordSets}, {"be"})
+
+	def test_texts_are_in_the_language_of_the_active_profile(self):
+		"""The language may change without the settings panel, with the profile of NVDA."""
+		translations = MagicMock()
+		options["language"] = "be"
+		with (
+			patch.object(module("translation"), "_translations"),
+			patch.object(module("configuration").gettext, "translation", return_value=translations),
+		):
+			self.assertTrue(self.manager._prepare())
+			self.assertIs(module("translation")._translations, translations)
 
 	def test_no_word_sets(self):
 		with patch.object(windows, "WORDS_FOLDER", self.folder):

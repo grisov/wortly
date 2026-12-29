@@ -14,7 +14,7 @@ from ..conjugation import PERSONS, Tense, conjugate, getPrincipalParts, joinPrin
 from ..letters import Message
 from ..pronunciation import Pronunciation, RecordingKind
 from ..wordsets import Word
-from .base import Check, Exercise, Question, askInUkrainian
+from .base import Check, Exercise, Question, getPrompt
 
 
 def isIrregular(verb: Word) -> bool:
@@ -142,7 +142,7 @@ class Conjugation(_VerbExercise):
 			# Translators: The German pronouns "sie, Sie", spoken in a question about a verb
 			_("they or polite you"),
 		)[question.variant]
-		translation, shownPerson = askInUkrainian(question.word), PERSONS[question.variant]
+		translation, shownPerson = getPrompt(question.word), PERSONS[question.variant]
 		return Message(
 			f"{translation}. {spokenTense}, {spokenPerson}.",
 			f"{translation}. {question.word.de}, {shownTense}, {shownPerson}",
@@ -203,7 +203,7 @@ class VerbForms(_VerbExercise):
 
 	@override
 	def getText(self, question: Question, puzzle: str) -> Message:
-		translation = askInUkrainian(question.word)
+		translation = getPrompt(question.word)
 		return Message(f"{translation}.", f"{translation}. {question.word.de}")
 
 	@override

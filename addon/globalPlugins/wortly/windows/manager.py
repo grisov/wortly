@@ -8,13 +8,20 @@
 from collections.abc import Callable, Sequence
 from dataclasses import replace
 from datetime import date, datetime, timedelta
-from pathlib import Path
 
 import wx
 from gui.message import DialogType, MessageDialog, ReturnCode
 from logHandler import log
 
-from ..configuration import ADDON_SUMMARY, getAddonConfig, getDataFolder, getOption
+from ..configuration import (
+	ADDON_SUMMARY,
+	WORDS_FOLDER,
+	getAddonConfig,
+	getDataFolder,
+	getOption,
+	getTranslationLanguage,
+	loadInterfaceTranslations,
+)
 from ..learning.daily import DailyPlan
 from ..learning.exercises import EXERCISES, Exercise, Question
 from ..learning.overview import HARD_WORDS_DAYS, Overview, readHistory
@@ -36,9 +43,6 @@ from .summary import SummaryDialog
 from .trainer import Trainer
 from .training import TrainingDialog
 from .words import WordsDialog
-
-# The word sets of the add-on
-WORDS_FOLDER = Path(__file__).parents[1] / "words"
 
 
 class WindowManager:
@@ -67,7 +71,9 @@ class WindowManager:
 		if self._window:
 			self._window.Raise()
 			return False
-		wordSets, errors = loadWordSets(WORDS_FOLDER)
+		# The profile of NVDA, and the language with it, may have changed
+		loadInterfaceTranslations()
+		wordSets, errors = loadWordSets(WORDS_FOLDER, getTranslationLanguage())
 		for error in errors:
 			log.error(error)
 		if not wordSets:
@@ -151,7 +157,7 @@ class WindowManager:
 
 		:return: the number of words to be repeated and of new ones
 		"""
-		wordSets, _errors = loadWordSets(WORDS_FOLDER)
+		wordSets, _errors = loadWordSets(WORDS_FOLDER, getTranslationLanguage())
 		if not wordSets:
 			return 0, 0
 		plan = DailyPlan.create(self._storage.load(), wordSets, date.today())

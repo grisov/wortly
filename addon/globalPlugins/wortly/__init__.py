@@ -4,14 +4,12 @@
 # See the file COPYING for more details.
 
 """Helps to learn German words with flashcards and spaced repetition:
-speaks a word in Ukrainian or plays it in German and checks the answer typed by the user.
+speaks the translation of a word or plays it in German and checks the answer typed by the user.
 """
 
 from collections.abc import Callable
 from typing import Any, cast, override
 
-import addonHandler
-import config
 import globalPluginHandler
 import wx
 from globalVars import appArgs
@@ -20,18 +18,18 @@ from inputCore import InputGesture
 from logHandler import log
 from scriptHandler import script
 
-from . import translation
 from .background.downloader import RecordingsDownloader
 from .background.reminder import Reminder
 from .background.updater import Updater
-from .configuration import ADDON_NAME, ADDON_SUMMARY, confspec
+from .configuration import ADDON_SUMMARY, loadInterfaceTranslations, registerOptions
 from .translation import _
 from .windows.base import getMainFrame
 from .windows.manager import WindowManager
 from .windows.settings import WortlySettingsPanel
 
 # The texts are translated only when they are used, so the modules above may be imported before this
-translation.load(cast(Any, addonHandler).getCodeAddon().getTranslationsInstance())
+registerOptions()
+loadInterfaceTranslations()
 
 
 def disableInSecureMode[PluginT: type[globalPluginHandler.GlobalPlugin]](decoratedCls: PluginT) -> PluginT:
@@ -70,7 +68,6 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 	def __init__(self, *args: Any, **kwargs: Any) -> None:
 		"""Initialize the add-on when NVDA starts or the plugins are reloaded."""
 		super().__init__(*args, **kwargs)
-		cast(Any, config.conf).spec[ADDON_NAME] = confspec
 		self._windows = WindowManager()
 		self._updater = Updater(self._windows)
 		self._downloader = RecordingsDownloader(self._windows)
@@ -127,7 +124,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		wx.CallAfter(self._windows.open)
 
 	# Translators: The name of the command in the NVDA input gestures dialog
-	@describeScript(_("Start today's training of Wortly"))
+	@describeScript(_("Start today's training of Wortly"), gesture="kb:NVDA+i")
 	def script_startDailyTraining(self, gesture: InputGesture) -> None:
 		"""Begin today's training without the start dialog."""
 		wx.CallAfter(self._windows.startDaily)

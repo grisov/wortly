@@ -120,7 +120,7 @@ class _WholeSentence(_SentenceExercise):
 
 
 class SentenceGap(_SentenceExercise):
-	"""The Ukrainian translation of a sentence is spoken, the German one is played without the word, which is typed."""
+	"""The translation of a sentence is spoken, the German one is played without the word, which is typed."""
 
 	id = "sentenceGap"
 	skills = ("sentenceGap",)
@@ -171,7 +171,7 @@ class SentenceGap(_SentenceExercise):
 	def getText(self, question: Question, puzzle: str) -> Message:
 		"""Tell the translation and the place of the gap: a pause may not be heard, e.g. at the beginning."""
 		word = question.word
-		places, translation = findForm(word), word.example["uk"]
+		places, translation = findForm(word), word.example["translation"]
 		# Translators: Spoken in the question with a German sentence. {places} is the number of the missing word
 		# in the sentence, or two numbers for a verb of two parts, {total} is the number of all words
 		template = ngettext(
@@ -290,7 +290,7 @@ class SentenceFromWords(_WholeSentence):
 
 	@override
 	def getText(self, question: Question, puzzle: str) -> Message:
-		translation = question.word.example["uk"]
+		translation = question.word.example["translation"]
 		# Translators: Spoken before the words of a German sentence are played in a random order
 		return Message(f"{translation} {_('The first word is in its place.')}", f"{translation} {puzzle}")
 

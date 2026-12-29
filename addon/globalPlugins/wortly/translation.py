@@ -15,7 +15,7 @@ _translations = NullTranslations()
 
 
 def load(translations: NullTranslations) -> None:
-	"""Use the translations of the add-on into the language of NVDA. Until then the texts are in English.
+	"""Use the translations of the add-on into the language of NVDA or the chosen one. Until then the texts are in English.
 
 	:param translations: the translations
 	"""

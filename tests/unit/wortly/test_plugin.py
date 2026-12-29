@@ -50,6 +50,7 @@ class TestPlugin(AddonTestCase):
 		self.addCleanup(plugin.terminate)
 		self.assertEqual(addon.GlobalPlugin.script_openWortly.__doc__, "Open Wortly")
 		self.assertEqual(addon.GlobalPlugin.script_openWortly.gesture, "kb:NVDA+w")
+		self.assertEqual(addon.GlobalPlugin.script_startDailyTraining.gesture, "kb:NVDA+i")
 		with (
 			patch.object(sys.modules["wx"], "CallAfter", lambda function: function()),
 			patch.object(plugin._windows, "open") as opened,

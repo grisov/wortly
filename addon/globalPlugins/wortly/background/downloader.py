@@ -16,6 +16,7 @@ from logHandler import log
 from ..configuration import (
 	ADDON_SUMMARY,
 	ADDON_VERSION,
+	WORDS_FOLDER,
 	DownloadMode,
 	getAddonConfig,
 	getDataFolder,
@@ -27,7 +28,7 @@ from ..learning.wordsets import loadWordSets
 from ..storage import TimeFile, canSaveFiles
 from ..translation import _, ngettext
 from ..windows.base import getMainFrame
-from ..windows.manager import WORDS_FOLDER, WindowManager
+from ..windows.manager import WindowManager
 from ..windows.offers import DownloadDialog, ProgressDialog
 from .archives import downloadAll, getUpdateTime, selectOutdated
 from .releases import RecordingsArchive, findArchives

@@ -103,21 +103,21 @@ msgstr "In dieser Übung gibt es heute nichts zu wiederholen. Möchten Sie trotz
 msgid "&Practise"
 msgstr "Ü&ben"
 
-#. Translators: The name of an exercise: a Ukrainian word is spoken, its German translation is typed
-msgid "From Ukrainian into German"
-msgstr "Vom Ukrainischen ins Deutsche"
+#. Translators: The name of an exercise: the translation of a word is spoken, the German word is typed
+msgid "Translation into German"
+msgstr "Übersetzung ins Deutsche"
 
-#. Translators: The name of an exercise: a German word is played, its Ukrainian translation is typed
-msgid "From German into Ukrainian, by ear"
-msgstr "Vom Deutschen ins Ukrainische, nach Gehör"
+#. Translators: The name of an exercise: a German word is played, its translation is typed
+msgid "Translation from German, by ear"
+msgstr "Übersetzung aus dem Deutschen, nach Gehör"
 
 #. Translators: The name of an exercise: a German noun is played, it is typed with its article
 msgid "Nouns with the article, by ear"
 msgstr "Substantive mit Artikel, nach Gehör"
 
-#. Translators: The name of an exercise: a Ukrainian word is spoken, a German noun is typed with its article
-msgid "Nouns with the article, from Ukrainian"
-msgstr "Substantive mit Artikel, aus dem Ukrainischen"
+#. Translators: The name of an exercise: the translation is spoken, a German noun is typed with its article
+msgid "Nouns with the article, by the translation"
+msgstr "Substantive mit Artikel, nach der Übersetzung"
 
 #. Translators: The name of an exercise: a Ukrainian word and the German one with gaps instead of some letters
 msgid "Missing letters"
@@ -152,9 +152,9 @@ msgstr "Eine weitere Lücke ist gefüllt: {text}"
 msgid "gap"
 msgstr "Lücke"
 
-#. Translators: The label of the field where the Ukrainian translation of a German word is typed
-msgid "&Answer in Ukrainian:"
-msgstr "&Antwort auf Ukrainisch:"
+#. Translators: The label of the field where the translation of a German word is typed
+msgid "&Answer, the translation:"
+msgstr "&Antwort, die Übersetzung:"
 
 #. Translators: The label of the field where a German noun is typed with its article
 msgid "&Answer, article and noun:"
@@ -187,6 +187,10 @@ msgstr "ü"
 #. Translators: The name of the German letter ß
 msgid "eszett"
 msgstr "Eszett"
+
+#. Translators: The name of the Belarusian letter ў, it sounds like the usual u
+msgid "short u"
+msgstr "kurzes u"
 
 #. Translators: The name of the space character in the explanation of a mistake
 msgid "space"
@@ -241,10 +245,10 @@ msgstr "Überflüssiger Buchstabe: {typed}, Buchstabe {position}."
 msgid "Wrong letter: {expected} is needed instead of {typed}, letter {position}."
 msgstr "Falscher Buchstabe: {expected} statt {typed}, Buchstabe {position}."
 
-#. Translators: A mistake in a Ukrainian word: a Latin letter is typed, it may look the same, e.g. i
+#. Translators: A mistake in a translation: a Latin letter is typed, it may look the same, e.g. i
 #, python-brace-format
-msgid "Latin keyboard layout: letter {position} must be the Ukrainian {expected}."
-msgstr "Lateinische Tastaturbelegung: Buchstabe {position} muss das ukrainische {expected} sein."
+msgid "Latin keyboard layout: letter {position} must be the Cyrillic {expected}."
+msgstr "Lateinische Tastaturbelegung: Buchstabe {position} muss das kyrillische {expected} sein."
 
 #. Translators: A mistake in a German word: a Cyrillic letter is typed, it may look the same, e.g. a
 #, python-brace-format
@@ -536,9 +540,10 @@ msgstr "{part}: {right} statt {typed}."
 msgid "Questions left: {remaining}. Right: {right}. Mistakes: {mistakes}."
 msgstr "Verbleibende Fragen: {remaining}. Richtig: {right}. Fehler: {mistakes}."
 
+#. Brief changelog for this version
 #. Translators: what's new content for the add-on version to be shown in the add-on store
-msgid "The example sentences are played with the recorded female and male voices."
-msgstr "Die Beispielsätze werden mit der aufgenommenen Frauen- und Männerstimme abgespielt."
+msgid "Belarusian: the interface, the guide and the translations of all words and sentences. The language can be chosen in the settings."
+msgstr "Belarussisch: die Oberfläche, die Anleitung und die Übersetzungen aller Wörter und Sätze. Die Sprache kann in den Einstellungen gewählt werden."
 
 #. Translators: The button that shows the words of the chosen set
 msgid "&Get to know the words"
@@ -683,9 +688,9 @@ msgstr "Heutiges Training"
 msgid "Conjugation"
 msgstr "Konjugation"
 
-#. Translators: The short name of an exercise: the Ukrainian translation is typed
-msgid "Into Ukrainian"
-msgstr "Auf Ukrainisch"
+#. Translators: The short name of an exercise: the translation of a German word is typed
+msgid "From German"
+msgstr "Aus dem Deutschen"
 
 #. Translators: The short name of an exercise: the German translation is typed
 msgid "Into German"
@@ -790,6 +795,15 @@ msgstr "{title}: {started} von {total} begonnen, {learned} gelernt"
 #. Translators: A check box in the settings panel
 msgid "Check for &updates once a day"
 msgstr "Einmal täglich nach Akt&ualisierungen suchen"
+
+#. Translators: The first item in the list of languages of the add-on: the same language as in NVDA
+msgid "Automatic, as in NVDA"
+msgstr "Automatisch, wie in NVDA"
+
+#. Translators: The label of the list in the settings panel with the languages of the add-on:
+#. its texts and the translations of the words
+msgid "Lan&guage of Wortly and of the translations:"
+msgstr "S&prache von Wortly und der Übersetzungen:"
 
 #. Translators: The title of the window that offers a newer version of the add-on
 #. Translators: The title of the window with the progress of the update

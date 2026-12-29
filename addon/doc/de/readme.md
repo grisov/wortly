@@ -1,13 +1,13 @@
 # Wortly
 
 * Autor: Oleksandr Gryshchenko
-* Version: 0.2.0
+* Version: 0.3.0
 * NVDA-Kompatibilität: 2026.3 und neuer
 * Download: [Versionen der Erweiterung][1]
 
-Wortly hilft blinden und sehbehinderten Menschen, mit NVDA deutsche Wörter zu lernen. Die Erweiterung spricht ein Wort auf Ukrainisch oder spielt es auf Deutsch ab, und Sie geben die Antwort ein. Das Lernen beruht auf Karteikarten und zeitlich verteilter Wiederholung: Wörter, bei denen Sie Fehler machen, kommen häufiger wieder, und gut bekannte Wörter seltener.
+Wortly hilft blinden und sehbehinderten Menschen, mit NVDA deutsche Wörter zu lernen. Die Erweiterung spricht die Übersetzung eines Wortes oder spielt das Wort auf Deutsch ab, und Sie geben die Antwort ein. Das Lernen beruht auf Karteikarten und zeitlich verteilter Wiederholung: Wörter, bei denen Sie Fehler machen, kommen häufiger wieder, und gut bekannte Wörter seltener.
 
-Die Erweiterung enthält 19 Lernsets mit insgesamt 444 Einträgen. Die Übersetzungen der Wörter sind auf Ukrainisch.
+Die Erweiterung enthält 19 Lernsets mit insgesamt 444 Einträgen. Die Wörter und Sätze sind ins Ukrainische und ins Belarussische übersetzt.
 
 ## Installation
 1. Laden Sie die Datei mit der Endung `.nvda-addon` von der [Seite mit den Versionen][1] herunter.
@@ -17,11 +17,11 @@ Die Erweiterung enthält 19 Lernsets mit insgesamt 444 Einträgen. Die Übersetz
 ## Das erste Training
 1. Öffnen Sie das NVDA-Menü, Werkzeuge, Wortly. Der Fokus steht auf dem Schalter „Heutiges Training“.
 2. Drücken Sie die Eingabetaste. Die Erweiterung wählt die Wörter und die Übungen selbst aus. Neue Wörter stammen aus dem Lernset, das in der Liste nach diesem Schalter gewählt ist.
-3. Hören Sie sich die Frage an. Neue Wörter beginnen mit der leichtesten Übung: Ein deutsches Wort wird abgespielt, und Sie geben seine ukrainische Übersetzung ein. Der Fokus steht bereits im Antwortfeld.
+3. Hören Sie sich die Frage an. Neue Wörter beginnen mit der leichtesten Übung: Ein deutsches Wort wird abgespielt, und Sie geben seine Übersetzung ein. Der Fokus steht bereits im Antwortfeld.
 4. Drücken Sie die Eingabetaste, um die Antwort zu prüfen, und noch einmal die Eingabetaste, um zum nächsten Wort zu gehen. Wenn Sie die Antwort nicht wissen, lassen Sie das Feld leer und drücken Sie die Eingabetaste: Die richtige Antwort wird genannt und ein Fehler gezählt. Nach einem Fehler bittet die Erweiterung Sie, die richtige Antwort einzugeben, erst dann geht es mit der Eingabetaste weiter.
 5. Am Ende hören Sie das Ergebnis. Wenn es Fehler gab, gibt es auch eine Liste der schwierigen Wörter und den Schalter „Fehler noch einmal üben“. Schließen Sie das Fenster mit Escape und kommen Sie morgen wieder.
 
-Mit NVDA+W öffnen Sie die Erweiterung sofort. Um diese Tastenkombination zu ändern oder noch schneller zu beginnen: Öffnen Sie in NVDA den Dialog für die Tastenbefehle, Kategorie „Wortly“, und weisen Sie dem Befehl „Heutiges Training von Wortly starten“ oder „Wortly öffnen“ eine Tastenkombination zu.
+NVDA+W öffnet die Erweiterung sofort, und NVDA+I startet das heutige Training ohne das Startfenster. Diese Tastenkombinationen können Sie in NVDA im Dialog für die Tastenbefehle, Kategorie „Wortly“, ändern.
 
 ## Tasten im Trainingsfenster
 * Eingabetaste: die Antwort prüfen, danach zum nächsten Wort gehen. Nach einem Fehler geben Sie zuerst die richtige Antwort ein; die Eingabetaste im leeren Feld nennt sie noch einmal.
@@ -39,7 +39,7 @@ Dieselben Aktionen gibt es auch als Schalter. Das Fenster enthält außerdem sch
 ## Eigene richtige Antworten und Fehler in Wörtern
 Wenn die Erweiterung Ihre Übersetzung nicht kennt, Sie aber sicher sind, dass sie richtig ist, drücken Sie nach dem Prüfen der Antwort F7. Der Fehler wird zurückgenommen, auch im Lernfortschritt und in der Statistik, und die Übersetzung wird in allen Lernsets akzeptiert, die dieses Wort enthalten.
 
-* Das funktioniert in den Übungen, in denen Sie übersetzen: vom Deutschen ins Ukrainische, vom Ukrainischen ins Deutsche und Substantive mit Artikel aus dem Ukrainischen. Geben Sie in der letzten das Substantiv mit seinem Artikel ein.
+* Das funktioniert in den Übungen, in denen Sie übersetzen: aus dem Deutschen, ins Deutsche und Substantive mit Artikel nach der Übersetzung. Geben Sie in der letzten das Substantiv mit seinem Artikel ein.
 * Wenn Sie mehrere Übersetzungen durch Kommas getrennt eingegeben haben, werden alle unbekannten gespeichert.
 * Mit F7 können Sie auch eine früher gespeicherte Übersetzung zurücknehmen: Geben Sie sie erneut ein, prüfen Sie die Antwort und drücken Sie F7.
 * Das Fenster „Wörter kennenlernen“ führt die gespeicherten Übersetzungen zusammen mit den anderen auf.
@@ -50,7 +50,7 @@ Wenn ein Wort, seine Übersetzung oder seine Aussprache falsch ist, drücken Sie
 Die Erweiterung erklärt den Fehler, nennt die richtige Antwort und bittet Sie, sie einzugeben. Das Antwortfeld ist dann leer und heißt „Richtige Antwort eingeben“.
 
 * Alles, was die Übung akzeptiert, ist auch hier richtig, zum Beispiel ein Synonym. Wenn nach dem fehlenden Wort im Satz gefragt wurde, geben Sie nur dieses Wort ein.
-* Ein neuer Fehler wird wieder erklärt und die richtige Antwort noch einmal genannt. Die Eingabetaste im leeren Feld wiederholt die Erklärung, wenn Sie sie nicht zu Ende gehört haben, und danach nur die richtige Antwort. Auch F4 nennt sie, und F5 buchstabiert sie. F3 spielt das deutsche Wort ab, bei einer Antwort auf Ukrainisch benutzen Sie also F4 und F5.
+* Ein neuer Fehler wird wieder erklärt und die richtige Antwort noch einmal genannt. Die Eingabetaste im leeren Feld wiederholt die Erklärung, wenn Sie sie nicht zu Ende gehört haben, und danach nur die richtige Antwort. Auch F4 nennt sie, und F5 buchstabiert sie. F3 spielt das deutsche Wort ab, ist die Antwort eine Übersetzung, benutzen Sie also F4 und F5.
 * Das Eingeben der richtigen Antwort ist nur eine Übung: Es zählt nicht als richtige Antwort und erscheint nicht in der Statistik. Jeder neue Fehler dabei zählt aber, das Wort kommt dann öfter wieder, siehe „Wiederholung“.
 * Wenn die Hinweise die ganze Antwort verraten haben und Sie sie richtig eingegeben haben, müssen Sie sie nicht noch einmal eingeben.
 * Wenn Sie das Fenster schließen, bevor die richtige Antwort eingegeben ist, wird das Wort im nächsten Training desselben Tages noch einmal abgefragt, sofern es nicht schon auf morgen verschoben ist.
@@ -60,17 +60,17 @@ Um gleich nach der Erklärung weiterzugehen, deaktivieren Sie in den Einstellung
 ## Eingabe der Antworten
 * Ohne deutsche Tastaturbelegung geben Sie ae, oe, ue und ss statt ä, ö, ü und ß ein. Ein einfaches a, o oder u statt eines Umlauts ist ein Fehler.
 * Ein kleingeschriebenes Substantiv wird mit einer Anmerkung akzeptiert.
-* Groß- und Kleinschreibung, Betonungszeichen und die Art des Apostrophs spielen in ukrainischen Antworten keine Rolle. Sie können mehrere Übersetzungen durch Kommas getrennt eingeben, dann müssen alle richtig sein.
-* Wenn ein Buchstabe einer anderen Tastaturbelegung eingegeben wurde, zum Beispiel ein lateinisches i in einem ukrainischen Wort, weist die Erweiterung darauf hin: Solche Buchstaben können gleich klingen.
+* Groß- und Kleinschreibung, Betonungszeichen und die Art des Apostrophs spielen in den Übersetzungen keine Rolle. Sie können mehrere Übersetzungen durch Kommas getrennt eingeben, dann müssen alle richtig sein.
+* Wenn ein Buchstabe einer anderen Tastaturbelegung eingegeben wurde, zum Beispiel ein lateinisches i in einem ukrainischen oder belarussischen Wort, weist die Erweiterung darauf hin: Solche Buchstaben können gleich klingen.
 
 ## Heutiges Training
 Ein Training über alle Lernsets, das für jeden Tag ausreicht. Der Schalter nennt, wie viele Wörter zu wiederholen sind und wie viele neue aus dem gewählten Lernset hinzukommen. Wenn das Lernset keine neuen Wörter mehr hat, schlägt die Erweiterung ein anderes vor.
 
-* Ein neues Wort durchläuft die Übungen von leicht bis schwer: vom Deutschen ins Ukrainische, fehlende Buchstaben, vom Ukrainischen ins Deutsche, Diktat (bei Substantiven mit Artikel) und danach der Plural der Substantive oder die drei Formen der unregelmäßigen Verben und am Ende das fehlende Wort im Satz. Die nächste Übung beginnt an einem anderen Tag, nachdem die vorherige richtig beantwortet wurde, ihre Fehler überwunden sind (siehe „Wiederholung“) und sonst nichts zu diesem Wort zu wiederholen ist.
+* Ein neues Wort durchläuft die Übungen von leicht bis schwer: Übersetzung aus dem Deutschen, fehlende Buchstaben, Übersetzung ins Deutsche, Diktat (bei Substantiven mit Artikel) und danach der Plural der Substantive oder die drei Formen der unregelmäßigen Verben und am Ende das fehlende Wort im Satz. Die nächste Übung beginnt an einem anderen Tag, nachdem die vorherige richtig beantwortet wurde, ihre Fehler überwunden sind (siehe „Wiederholung“) und sonst nichts zu diesem Wort zu wiederholen ist.
 * Die ersten beiden Übungen bereiten nur auf die Übersetzung ins Deutsche vor, deshalb werden sie nach einer richtigen Antwort nicht wiederholt. Gab es Fehler, werden sie am nächsten Tag oder an mehreren Tagen hintereinander noch einmal abgefragt, und erst dann geht das Wort weiter. Dasselbe gilt für das fehlende Wort im Satz: Auch dieses wird nach einer richtigen Antwort nicht wiederholt, damit mehr Platz für neue Wörter bleibt; um es zu wiederholen, trainieren Sie diese Übung einzeln. Es wartet, bis die anderen Wiederholungen desselben Wortes erledigt sind, und nimmt zusammen mit der Konjugation höchstens ein Viertel des Trainings ein. Nach der Aktualisierung auf die Version mit dieser Übung kommen die schon gelernten Wörter deshalb nach und nach an die Reihe, obwohl der Schalter sie alle auf einmal zählt. Alle anderen Übungen, die Sie begonnen haben, werden an ihren Tagen wiederholt, auch die, die Sie einzeln trainieren.
 * Nach jedem Wort wird nur einmal am Tag gefragt, abgesehen von den Wiederholungen nach einem Fehler. Wenn dasselbe deutsche Wort in mehreren Lernsets vorkommt, wird es nur einmal abgefragt, und es ist nicht neu, wenn Sie es aus einem anderen Lernset kennen.
 * Die Konjugation wird nur wiederholt, wenn Sie sie einzeln begonnen haben, und sie nimmt höchstens ein Viertel des Trainings ein. Ein Verb, das nur in der Konjugation abgefragt wurde, ist weiterhin ein neues Wort.
-* Die Übung kann mit jeder Frage wechseln. Ihr kurzer Name wird beim Wechsel gesprochen, und die Beschriftung des Antwortfelds sagt, was einzugeben ist. Die Antworten auf Ukrainisch kommen zuletzt, sodass Sie die Tastaturbelegung nur einmal umschalten.
+* Die Übung kann mit jeder Frage wechseln. Ihr kurzer Name wird beim Wechsel gesprochen, und die Beschriftung des Antwortfelds sagt, was einzugeben ist. Die Übersetzungen aus dem Deutschen kommen zuletzt, sodass Sie die Tastaturbelegung nur einmal umschalten.
 * Ein Training hat höchstens 40 Fragen. Die am längsten überfälligen Wörter kommen zuerst, neue Wörter kommen nur hinzu, wenn Platz ist. Wenn etwas übrig bleibt, zum Beispiel nach einer langen Pause, nennt das Ergebnis die Anzahl der Wörter, und der Schalter „Training fortsetzen“ macht mit ihnen weiter. Die Wiederholungen nach Fehlern zählen nicht zu dieser Grenze.
 
 Die Höchstzahl der Fragen können Sie in den Einstellungen ändern. Jedes neue Wort bringt an den folgenden Tagen Wiederholungen mit sich, deshalb lässt die Grenze von 40 Platz für etwa 2 neue Wörter am Tag und die Grenze von 120 für etwa 6.
@@ -85,12 +85,12 @@ Wählen Sie im Startfenster ein Lernset und eine Übung und drücken Sie „Star
 ## Übungen
 Es gibt fünfzehn Übungen, von der leichtesten bis zur schwersten.
 
-* Vom Deutschen ins Ukrainische, nach Gehör: Das deutsche Wort wird abgespielt, Sie geben eine seiner ukrainischen Übersetzungen ein. Auch seltenere Übersetzungen werden akzeptiert, obwohl die richtige Antwort sie nicht aufführt.
-* Fehlende Buchstaben: NVDA spricht die ukrainische Übersetzung und buchstabiert das deutsche Wort mit Lücken anstelle einiger Buchstaben, Sie geben das ganze Wort ein. Das Fenster und die Braillezeile zeigen die Lücken als „_“.
-* Vom Ukrainischen ins Deutsche: NVDA spricht die ukrainische Übersetzung, Sie geben das deutsche Wort ein. Ein Substantiv kann mit seinem Artikel eingegeben werden; auf einen falschen Artikel wird hingewiesen, das Wort gilt aber trotzdem als richtig.
+* Übersetzung aus dem Deutschen, nach Gehör: Das deutsche Wort wird abgespielt, Sie geben eine seiner Übersetzungen ein. Auch seltenere Übersetzungen werden akzeptiert, obwohl die richtige Antwort sie nicht aufführt.
+* Fehlende Buchstaben: NVDA spricht die Übersetzung und buchstabiert das deutsche Wort mit Lücken anstelle einiger Buchstaben, Sie geben das ganze Wort ein. Das Fenster und die Braillezeile zeigen die Lücken als „_“.
+* Übersetzung ins Deutsche: NVDA spricht die Übersetzung, Sie geben das deutsche Wort ein. Ein Substantiv kann mit seinem Artikel eingegeben werden; auf einen falschen Artikel wird hingewiesen, das Wort gilt aber trotzdem als richtig.
 * Diktat, nach Gehör: Ein beliebiges deutsches Wort wird abgespielt, Sie geben es ein. Ein Synonym wird nicht akzeptiert.
 * Substantive mit Artikel, nach Gehör: Ein Substantiv wird ohne Artikel abgespielt, Sie geben beides ein, zum Beispiel „der Arzt“.
-* Substantive mit Artikel, aus dem Ukrainischen: dieselbe Antwort, aber die Frage ist die ukrainische Übersetzung. Auch ein Synonym mit seinem eigenen Artikel wird akzeptiert.
+* Substantive mit Artikel, nach der Übersetzung: dieselbe Antwort, aber die Frage ist die Übersetzung. Auch ein Synonym mit seinem eigenen Artikel wird akzeptiert.
 * Plural der Substantive: NVDA spricht die Übersetzung, dann wird das Substantiv mit Artikel abgespielt, zum Beispiel „der Arzt“; Sie geben den Plural ein, „Ärzte“ oder „die Ärzte“. Ein falscher Artikel führt nur zu einer Anmerkung. Wenn der Plural aber wie der Singular aussieht, etwa bei „die Enkel“, ist er ein Fehler: „der Enkel“ ist der Singular.
 * Konjugation der Verben, vier Übungen: Präsens, Futur I, Perfekt und Präteritum. NVDA spricht die Übersetzung, die Zeitform und die Person, dann wird der Infinitiv abgespielt. Für „gehen, Präteritum, du“ geben Sie „gingst“ oder „du gingst“ ein; bei „er/sie/es“ und „sie/Sie“ wird jedes der Pronomen akzeptiert. Verschiedene Verben und Personen sind gemischt, damit Sie sich an jede Form erinnern, statt die vorherige abzuwandeln.
 * Drei Formen der Verben: Die Frage besteht aus der Übersetzung und dem Infinitiv, Sie geben Präsens, Präteritum und Perfekt ein, zum Beispiel „geht, ging, ist gegangen“. Trennen Sie die Formen durch Kommas oder Leerzeichen. „ist“ oder „hat“ kann weggelassen werden; wird es eingegeben, muss es richtig sein. Bei einem trennbaren Verb geben Sie „steigt ein, stieg ein, ist eingestiegen“ ein. Bei einem Fehler sagt die Erweiterung, welche Form falsch ist und warum.
@@ -128,7 +128,7 @@ Der Schalter „Wörter kennenlernen“ im Startfenster öffnet die Wörter des 
 * Escape: zurück zum Startfenster.
 
 ## Statistik
-Der Schalter „Statistik“ im Startfenster öffnet ein Fenster, das zuerst nennt, wie viele Wörter Sie begonnen und gelernt haben und wie viele Antworten Sie heute und in den letzten 7 Tagen gegeben haben, mit dem Anteil der richtigen. Ein Wort ist gelernt, wenn seine Übersetzung vom Ukrainischen ins Deutsche mindestens Stufe 4 erreicht hat. Ein Wort, das in mehreren Lernsets vorkommt, wird in der Gesamtzahl einmal gezählt. Ein Verb, das nur in der Konjugation abgefragt wurde, zählt nicht als begonnen.
+Der Schalter „Statistik“ im Startfenster öffnet ein Fenster, das zuerst nennt, wie viele Wörter Sie begonnen und gelernt haben und wie viele Antworten Sie heute und in den letzten 7 Tagen gegeben haben, mit dem Anteil der richtigen. Ein Wort ist gelernt, wenn seine Übersetzung ins Deutsche mindestens Stufe 4 erreicht hat. Ein Wort, das in mehreren Lernsets vorkommt, wird in der Gesamtzahl einmal gezählt. Ein Verb, das nur in der Konjugation abgefragt wurde, zählt nicht als begonnen.
 
 Danach folgen zwei Listen: die Lernsets, jeweils mit der Anzahl der begonnenen und gelernten Wörter, und bis zu 20 Wörter, bei denen Sie in den letzten 30 Tagen die meisten Fehler gemacht haben. Der Schalter „Schwierige Wörter üben“ startet ein Training mit ihnen: Jedes Wort wird in der Übung abgefragt, die für dieses Wort die schwerste war. Escape führt zurück zum Startfenster.
 
@@ -160,6 +160,7 @@ Die Erinnerung unterbricht nie ein Training oder einen Dialog von NVDA.
 ## Einstellungen
 Die Kategorie „Wortly“ in den NVDA-Einstellungen bietet diese Optionen:
 
+* Sprache von Wortly und der Übersetzungen: standardmäßig automatisch. Dann sind die Texte der Erweiterung in der Sprache von NVDA oder, wenn es dafür keine Übersetzung gibt, auf Englisch, und die Wörter werden in die Sprache von NVDA übersetzt oder, wenn die Erweiterung sie nicht hat, in die von Windows, sonst ins Ukrainische. Wenn Sie hier Ukrainisch oder Belarussisch wählen, sind sowohl die Texte als auch die Wörter in dieser Sprache. NVDA selbst hat keine belarussische Oberfläche, wählen Sie Belarussisch deshalb hier. Das Menü und die Namen der Befehle ändern sich nach einem Neustart von NVDA, ein offenes Fenster von Wortly nach dem erneuten Öffnen. Der Lernfortschritt hängt nicht von der Sprache ab, aber die mit F7 gespeicherten Übersetzungen gehören zu ihrer Sprache.
 * Stimme der Aufnahmen: Standardmäßig wechseln sich die weibliche und die männliche Stimme ab, oder Sie wählen eine davon. Wenn ein Wort nicht mit dieser Stimme aufgenommen ist, wird eine andere Aufnahme abgespielt.
 * Deutsche Stimme für Wörter ohne Aufnahmen.
 * Ordner mit den Wortaufnahmen: standardmäßig `%LOCALAPPDATA%\wortly\audio`, in einer portablen Version `wortly\audio` in der Benutzerkonfiguration von NVDA. Die Aufnahmen werden nur in den Standardordner heruntergeladen: Leeren Sie das Feld, um zu ihm zurückzukehren.
@@ -218,19 +219,26 @@ Die Lernsets liegen im Ordner `words` im Stammordner des Repositorys, beim Erste
 2. Fügen Sie sie der Liste `EXERCISES` in `learning/exercises/__init__.py` hinzu. Deren Reihenfolge gilt für das Fenster und für den Weg eines neuen Wortes. Ein neues Wort durchläuft die Übung im heutigen Training nur, wenn ihre Methode `isInPath()` es erlaubt.
 3. Ändern Sie `id` und `skills` nach einer Veröffentlichung nie: Sie stehen in den Dateien der Benutzer.
 4. Ergänzen Sie die Namen in `test_saved_names_are_never_changed` in `tests/unit/wortly/learning/test_exercises.py` und Tests der Übung selbst. Dieselbe Datei enthält kleine Beispiele.
-5. Erzeugen Sie die Datei `.pot`, übersetzen Sie die neuen Texte in `addon/locale` und beschreiben Sie die Übung in allen drei Dateien `readme.md`.
+5. Erzeugen Sie die Datei `.pot`, übersetzen Sie die neuen Texte in `addon/locale` und beschreiben Sie die Übung in allen Dateien `readme.md`.
 
 Andere Module müssen nicht geändert werden.
 
 Eine Übung fragt nur nach Wörtern aus den Lernsets: Der Lernfortschritt und die Wiederholung finden ein Wort über sein Lernset, deshalb würden Fragen, die die Übung selbst erzeugt, zum Beispiel zufällige Zahlen, nie wiederholt. Um Zahlen oder Uhrzeiten zu lernen, fügen Sie ein Lernset damit hinzu, zum Beispiel „siebenundvierzig“ mit der Übersetzung „47“: Die vorhandenen Übungen funktionieren damit.
 
 ### Ein Lernset hinzufügen
-1. Erstellen Sie eine Datei im Ordner `words`, zum Beispiel `words/a1/garten.json`, nach dem Vorbild eines anderen Lernsets. Seine `id` ist der Pfad ohne die Endung: `a1/garten`. Der Titel wird auf Ukrainisch und Deutsch angegeben. Die `id` jedes Wortes ist im Lernset eindeutig und besteht aus kleinen lateinischen Buchstaben, Ziffern, `-` und `_`.
+1. Erstellen Sie eine Datei im Ordner `words`, zum Beispiel `words/a1/garten.json`, nach dem Vorbild eines anderen Lernsets. Seine `id` ist der Pfad ohne die Endung: `a1/garten`. Der Titel wird auf Ukrainisch und Deutsch angegeben, die Übersetzungen der Wörter auf Ukrainisch. Die `id` jedes Wortes ist im Lernset eindeutig und besteht aus kleinen lateinischen Buchstaben, Ziffern, `-` und `_`.
 2. Fügen Sie das Lernset in `words/index.json` hinzu: dieselben Werte für `id`, `version`, `level` und `title`, den Pfad der Datei und die Anzahl der Wörter. Die Reihenfolge ist die der Liste im Fenster.
 3. Jedes Wort hat einen Beispielsatz: `de` und die Übersetzung `uk`. Steht das Wort dort in einer anderen Form, geben Sie sie in `form` an, zum Beispiel „Sprachen“ oder „fülle aus“. `also` nennt andere Wörter, die an dieselbe Stelle passen, `orders` denselben Satz mit anderer richtiger Wortstellung, der mit demselben Wort beginnt. Jede Variante in `orders` und `also` muss richtiges Deutsch sein: Die Übungen mit Sätzen akzeptieren sie.
 4. Führen Sie die Tests aus: Sie prüfen alle Lernsets. Ein Lernset mit einem Fehler überspringt die Erweiterung und schreibt den Grund in das Protokoll von NVDA.
 5. Ändern Sie die `id` eines Lernsets oder eines Wortes nach einer Veröffentlichung nie: Über sie werden der Lernfortschritt und die Aufnahmen gefunden.
-6. Aktualisieren Sie die Anzahl der Lernsets und Wörter und die Liste der Themen in allen drei Dateien `readme.md`. Aufnahmen sind nicht erforderlich: Ohne sie wird eine deutsche Stimme von Windows verwendet.
+6. Aktualisieren Sie die Anzahl der Lernsets und Wörter und die Liste der Themen in allen Dateien `readme.md`. Aufnahmen sind nicht erforderlich: Ohne sie wird eine deutsche Stimme von Windows verwendet.
+
+### Eine Sprache der Übersetzungen hinzufügen
+1. Erstellen Sie einen Ordner mit dem Code der Sprache, zum Beispiel `words/translations/pl`, und darin für jedes Lernset eine Datei mit demselben Pfad wie das Lernset, zum Beispiel `words/translations/pl/a1/arzt.json`. Vorbild sind die belarussischen Dateien.
+2. Jede Datei enthält den Titel des Lernsets und für die `id` jedes Wortes seine `translations`, die Übersetzung des Satzes `example` und bei Bedarf weitere akzeptierte Übersetzungen `also` und eine Erläuterung `hint`. Die erste der `translations` ist die Frage, daher brauchen Wörter mit derselben ersten Übersetzung eine Erläuterung.
+3. Übersetzen Sie die Texte der Erweiterung in `addon/locale` und diese Anleitung in `addon/doc`: Die Sprache wird für die Wörter und für die Texte gewählt.
+4. Tragen Sie die Sprache in die Tests `test_wordsets.py`, `test_translations.py` und `tests/wortlySupport/case.py` ein und führen Sie sie aus. Danach erscheint sie von selbst in den Einstellungen, der Code wird nicht geändert.
+5. Wer später ein Wort oder ein Lernset hinzufügt, übersetzt es in alle Sprachen: Ein Lernset ohne vollständige Übersetzung wird in dieser Sprache übersprungen.
 
 ### Wortaufnahmen
 Die Aufnahmen liegen im Ordner `wortly-words` neben diesem Repository und werden in der Vorabversion `audio` veröffentlicht, die immer dieselbe bleibt: Nur ihre Dateien werden ersetzt. Dafür ist [GitHub CLI](https://cli.github.com/) erforderlich.

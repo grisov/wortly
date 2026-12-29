@@ -52,7 +52,7 @@ class TestSession(SessionTestCase):
 			order.append(word.id)
 			isWrong = word.id in mistaken
 			mistaken.discard(word.id)
-			session.check("x" if isWrong else word.uk[0] if session.exercise is exercises.DE_TO_UK else word.de)
+			session.check("x" if isWrong else word.translations[0] if session.exercise is exercises.DE_TO_UK else word.de)
 			if not session.next():
 				break
 		self.assertEqual(

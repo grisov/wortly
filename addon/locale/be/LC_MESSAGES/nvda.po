@@ -1,0 +1,1200 @@
+# Belarusian translation of the Wortly add-on
+# Copyright (C) 2026
+# This file is distributed under the same license as the Wortly package.
+# Oleksandr Gryshchenko <grisov.nvaccess@mailgw.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: 'wortly' '0.3.0'\n"
+"Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
+"POT-Creation-Date: 2026-12-30 12:00+0100\n"
+"PO-Revision-Date: 2026-12-30 12:00+0100\n"
+"Last-Translator: Oleksandr Gryshchenko <grisov.nvaccess@mailgw.com>\n"
+"Language-Team: Belarusian Language Team\n"
+"Language: be\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+#. Translators: The item of the NVDA menu, Tools
+msgid "&Wortly..."
+msgstr "&Wortly..."
+
+#. Translators: The description of the item of the NVDA menu
+msgid "Learn German words"
+msgstr "Вывучэнне нямецкіх слоў"
+
+#. Translators: The name of the command in the NVDA input gestures dialog
+msgid "Start today's training of Wortly"
+msgstr "Пачаць сённяшнюю трэніроўку Wortly"
+
+#. Translators: The name of the command in the NVDA input gestures dialog
+msgid "Open Wortly"
+msgstr "Адкрыць Wortly"
+
+#. Translators: The state of the recordings in the settings panel if the user has chosen another folder
+msgid "Another folder is chosen, the add-on does not change the recordings in it."
+msgstr "Выбрана іншая папка, запісы ў ёй дадатак не змяняе."
+
+#. Translators: The state of the recordings in the settings panel if the user has refused to download them
+msgid "The add-on has not downloaded any recordings. To download them, press the button “Download the recordings now”."
+msgstr "Дадатак не спампоўваў запісаў. Каб спампаваць іх, націсніце кнопку «Спампаваць запісы зараз»."
+
+#. Translators: The state of the recordings in the settings panel, {checked} and {updated} are dates with time
+#. or the texts "not completed yet" and "not downloaded yet"
+#, python-brace-format
+msgid "Last check: {checked}. Last update: {updated}."
+msgstr "Апошняя праверка: {checked}. Апошняе абнаўленне: {updated}."
+
+#. Translators: Instead of the time of the last check of the recordings
+msgid "not completed yet"
+msgstr "яшчэ не завершана"
+
+#. Translators: Instead of the time of the last update of the recordings
+msgid "not downloaded yet"
+msgstr "яшчэ не спампавана"
+
+#. Translators: Added to the state of the recordings if their automatic download is switched off
+msgid "The automatic download is switched off."
+msgstr "Аўтаматычнае спампоўванне выключана."
+
+#. Translators: Spoken when the recordings can't be downloaded
+msgid "This copy of NVDA can not save the recordings."
+msgstr "Гэтая копія NVDA не можа захаваць запісы."
+
+#. Translators: Spoken instead of the download if another folder is chosen in the settings
+msgid "The recordings are downloaded only into the default folder. Clear the field with the folder, save the settings and try again."
+msgstr "Запісы спампоўваюцца толькі ў звычайную папку. Ачысціце поле з папкай, захавайце налады і паспрабуйце яшчэ раз."
+
+#. Translators: Spoken when the recordings are downloaded while another window of the add-on is open
+msgid "The recordings are being downloaded in the background"
+msgstr "Запісы спампоўваюцца ў фоне"
+
+#. Translators: Spoken when the user asks to download the recordings, but there is nothing new
+msgid "All recordings are already downloaded"
+msgstr "Усе запісы ўжо спампаваны"
+
+#. Translators: Spoken when the user asks to download the recordings
+msgid "There are no published recordings yet"
+msgstr "Апублікаваных запісаў яшчэ няма"
+
+#. Translators: Spoken once after new or corrected recordings were downloaded in the background
+#, python-brace-format
+msgid "The recordings of words for Wortly are updated: {count} word set."
+msgid_plural "The recordings of words for Wortly are updated: {count} word sets."
+msgstr[0] "Запісы слоў для Wortly абноўлены: {count} набор слоў."
+msgstr[1] "Запісы слоў для Wortly абноўлены: {count} наборы слоў."
+msgstr[2] "Запісы слоў для Wortly абноўлены: {count} набораў слоў."
+
+#. Translators: Spoken after the download asked by the user
+msgid "The recordings of words for Wortly are downloaded"
+msgstr "Запісы слоў для Wortly спампаваны"
+
+#. Translators: Spoken if the download asked by the user failed
+msgid "Not all recordings of words for Wortly could be downloaded. Try again later."
+msgstr "Не ўсе запісы слоў для Wortly ўдалося спампаваць. Паспрабуйце яшчэ раз пазней."
+
+#. Translators: The reminder of the training, {due} is the number of words to be repeated
+#, python-brace-format
+msgid "It is time to practise German words with Wortly. To repeat: {due}, new words: {new}."
+msgstr "Час патрэніраваць нямецкія словы ў Wortly. Паўтарыць: {due}, новых слоў: {new}."
+
+#. Translators: The title of the window with the progress of the update
+#. Translators: The title of the window that offers a newer version of the add-on
+msgid "Update of the add-on Wortly"
+msgstr "Абнаўленне дадатку Wortly"
+
+#. Translators: The text of the window with the progress of the update
+msgid "Downloading and installing the new version"
+msgstr "Спампоўванне і ўсталяванне новай версіі"
+
+#. Translators: An error message
+msgid "The add-on Wortly could not be updated."
+msgstr "Не ўдалося абнавіць дадатак Wortly."
+
+#. Translators: Added to a message that the update failed
+#, python-brace-format
+msgid "You can download the new version from this page: {address}"
+msgstr "Новую версію можна спампаваць з гэтай старонкі: {address}"
+
+#. Translators: The name of the German letter ä
+msgid "a umlaut"
+msgstr "а ўмлаўт"
+
+#. Translators: The name of the German letter ö
+msgid "o umlaut"
+msgstr "о ўмлаўт"
+
+#. Translators: The name of the German letter ü
+msgid "u umlaut"
+msgstr "у ўмлаўт"
+
+#. Translators: The name of the German letter ß
+msgid "eszett"
+msgstr "эсцэт"
+
+#. Translators: The name of the Belarusian letter ў, it sounds like the usual u
+msgid "short u"
+msgstr "у нескладовае"
+
+#. Translators: A letter that is not shown in a German word, spoken when the word is spelled
+msgid "gap"
+msgstr "пропуск"
+
+#. Translators: The name of the space character in the explanation of a mistake
+msgid "space"
+msgstr "прабел"
+
+#. Translators: The name of the hyphen character in the explanation of a mistake
+msgid "hyphen"
+msgstr "злучок"
+
+#. Translators: The name of the apostrophe character in the explanation of a mistake
+msgid "apostrophe"
+msgstr "апостраф"
+
+#. Translators: A capital letter in a spelled word
+#, python-brace-format
+msgid "capital {letter}"
+msgstr "вялікая {letter}"
+
+#. Translators: The number of questions in the training, spoken when it starts
+#, python-brace-format
+msgid "{count} question."
+msgid_plural "{count} questions."
+msgstr[0] "{count} пытанне."
+msgstr[1] "{count} пытанні."
+msgstr[2] "{count} пытанняў."
+
+#. Translators: The main keys of the training window, spoken once when the training starts
+msgid "Enter checks the answer, F2 repeats the question, F4 gives a hint, Escape closes the window."
+msgstr "Enter - праверыць адказ, F2 - паўтарыць пытанне, F4 - падказка, Escape - закрыць акно."
+
+#. Translators: A mistake in a word: two letters are typed in the wrong order. {first} and {second}
+#. are the letters in the right order, {position} is the number of the first one in the word
+#, python-brace-format
+msgid "Swapped letters: {first}, {second} are needed from letter {position}."
+msgstr "Перастаўленыя літары: патрэбны {first}, {second}, пачынаючы з літары {position}."
+
+#. Translators: A mistake in a word: an ordinary letter is typed instead of a letter with an umlaut
+#, python-brace-format
+msgid "Forgotten umlaut: {expected} instead of {typed}, letter {position}."
+msgstr "Забыты ўмлаўт: {expected} замест {typed}, літара {position}."
+
+#. Translators: A mistake in a word: a letter is not typed
+#, python-brace-format
+msgid "Missing letter: {expected}, letter {position}."
+msgstr "Прапушчаная літара: {expected}, літара {position}."
+
+#. Translators: A mistake in a word: an unneeded letter is typed
+#, python-brace-format
+msgid "Extra letter: {typed}, letter {position}."
+msgstr "Лішняя літара: {typed}, літара {position}."
+
+#. Translators: A mistake in a word: another letter is typed
+#, python-brace-format
+msgid "Wrong letter: {expected} is needed instead of {typed}, letter {position}."
+msgstr "Няправільная літара: патрэбна {expected} замест {typed}, літара {position}."
+
+#. Translators: A mistake in a translation: a Latin letter is typed, it may look the same, e.g. i
+#, python-brace-format
+msgid "Latin keyboard layout: letter {position} must be the Cyrillic {expected}."
+msgstr "Лацінская раскладка: літара {position} мусіць быць кірылічнай {expected}."
+
+#. Translators: A mistake in a German word: a Cyrillic letter is typed, it may look the same, e.g. a
+#, python-brace-format
+msgid "Cyrillic keyboard layout: letter {position} must be the German {expected}."
+msgstr "Кірылічная раскладка: літара {position} мусіць быць нямецкай {expected}."
+
+#. Translators: A mistake: the article and the noun are typed as one word, e.g. "derArzt"
+msgid "The space between the article and the noun is missing."
+msgstr "Прапушчаны прабел паміж артыклем і назоўнікам."
+
+#. Translators: A mistake: the noun is typed without its article
+#, python-brace-format
+msgid "The article is missing: {right}."
+msgstr "Прапушчаны артыкль: {right}."
+
+#. Translators: A mistake: the noun is typed with a wrong article
+#, python-brace-format
+msgid "Wrong article: {right} is needed instead of {typed}."
+msgstr "Няправільны артыкль: патрэбны {right} замест {typed}."
+
+#. Translators: A part of the answer about a verb: "du" in "du gingst"
+msgid "Pronoun"
+msgstr "Займеннік"
+
+#. Translators: A part of the answer about a verb: the form of the present, e.g. "geht"
+msgid "Present"
+msgstr "Цяперашні час"
+
+#. Translators: A part of the answer about a verb: the form of the preterite, e.g. "ging"
+msgid "Preterite"
+msgstr "Прэтэрыт"
+
+#. Translators: A part of the answer about a verb: "ist" in "ist gegangen"
+msgid "Auxiliary verb"
+msgstr "Дапаможны дзеяслоў"
+
+#. Translators: A part of the answer about a verb: "gegangen" in "ist gegangen"
+msgid "Participle"
+msgstr "Дзеепрыметнік"
+
+#. Translators: A part of the answer about a verb: "gehen" in "wird gehen"
+msgid "Infinitive"
+msgstr "Інфінітыў"
+
+#. Translators: A mistake in the answer about a verb: {part} is e.g. "Participle"
+#, python-brace-format
+msgid "{part} is missing: {right}."
+msgstr "{part}: прапушчана {right}."
+
+#. Translators: A mistake in the answer about a verb: {part} is e.g. "Auxiliary verb"
+#, python-brace-format
+msgid "{part}: {right} is needed instead of {typed}."
+msgstr "{part}: патрэбна {right} замест {typed}."
+
+#. Translators: A mistake in a German sentence: a word that is not needed is typed
+#, python-brace-format
+msgid "Extra word: {typed}."
+msgstr "Лішняе слова: {typed}."
+
+#. Translators: A mistake in a German sentence: a word is not typed, {number} is its place
+#, python-brace-format
+msgid "Word {number} is missing: {right}."
+msgstr "Прапушчана слова {number}: {right}."
+
+#. Translators: A mistake in a German sentence: another word is typed, {number} is its place
+#, python-brace-format
+msgid "Word {number}: {right} is needed instead of {typed}."
+msgstr "Слова {number}: патрэбна {right} замест {typed}."
+
+#. Translators: Precedes the mistakes in the letters of a word in a German sentence, {number} is its place
+#, python-brace-format
+msgid "Word {number}, {right}."
+msgstr "Слова {number}, {right}."
+
+#. Translators: A mistake in a German sentence
+msgid "All words are right, but their order is different in this sentence."
+msgstr "Усе словы правільныя, але ў гэтым сказе іншы парадак."
+
+#. Translators: The answer is right
+msgid "Right."
+msgstr "Правільна."
+
+#. Translators: The result when a noun is typed with its article
+msgid "The word is right, the article is not."
+msgstr "Слова правільнае, артыкль - не."
+
+#. Translators: The result when a noun is typed with its article
+msgid "The article is right, the word is not."
+msgstr "Артыкль правільны, слова - не."
+
+#. Translators: The answer is wrong
+msgid "Wrong."
+msgstr "Няправільна."
+
+#. Translators: Told when the noun is typed with its article after a hint with the article
+msgid "But the hint told the article, so the word will come back."
+msgstr "Але артыкль назвала падказка, таму слова яшчэ вернецца."
+
+#. Translators: Told after a right answer when the user has revealed all its letters with hints
+msgid "But the hints told the whole answer, so the word will come back."
+msgstr "Але ўвесь адказ адкрылі падказкі, таму слова яшчэ вернецца."
+
+#. Translators: The right answer after a mistake; the answer itself follows
+msgid "The right answer:"
+msgstr "Правільны адказ:"
+
+#. Translators: Told after many mistakes in one question
+msgid "Enough for today: this question will come back tomorrow."
+msgstr "На сёння досыць: гэтае пытанне вернецца заўтра."
+
+#. Translators: Told after a right answer with a hint, when the word is to be remembered after a mistake
+msgid "But with a hint, so the word will come back."
+msgstr "Але з падказкай, таму слова яшчэ вернецца."
+
+#. Translators: A remark to a right answer typed without the capital letter
+msgid "But German nouns begin with a capital letter."
+msgstr "Але нямецкія назоўнікі пішуцца з вялікай літары."
+
+#. Translators: Precedes the mistakes in one of several accepted words
+#, python-brace-format
+msgid "It seems you mean {word}."
+msgstr "Здаецца, вы маеце на ўвазе {word}."
+
+#. Translators: A remark when a synonym of the word being learned is typed; the word itself follows
+msgid "It is a synonym, the word being learned:"
+msgstr "Гэта сінонім, а слова, якое вывучаем:"
+
+#. Translators: Spoken when the user has marked the own translation as right, the new result follows
+#, python-brace-format
+msgid "Saved as a right answer: {text}."
+msgstr "Захавана як правільны адказ: {text}."
+
+#. Translators: Spoken when the user has taken back the own translation, the new result follows
+#, python-brace-format
+msgid "Not a right answer any more: {text}."
+msgstr "Больш не з’яўляецца правільным адказам: {text}."
+
+#. Translators: Spoken when the user wants to mark the answer as right too early
+msgid "First check your answer."
+msgstr "Спачатку праверце свой адказ."
+
+#. Translators: Spoken when the user wants to mark a right answer as right
+msgid "This answer is already right."
+msgstr "Гэты адказ ужо правільны."
+
+#. Translators: Spoken when the user wants to mark a German noun without its article as right
+msgid "In this exercise only a noun with its article can be saved."
+msgstr "У гэтым практыкаванні можна захаваць толькі назоўнік з артыклем."
+
+msgid "Only another translation can be saved as a right answer. To report a mistake, copy the word and your answer with F8."
+msgstr "Захаваць як правільны адказ можна толькі іншы пераклад. Каб паведаміць пра памылку, скапіруйце слова і свой адказ клавішай F8."
+
+#. Translators: A line of the copied report about a mistake in a word
+#, python-brace-format
+msgid "Word: {text}"
+msgstr "Слова: {text}"
+
+#. Translators: A line of the copied report about a mistake in a word
+#, python-brace-format
+msgid "Exercise: {text}"
+msgstr "Практыкаванне: {text}"
+
+#. Translators: A line of the copied report about a mistake in a word
+#, python-brace-format
+msgid "Question: {text}"
+msgstr "Пытанне: {text}"
+
+#. Translators: A line of the copied report about a mistake in a word
+#, python-brace-format
+msgid "Right answer: {text}"
+msgstr "Правільны адказ: {text}"
+
+#. Translators: A line of the copied report about a mistake in a word
+#, python-brace-format
+msgid "My answer: {text}"
+msgstr "Мой адказ: {text}"
+
+#. Translators: The last line of the copied report about a mistake in a word, the user continues it
+msgid "What is wrong:"
+msgstr "Што не так:"
+
+#. Translators: The progress of the training
+#, python-brace-format
+msgid "Questions left: {remaining}. Right: {right}. Mistakes: {mistakes}."
+msgstr "Засталося пытанняў: {remaining}. Правільна: {right}. Памылак: {mistakes}."
+
+#. Translators: The result of the finished training
+#, python-brace-format
+msgid "The training is finished. Right at once: {right}. Mistakes: {mistakes}."
+msgstr "Трэніроўка скончана. Правільна з першага разу: {right}. Памылак: {mistakes}."
+
+#, python-brace-format
+msgid "Words left to repeat: {count}. You can continue now or tomorrow, the longest overdue come first."
+msgstr "Засталося паўтарыць слоў: {count}. Можна працягнуць зараз або заўтра, спачатку пойдуць пратэрмінаваныя найдаўжэй."
+
+#. Translators: The button that begins today's training: {due} is the number of words to be repeated
+#, python-brace-format
+msgid "&Today's training, to repeat: {due}, new words: {new}"
+msgstr "&Сённяшняя трэніроўка, паўтарыць: {due}, новых слоў: {new}"
+
+#. Translators: A word in the list of hard words, e.g. "der Arzt - doctor, 2 mistakes"
+#, python-brace-format
+msgid "{german} - {word}, {count} mistake"
+msgid_plural "{german} - {word}, {count} mistakes"
+msgstr[0] "{german} - {word}, {count} памылка"
+msgstr[1] "{german} - {word}, {count} памылкі"
+msgstr[2] "{german} - {word}, {count} памылак"
+
+#. Translators: A line about a German verb, {forms} is e.g. "geht, ging, ist gegangen"
+#, python-brace-format
+msgid "Three forms: {forms}"
+msgstr "Тры формы: {forms}"
+
+#. Translators: A line about a German noun such as "Eltern"
+msgid "Used only in the plural"
+msgstr "Ужываецца толькі ў множным ліку"
+
+#. Translators: A line about a German noun, {forms} is e.g. "die Ärzte"
+#, python-brace-format
+msgid "Plural: {forms}"
+msgstr "Множны лік: {forms}"
+
+#. Translators: A line about a German noun such as "Milch"
+msgid "No plural"
+msgstr "Без множнага ліку"
+
+#. Translators: A line about a German word with all its main translations
+#, python-brace-format
+msgid "Translation: {words}"
+msgstr "Пераклад: {words}"
+
+#. Translators: A line about a German word with its rarer translations
+#, python-brace-format
+msgid "Also accepted: {words}"
+msgstr "Таксама прымаецца: {words}"
+
+#. Translators: A line about a German word with a clarification of its meaning
+#, python-brace-format
+msgid "Note: {text}"
+msgstr "Удакладненне: {text}"
+
+#. Translators: A line about a German word with its German synonyms
+#, python-brace-format
+msgid "Synonyms: {words}"
+msgstr "Сінонімы: {words}"
+
+#. Translators: A line with a German sentence and its translation
+#, python-brace-format
+msgid "Example: {german} - {translation}"
+msgstr "Прыклад: {german} - {translation}"
+
+#. Translators: When a word is to be repeated
+#, python-brace-format
+msgid "repeat in {count} day"
+msgid_plural "repeat in {count} days"
+msgstr[0] "паўтарыць праз {count} дзень"
+msgstr[1] "паўтарыць праз {count} дні"
+msgstr[2] "паўтарыць праз {count} дзён"
+
+#. Translators: When a word is to be repeated
+msgid "repeat today"
+msgstr "паўтарыць сёння"
+
+#. Translators: The progress of a word in an exercise, {when} is e.g. "repeat in 3 days"
+#, python-brace-format
+msgid "{exercise}: level {level} of {highest}, {when}"
+msgstr "{exercise}: узровень {level} з {highest}, {when}"
+
+#. Translators: The progress of a word that was not asked yet
+msgid "Progress: not started yet"
+msgstr "Прагрэс: яшчэ не пачата"
+
+#. Translators: Precedes the lines with the progress of a word in each exercise
+msgid "Progress:"
+msgstr "Прагрэс:"
+
+#. Translators: The first line of the statistics
+#, python-brace-format
+msgid "Words started: {started} of {total}. Learned: {learned}."
+msgstr "Пачата слоў: {started} з {total}. Вывучана: {learned}."
+
+#. Translators: The period in the statistics of answers
+msgid "Today"
+msgstr "Сёння"
+
+#. Translators: The period in the statistics of answers
+msgid "Last 7 days"
+msgstr "За апошнія 7 дзён"
+
+#. Translators: A line of the statistics, {period} is e.g. "Today"
+#, python-brace-format
+msgid "{period}: no answers."
+msgstr "{period}: адказаў няма."
+
+#. Translators: A line of the statistics, {period} is e.g. "Today"
+#, python-brace-format
+msgid "{period}: {count} answer, {percentage}% right."
+msgid_plural "{period}: {count} answers, {percentage}% right."
+msgstr[0] "{period}: {count} адказ, правільных {percentage}%."
+msgstr[1] "{period}: {count} адказы, правільных {percentage}%."
+msgstr[2] "{period}: {count} адказаў, правільных {percentage}%."
+
+#. Translators: A word set in the statistics
+#, python-brace-format
+msgid "{title}: not started, {total} words"
+msgstr "{title}: не пачаты, слоў: {total}"
+
+#. Translators: A word set in the statistics
+#, python-brace-format
+msgid "{title}: started {started} of {total}, learned {learned}"
+msgstr "{title}: пачата {started} з {total}, вывучана {learned}"
+
+#. Translators: An error message
+msgid "There are no word sets. Please install the add-on again."
+msgstr "Няма ніводнага набору слоў. Калі ласка, усталюйце дадатак яшчэ раз."
+
+#. Translators: Told when a file is restored from its daily copy, {date} is e.g. 24.12.2026
+#, python-brace-format
+msgid "The file with your progress or your answers was absent or damaged. It is restored from the copy of {date}."
+msgstr "Файл з вашым прагрэсам або вашымі адказамі знік або быў пашкоджаны. Ён адноўлены з копіі за {date}."
+
+#. Translators: A question shown when all words are learned for now
+msgid "There is nothing to repeat in this exercise today. Do you want to practise anyway? Right answers will not change the dates of the next repetitions."
+msgstr "Сёння ў гэтым практыкаванні няма слоў для паўтарэння. Хочаце ўсё адно патрэніравацца? Правільныя адказы не зменяць дат наступных паўтарэнняў."
+
+#. Translators: The button that starts an extra practice when there is nothing to repeat
+msgid "&Practise"
+msgstr "&Трэніравацца"
+
+msgid "There is nothing to repeat today."
+msgstr "Сёння няма слоў для паўтарэння."
+
+#, python-brace-format
+msgid "The remaining new words of the set “{wordSet}” were already asked today in another exercise. They will be offered tomorrow."
+msgstr "Астатнія новыя словы набору «{wordSet}» сёння ўжо былі ў іншым практыкаванні. Яны будуць прапанаваны заўтра."
+
+#. Translators: Told when there are no new words in today's training
+msgid "All words of all sets are already started."
+msgstr "Усе словы ўсіх набораў ужо пачаты."
+
+#. Translators: Told when there are no new words in today's training
+#, python-brace-format
+msgid "All words of the set “{wordSet}” are already started. For new words choose another set, for example “{another}”."
+msgstr "Усе словы набору «{wordSet}» ужо пачаты. Каб вучыць новыя словы, выберыце іншы набор, напрыклад «{another}»."
+
+#. Translators: The title of the window of the training with the hardest words
+msgid "Hard words"
+msgstr "Складаныя словы"
+
+#. Translators: Advice after a message that the word set does not suit the exercise
+#, python-brace-format
+msgid "For this exercise choose another word set, for example “{wordSet}”."
+msgstr "Для гэтага практыкавання выберыце іншы набор, напрыклад «{wordSet}»."
+
+#. Translators: Advice after a message that the word set does not suit the exercise
+#, python-brace-format
+msgid "For this word set choose another exercise, for example “{exercise}”."
+msgstr "Для гэтага набору выберыце іншае практыкаванне, напрыклад «{exercise}»."
+
+#. Translators: The title of the window of today's training
+msgid "Today's training"
+msgstr "Сённяшняя трэніроўка"
+
+#. Translators: How many recordings are to be downloaded, {size} is a number of megabytes
+#, python-brace-format
+msgid "{count} word set, {size} MB"
+msgid_plural "{count} word sets, {size} MB"
+msgstr[0] "{count} набор слоў, {size} МБ"
+msgstr[1] "{count} наборы слоў, {size} МБ"
+msgstr[2] "{count} набораў слоў, {size} МБ"
+
+#. Translators: The title of the window that offers to download the recordings of words
+msgid "Recordings of words for Wortly"
+msgstr "Запісы слоў для Wortly"
+
+#, python-brace-format
+msgid "Do you want to download the recordings of German words with a female and a male voice? To download: {size}. Later the add-on will download new and corrected recordings itself."
+msgstr "Спампаваць запісы нямецкіх слоў жаночым і мужчынскім голасам? Памер спампоўвання: {size}. Новыя і выпраўленыя запісы дадатак потым будзе спампоўваць сам."
+
+#. Translators: The button that downloads the recordings of words
+msgid "&Download"
+msgstr "&Спампаваць"
+
+#. Translators: The button that puts the download of the recordings off until the next day
+#. Translators: The button that puts the update of the add-on off until the next daily check
+msgid "&Later"
+msgstr "&Пазней"
+
+#. Translators: The button that refuses the download of the recordings
+msgid "Do &not offer again"
+msgstr "&Больш не прапаноўваць"
+
+#. Translators: The text of the window shown during the download of the recordings
+msgid "Downloading the recordings of words. It may take a few minutes."
+msgstr "Спампоўванне запісаў слоў. Гэта можа заняць некалькі хвілін."
+
+#. Translators: The button that closes the window of the download, but does not stop the download
+msgid "&Continue in the background"
+msgstr "&Працягнуць у фоне"
+
+#. Translators: Spoken periodically during the download of the recordings
+msgid "Please wait"
+msgstr "Калі ласка, пачакайце"
+
+#. Translators: The question about the update, {current} and {new} are versions, e.g. 0.1.0
+#, python-brace-format
+msgid "There is a new version of Wortly. Do you want to update from {current} to {new}?"
+msgstr "Ёсць новая версія Wortly. Абнавіць з {current} да {new}?"
+
+#. Translators: The label of the read-only field with the changes in the newer version
+msgid "&What's new:"
+msgstr "&Што новага:"
+
+#. Translators: The button that installs the newer version of the add-on
+msgid "&Update"
+msgstr "&Абнавіць"
+
+#. Translators: The title of the window that reminds of the training
+msgid "Reminder of Wortly"
+msgstr "Напамін Wortly"
+
+#. Translators: The button of the reminder that opens the add-on
+msgid "&Open Wortly"
+msgstr "&Адкрыць Wortly"
+
+#. Translators: A check box in the settings panel
+msgid "Check for &updates once a day"
+msgstr "&Штодня правяраць абнаўленні"
+
+#. Translators: The first item in the list of languages of the add-on: the same language as in NVDA
+msgid "Automatic, as in NVDA"
+msgstr "Аўтаматычна, як у NVDA"
+
+#. Translators: The label of the list in the settings panel with the languages of the add-on:
+#. its texts and the translations of the words
+msgid "Lan&guage of Wortly and of the translations:"
+msgstr "&Мова Wortly і перакладаў:"
+
+#. Translators: The label of the list of voices of the recordings in the settings panel
+msgid "V&oice of the recordings:"
+msgstr "Голас зап&ісаў:"
+
+#. Translators: An item in the list of voices of the recordings: the female and the male voice take turns
+msgid "Alternate"
+msgstr "Чаргаваць"
+
+#. Translators: An item in the list of voices of the recordings
+msgid "Female"
+msgstr "Жаночы"
+
+#. Translators: An item in the list of voices of the recordings
+msgid "Male"
+msgstr "Мужчынскі"
+
+#. Translators: The first item in the list of German voices: the add-on chooses the voice itself
+msgid "Automatic"
+msgstr "Аўтаматычна"
+
+#. Translators: The chosen German voice that is not installed now
+msgid "The chosen voice is not installed"
+msgstr "Выбраны голас не ўсталяваны"
+
+#. Translators: The label of the list of German voices in the settings panel
+msgid "German &voice for the words without recordings:"
+msgstr "Нямецкі &голас для слоў без запісаў:"
+
+#. Translators: The label of the field with the path to the folder with recordings in the settings panel
+msgid "Folder with &recordings of words:"
+msgstr "Папка з &запісамі слоў:"
+
+#. Translators: The button in the settings panel that opens the choice of the folder with recordings
+msgid "&Browse..."
+msgstr "&Агляд..."
+
+#. Translators: A check box in the settings panel
+msgid "&Download the recordings of words automatically"
+msgstr "А&ўтаматычна спампоўваць запісы слоў"
+
+msgid "Download the recordings no&w"
+msgstr "Спампаваць запі&сы зараз"
+
+#. Translators: The label of the read-only field in the settings panel with the times of the last check and update
+msgid "State of the recordings:"
+msgstr "Стан запісаў:"
+
+#. Translators: The label of a number in the settings panel
+msgid "The largest number of &new words in a training:"
+msgstr "Найбольшая колькасць &новых слоў у трэніроўцы:"
+
+#. Translators: The label of a number in the settings panel
+msgid "The largest number of &questions in today's training:"
+msgstr "Найбольшая колькасць пытанняў у сённяшняй &трэніроўцы:"
+
+#. Translators: A check box in the settings panel
+msgid "&Type the right answer after a mistake"
+msgstr "Пасля памылкі ўво&дзіць правільны адказ"
+
+#. Translators: The label of the list in the settings panel that tells how often to remind of the training
+msgid "Re&mind of the training:"
+msgstr "Нагадваць пра т&рэніроўку:"
+
+#. Translators: An item in the list that tells how often to remind of the training
+msgid "Never"
+msgstr "Ніколі"
+
+#. Translators: An item in the list that tells how often to remind of the training
+msgid "Every 3 hours"
+msgstr "Кожныя 3 гадзіны"
+
+#. Translators: An item in the list that tells how often to remind of the training
+msgid "Every 6 hours"
+msgstr "Кожныя 6 гадзін"
+
+#. Translators: An item in the list that tells how often to remind of the training
+msgid "Once a day"
+msgstr "Раз на дзень"
+
+#. Translators: An item in the list that tells how often to remind of the training
+msgid "Every 2 days"
+msgstr "Раз на 2 дні"
+
+#. Translators: An item in the list that tells how often to remind of the training
+msgid "Every 3 days"
+msgstr "Раз на 3 дні"
+
+#. Translators: An item in the list that tells how often to remind of the training
+msgid "Once a week"
+msgstr "Раз на тыдзень"
+
+#. Translators: The label of the list in the settings panel that tells in what way to remind of the training
+msgid "&Kind of the reminder:"
+msgstr "&Як нагадваць:"
+
+#. Translators: An item in the list that tells in what way to remind of the training
+msgid "By voice, when NVDA is silent"
+msgstr "Голасам, калі NVDA маўчыць"
+
+#. Translators: An item in the list that tells in what way to remind of the training
+msgid "With a window"
+msgstr "Акном"
+
+#. Translators: The title of the dialog in which the folder with recordings is chosen
+msgid "Folder with recordings of words"
+msgstr "Папка з запісамі слоў"
+
+#. Translators: A word set in the list, e.g. "At the doctor, A1, 25 words".
+#. The title is the first, so it can be found by pressing its first letter
+#, python-brace-format
+msgid "{title}, {level}, {count} word"
+msgid_plural "{title}, {level}, {count} words"
+msgstr[0] "{title}, {level}, {count} слова"
+msgstr[1] "{title}, {level}, {count} словы"
+msgstr[2] "{title}, {level}, {count} слоў"
+
+#. Translators: Added to a word set in the list if the chosen exercise can't be done with it,
+#. e.g. it is about nouns and the set has only verbs
+msgid "not for this exercise"
+msgstr "не для гэтага практыкавання"
+
+#. Translators: Added to a word set in the list if some of its words are to be repeated today
+#, python-brace-format
+msgid "to repeat: {count}"
+msgstr "паўтарыць: {count}"
+
+#. Translators: The label of the list of word sets
+msgid "&Word set:"
+msgstr "&Набор слоў:"
+
+#. Translators: The label of the list of exercises
+msgid "&Exercise:"
+msgstr "П&рактыкаванне:"
+
+#. Translators: The button that starts the training
+msgid "&Start"
+msgstr "&Пачаць"
+
+#. Translators: The button that shows the words of the chosen set
+msgid "&Get to know the words"
+msgstr "Пазнаё&міцца са словамі"
+
+#. Translators: The button that shows the statistics of learning
+msgid "St&atistics"
+msgstr "С&татыстыка"
+
+#. Translators: The title of the window with the statistics of learning
+msgid "Statistics"
+msgstr "Статыстыка"
+
+#. Translators: The label of the list of word sets in the statistics
+msgid "&Word sets:"
+msgstr "&Наборы слоў:"
+
+#. Translators: The label of the list of words with the largest number of mistakes
+msgid "&Hard words of the last 30 days:"
+msgstr "&Складаныя словы за апошнія 30 дзён:"
+
+#. Translators: The button that starts the training with the hardest words
+msgid "&Practise the hard words"
+msgstr "&Паўтарыць складаныя словы"
+
+#. Translators: The title of the window with the result of the training
+msgid "Result of the training"
+msgstr "Вынік трэніроўкі"
+
+#. Translators: The label of the list of words with mistakes
+msgid "&Hard words:"
+msgstr "&Складаныя словы:"
+
+#. Translators: The button that begins the next part of today's training
+msgid "Con&tinue the training"
+msgstr "Пра&цягнуць трэніроўку"
+
+#. Translators: The button that starts the training with the words in which the user made mistakes
+msgid "&Practise the mistakes again"
+msgstr "&Паўтарыць словы з памылкамі"
+
+#. Translators: Spoken when the user asks to pronounce the German word too early
+msgid "The pronunciation is available after the answer is checked."
+msgstr "Вымаўленне даступнае пасля праверкі адказу."
+
+#. Translators: Spoken when the user asks for a hint after the answer is checked
+msgid "The answer is already checked."
+msgstr "Адказ ужо правераны."
+
+#. Translators: Spoken when the user asks to spell the right answer too early
+msgid "The right answer can be spelled after your answer is checked."
+msgstr "Правільны адказ можна праслухаць па літарах пасля праверкі вашага адказу."
+
+#. Translators: Spoken when the user wants to copy the word and the answer too early
+msgid "The word can be copied after the answer is checked."
+msgstr "Слова можна скапіраваць пасля праверкі адказу."
+
+#. Translators: Spoken when the word and the answer are copied to the clipboard
+msgid "The word and your answer are copied. Paste them into a letter and tell what is wrong."
+msgstr "Слова і ваш адказ скапіраваны. Устаўце іх у ліст і напішыце, што не так."
+
+#. Translators: An error message
+msgid "The word could not be copied."
+msgstr "Не ўдалося скапіраваць слова."
+
+#. Translators: A warning spoken once before the result of an answer
+msgid "Attention: the progress can't be saved."
+msgstr "Увага: не ўдаецца захаваць прагрэс."
+
+#. Translators: The label of the read-only field with the question
+msgid "&Question:"
+msgstr "Пы&танне:"
+
+#. Translators: The label of the read-only field with the result of the checked answer
+msgid "&Result:"
+msgstr "&Вынік:"
+
+#. Translators: A button of the training window, F2 is its key
+msgid "Repeat the question (F2)"
+msgstr "Паўтарыць пытанне (F2)"
+
+#. Translators: A button of the training window, F3 is its key
+#. Translators: A button of the window with words, F3 is its key
+msgid "Pronunciation (F3)"
+msgstr "Вымаўленне (F3)"
+
+#. Translators: A button of the training window, F4 is its key
+msgid "Hint (F4)"
+msgstr "Падказка (F4)"
+
+#. Translators: A button of the training window, F5 is its key
+msgid "Spell the right answer (F5)"
+msgstr "Правільны адказ па літарах (F5)"
+
+#. Translators: A button of the training window, F6 is its key
+msgid "Progress of the training (F6)"
+msgstr "Ход трэніроўкі (F6)"
+
+#. Translators: A button of the training window, F7 is its key
+msgid "My answer is right too (F7)"
+msgstr "Мой адказ таксама правільны (F7)"
+
+#. Translators: A button of the training window, F8 is its key
+msgid "Copy the word and my answer (F8)"
+msgstr "Скапіраваць слова і мой адказ (F8)"
+
+#. Translators: The button that goes to the next question after the answer is checked
+#. or finishes the training after the last one
+msgid "&Next"
+msgstr "&Далей"
+
+#. Translators: The button that checks the typed answer
+msgid "Chec&k"
+msgstr "&Праверыць"
+
+#. Translators: The title of the window with the words of a set
+#, python-brace-format
+msgid "Getting to know the words: {wordSet}"
+msgstr "Знаёмства са словамі: {wordSet}"
+
+#. Translators: The label of the list of words
+msgid "&Words:"
+msgstr "&Словы:"
+
+#. Translators: The label of the read-only field with everything about the selected word
+msgid "&About the word:"
+msgstr "&Пра слова:"
+
+#. Translators: A button of the window with words, F4 is its key
+msgid "Plural or verb forms (F4)"
+msgstr "Множны лік або формы дзеяслова (F4)"
+
+#. Translators: A button of the window with words, F5 is its key
+msgid "Spell the word (F5)"
+msgstr "Слова па літарах (F5)"
+
+#. Translators: A button of the window with words, F6 is its key
+msgid "Example (F6)"
+msgstr "Прыклад (F6)"
+
+#. Translators: Spoken when the user asks for the plural or the verb forms of a word without them
+msgid "There are no plural or verb forms for this word."
+msgstr "Для гэтага слова няма множнага ліку або форм дзеяслова."
+
+#. Translators: The label of the field where a German word is typed
+msgid "&Answer in German:"
+msgstr "&Адказ па-нямецку:"
+
+#. Translators: The label of the answer field after a mistake. It is also spoken, then the right answer follows
+msgid "Type the right &answer:"
+msgstr "Увядзіце правільны &адказ:"
+
+#. Translators: A hint, {text} is the beginning of the answer
+#, python-brace-format
+msgid "Begins with: {text}"
+msgstr "Пачынаецца з: {text}"
+
+#. Translators: A hint that reveals the whole answer
+#, python-brace-format
+msgid "The whole answer: {text}"
+msgstr "Увесь адказ: {text}"
+
+#. Translators: Shown when the word set has no suitable nouns for the exercise
+#, python-brace-format
+msgid "The exercise “{exercise}” needs nouns, but the word set “{wordSet}” has none."
+msgstr "Для практыкавання «{exercise}» патрэбны назоўнікі, а ў наборы «{wordSet}» іх няма."
+
+#. Translators: The name of the progress shared by the two exercises with nouns and articles
+msgid "Nouns with the article"
+msgstr "Назоўнікі з артыклем"
+
+#. Translators: The label of the field where a German noun is typed with its article
+msgid "&Answer, article and noun:"
+msgstr "&Адказ, артыкль і назоўнік:"
+
+#. Translators: The name of an exercise: a German noun is played, it is typed with its article
+msgid "Nouns with the article, by ear"
+msgstr "Назоўнікі з артыклем, на слых"
+
+#. Translators: The short name of an exercise: a German noun is played and typed with its article
+msgid "Dictation with the article"
+msgstr "Дыктант з артыклем"
+
+#. Translators: The question of the exercise in which a German noun is only played
+msgid "Listen and type the noun with its article."
+msgstr "Праслухайце і ўвядзіце назоўнік з артыклем."
+
+#. Translators: The name of an exercise: the translation is spoken, a German noun is typed with its article
+msgid "Nouns with the article, by the translation"
+msgstr "Назоўнікі з артыклем, па перакладзе"
+
+#. Translators: The short name of an exercise: the German translation is typed with its article
+msgid "Into German with the article"
+msgstr "На нямецкую з артыклем"
+
+#. Translators: The name of an exercise: a German noun is played, its plural is typed
+msgid "Plural of nouns"
+msgstr "Множны лік назоўнікаў"
+
+#. Translators: The short name of an exercise: the plural of a German noun is typed
+msgid "Plural"
+msgstr "Множны лік"
+
+#. Translators: The label of the field where the plural of a German noun is typed
+msgid "&Answer in the plural:"
+msgstr "&Адказ у множным ліку:"
+
+#, python-brace-format
+msgid "The exercise “{exercise}” needs example sentences, but the word set “{wordSet}” has no suitable ones."
+msgstr "Для практыкавання «{exercise}» патрэбны прыклады сказаў, але ў наборы «{wordSet}» няма прыдатных."
+
+#. Translators: The label of the field where a whole German sentence is typed
+msgid "&Answer, the whole sentence:"
+msgstr "&Адказ, увесь сказ:"
+
+#. Translators: A hint, {text} is the next word of a German sentence
+#, python-brace-format
+msgid "Next word: {text}"
+msgstr "Наступнае слова: {text}"
+
+#. Translators: The last hint, {text} is the last word of a German sentence
+#, python-brace-format
+msgid "Last word: {text}"
+msgstr "Апошняе слова: {text}"
+
+#. Translators: The name of an exercise: a German sentence is played without one word, this word is typed
+msgid "Missing word in a sentence"
+msgstr "Прапушчанае слова ў сказе"
+
+#. Translators: The short name of an exercise: the word that is missing in a German sentence is typed
+msgid "Missing word"
+msgstr "Прапушчанае слова"
+
+#. Translators: The label of the field where the word that is missing in a German sentence is typed
+msgid "&Answer, the missing word:"
+msgstr "&Адказ, прапушчанае слова:"
+
+#. Translators: The label of the answer field after a mistake in a missing word. It is also spoken,
+#. then the whole sentence is played
+msgid "Type the right &answer, the missing word:"
+msgstr "Увядзіце правільны &адказ, прапушчанае слова:"
+
+#, python-brace-format
+msgid "Word {places} of {total} is missing."
+msgid_plural "Words {places} of {total} are missing."
+msgstr[0] "Прапушчана слова {places} з {total}."
+msgstr[1] "Прапушчаны словы {places} з {total}."
+msgstr[2] "Прапушчаны словы {places} з {total}."
+
+#. Translators: The name of an exercise: a German sentence is played and typed
+msgid "Dictation of sentences, by ear"
+msgstr "Дыктант сказаў, на слых"
+
+#. Translators: The short name of an exercise: a German sentence is played and typed
+msgid "Dictation of a sentence"
+msgstr "Дыктант сказа"
+
+#. Translators: The question of the exercise in which a German sentence is only played
+msgid "Listen and type the sentence."
+msgstr "Праслухайце і ўвядзіце сказ."
+
+#. Translators: The name of an exercise: the words of a German sentence are played in a random order
+msgid "Sentence from mixed words"
+msgstr "Сказ з перамяшаных слоў"
+
+#. Translators: The short name of an exercise: a German sentence is made of the played words
+msgid "Sentence from words"
+msgstr "Сказ са слоў"
+
+#. Translators: Spoken before the words of a German sentence are played in a random order
+msgid "The first word is in its place."
+msgstr "Першае слова стаіць на сваім месцы."
+
+#. Translators: Shown when the word set has no suitable verbs for the exercise
+#, python-brace-format
+msgid "The exercise “{exercise}” needs verbs, but the word set “{wordSet}” has none."
+msgstr "Для практыкавання «{exercise}» патрэбны дзеясловы, а ў наборы «{wordSet}» іх няма."
+
+#. Translators: The name of an exercise: forms of German verbs in the present are typed
+msgid "Conjugation of verbs, present (Präsens)"
+msgstr "Спражэнне дзеясловаў, цяперашні час (Präsens)"
+
+#. Translators: The name of an exercise: forms of German verbs in the future are typed
+msgid "Conjugation of verbs, future (Futur I)"
+msgstr "Спражэнне дзеясловаў, будучы час (Futur I)"
+
+#. Translators: The name of an exercise: forms of German verbs in the perfect are typed
+msgid "Conjugation of verbs, perfect (Perfekt)"
+msgstr "Спражэнне дзеясловаў, перфект (Perfekt)"
+
+#. Translators: The name of an exercise: forms of German verbs in the preterite are typed
+msgid "Conjugation of verbs, preterite (Präteritum)"
+msgstr "Спражэнне дзеясловаў, прэтэрыт (Präteritum)"
+
+#. Translators: The short name of an exercise: a form of a German verb is typed
+msgid "Conjugation"
+msgstr "Спражэнне"
+
+#. Translators: The label of the field where a form of a German verb is typed
+msgid "&Answer, the form of the verb:"
+msgstr "&Адказ, форма дзеяслова:"
+
+#. Translators: Added to the name of the exercise with the conjugation of verbs,
+#. {started} is the number of persons (I, you, he...) already asked
+#, python-brace-format
+msgid "persons {started} of {total}"
+msgstr "асоб: {started} з {total}"
+
+#. Translators: A German tense, spoken in a question about a verb
+msgid "present"
+msgstr "цяперашні час"
+
+#. Translators: A German tense, spoken in a question about a verb
+msgid "future"
+msgstr "будучы час"
+
+#. Translators: A German tense, spoken in a question about a verb
+msgid "perfect"
+msgstr "перфект"
+
+#. Translators: A German tense, spoken in a question about a verb
+msgid "preterite"
+msgstr "прэтэрыт"
+
+#. Translators: The German pronoun "ich", spoken in a question about a verb
+msgid "I"
+msgstr "я"
+
+#. Translators: The German pronoun "du", spoken in a question about a verb
+msgid "you, one person"
+msgstr "ты"
+
+#. Translators: The German pronouns "er, sie, es", spoken in a question about a verb
+msgid "he, she, it"
+msgstr "ён, яна, яно"
+
+#. Translators: The German pronoun "wir", spoken in a question about a verb
+msgid "we"
+msgstr "мы"
+
+#. Translators: The German pronoun "ihr", spoken in a question about a verb
+msgid "you, several people"
+msgstr "вы, некалькі асоб"
+
+#. Translators: The German pronouns "sie, Sie", spoken in a question about a verb
+msgid "they or polite you"
+msgstr "яны або ветлівае Вы"
+
+#. Translators: The name of an exercise: three forms of a German verb are typed, e.g. "geht, ging, ist gegangen"
+msgid "Three forms of verbs"
+msgstr "Тры формы дзеясловаў"
+
+#. Translators: The short name of an exercise: three forms of a German verb are typed
+msgid "Three forms"
+msgstr "Тры формы"
+
+#. Translators: The label of the field where the present, the preterite and the perfect of a verb are typed
+msgid "&Answer, present, preterite and perfect:"
+msgstr "&Адказ, цяперашні час, прэтэрыт і перфект:"
+
+#. Translators: The name of an exercise: the translation of a word is spoken, the German word is typed
+msgid "Translation into German"
+msgstr "Пераклад на нямецкую"
+
+#. Translators: The short name of an exercise: the German translation is typed
+msgid "Into German"
+msgstr "На нямецкую"
+
+#. Translators: The name of an exercise: the translation of a word and the German word with gaps
+#. Translators: The short name of an exercise: a German word shown with gaps is typed
+msgid "Missing letters"
+msgstr "Прапушчаныя літары"
+
+#. Translators: The label of the field where a German word shown with gaps is typed
+msgid "&Answer, the whole word:"
+msgstr "&Адказ, слова цалкам:"
+
+#. Translators: A hint, {text} is the German word in which one more gap is filled
+#, python-brace-format
+msgid "One more gap is filled: {text}"
+msgstr "Запоўнены яшчэ адзін пропуск: {text}"
+
+#. Translators: The name of an exercise: a German word is played, its translation is typed
+msgid "Translation from German, by ear"
+msgstr "Пераклад з нямецкай, на слых"
+
+#. Translators: The short name of an exercise: the translation of a German word is typed
+msgid "From German"
+msgstr "З нямецкай"
+
+#. Translators: The label of the field where the translation of a German word is typed
+msgid "&Answer, the translation:"
+msgstr "&Адказ, пераклад:"
+
+#. Translators: The name of an exercise: a German word is played and typed
+msgid "Dictation, by ear"
+msgstr "Дыктант, на слых"
+
+#. Translators: The short name of an exercise: a German word is played and typed
+msgid "Dictation"
+msgstr "Дыктант"
+
+#. Translators: The question of the exercise in which a German word is only played
+msgid "Listen and type the word."
+msgstr "Праслухайце і ўвядзіце слова."
+
+#. Add-on summary/title, usually the user visible name of the add-on
+#. Translators: Summary/title for this add-on
+#. to be shown on installation and add-on information found in add-on store
+msgid "Wortly"
+msgstr "Wortly"
+
+#. Add-on description
+#. Translators: Long description to be shown for this add-on on add-on information from add-on store
+msgid "Learn German words with flashcards and spaced repetition."
+msgstr "Вывучайце нямецкія словы з дапамогай картак і інтэрвальнага паўтарэння."
+
+#. Brief changelog for this version
+#. Translators: what's new content for the add-on version to be shown in the add-on store
+msgid "Belarusian: the interface, the guide and the translations of all words and sentences. The language can be chosen in the settings."
+msgstr "Беларуская мова: інтэрфейс, інструкцыя і пераклады ўсіх слоў і сказаў. Мову можна выбраць у наладах."

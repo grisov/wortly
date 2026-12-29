@@ -18,8 +18,8 @@ Card = repetition.Card
 class TestDescription(unittest.TestCase):
 	def test_noun(self):
 		word = makeWord(
-			"b", "Balkon", "балкон", "тераса", article=("der",), plural="Balkone", pluralAlso=("Balkons",), ukAlso=("лоджія",),
-			hint="у домі", deAlso=(Synonym("Loggia", ("die",)),), example={"de": "Der Balkon ist groß.", "uk": "Балкон великий."},
+			"b", "Balkon", "балкон", "тераса", article=("der",), plural="Balkone", pluralAlso=("Balkons",), translationsAlso=("лоджія",),
+			hint="у домі", deAlso=(Synonym("Loggia", ("die",)),), example={"de": "Der Balkon ist groß.", "translation": "Балкон великий."},
 		)
 		self.assertEqual(
       words.describeWord(word).split("\n"), [
@@ -49,7 +49,7 @@ class TestDescription(unittest.TestCase):
 		self.assertEqual(
       describe(GEHEN), [
        "Progress:",
-       "From Ukrainian into German: level 4 of 8, repeat in 12 days",
+       "Translation into German: level 4 of 8, repeat in 12 days",
        "Conjugation of verbs, preterite (Präteritum), persons 2 of 6: level 1 of 8, repeat in 1 day",
        "Three forms of verbs: level 0 of 8, repeat today",
       ],

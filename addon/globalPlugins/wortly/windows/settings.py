@@ -9,6 +9,7 @@ from collections.abc import Callable, Mapping
 from pathlib import Path
 from typing import ClassVar, cast, override
 
+import languageHandler
 import wx
 from gui import guiHelper, nvdaControls
 from gui.settingsDialogs import SettingsPanel
@@ -21,6 +22,7 @@ from ..configuration import (
 	MAX_NEW_WORDS,
 	MIN_DAILY_LIMIT,
 	MIN_NEW_WORDS,
+	WORDS_FOLDER,
 	DownloadMode,
 	ReminderInterval,
 	ReminderKind,
@@ -28,7 +30,9 @@ from ..configuration import (
 	getDefaultRecordingsFolder,
 	getOption,
 	getRecordingsFolder,
+	loadInterfaceTranslations,
 )
+from ..learning.wordsets import findLanguages
 from ..sound.recordings import RecordingVoice
 from ..sound.voice import getGermanVoices
 from ..translation import _
@@ -52,6 +56,7 @@ class WortlySettingsPanel(SettingsPanel):
 		self._helper = guiHelper.BoxSizerHelper(cast(wx.Dialog, self), sizer=sizer)
 		# The lists by the names of their options, with the value of the option for each item
 		self._choices: dict[str, tuple[wx.Choice, list[str]]] = {}
+		self._addLanguage()
 		self._addVoices()
 		self._addRecordings()
 		self._addTraining()
@@ -76,6 +81,23 @@ class WortlySettingsPanel(SettingsPanel):
 		choice.SetSelection(values.index(getOption(option)))
 		self._choices[option] = choice, values
 		return choice
+
+	def _addLanguage(self) -> None:
+		# Translators: The first item in the list of languages of the add-on: the same language as in NVDA
+		languages = {"": _("Automatic, as in NVDA")}
+		for code in findLanguages(WORDS_FOLDER):
+			description: str | None = languageHandler.getLanguageDescription(code)
+			languages[code] = description or code
+		# The chosen language that the add-on does not have any more
+		chosen: str = getOption("language")
+		languages.setdefault(chosen, chosen)
+		self.languageChoice = self._addChoice(
+			"language",
+			# Translators: The label of the list in the settings panel with the languages of the add-on:
+			# its texts and the translations of the words
+			_("Lan&guage of Wortly and of the translations:"),
+			languages,
+		)
 
 	def _addVoices(self) -> None:
 		self.recordingVoiceChoice = self._addChoice(
@@ -234,6 +256,7 @@ class WortlySettingsPanel(SettingsPanel):
 		options = getAddonConfig()
 		for option, (choice, values) in self._choices.items():
 			options[option] = values[choice.GetSelection()]
+		loadInterfaceTranslations()
 		folder: str = self.folderField.GetValue().strip()
 		options["recordingsFolder"] = "" if Path(folder) == getDefaultRecordingsFolder() else folder
 		options["newWords"] = self.newWordsField.GetValue()

@@ -1,0 +1,183 @@
+{
+	"format": 1,
+	"set": "a1/restaurant",
+	"language": "be",
+	"title": "У рэстаране",
+	"words": {
+		"restaurant": {
+			"translations": [
+				"рэстаран"
+			],
+			"example": "Рэстаран перапоўнены."
+		},
+		"kellner": {
+			"translations": [
+				"афіцыянт"
+			],
+			"example": "Афіцыянт прыносіць меню."
+		},
+		"speisekarte": {
+			"translations": [
+				"меню"
+			],
+			"example": "Меню, калі ласка."
+		},
+		"rechnung": {
+			"translations": [
+				"рахунак"
+			],
+			"hint": "за ежу або паслугу",
+			"example": "Рахунак, калі ласка."
+		},
+		"fruehstueck": {
+			"translations": [
+				"сняданак"
+			],
+			"example": "Сняданак гатовы."
+		},
+		"mittagessen": {
+			"translations": [
+				"абед"
+			],
+			"example": "Абед а першай."
+		},
+		"abendessen": {
+			"translations": [
+				"вячэра"
+			],
+			"example": "Вячэра смачная."
+		},
+		"suppe": {
+			"translations": [
+				"суп"
+			],
+			"example": "Суп гарачы."
+		},
+		"salat": {
+			"translations": [
+				"салата"
+			],
+			"also": [
+				"салат"
+			],
+			"example": "Салата свежая."
+		},
+		"fisch": {
+			"translations": [
+				"рыба"
+			],
+			"example": "Я вазьму рыбу."
+		},
+		"kuchen": {
+			"translations": [
+				"пірог",
+				"пірожнае",
+				"торт"
+			],
+			"example": "Пірог смачны."
+		},
+		"wasser": {
+			"translations": [
+				"вада"
+			],
+			"example": "Шклянку вады, калі ласка."
+		},
+		"kaffee": {
+			"translations": [
+				"кава"
+			],
+			"example": "Кава моцная."
+		},
+		"tee": {
+			"translations": [
+				"чай"
+			],
+			"also": [
+				"гарбата"
+			],
+			"example": "Чай яшчэ гарачы."
+		},
+		"glas": {
+			"translations": [
+				"шклянка",
+				"келіх"
+			],
+			"also": [
+				"шкло",
+				"бакал"
+			],
+			"example": "Шклянка пустая."
+		},
+		"teller": {
+			"translations": [
+				"талерка"
+			],
+			"example": "Талерка чыстая."
+		},
+		"loeffel": {
+			"translations": [
+				"лыжка"
+			],
+			"example": "Мне патрэбна лыжка."
+		},
+		"messer": {
+			"translations": [
+				"нож"
+			],
+			"example": "Нож востры."
+		},
+		"gabel": {
+			"translations": [
+				"відэлец"
+			],
+			"example": "Відэлец ляжыць злева."
+		},
+		"essen": {
+			"translations": [
+				"есці",
+				"з’есці",
+				"паесці"
+			],
+			"example": "Што мы сёння ядзім?"
+		},
+		"trinken": {
+			"translations": [
+				"піць",
+				"выпіць",
+				"папіць"
+			],
+			"example": "Я люблю піць чай."
+		},
+		"bestellen": {
+			"translations": [
+				"заказваць",
+				"заказаць"
+			],
+			"also": [
+				"замаўляць",
+				"замовіць"
+			],
+			"example": "Мы хацелі б заказаць."
+		},
+		"schmecken": {
+			"translations": [
+				"быць смачным",
+				"смакаваць",
+				"мець смак"
+			],
+			"example": "Мне гэта вельмі смакуе."
+		},
+		"lecker": {
+			"translations": [
+				"смачны"
+			],
+			"also": [
+				"смачная",
+				"смачнае",
+				"смачныя",
+				"смачна"
+			],
+			"example": "Піца смачная."
+		}
+	}
+}

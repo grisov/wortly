@@ -38,7 +38,7 @@ from . import (
 Word, Synonym = module("wordsets").Word, module("wordsets").Synonym
 TODAY = date(2026, 12, 24)
 # The translations of the interface
-LANGUAGES = ("uk", "de")
+LANGUAGES = ("uk", "de", "be")
 
 
 def loadTranslations(language: str) -> dict[str, str]:
@@ -49,7 +49,7 @@ def loadTranslations(language: str) -> dict[str, str]:
 
 def makeWord(wordId: str, de: str, *uk: str, **attributes: Any) -> Any:
 	"""Create a word, a noun if it has an article."""
-	return Word(id=wordId, type="noun" if attributes.get("article") else "verb", de=de, uk=uk, **attributes)
+	return Word(id=wordId, type="noun" if attributes.get("article") else "verb", de=de, translations=uk, **attributes)
 
 
 ARZT = makeWord("arzt", "Arzt", "лікар", "доктор", article=("der",), deAlso=(Synonym("Doktor", ("der",)),))
@@ -121,9 +121,9 @@ class AddonTestCase(unittest.TestCase):
 			record.clear()
 		options.clear()
 		progressBars.update(progressBarOutputMode="beep", reportBackgroundProgressBars=False)
-		options.update(voice="", recordingVoice="alternate", recordingsFolder="", downloadRecordings="ask", newWords=7, dailyLimit=40, correctMistakes=True, checkUpdates=True, reminderInterval="day", reminderKind="voice")
+		options.update(language="", voice="", recordingVoice="alternate", recordingsFolder="", downloadRecordings="ask", newWords=7, dailyLimit=40, correctMistakes=True, checkUpdates=True, reminderInterval="day", reminderKind="voice")
 		state.speechMode, state.callbacks, state.canWrite, state.isInstalled = 2, True, True, False
-		state.language, state.canCopy, state.isSpeaking = "uk", True, False
+		state.language, state.windowsLanguage, state.canCopy, state.isSpeaking = "uk", "en", True, False
 		module("configuration").getDefaultRecordingsFolder.cache_clear()
 		self.addCleanup(module("configuration").getDefaultRecordingsFolder.cache_clear)
 		self.folder = Path(tempfile.mkdtemp(prefix="wortly-test-"))

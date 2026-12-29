@@ -15,16 +15,16 @@ from wortlySupport.case import GEHEN, TODAY, Synonym, makeWord
 
 exercises, answers, sentences = module("exercises"), module("answers"), module("exercises.sentences")
 SENTENCES = (exercises.SENTENCE_GAP, exercises.SENTENCE_FROM_WORDS, exercises.SENTENCE_BY_EAR)
-FORMULAR = {"de": "Ich fülle das Formular aus.", "uk": "Я заповнюю бланк.", "form": "fülle aus"}
+FORMULAR = {"de": "Ich fülle das Formular aus.", "translation": "Я заповнюю бланк.", "form": "fülle aus"}
 AUSFUELLEN = makeWord("ausfuellen", "ausfüllen", "заповнювати", example=FORMULAR, deAlso=(Synonym("eintragen"),))
 AMT = makeWord(
-	"amt", "Amt", "установа", article=("das",), example={"de": "Das Amt öffnet um acht.", "uk": "Установа відчиняється о восьмій."},
+	"amt", "Amt", "установа", article=("das",), example={"de": "Das Amt öffnet um acht.", "translation": "Установа відчиняється о восьмій."},
 	deAlso=(Synonym("Büro", ("das",)), Synonym("Behörde", ("die",))),
 )
-HEUTE = makeWord("heute", "heute", "сьогодні", example={"de": "Heute ist Montag.", "uk": "Сьогодні понеділок."})
+HEUTE = makeWord("heute", "heute", "сьогодні", example={"de": "Heute ist Montag.", "translation": "Сьогодні понеділок."})
 
 OEFFNEN = makeWord(
-	"oeffnen", "öffnen", "відчиняти", example={"de": "Wir öffnen um acht.", "uk": "Ми відчиняємо о восьмій."},
+	"oeffnen", "öffnen", "відчиняти", example={"de": "Wir öffnen um acht.", "translation": "Ми відчиняємо о восьмій."},
 	deAlso=(Synonym("aufmachen"),),
 )
 
@@ -243,7 +243,7 @@ class TestExercises(TrainerTestCase):
 
 	def test_missing_word_waits_for_the_repetitions_of_the_same_word(self):
 		daily, repetition = module("daily"), module("repetition")
-		word = replace(GEHEN, example={"de": "Wir gehen nach Hause.", "uk": "Ми йдемо додому."})
+		word = replace(GEHEN, example={"de": "Wir gehen nach Hause.", "translation": "Ми йдемо додому."})
 		wordSet = module("wordsets").WordSet(id="s", version=1, level="A1", title={"uk": "x"}, words=(word,))
 		learned = [skill for exercise in daily.getPath(word)[2:-1] for skill in exercise.skills]
 		for due in ({"preterite1": 0}, {"uk2de": 0, "sentenceGap": 2}, {"sentenceGap": 0}):
@@ -257,5 +257,5 @@ class TestExercises(TrainerTestCase):
 				self.assertIn(next(iter(due)), question.skills)
 
 	def test_no_digits_in_the_dictation(self):
-		word = replace(HEUTE, example={"de": "Er ist 1990 gestorben.", "uk": "x"})
+		word = replace(HEUTE, example={"de": "Er ist 1990 gestorben.", "translation": "x"})
 		self.assertEqual(exercises.SENTENCE_BY_EAR.getWords([word]), [])

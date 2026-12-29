@@ -14,6 +14,7 @@ import queueHandler
 import wx
 from gui import guiHelper
 
+from ..configuration import getChosenLanguage
 from ..learning.wordsets import WordSet
 
 TEXT_FIELD_SIZE = (500, 60)
@@ -33,13 +34,13 @@ def getMainFrame() -> Any:
 
 
 def getSetTitle(wordSet: WordSet) -> str:
-	"""Get the title of a word set in the language of NVDA, in Ukrainian if there is no title in it.
+	"""Get the title of a word set in the language of the add-on, or in that of the translations if there is no title in it.
 
 	:param wordSet: the word set
 	:return: the title, e.g. "Beim Arzt"
 	"""
-	language = languageHandler.getLanguage().split("_")[0]
-	return wordSet.title.get(language, wordSet.title["uk"])
+	language = getChosenLanguage() or languageHandler.getLanguage().split("_")[0]
+	return wordSet.title.get(language, wordSet.title[wordSet.language])
 
 
 class BaseDialog(wx.Dialog):

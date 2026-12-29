@@ -10,13 +10,13 @@ from dataclasses import replace
 from enum import Enum, auto
 from typing import Any, cast
 
-from .answers import SEPARATORS, clean, cleanUkrainian, splitArticle
+from .answers import SEPARATORS, clean, cleanTranslation, splitArticle
 from .exercises import Question
-from .wordsets import ARTICLES, Synonym, Word
+from .wordsets import ARTICLES, LANGUAGE, Synonym, Word
 
 # A longer text is not a translation, but e.g. pasted by mistake
 MAX_LENGTH = 100
-LANGUAGES = ("uk", "de")
+GERMAN = "de"
 
 
 class OwnChange(Enum):
@@ -70,10 +70,10 @@ class OwnAnswers:
 		if word.full not in self._answers:
 			return word
 		known = {clean(text).lower() for text in (word.de, *(synonym.de for synonym in word.deAlso))}
-		synonyms = [_parseSynonym(text, word) for text in self._get(word, "de")]
+		synonyms = [_parseSynonym(text, word) for text in self._get(word, GERMAN)]
 		return replace(
 			word,
-			ukAlso=(*word.ukAlso, *self._get(word, "uk")),
+			translationsAlso=(*word.translationsAlso, *self._get(word, word.language)),
 			deAlso=(
 				*word.deAlso,
 				*(
@@ -97,32 +97,32 @@ class OwnAnswers:
 			return OwnChange.UNSUITABLE
 		if question.exercise.isAnswerInGerman:
 			return self._changeGerman(question, answer, isWordRight, isRight)
-		return self._changeUkrainian(question.word, answer, isRight)
+		return self._changeTranslation(question.word, answer, isRight)
 
-	def _changeUkrainian(self, word: Word, answer: str, isRight: bool) -> OwnChange:
-		saved = self._get(word, "uk")
-		typed = {cleanUkrainian(part): clean(part) for part in SEPARATORS.split(answer) if clean(part)}
+	def _changeTranslation(self, word: Word, answer: str, isRight: bool) -> OwnChange:
+		saved = self._get(word, word.language)
+		typed = {cleanTranslation(part): clean(part) for part in SEPARATORS.split(answer) if clean(part)}
 		if isRight:
-			left = [text for text in saved if cleanUkrainian(text) not in typed]
+			left = [text for text in saved if cleanTranslation(text) not in typed]
 			if left == saved:
 				return OwnChange.ALREADY_RIGHT
-			self._set(word, "uk", left)
+			self._set(word, word.language, left)
 			return OwnChange.REMOVED
-		accepted = {cleanUkrainian(text) for text in (*word.uk, *word.ukAlso, *saved)}
+		accepted = {cleanTranslation(text) for text in (*word.translations, *word.translationsAlso, *saved)}
 		new = [text for key, text in typed.items() if key not in accepted]
 		if not new or len(answer) > MAX_LENGTH:
 			return OwnChange.UNSUITABLE
-		self._set(word, "uk", [*saved, *new])
+		self._set(word, word.language, [*saved, *new])
 		return OwnChange.ADDED
 
 	def _changeGerman(self, question: Question, answer: str, isWordRight: bool, isRight: bool) -> OwnChange:
 		word = question.word
-		saved = self._get(word, "de")
+		saved = self._get(word, GERMAN)
 		article, typed = splitArticle(clean(answer), word)
 		others = [text for text in saved if _getGermanKey(text, word) != typed.lower()]
 		if isWordRight:
 			if others != saved:
-				self._set(word, "de", others)
+				self._set(word, GERMAN, others)
 				return OwnChange.REMOVED
 			return OwnChange.ALREADY_RIGHT if isRight else OwnChange.UNSUITABLE
 		if not typed or len(answer) > MAX_LENGTH:
@@ -134,7 +134,7 @@ class OwnAnswers:
 		if word.isNoun:
 			typed = typed[0].upper() + typed[1:]
 		# The same noun may be saved without its article
-		self._set(word, "de", [*others, f"{article} {typed}".strip()])
+		self._set(word, GERMAN, [*others, f"{article} {typed}".strip()])
 		return OwnChange.ADDED
 
 	def merge(self, other: "OwnAnswers") -> None:
@@ -175,7 +175,7 @@ class OwnAnswers:
 
 		for word, answers in items(data):
 			for language, texts in items(answers):
-				if not check(language in LANGUAGES and isinstance(texts, list)):
+				if not check(LANGUAGE.fullmatch(language) is not None and isinstance(texts, list)):
 					continue
 				good = [
 					text

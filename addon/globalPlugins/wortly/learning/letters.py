@@ -22,7 +22,7 @@ class Message(NamedTuple):
 
 
 def getLetterName(letter: str) -> str:
-	"""Name a letter that a Ukrainian voice may skip or read as another one.
+	"""Name a letter that a voice may skip or read as another one.
 
 	:param letter: a letter
 	:return: its translated name or the letter itself
@@ -36,6 +36,8 @@ def getLetterName(letter: str) -> str:
 		"ü": _("u umlaut"),
 		# Translators: The name of the German letter ß
 		"ß": _("eszett"),
+		# Translators: The name of the Belarusian letter ў, it sounds like the usual u
+		"ў": _("short u"),
 		# Translators: A letter that is not shown in a German word, spoken when the word is spelled
 		GAP: _("gap"),
 		# Translators: The name of the space character in the explanation of a mistake

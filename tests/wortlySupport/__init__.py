@@ -62,7 +62,7 @@ class _Options(dict[str, Any]):
 
 options: dict[str, Any] = _Options()
 # Parameters of the stand-ins: the speech mode, whether the synthesizer supports callbacks, whether NVDA may write
-state = types.SimpleNamespace(speechMode=2, callbacks=True, canWrite=True, isInstalled=False, language="uk", canCopy=True, isSpeaking=False)
+state = types.SimpleNamespace(speechMode=2, callbacks=True, canWrite=True, isInstalled=False, language="uk", windowsLanguage="en", canCopy=True, isSpeaking=False)
 # The texts copied to the clipboard
 copied: list[str] = []
 configDir = tempfile.TemporaryDirectory(prefix="wortly-tests-")
@@ -325,7 +325,7 @@ def _createSettingsPanel() -> Any:
 
 def _installNvda() -> None:
 	"""Replace the modules of NVDA used by the add-on."""
-	addon = types.SimpleNamespace(name=PACKAGE, manifest={"summary": "Wortly", "version": "0.1.0"}, isPendingRemove=False, getTranslationsInstance=gettext.NullTranslations)
+	addon = types.SimpleNamespace(name=PACKAGE, path=str(ADDON_DIR.parents[1]), manifest={"summary": "Wortly", "version": "0.1.0"}, isPendingRemove=False, getTranslationsInstance=gettext.NullTranslations)
 	_module("addonHandler", getCodeAddon=lambda: addon, AddonBundle=_AddonBundle)
 	if REAL_CONFIGOBJ:
 		from configobj.validate import Validator
@@ -360,7 +360,7 @@ def _installNvda() -> None:
 	_module("api", getFocusObject=lambda: focus, copyToClip=lambda text: state.canCopy and not copied.append(text))
 	handler = types.SimpleNamespace(message=brailled.append, handleGainFocus=refreshed.append)
 	_module("braille", handler=handler)
-	_module("languageHandler", getLanguage=lambda: state.language)
+	_module("languageHandler", getLanguage=lambda: state.language, getWindowsLanguage=lambda: state.windowsLanguage, getLanguageDescription={"uk": "Ukrainian", "be": "Belarusian"}.get)
 	_module("tones", beep=lambda pitch, length: beeps.append(pitch))
 	_module("ui", message=messages.append)
 	_module("nvwave", WavePlayer=FakePlayer, playWaveFile=MagicMock(), fileWavePlayer=None)
@@ -422,12 +422,17 @@ def _load() -> types.ModuleType:
 	return package
 
 
-addon = _load()
-
-
 def module(name: str) -> Any:
 	"""A module of the add-on by its name without the packages if it is unique, e.g. module("answers")
 	or module("texts.words")."""
 	found = [value for key, value in sys.modules.items() if f".{key}".endswith(f".{name}") and key.startswith(f"{PACKAGE}.")]
 	assert len(found) == 1, (name, found)
 	return found[0]
+
+
+# The options are read already now, with the function above
+addon = _load()
+
+# The copy of the word sets in the add-on exists only after the build
+for _name in ("configuration", "downloader", "manager", "settings"):
+	module(_name).WORDS_FOLDER = WORDS_DIR

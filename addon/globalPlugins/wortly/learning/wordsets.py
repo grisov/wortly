@@ -8,13 +8,18 @@
 import json
 import re
 from collections.abc import Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, cast
 
 # The version of the format of the index and of the word sets
 FORMAT = 1
 INDEX_FILE = "index.json"
+# The word sets themselves have the translations into this language. Those into the others are in separate files:
+# <folder of the word sets>/translations/<language>/<id of the set>.json
+BASE_LANGUAGE = "uk"
+TRANSLATIONS_FOLDER = "translations"
+LANGUAGE = re.compile(r"[a-z]{2,3}")
 WORD_TYPES = ("noun", "verb", "adjective", "adverb", "phrase", "other")
 ARTICLES = ("der", "die", "das")
 VERB_FORMS = ("present3", "preterite", "participle", "auxiliary")
@@ -50,13 +55,13 @@ class Synonym:
 
 @dataclass(frozen=True)
 class Word:
-	"""A German word with its translations."""
+	"""A German word with its translations into one language."""
 
 	id: str
 	type: str
 	de: str
-	# Accepted Ukrainian translations, the first one is spoken as the question
-	uk: tuple[str, ...]
+	# Accepted translations, the first one is spoken as the question
+	translations: tuple[str, ...]
 	# Empty for a word without an article
 	article: tuple[str, ...] = ()
 	plural: str | None = None
@@ -64,19 +69,21 @@ class Word:
 	pluralAlso: tuple[str, ...] = ()
 	# Whether the noun is used only in the plural, so its article is always the same
 	pluralOnly: bool = False
-	# Other accepted Ukrainian translations, the user is not told them as the right answer
-	ukAlso: tuple[str, ...] = ()
+	# Other accepted translations, the user is not told them as the right answer
+	translationsAlso: tuple[str, ...] = ()
 	# Accepted German synonyms
 	deAlso: tuple[Synonym, ...] = ()
-	# A clarification in Ukrainian spoken with the question
+	# A clarification spoken with the question, in the language of the translations
 	hint: str = ""
+	# The language of the translations
+	language: str = BASE_LANGUAGE
 	forms: Mapping[str, str] = field(default_factory=dict[str, str], hash=False)
 	# The accepted forms of a verb by the tense and the number of the person; empty for an impersonal verb
 	conjugation: Mapping[str, tuple[tuple[str, ...], ...]] = field(
 		default_factory=dict[str, tuple[tuple[str, ...], ...]],
 		hash=False,
 	)
-	# A sentence "de", its translation "uk" and "form": how the word is written in the sentence, if not as de
+	# A sentence "de", its "translation" and "form": how the word is written in the sentence, if not as de
 	example: Mapping[str, str] = field(default_factory=dict[str, str], hash=False)
 	# Other words that fit into the gap in the sentence and have the same meaning there, in the form it needs
 	exampleAlso: tuple[str, ...] = ()
@@ -108,6 +115,8 @@ class WordSet:
 	level: str
 	title: Mapping[str, str]
 	words: tuple[Word, ...]
+	# The language of the translations, there is always a title in it
+	language: str = BASE_LANGUAGE
 
 
 def _check(condition: bool, message: str) -> None:
@@ -186,8 +195,10 @@ def _parseConjugation(data: object, where: str) -> dict[str, tuple[tuple[str, ..
 def _parseExample(data: object, where: str) -> dict[str, str]:
 	where = f"{where}: 'example'"
 	example = _getDict(data, where)
-	names = ("de", "uk", "form") if "form" in example else ("de", "uk")
-	return {name: _getText(example, name, where) for name in names}
+	result = {"de": _getText(example, "de", where), "translation": _getText(example, BASE_LANGUAGE, where)}
+	if "form" in example:
+		result["form"] = _getText(example, "form", where)
+	return result
 
 
 def _getExampleTexts(item: Mapping[str, Any], key: str, where: str) -> tuple[str, ...]:
@@ -227,8 +238,8 @@ def parseWord(data: object, where: str) -> Word:
 		id=wordId,
 		type=wordType,
 		de=word,
-		uk=_getTexts(item, "uk", where),
-		ukAlso=_getTexts(item, "ukAlso", where, optional=True),
+		translations=_getTexts(item, BASE_LANGUAGE, where),
+		translationsAlso=_getTexts(item, f"{BASE_LANGUAGE}Also", where, optional=True),
 		article=article,
 		plural=plural,
 		pluralAlso=pluralAlso,
@@ -271,7 +282,7 @@ def parseWordSet(data: object, entry: Mapping[str, Any]) -> WordSet:
 		id=setId,
 		version=version,
 		level=_getText(item, "level", where),
-		title=_getTextDict(item, "title", ("uk", "de"), where),
+		title=_getTextDict(item, "title", (BASE_LANGUAGE, "de"), where),
 		words=words,
 	)
 
@@ -280,10 +291,63 @@ def _readJson(file: Path) -> object:
 	return json.loads(file.read_text(encoding="utf-8"))
 
 
-def loadWordSets(folder: Path) -> tuple[list[WordSet], list[str]]:
+def translateWordSet(wordSet: WordSet, data: object, language: str) -> WordSet:
+	"""Replace the translations of a word set with those into another language.
+
+	:param wordSet: the word set
+	:param data: the decoded JSON object with the translations
+	:param language: their language
+	:return: the same words with the other translations
+	:raises WordSetError: if the translations are not valid or not complete
+	"""
+	where = f"{wordSet.id}, {language}"
+	item = _getDict(data, where)
+	_checkHeader(item, where)
+	_check(item.get("set") == wordSet.id, f"{where}: another set {item.get('set')!r}")
+	_check(item.get("language") == language, f"{where}: another language {item.get('language')!r}")
+	items = _getDict(item.get("words"), f"{where}: 'words'")
+	differences = items.keys() ^ {word.id for word in wordSet.words}
+	_check(not differences, f"{where}: absent or unknown words {sorted(differences)}")
+
+	def translate(word: Word) -> Word:
+		place = f"{where} ({word.id})"
+		texts = _getDict(items[word.id], place)
+		example = {**word.example, "translation": _getText(texts, "example", place)} if word.example else {}
+		return replace(
+			word,
+			language=language,
+			translations=_getTexts(texts, "translations", place),
+			translationsAlso=_getTexts(texts, "also", place, optional=True),
+			hint=_getText(texts, "hint", place, optional=True),
+			example=example,
+		)
+
+	return replace(
+		wordSet,
+		language=language,
+		title={**wordSet.title, language: _getText(item, "title", where)},
+		words=tuple(map(translate, wordSet.words)),
+	)
+
+
+def findLanguages(folder: Path) -> list[str]:
+	"""Find the languages into which the words are translated.
+
+	:param folder: the folder with the index
+	:return: the codes of the languages, the base one is the first
+	"""
+	try:
+		names = sorted(item.name for item in (folder / TRANSLATIONS_FOLDER).iterdir() if item.is_dir())
+	except OSError:
+		names = []
+	return [BASE_LANGUAGE, *(name for name in names if LANGUAGE.fullmatch(name) and name != BASE_LANGUAGE)]
+
+
+def loadWordSets(folder: Path, language: str = BASE_LANGUAGE) -> tuple[list[WordSet], list[str]]:
 	"""Load all word sets listed in the index, a broken set is skipped.
 
 	:param folder: the folder with the index
+	:param language: the language of the translations, one of findLanguages()
 	:return: the valid word sets in the order of the index and the descriptions of the errors
 	"""
 	wordSets: list[WordSet] = []
@@ -303,6 +367,9 @@ def loadWordSets(folder: Path) -> tuple[list[WordSet], list[str]]:
 			_check(file.is_relative_to(folder.resolve()), f"{file} is outside the folder of word sets")
 			wordSet = parseWordSet(_readJson(file), entry)
 			_check(all(other.id != wordSet.id for other in wordSets), f"{wordSet.id}: a repeated set")
+			if language != BASE_LANGUAGE:
+				translations = folder / TRANSLATIONS_FOLDER / language / f"{wordSet.id}.json"
+				wordSet = translateWordSet(wordSet, _readJson(translations), language)
 			wordSets.append(wordSet)
 		except (OSError, ValueError) as error:
 			errors.append(f"The word set {number} is skipped: {error}")
