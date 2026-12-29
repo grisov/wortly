@@ -97,10 +97,14 @@ class WindowManager:
 			)
 
 	def open(self) -> None:
-		"""Open the start dialog or bring the window that is already open to the front."""
-		if self._prepare():
-			self._showStart()
-			self._greeting.play()
+		"""Open the start dialog or bring the window that is already open to the front.
+		The greeting is played before the first opening, the same command skips it.
+		"""
+		if not self._prepare():
+			return
+		if not self._greeting.isPlaying and self._greeting.play(self.open):
+			return
+		self._showStart()
 
 	def _showStart(self) -> None:
 		"""Show the start dialog with the current numbers of words."""
@@ -199,13 +203,12 @@ class WindowManager:
 
 	def release(self) -> None:
 		"""Forget the window, it is closed."""
-		self._greeting.stop()
 		self._window = None
 
 	@property
 	def isBusy(self) -> bool:
-		"""Whether a window is open."""
-		return bool(self._window)
+		"""Whether a window is open or will be opened after the greeting."""
+		return bool(self._window) or self._greeting.isPlaying
 
 	def _onStart(self, wordSet: WordSet, exercise: Exercise) -> None:
 		"""Choose the questions and replace the start dialog with the training window."""
@@ -247,6 +250,7 @@ class WindowManager:
 
 	def startDaily(self) -> None:
 		"""Begin today's training at once with the last chosen word set, without the start dialog."""
+		self._greeting.stop()
 		if self._prepare():
 			self._onDaily(self._getLastWordSet(self._wordSets))
 

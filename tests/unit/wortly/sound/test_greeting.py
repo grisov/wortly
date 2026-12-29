@@ -3,8 +3,9 @@
 # This file is covered by the GNU General Public License.
 # See the file COPYING for more details.
 
-"""The greeting is played the first times when the add-on is opened, and stops when the user goes on."""
+"""The greeting is played once, before the first opening of the add-on. The window opens a second after it."""
 
+import wave
 from unittest.mock import MagicMock, patch
 
 from unit.wortly.windows.test_manager import WindowTestCase
@@ -17,37 +18,62 @@ class TestGreeting(WindowTestCase):
 	def setUp(self):
 		super().setUp()
 		self.file = self.folder / "greeting.wav"
-		self.file.touch()
-		self.player, self.play = MagicMock(), MagicMock()
+		with wave.open(str(self.file), "wb") as writer:
+			writer.setparams((2, 2, 1000, 0, "NONE", ""))
+			writer.writeframes(bytes(4 * 2500))
+		self.player, self.play, self.timer = MagicMock(), MagicMock(), MagicMock()
 		self.enterContext(patch.object(greeting, "GREETING_FILE", self.file))
 		self.enterContext(patch.object(greeting.nvwave, "playWaveFile", self.play))
 		self.enterContext(patch.object(greeting.nvwave, "fileWavePlayer", self.player))
+		self.enterContext(patch.object(greeting.wx, "CallLater", self.timer))
 
-	def test_only_the_first_times(self):
-		for count in (1, 2, 3, 3, 3):
-			self.manager.open()
-			self.window.Close()
-			self.assertEqual(self.play.call_count, count)
-		self.play.assert_called_with(str(self.file))
-		self.assertEqual((options["greetingCount"], self.player.stop.call_count), (3, 3))
-
-	def test_stops_in_the_next_window_and_does_not_return_with_the_start_dialog(self):
+	def test_window_opens_a_second_after_the_only_greeting(self):
 		self.manager.open()
-		self.player.stop.assert_not_called()
-		self.click(self.window.browseButton)
-		self.player.stop.assert_called_once()
+		self.play.assert_called_once_with(str(self.file))
+		self.assertEqual((len(self.shown), self.manager.isBusy), (0, True))
+		(delay, finish), _options = self.timer.call_args
+		self.assertEqual(delay, 3500)
+		finish()
+		self.assertEqual(len(self.shown), 1)
 		self.window.Close()
-		self.assertEqual(self.play.call_count, 1)
+		self.assertFalse(self.manager.isBusy)
+		self.manager.open()
+		self.assertEqual((len(self.shown), self.play.call_count, options["isGreetingPlayed"]), (2, 1, True))
 
-	def test_stops_with_nvda(self):
+	def test_second_press_skips_the_greeting(self):
+		self.manager.open()
+		self.manager.open()
+		self.assertEqual((len(self.shown), self.play.call_count), (1, 1))
+		self.player.stop.assert_called_once()
+		self.timer.return_value.Stop.assert_called_once()
+
+	def test_training_skips_the_greeting(self):
+		self.manager.open()
+		self.manager.startDaily()
+		self.assertEqual(len(self.shown), 1)
+		self.timer.return_value.Stop.assert_called_once()
+
+	def test_nothing_opens_after_nvda_exits(self):
 		self.manager.open()
 		self.manager.terminate()
 		self.player.stop.assert_called_once()
+		self.timer.return_value.Stop.assert_called_once()
 
-	def test_without_the_file_or_with_a_damaged_one(self):
+	def test_window_opens_at_once_without_the_greeting(self):
+		def openAndClose():
+			count = len(self.shown)
+			self.manager.open()
+			self.assertEqual(len(self.shown), count + 1)
+			self.window.Close()
+
 		self.play.side_effect = OSError("no device")
-		self.manager.open()
-		self.window.Close()
+		openAndClose()
+		self.play.side_effect = None
+		with patch.object(greeting.nvwave, "fileWavePlayer", None):
+			openAndClose()
+		self.file.write_bytes(b"damaged")
+		openAndClose()
 		self.file.unlink()
-		self.manager.open()
-		self.assertEqual((self.play.call_count, options["greetingCount"]), (1, 0))
+		openAndClose()
+		self.timer.assert_not_called()
+		self.assertFalse(options["isGreetingPlayed"])

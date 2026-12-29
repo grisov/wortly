@@ -3,44 +3,71 @@
 # This file is covered by the GNU General Public License.
 # See the file COPYING for more details.
 
-"""The Christmas greeting in German, a small surprise when the add-on is opened for the first times."""
+"""The Christmas greeting in German, a small surprise before the add-on is opened for the first time."""
 
 import wave
+from collections.abc import Callable
 from pathlib import Path
 
 import nvwave
+import wx
 from logHandler import log
 
 from ..configuration import getAddonConfig, getOption
 
 # Not in every package of the add-on: without the file there is no greeting
 GREETING_FILE = Path(__file__).parent / "greeting.wav"
-GREETING_COUNT = 3
+# The silence after the greeting, in milliseconds
+PAUSE = 1000
 
 
 class Greeting:
-	"""Plays the greeting a few times and never again."""
+	"""Plays the greeting once and never again."""
 
 	def __init__(self) -> None:
 		"""Nothing is played yet."""
 		super().__init__()
 		self._player: nvwave.WavePlayer | None = None
+		self._timer: wx.CallLater | None = None
 
-	def play(self) -> None:
-		"""Play the greeting in the background if it has not been played often enough."""
-		count: int = getOption("greetingCount")
-		if count >= GREETING_COUNT or not GREETING_FILE.is_file():
-			return
+	@property
+	def isPlaying(self) -> bool:
+		"""Whether the greeting is played or the pause after it lasts."""
+		return self._timer is not None
+
+	def play(self, onFinished: Callable[[], None]) -> bool:
+		"""Play the greeting in the background if it has never been played.
+
+		:param onFinished: called after the greeting and the pause, but not if the greeting is stopped
+		:return: whether the greeting is played, otherwise onFinished is not called
+		"""
+		if getOption("isGreetingPlayed") or not GREETING_FILE.is_file():
+			return False
 		try:
+			with wave.open(str(GREETING_FILE), "rb") as reader:
+				duration = reader.getnframes() * 1000 // reader.getframerate()
 			nvwave.playWaveFile(str(GREETING_FILE))
 		except (OSError, EOFError, wave.Error) as error:
 			log.warning(f"Unable to play the greeting of Wortly: {error}")
-			return
-		getAddonConfig()["greetingCount"] = count + 1
+			return False
 		self._player = nvwave.fileWavePlayer
+		if self._player is None:
+			# NVDA or another add-on does not let sounds be played now
+			return False
+		getAddonConfig()["isGreetingPlayed"] = True
+
+		def finish() -> None:
+			self.stop()
+			onFinished()
+
+		self._timer = wx.CallLater(duration + PAUSE, finish)
+		return True
 
 	def stop(self) -> None:
 		"""Stop the greeting: the user goes on. The other sounds of NVDA are not touched."""
+		if self._timer is not None:
+			self._timer.Stop()
+			self._timer = None
 		if self._player is not None:
 			self._player.stop()
 			self._player = None
