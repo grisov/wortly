@@ -54,7 +54,7 @@ class TrainerTestCase(AddonTestCase):
 		self.session = Session(exercise.ask("a1/arzt", words), self.progress, withCorrection=withCorrection)
 		storage = Storage(self.folder / "wortly")
 		self.trainer = trainerModule.Trainer(
-			self.session, self.view, speakerModule.Speaker(self.audio, {}), storage, self.progress, None if isDaily else exercise,
+			self.session, self.view, speakerModule.Speaker(self.audio, {}, "uk"), storage, self.progress, None if isDaily else exercise,
 		)
 		self.trainer.start()
 		runDelayed()
@@ -732,6 +732,34 @@ class TestFlow(TrainerTestCase):
 		before, text, after = spoken[-1]
 		self.assertIsInstance(before, LangChangeCommand)
 		self.assertEqual((before.value, text, after.value), ("de", "Arzt", None))
+
+	def test_translation_is_spoken_in_its_language(self):
+		"""If the voice of NVDA speaks another language. The rest of the message is spoken as usual."""
+		def describe(sequence):
+			return [item.value if isinstance(item, LangChangeCommand) else item for item in sequence if not isinstance(item, CallbackCommand)]
+
+		state.voiceLanguage = "en_US"
+		self.start(exercises.UK_TO_DE, ARZT)
+		self.assertEqual(describe(spoken[-1]), [None, "1 question. Enter checks the answer, F2 repeats the question, F4 gives a hint, Escape closes the window. ", "uk", "лікар", None])
+		self.do(self.trainer.hint)
+		self.assertEqual(describe(spoken[-1]), ["Begins with: capital a"])
+		self.do(self.trainer.repeatQuestion)
+		self.assertEqual(describe(spoken[-1]), ["uk", "лікар", None])
+		# NVDA would say that the language is not supported
+		state.synthLanguages = ("en",)
+		self.do(self.trainer.repeatQuestion)
+		self.assertEqual(describe(spoken[-1]), ["лікар"])
+		state.voiceLanguage, state.synthLanguages = "uk_UA", ("uk",)
+		self.do(self.trainer.repeatQuestion)
+		self.assertEqual(describe(spoken[-1]), ["лікар"])
+
+	def test_result_is_played_after_the_translation_in_another_language(self):
+		"""The commands of the language do not replace the one that begins the audio."""
+		state.voiceLanguage = "en"
+		self.start(exercises.VERB_FORMS, GEHEN, finish=False)
+		self.assertIsInstance(spoken[-1][-1], CallbackCommand)
+		finishSpeaking()
+		self.assertEqual(self.audio.played, ["gehen"])
 
 
 class TestVoicesOfRecordings(TrainerTestCase):

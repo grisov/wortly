@@ -62,7 +62,7 @@ class _Options(dict[str, Any]):
 
 options: dict[str, Any] = _Options()
 # Parameters of the stand-ins: the speech mode, whether the synthesizer supports callbacks, whether NVDA may write
-state = types.SimpleNamespace(speechMode=2, callbacks=True, canWrite=True, isInstalled=False, language="uk", windowsLanguage="en", canCopy=True, isSpeaking=False)
+state = types.SimpleNamespace(speechMode=2, callbacks=True, canWrite=True, isInstalled=False, language="uk", windowsLanguage="en", voiceLanguage="uk", synthLanguages=("en", "uk", "be"), canCopy=True, isSpeaking=False)
 # The texts copied to the clipboard
 copied: list[str] = []
 configDir = tempfile.TemporaryDirectory(prefix="wortly-tests-")
@@ -372,6 +372,7 @@ def _installNvda() -> None:
 		commands=commands,
 		SpeechMode=_SpeechMode,
 		getState=lambda: state,
+		getCurrentLanguage=lambda: state.voiceLanguage,
 		isSpeaking=lambda: state.isSpeaking,
 		speak=_speak,
 		cancelSpeech=_cancelSpeech,
@@ -380,7 +381,10 @@ def _installNvda() -> None:
 	_module(
 		"synthDriverHandler",
 		synthIndexReached=indexReached,
-		getSynth=lambda: types.SimpleNamespace(supportedNotifications={indexReached} if state.callbacks else set()),
+		getSynth=lambda: types.SimpleNamespace(
+			supportedNotifications={indexReached} if state.callbacks else set(),
+			languageIsSupported=lambda language: language in state.synthLanguages,
+		),
 	)
 	import wx
 

@@ -124,6 +124,7 @@ class AddonTestCase(unittest.TestCase):
 		options.update(language="", voice="", recordingVoice="alternate", recordingsFolder="", downloadRecordings="ask", newWords=7, dailyLimit=40, correctMistakes=True, checkUpdates=True, reminderInterval="day", reminderKind="voice")
 		state.speechMode, state.callbacks, state.canWrite, state.isInstalled = 2, True, True, False
 		state.language, state.windowsLanguage, state.canCopy, state.isSpeaking = "uk", "en", True, False
+		state.voiceLanguage, state.synthLanguages = "uk", ("en", "uk", "be")
 		module("configuration").getDefaultRecordingsFolder.cache_clear()
 		self.addCleanup(module("configuration").getDefaultRecordingsFolder.cache_clear)
 		self.folder = Path(tempfile.mkdtemp(prefix="wortly-test-"))

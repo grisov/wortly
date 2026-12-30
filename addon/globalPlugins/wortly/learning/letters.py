@@ -5,6 +5,7 @@
 
 """The messages for speech and braille and the spelling of words. This module does not depend on NVDA."""
 
+import unicodedata
 from typing import NamedTuple
 
 from ..translation import _
@@ -71,3 +72,27 @@ def spell(text: str) -> Message:
 		# Translators: A capital letter in a spelled word
 		names.append(_("capital {letter}").format(letter=name) if letter.isupper() else name)
 	return Message(", ".join(names), text)
+
+
+def splitByAlphabet(text: str) -> list[tuple[str, bool]]:
+	"""Split a text into the parts in the Cyrillic and in another alphabet.
+	The spaces, digits and punctuation marks stay with the letters before them.
+
+	:param text: the text
+	:return: the parts and whether each of them is Cyrillic, together they are the whole text
+	"""
+	parts: list[tuple[str, bool]] = []
+	# The characters before the first letter
+	start = ""
+	for char in text:
+		# An apostrophe may also be a letter for Unicode, but it belongs to no alphabet
+		if char.isalpha() and unicodedata.category(char) != "Lm":
+			isCyrillic = unicodedata.name(char, "").startswith("CYRILLIC")
+			if not parts or parts[-1][1] != isCyrillic:
+				parts.append((start, isCyrillic))
+				start = ""
+		if parts:
+			parts[-1] = parts[-1][0] + char, parts[-1][1]
+		else:
+			start += char
+	return parts or [(text, False)]

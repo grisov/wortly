@@ -16,7 +16,7 @@ from logHandler import log
 from speech.commands import CallbackCommand, LangChangeCommand, RateCommand, SpeechCommand
 
 from ..configuration import ALTERNATE_VOICES, getOption, getRecordingsFolder
-from ..learning.letters import Message
+from ..learning.letters import Message, splitByAlphabet
 from ..learning.pronunciation import Pronunciation
 from .audio import GermanAudio
 from .recordings import RecordingVoice, findRecordings
@@ -33,14 +33,53 @@ def _reportsReachedCallbacks() -> bool:
 	return synthDriverHandler.synthIndexReached in synth.supportedNotifications
 
 
+def _canSpeak(language: str) -> bool:
+	"""Whether the synthesizer of NVDA has a voice in a language."""
+	synth = synthDriverHandler.getSynth()
+	try:
+		return synth is not None and synth.languageIsSupported(language)
+	except NotImplementedError:
+		# The driver does not tell its voices
+		return False
+
+
+def _tellLanguage(text: str, language: str) -> list[SpeechCommand | str]:
+	"""Tell NVDA in which language the Cyrillic parts of a text are, if its voice is in another one.
+
+	The texts of the add-on may be e.g. in English and the translations in Ukrainian. Where both are Cyrillic,
+	they are always in the same language, so the alphabet is enough to recognize the translations.
+	The voice does not change if the automatic language switching of NVDA is off. If the synthesizer does not know
+	the language, it is not told: NVDA would say before the translations that it is not supported.
+
+	:param text: the text
+	:param language: the language of the translations
+	:return: what is spoken
+	"""
+	parts = splitByAlphabet(text)
+	hasTranslation = any(isCyrillic for _part, isCyrillic in parts)
+	isVoiceSuitable = speech.getCurrentLanguage().split("_")[0] == language
+	if not hasTranslation or isVoiceSuitable or not _canSpeak(language):
+		return [text]
+	sequence: list[SpeechCommand | str] = []
+	for part, isCyrillic in parts:
+		sequence += [LangChangeCommand(language if isCyrillic else None), part]
+	return [*sequence, LangChangeCommand(None)]
+
+
 class Speaker:
 	"""Speaks and plays for one window. A new message stops the audio of the previous one."""
 
-	def __init__(self, audio: GermanAudio, lastVoices: dict[tuple[str, str], RecordingVoice]) -> None:
+	def __init__(
+		self,
+		audio: GermanAudio,
+		lastVoices: dict[tuple[str, str], RecordingVoice],
+		translationLanguage: str,
+	) -> None:
 		"""Prepare the speaker, nothing is spoken.
 
 		:param audio: the player of German words
 		:param lastVoices: the voice that said each word last time, by the set and the word; updated by the speaker
+		:param translationLanguage: the language into which the words are translated
 		"""
 		super().__init__()
 		self._audio = audio
@@ -48,6 +87,7 @@ class Speaker:
 		# The number of the last message: the audio waiting for the end of an older one is not played
 		self._messageNumber = 0
 		self._lastVoices = lastVoices
+		self._translationLanguage = translationLanguage
 		# The current voice when the voices take turns
 		self._turn = random.choice(list(RecordingVoice))
 		# The text played last at the usual tempo by pronounce(), if nothing else was spoken or played after it
@@ -104,13 +144,14 @@ class Speaker:
 
 		if braille.handler is not None:
 			braille.handler.message(message.braille)
+		sequence = _tellLanguage(message.speech, self._translationLanguage)
 		if then is None:
-			speech.speak([message.speech])
+			speech.speak(sequence)
 		elif message.speech and _reportsReachedCallbacks():
-			speech.speak([message.speech, CallbackCommand(onSpoken, name="wortly")])
+			speech.speak([*sequence, CallbackCommand(onSpoken, name="wortly")])
 		else:
 			if message.speech:
-				speech.speak([message.speech])
+				speech.speak(sequence)
 			onSpoken()
 
 	def pronounce(

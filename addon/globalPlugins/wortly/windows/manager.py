@@ -364,7 +364,7 @@ class WindowManager:
 	def _createSpeaker(self) -> Speaker:
 		if self._audio is None:
 			self._audio = GermanAudio()
-		return Speaker(self._audio, self._lastVoices)
+		return Speaker(self._audio, self._lastVoices, self._wordSets[0].language)
 
 	def _suggestAnotherChoice(self, wordSet: WordSet, exercise: Exercise) -> str:
 		"""Explain why a word set does not suit an exercise and what to choose instead."""

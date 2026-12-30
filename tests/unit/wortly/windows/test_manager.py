@@ -12,7 +12,7 @@ from dataclasses import replace
 from datetime import timedelta
 from unittest.mock import MagicMock, patch
 
-from wortlySupport import REAL_CONFIGOBJ, REAL_WX, WORDS_DIR, delayed, dialogAnswers, dialogs, errors, finishSpeaking, module, options, pump, refreshed, runDelayed, spoken, state
+from wortlySupport import REAL_CONFIGOBJ, REAL_WX, WORDS_DIR, LangChangeCommand, delayed, dialogAnswers, dialogs, errors, finishSpeaking, module, options, pump, refreshed, runDelayed, spoken, state
 from wortlySupport.case import AddonTestCase, FakeAudio, loadTranslations
 
 if REAL_WX:
@@ -852,6 +852,13 @@ class TestWindows(WindowTestCase):
 		options["language"] = "be"
 		self.manager.open()
 		self.assertEqual({item.language for item in self.window._wordSets}, {"be"})
+
+	def test_translations_are_spoken_in_the_chosen_language(self):
+		options["language"], state.voiceLanguage = "be", "en"
+		self.startTraining()
+		# The introduction is Belarusian too if the translations of the texts are compiled
+		languages = {item.value for item in spoken[-1] if isinstance(item, LangChangeCommand)}
+		self.assertEqual(languages, {"be", None})
 
 	def test_texts_are_in_the_language_of_the_active_profile(self):
 		"""The language may change without the settings panel, with the profile of NVDA."""

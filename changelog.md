@@ -4,6 +4,7 @@
 
 - Belarusian: the translations of all words and example sentences, the interface and the guide. The recordings are only German, as before.
 - The language of the add-on and of the translations can be chosen in the settings. By default it is that of NVDA. The progress is common for all languages.
+- The translations are read in their language if the voice of NVDA is in another one, the automatic language switching is on and the synthesizer knows the language.
 - NVDA+I begins today's training. It can be changed in the Input gestures dialog, a gesture assigned there earlier stays.
 
 ### Changed
