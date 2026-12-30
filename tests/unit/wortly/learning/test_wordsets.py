@@ -35,12 +35,13 @@ class TestBundledWords(unittest.TestCase):
 			for word in wordSet.words:
 				with self.subTest(word=word.id):
 					self.assertTrue(answers.checkGerman(word.full.split(",")[0], word)[0].right)
-					self.assertEqual(word.isNoun, word.de[0].isupper())
+					self.assertTrue(word.type == "phrase" or word.isNoun == word.de[0].isupper())
 					for synonym in word.deAlso:
 						match, article = answers.checkGerman(synonym.full.split(",")[0], word)
 						self.assertTrue(match.right and (article is None or article.right))
 						self.assertEqual((match.expected, article is None), (synonym.de, not word.isNoun))
-					self.assertTrue(word.article or not word.isNoun)
+					# The holidays are used without an article
+					self.assertTrue(word.article or not word.isNoun or word.de in ("Weihnachten", "Ostern", "Silvester"))
 					texts = (word.de, word.plural or "", *word.translations, *word.translationsAlso, *word.pluralAlso)
 					texts += tuple(item.de for item in word.deAlso)
 					self.assertEqual([text for text in texts if text != text.strip()], [])

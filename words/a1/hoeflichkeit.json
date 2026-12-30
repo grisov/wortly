@@ -1,0 +1,405 @@
+{
+	"format": 1,
+	"id": "a1/hoeflichkeit",
+	"version": 1,
+	"level": "A1",
+	"title": {
+		"uk": "Ввічливі фрази",
+		"de": "Höflichkeit"
+	},
+	"words": [
+		{
+			"id": "guten_morgen",
+			"type": "phrase",
+			"de": "Guten Morgen",
+			"uk": [
+				"доброго ранку",
+				"добрий ранок"
+			],
+			"example": {
+				"de": "Guten Morgen, Frau Weber!",
+				"uk": "Доброго ранку, пані Вебер!"
+			}
+		},
+		{
+			"id": "guten_tag",
+			"type": "phrase",
+			"de": "Guten Tag",
+			"uk": [
+				"добрий день",
+				"доброго дня"
+			],
+			"ukAlso": [
+				"добридень"
+			],
+			"example": {
+				"de": "Guten Tag, ich habe einen Termin.",
+				"uk": "Добрий день, у мене призначена зустріч."
+			}
+		},
+		{
+			"id": "guten_abend",
+			"type": "phrase",
+			"de": "Guten Abend",
+			"uk": [
+				"добрий вечір",
+				"доброго вечора"
+			],
+			"ukAlso": [
+				"добривечір"
+			],
+			"example": {
+				"de": "Guten Abend, meine Damen und Herren!",
+				"uk": "Добрий вечір, пані та панове!"
+			}
+		},
+		{
+			"id": "gute_nacht",
+			"type": "phrase",
+			"de": "Gute Nacht",
+			"uk": [
+				"на добраніч",
+				"доброї ночі"
+			],
+			"ukAlso": [
+				"добраніч"
+			],
+			"example": {
+				"de": "Gute Nacht und bis morgen!",
+				"uk": "На добраніч і до завтра!"
+			}
+		},
+		{
+			"id": "hallo",
+			"type": "other",
+			"de": "hallo",
+			"uk": [
+				"привіт"
+			],
+			"ukAlso": [
+				"вітаю",
+				"алло"
+			],
+			"deAlso": [
+				{
+					"de": "hi"
+				}
+			],
+			"example": {
+				"de": "Hallo, wie heißt du?",
+				"uk": "Привіт, як тебе звати?"
+			}
+		},
+		{
+			"id": "tschuess",
+			"type": "other",
+			"de": "tschüss",
+			"uk": [
+				"бувай"
+			],
+			"ukAlso": [
+				"бувайте",
+				"па-па",
+				"до побачення"
+			],
+			"deAlso": [
+				{
+					"de": "tschüs"
+				}
+			],
+			"example": {
+				"de": "Tschüss, bis morgen!",
+				"uk": "Бувай, до завтра!"
+			}
+		},
+		{
+			"id": "auf_wiedersehen",
+			"type": "phrase",
+			"de": "Auf Wiedersehen",
+			"uk": [
+				"до побачення"
+			],
+			"example": {
+				"de": "Auf Wiedersehen, Herr Schmidt!",
+				"uk": "До побачення, пане Шмідт!"
+			}
+		},
+		{
+			"id": "bis_bald",
+			"type": "phrase",
+			"de": "Bis bald",
+			"uk": [
+				"до зустрічі"
+			],
+			"ukAlso": [
+				"до швидкої зустрічі",
+				"побачимося"
+			],
+			"deAlso": [
+				{
+					"de": "Bis dann"
+				}
+			],
+			"example": {
+				"de": "Bis bald, wir telefonieren!",
+				"uk": "До зустрічі, ми зідзвонимося!"
+			}
+		},
+		{
+			"id": "willkommen",
+			"type": "other",
+			"de": "willkommen",
+			"uk": [
+				"ласкаво просимо"
+			],
+			"ukAlso": [
+				"вітаємо"
+			],
+			"deAlso": [
+				{
+					"de": "herzlich willkommen"
+				}
+			],
+			"example": {
+				"de": "Herzlich willkommen in Berlin!",
+				"uk": "Ласкаво просимо до Берліна!"
+			}
+		},
+		{
+			"id": "wie_geht_es_ihnen",
+			"type": "phrase",
+			"de": "Wie geht es Ihnen?",
+			"uk": [
+				"як у вас справи",
+				"як ваші справи"
+			],
+			"ukAlso": [
+				"як справи",
+				"як ви поживаєте"
+			],
+			"deAlso": [
+				{
+					"de": "Wie geht's Ihnen?"
+				}
+			],
+			"hint": "до людини на «ви»",
+			"example": {
+				"de": "Guten Tag, wie geht es Ihnen?",
+				"uk": "Добрий день, як у вас справи?",
+				"form": "wie geht es Ihnen"
+			}
+		},
+		{
+			"id": "danke",
+			"type": "other",
+			"de": "danke",
+			"uk": [
+				"дякую",
+				"спасибі"
+			],
+			"deAlso": [
+				{
+					"de": "danke schön"
+				},
+				{
+					"de": "vielen Dank"
+				}
+			],
+			"example": {
+				"de": "Danke, mir geht es gut.",
+				"uk": "Дякую, у мене все добре.",
+				"orders": [
+					"Danke, es geht mir gut."
+				]
+			}
+		},
+		{
+			"id": "bitte",
+			"type": "other",
+			"de": "bitte",
+			"uk": [
+				"будь ласка",
+				"прошу"
+			],
+			"example": {
+				"de": "Noch einen Kaffee, bitte!",
+				"uk": "Ще одну каву, будь ласка!"
+			}
+		},
+		{
+			"id": "gern_geschehen",
+			"type": "phrase",
+			"de": "Gern geschehen",
+			"uk": [
+				"нема за що"
+			],
+			"ukAlso": [
+				"немає за що",
+				"будь ласка",
+				"прошу"
+			],
+			"deAlso": [
+				{
+					"de": "Gerne geschehen"
+				},
+				{
+					"de": "Keine Ursache"
+				},
+				{
+					"de": "Nichts zu danken"
+				},
+				{
+					"de": "Bitte schön"
+				}
+			],
+			"example": {
+				"de": "Gern geschehen, kein Problem!",
+				"uk": "Нема за що, жодних проблем!"
+			}
+		},
+		{
+			"id": "entschuldigung",
+			"type": "phrase",
+			"de": "Entschuldigung",
+			"uk": [
+				"перепрошую",
+				"вибачте",
+				"пробачте"
+			],
+			"ukAlso": [
+				"вибач",
+				"пробач"
+			],
+			"deAlso": [
+				{
+					"de": "Verzeihung"
+				},
+				{
+					"de": "Entschuldigen Sie"
+				}
+			],
+			"example": {
+				"de": "Entschuldigung, wo ist der Bahnhof?",
+				"uk": "Перепрошую, де вокзал?"
+			}
+		},
+		{
+			"id": "es_tut_mir_leid",
+			"type": "phrase",
+			"de": "Es tut mir leid",
+			"uk": [
+				"мені шкода"
+			],
+			"ukAlso": [
+				"мені дуже шкода",
+				"вибачте",
+				"вибач",
+				"пробачте",
+				"пробач"
+			],
+			"deAlso": [
+				{
+					"de": "Tut mir leid"
+				}
+			],
+			"example": {
+				"de": "Es tut mir leid, ich bin krank.",
+				"uk": "Мені шкода, я хворію."
+			}
+		},
+		{
+			"id": "ja",
+			"type": "other",
+			"de": "ja",
+			"uk": [
+				"так"
+			],
+			"example": {
+				"de": "Ja, das ist richtig.",
+				"uk": "Так, це правильно."
+			}
+		},
+		{
+			"id": "nein",
+			"type": "other",
+			"de": "nein",
+			"uk": [
+				"ні"
+			],
+			"example": {
+				"de": "Nein, ich habe keine Zeit.",
+				"uk": "Ні, я не маю часу."
+			}
+		},
+		{
+			"id": "guten_appetit",
+			"type": "phrase",
+			"de": "Guten Appetit",
+			"uk": [
+				"смачного"
+			],
+			"example": {
+				"de": "Guten Appetit, liebe Gäste!",
+				"uk": "Смачного, дорогі гості!"
+			}
+		},
+		{
+			"id": "gute_besserung",
+			"type": "phrase",
+			"de": "Gute Besserung",
+			"uk": [
+				"одужуйте",
+				"швидкого одужання"
+			],
+			"ukAlso": [
+				"одужуй",
+				"видужуйте",
+				"видужуй"
+			],
+			"example": {
+				"de": "Gute Besserung, Frau Klein!",
+				"uk": "Одужуйте, пані Кляйн!"
+			}
+		},
+		{
+			"id": "herzlichen_glueckwunsch",
+			"type": "phrase",
+			"de": "Herzlichen Glückwunsch",
+			"uk": [
+				"вітаю",
+				"щирі вітання"
+			],
+			"ukAlso": [
+				"щиро вітаю",
+				"сердечно вітаю"
+			],
+			"hint": "зі святом або успіхом",
+			"example": {
+				"de": "Herzlichen Glückwunsch zum Geburtstag!",
+				"uk": "Вітаю з днем народження!",
+				"also": [
+					"Alles Gute"
+				]
+			}
+		},
+		{
+			"id": "viel_erfolg",
+			"type": "phrase",
+			"de": "Viel Erfolg",
+			"uk": [
+				"успіхів"
+			],
+			"ukAlso": [
+				"бажаю успіху",
+				"успіху"
+			],
+			"example": {
+				"de": "Viel Erfolg bei der Prüfung!",
+				"uk": "Успіхів на іспиті!",
+				"also": [
+					"Viel Glück"
+				]
+			}
+		}
+	]
+}

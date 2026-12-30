@@ -221,8 +221,7 @@ class TestFeedback(TrainerTestCase):
 			self.do(self.trainer.proceed),
 			("йти. preterite, you, one person.", "йти. gehen, Präteritum, du", ["gehen"]),
 		)
-		# The answer is never recorded
-		with patch.object(speakerModule, "findRecordings", side_effect=AssertionError):
+		with patch.object(speakerModule, "findRecordings", return_value=[]) as find:
 			self.assertEqual(
 				self.answer("ging"),
 				(
@@ -231,6 +230,8 @@ class TestFeedback(TrainerTestCase):
 					["du gingst"],
 				),
 			)
+		# A recording of this very form is looked for
+		self.assertEqual([(str(call.args[3]), call.args[5]) for call in find.call_args_list], [("conjugation", "du gingst")])
 		self.assertEqual(words.getHardWords(self.session.hardQuestions), ["du gingst - йти, 1 mistake"])
 		self.do(self.trainer.proceed)
 		self.assertTrue(self.answer("du ging")[0].startswith("Wrong. Pronoun: er/sie/es is needed instead of du. The right"))

@@ -1212,5 +1212,5 @@ msgstr "Вывучайце нямецкія словы з дапамогай к�
 
 #. Brief changelog for this version
 #. Translators: what's new content for the add-on version to be shown in the add-on store
-msgid "Belarusian: the interface, the guide and the translations of all words and sentences. The language can be chosen in the settings."
-msgstr "Беларуская мова: інтэрфейс, інструкцыя і пераклады ўсіх слоў і сказаў. Мову можна выбраць у наладах."
+msgid "Six new word sets of level A1: polite phrases, small words, numbers, days and holidays, months, the body. The plural of nouns and the present and the preterite of verbs are recorded."
+msgstr "Шэсць новых набораў слоў узроўню A1: ветлівыя фразы, кароткія словы, лікі, дні тыдня і святы, месяцы, цела. Запісаны множны лік назоўнікаў, цяперашні час і прэтэрыт дзеясловаў."

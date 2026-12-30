@@ -1,0 +1,186 @@
+{
+	"format": 1,
+	"set": "a1/koerper",
+	"language": "be",
+	"title": "Цела і самаадчуванне",
+	"words": {
+		"koerper": {
+			"translations": [
+				"цела"
+			],
+			"example": "Спорт карысны для цела."
+		},
+		"gesicht": {
+			"translations": [
+				"твар"
+			],
+			"also": [
+				"аблічча"
+			],
+			"example": "Я мыю твар."
+		},
+		"auge": {
+			"translations": [
+				"вока"
+			],
+			"example": "Баліць левае вока."
+		},
+		"ohr": {
+			"translations": [
+				"вуха"
+			],
+			"example": "Ён дрэнна чуе адным вухам."
+		},
+		"nase": {
+			"translations": [
+				"нос"
+			],
+			"example": "Мой нос зусім халодны."
+		},
+		"mund": {
+			"translations": [
+				"рот"
+			],
+			"example": "Адкрыйце, калі ласка, рот!"
+		},
+		"haar": {
+			"translations": [
+				"валасы"
+			],
+			"also": [
+				"волас"
+			],
+			"example": "У яе доўгія чорныя валасы."
+		},
+		"arm": {
+			"translations": [
+				"рука"
+			],
+			"hint": "ад пляча да кісці",
+			"example": "Ён нясе дзіця на руках."
+		},
+		"hand": {
+			"translations": [
+				"рука"
+			],
+			"also": [
+				"кісць"
+			],
+			"hint": "кісць з пальцамі",
+			"example": "Яна трымае мяне за руку."
+		},
+		"finger": {
+			"translations": [
+				"палец"
+			],
+			"hint": "на руцэ",
+			"example": "Мой палец яшчэ баліць."
+		},
+		"ruecken": {
+			"translations": [
+				"спіна"
+			],
+			"example": "Мая спіна часта баліць."
+		},
+		"bein": {
+			"translations": [
+				"нага"
+			],
+			"hint": "уся, ад сцягна да ступні",
+			"example": "Правая нага зламаная."
+		},
+		"knie": {
+			"translations": [
+				"калена"
+			],
+			"example": "Дзіця падае на калена."
+		},
+		"fuss": {
+			"translations": [
+				"ступня"
+			],
+			"also": [
+				"нага",
+				"стапа"
+			],
+			"example": "Мая ступня не ўлазіць у чаравік."
+		},
+		"herz": {
+			"translations": [
+				"сэрца"
+			],
+			"example": "Сэрца хутка б’ецца."
+		},
+		"haut": {
+			"translations": [
+				"скура"
+			],
+			"example": "Сонца шкоднае для скуры."
+		},
+		"blut": {
+			"translations": [
+				"кроў"
+			],
+			"example": "Лекару трэба трохі крыві."
+		},
+		"brille": {
+			"translations": [
+				"акуляры"
+			],
+			"example": "Без акуляраў я дрэнна бачу."
+		},
+		"unfall": {
+			"translations": [
+				"няшчасны выпадак",
+				"аварыя"
+			],
+			"example": "На дарозе здарылася аварыя."
+		},
+		"hilfe": {
+			"translations": [
+				"дапамога"
+			],
+			"example": "Мне тэрмінова патрэбна дапамога."
+		},
+		"wehtun": {
+			"translations": [
+				"балець"
+			],
+			"also": [
+				"рабіць балюча"
+			],
+			"example": "У мяне баліць галава."
+		},
+		"fuehlen": {
+			"translations": [
+				"адчуваць"
+			],
+			"also": [
+				"адчуць"
+			],
+			"example": "Ты адчуваеш вецер?"
+		},
+		"stark": {
+			"translations": [
+				"моцны"
+			],
+			"also": [
+				"дужы"
+			],
+			"example": "Мой брат вельмі моцны."
+		},
+		"schwach": {
+			"translations": [
+				"слабы"
+			],
+			"example": "Хворы яшчэ слабы."
+		},
+		"blind": {
+			"translations": [
+				"невідушчы",
+				"сляпы"
+			],
+			"example": "Мая калега невідушчая."
+		}
+	}
+}

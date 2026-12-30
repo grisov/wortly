@@ -167,6 +167,72 @@
 			"words": 25
 		},
 		{
+			"id": "a1/hoeflichkeit",
+			"version": 1,
+			"level": "A1",
+			"title": {
+				"uk": "Ввічливі фрази",
+				"de": "Höflichkeit"
+			},
+			"file": "a1/hoeflichkeit.json",
+			"words": 21
+		},
+		{
+			"id": "a1/fragewoerter",
+			"version": 1,
+			"level": "A1",
+			"title": {
+				"uk": "Питальні та інші короткі слова",
+				"de": "Fragewörter und kleine Wörter"
+			},
+			"file": "a1/fragewoerter.json",
+			"words": 24
+		},
+		{
+			"id": "a1/zahlen",
+			"version": 1,
+			"level": "A1",
+			"title": {
+				"uk": "Числа",
+				"de": "Zahlen"
+			},
+			"file": "a1/zahlen.json",
+			"words": 25
+		},
+		{
+			"id": "a1/wochentage",
+			"version": 1,
+			"level": "A1",
+			"title": {
+				"uk": "Дні тижня та свята",
+				"de": "Wochentage und Feste"
+			},
+			"file": "a1/wochentage.json",
+			"words": 23
+		},
+		{
+			"id": "a1/monate",
+			"version": 1,
+			"level": "A1",
+			"title": {
+				"uk": "Місяці та пори року",
+				"de": "Monate und Jahreszeiten"
+			},
+			"file": "a1/monate.json",
+			"words": 18
+		},
+		{
+			"id": "a1/koerper",
+			"version": 1,
+			"level": "A1",
+			"title": {
+				"uk": "Тіло та самопочуття",
+				"de": "Körper und Gesundheit"
+			},
+			"file": "a1/koerper.json",
+			"words": 25
+		},
+		{
 			"id": "verben/a",
 			"version": 1,
 			"level": "A1-A2",

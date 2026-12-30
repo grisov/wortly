@@ -1,0 +1,361 @@
+{
+	"format": 1,
+	"id": "a1/monate",
+	"version": 1,
+	"level": "A1",
+	"title": {
+		"uk": "Місяці та пори року",
+		"de": "Monate und Jahreszeiten"
+	},
+	"words": [
+		{
+			"id": "januar",
+			"type": "noun",
+			"de": "Januar",
+			"article": [
+				"der"
+			],
+			"plural": null,
+			"uk": [
+				"січень"
+			],
+			"deAlso": [
+				{
+					"de": "Jänner",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Im Januar liegt viel Schnee.",
+				"uk": "У січні лежить багато снігу."
+			}
+		},
+		{
+			"id": "februar",
+			"type": "noun",
+			"de": "Februar",
+			"article": [
+				"der"
+			],
+			"plural": null,
+			"uk": [
+				"лютий"
+			],
+			"example": {
+				"de": "Der Februar ist ein kurzer Monat.",
+				"uk": "Лютий - короткий місяць."
+			}
+		},
+		{
+			"id": "maerz",
+			"type": "noun",
+			"de": "März",
+			"article": [
+				"der"
+			],
+			"plural": null,
+			"uk": [
+				"березень"
+			],
+			"example": {
+				"de": "Im März beginnt der Frühling.",
+				"uk": "У березні починається весна."
+			}
+		},
+		{
+			"id": "april",
+			"type": "noun",
+			"de": "April",
+			"article": [
+				"der"
+			],
+			"plural": null,
+			"uk": [
+				"квітень"
+			],
+			"example": {
+				"de": "Im April regnet es oft.",
+				"uk": "У квітні часто йде дощ."
+			}
+		},
+		{
+			"id": "mai",
+			"type": "noun",
+			"de": "Mai",
+			"article": [
+				"der"
+			],
+			"plural": null,
+			"uk": [
+				"травень"
+			],
+			"example": {
+				"de": "Der Mai ist warm und grün.",
+				"uk": "Травень теплий і зелений."
+			}
+		},
+		{
+			"id": "juni",
+			"type": "noun",
+			"de": "Juni",
+			"article": [
+				"der"
+			],
+			"plural": null,
+			"uk": [
+				"червень"
+			],
+			"example": {
+				"de": "Meine Tochter hat im Juni Geburtstag.",
+				"uk": "У моєї дочки день народження в червні.",
+				"orders": [
+					"Meine Tochter hat Geburtstag im Juni."
+				]
+			}
+		},
+		{
+			"id": "juli",
+			"type": "noun",
+			"de": "Juli",
+			"article": [
+				"der"
+			],
+			"plural": null,
+			"uk": [
+				"липень"
+			],
+			"example": {
+				"de": "Im Juli haben die Kinder Ferien.",
+				"uk": "У липні в дітей канікули."
+			}
+		},
+		{
+			"id": "august",
+			"type": "noun",
+			"de": "August",
+			"article": [
+				"der"
+			],
+			"plural": null,
+			"uk": [
+				"серпень"
+			],
+			"example": {
+				"de": "Der August ist oft heiß.",
+				"uk": "Серпень часто спекотний."
+			}
+		},
+		{
+			"id": "september",
+			"type": "noun",
+			"de": "September",
+			"article": [
+				"der"
+			],
+			"plural": null,
+			"uk": [
+				"вересень"
+			],
+			"example": {
+				"de": "Die Schule beginnt im September.",
+				"uk": "Школа починається у вересні."
+			}
+		},
+		{
+			"id": "oktober",
+			"type": "noun",
+			"de": "Oktober",
+			"article": [
+				"der"
+			],
+			"plural": null,
+			"uk": [
+				"жовтень"
+			],
+			"example": {
+				"de": "Im Oktober werden die Tage kürzer.",
+				"uk": "У жовтні дні стають коротшими."
+			}
+		},
+		{
+			"id": "november",
+			"type": "noun",
+			"de": "November",
+			"article": [
+				"der"
+			],
+			"plural": null,
+			"uk": [
+				"листопад"
+			],
+			"example": {
+				"de": "Der November ist grau und nass.",
+				"uk": "Листопад сірий і мокрий."
+			}
+		},
+		{
+			"id": "dezember",
+			"type": "noun",
+			"de": "Dezember",
+			"article": [
+				"der"
+			],
+			"plural": null,
+			"uk": [
+				"грудень"
+			],
+			"example": {
+				"de": "Im Dezember feiern wir Weihnachten.",
+				"uk": "У грудні ми святкуємо Різдво."
+			}
+		},
+		{
+			"id": "jahreszeit",
+			"type": "noun",
+			"de": "Jahreszeit",
+			"article": [
+				"die"
+			],
+			"plural": "Jahreszeiten",
+			"uk": [
+				"пора року"
+			],
+			"example": {
+				"de": "Der Herbst ist meine liebste Jahreszeit.",
+				"uk": "Осінь - моя улюблена пора року."
+			}
+		},
+		{
+			"id": "anfang",
+			"type": "noun",
+			"de": "Anfang",
+			"article": [
+				"der"
+			],
+			"plural": "Anfänge",
+			"uk": [
+				"початок"
+			],
+			"deAlso": [
+				{
+					"de": "Beginn",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Der Anfang ist immer schwer.",
+				"uk": "Початок завжди важкий."
+			}
+		},
+		{
+			"id": "ende",
+			"type": "noun",
+			"de": "Ende",
+			"article": [
+				"das"
+			],
+			"plural": "Enden",
+			"uk": [
+				"кінець"
+			],
+			"ukAlso": [
+				"закінчення"
+			],
+			"deAlso": [
+				{
+					"de": "Schluss",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Das Ende war sehr traurig.",
+				"uk": "Кінець був дуже сумний."
+			}
+		},
+		{
+			"id": "dauern",
+			"type": "verb",
+			"de": "dauern",
+			"uk": [
+				"тривати"
+			],
+			"forms": {
+				"present3": "dauert",
+				"preterite": "dauerte",
+				"participle": "gedauert",
+				"auxiliary": "haben"
+			},
+			"example": {
+				"de": "Der Kurs dauert drei Monate.",
+				"uk": "Курс триває три місяці.",
+				"form": "dauert"
+			}
+		},
+		{
+			"id": "naechste",
+			"type": "adjective",
+			"de": "nächste",
+			"uk": [
+				"наступний"
+			],
+			"ukAlso": [
+				"наступна",
+				"наступне"
+			],
+			"deAlso": [
+				{
+					"de": "nächster"
+				},
+				{
+					"de": "nächstes"
+				}
+			],
+			"example": {
+				"de": "Wir treffen uns am nächsten Freitag.",
+				"uk": "Ми зустрінемося наступної п’ятниці.",
+				"form": "nächsten",
+				"also": [
+					"kommenden"
+				]
+			}
+		},
+		{
+			"id": "letzte",
+			"type": "adjective",
+			"de": "letzte",
+			"uk": [
+				"останній",
+				"минулий"
+			],
+			"ukAlso": [
+				"остання",
+				"останнє",
+				"минула",
+				"минуле"
+			],
+			"deAlso": [
+				{
+					"de": "letzter"
+				},
+				{
+					"de": "letztes"
+				}
+			],
+			"example": {
+				"de": "Der Unfall war am letzten Sonntag.",
+				"uk": "Аварія сталася минулої неділі.",
+				"form": "letzten",
+				"also": [
+					"vorigen",
+					"vergangenen"
+				]
+			}
+		}
+	]
+}

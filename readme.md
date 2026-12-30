@@ -1,13 +1,13 @@
 # Wortly
 
 * Author: Oleksandr Gryshchenko
-* Version: 0.3.0
+* Version: 0.4.0
 * NVDA compatibility: 2026.3 and beyond
 * Download: [releases of the add-on][1]
 
 Wortly helps blind and visually impaired people learn German words with NVDA. The add-on speaks the translation of a word or plays the word in German, and you type the answer. Learning is based on flashcards and spaced repetition: the words you get wrong come back more often, and the words you know well come back less often.
 
-The add-on contains 19 word sets, 444 entries in total. The translations of the words and sentences are in Ukrainian and Belarusian.
+The add-on contains 25 word sets, 580 entries in total. The translations of the words and sentences are in Ukrainian and Belarusian.
 
 ## Installation
 1. Download the file with the extension `.nvda-addon` from the [releases page][1].
@@ -135,7 +135,7 @@ Then there are two lists: the word sets, each with the number of words started a
 ## Word sets
 The words of level A1 are grouped by situation, not by category: words of one category, for example only colours or only fruit, are easily confused when they are learned together. The irregular verbs are grouped by the pattern in which their vowel changes, so the pattern itself is learned too.
 
-* Level A1: getting to know each other, the family, the home, shopping, at the restaurant, in the city, transport and travel, time and the daily routine, work, learning, weather and clothes, free time, at an office and a bank, telephone and computer, at the doctor.
+* Level A1: getting to know each other, the family, the home, shopping, at the restaurant, in the city, transport and travel, time and the daily routine, work, learning, weather and clothes, free time, at an office and a bank, telephone and computer, at the doctor, polite phrases, questions and small words, numbers, days of the week and holidays, months and seasons, the body and health.
 * Irregular verbs, levels A1-A2: the preterite with a; ei - ie and ie - o; a - u and a - ie; the most important and special ones.
 
 ## German pronunciation
@@ -147,7 +147,7 @@ The recordings of the word sets are not a part of the add-on, it downloads them 
 
 The recordings are saved in the folder `%LOCALAPPDATA%\wortly\audio`, so NVDA does not copy them to the logon screen together with its settings. A portable copy of NVDA keeps them in the folder `wortly\audio` of its user configuration. After the download no Internet connection is needed for them. If you have put your own files into the folder of a word set, the add-on does not change this folder; to get the published recordings, delete it. When the add-on is removed, the downloaded recordings are deleted, but your progress and your own files stay. An update deletes nothing. The voices are synthetic.
 
-Until the recordings are downloaded, or if a word is not recorded, a German voice of Windows is used, and if there is none, NVDA speaks the word itself. The synthesizer of NVDA is not changed. The conjugated forms and the plural are never recorded.
+Until the recordings are downloaded, or if a word is not recorded, a German voice of Windows is used, and if there is none, NVDA speaks the word itself. The synthesizer of NVDA is not changed. Recorded are the words, the nouns with the article and in the plural, the three forms of a verb, the present and the preterite, the example sentences. A German voice always speaks the future and the perfect, the sentence with a missing word and the mixed words.
 
 ## Reminder
 If you have not trained for the time chosen in the settings and there is something to learn, the add-on reminds you and tells how many words are waiting. A day begins at 5 o'clock in the morning, so nothing disturbs you at midnight.

@@ -1,3 +1,10 @@
+## Version 0.4.0
+
+### Added
+
+- Six new word sets of level A1, 136 entries: polite phrases, questions and small words, numbers, days of the week and holidays, months and seasons, the body and health. Numbers may be typed in digits when a German word is translated.
+- The plural of nouns and the conjugation in the present and in the preterite are recorded with both voices. The future and the perfect are still spoken by a German voice of Windows.
+
 ## Version 0.3.0
 
 ### Added

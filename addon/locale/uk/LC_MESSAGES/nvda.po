@@ -554,8 +554,8 @@ msgstr "Залишилося запитань: {remaining}. Правильно: 
 
 #. Brief changelog for this version
 #. Translators: what's new content for the add-on version to be shown in the add-on store
-msgid "Belarusian: the interface, the guide and the translations of all words and sentences. The language can be chosen in the settings."
-msgstr "Білоруська мова: інтерфейс, інструкція та переклади всіх слів і речень. Мову можна вибрати в налаштуваннях."
+msgid "Six new word sets of level A1: polite phrases, small words, numbers, days and holidays, months, the body. The plural of nouns and the present and the preterite of verbs are recorded."
+msgstr "Шість нових наборів слів рівня A1: ввічливі фрази, короткі слова, числа, дні тижня та свята, місяці, тіло. Записано множину іменників, теперішній час і претерит дієслів."
 
 #. Translators: The button that shows the words of the chosen set
 msgid "&Get to know the words"

@@ -10,13 +10,15 @@ from typing import NamedTuple
 
 
 class RecordingKind(StrEnum):
-	"""What is recorded: the word alone, with its article, in the plural, the three forms of a verb
-	or the example sentence."""
+	"""What is recorded: the word alone, with its article, in the plural, the three forms of a verb,
+	its forms in the present and in the preterite or the example sentence."""
 
 	WORD = "word"
 	ARTICLE = "article"
 	PLURAL = "plural"
 	FORMS = "forms"
+	# Every recording is described with its text, e.g. "du gingst"
+	CONJUGATION = "conjugation"
 	SENTENCE = "sentence"
 
 

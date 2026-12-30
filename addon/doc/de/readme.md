@@ -1,13 +1,13 @@
 # Wortly
 
 * Autor: Oleksandr Gryshchenko
-* Version: 0.3.0
+* Version: 0.4.0
 * NVDA-Kompatibilität: 2026.3 und neuer
 * Download: [Versionen der Erweiterung][1]
 
 Wortly hilft blinden und sehbehinderten Menschen, mit NVDA deutsche Wörter zu lernen. Die Erweiterung spricht die Übersetzung eines Wortes oder spielt das Wort auf Deutsch ab, und Sie geben die Antwort ein. Das Lernen beruht auf Karteikarten und zeitlich verteilter Wiederholung: Wörter, bei denen Sie Fehler machen, kommen häufiger wieder, und gut bekannte Wörter seltener.
 
-Die Erweiterung enthält 19 Lernsets mit insgesamt 444 Einträgen. Die Wörter und Sätze sind ins Ukrainische und ins Belarussische übersetzt.
+Die Erweiterung enthält 25 Lernsets mit insgesamt 580 Einträgen. Die Wörter und Sätze sind ins Ukrainische und ins Belarussische übersetzt.
 
 ## Installation
 1. Laden Sie die Datei mit der Endung `.nvda-addon` von der [Seite mit den Versionen][1] herunter.
@@ -135,7 +135,7 @@ Danach folgen zwei Listen: die Lernsets, jeweils mit der Anzahl der begonnenen u
 ## Lernsets
 Die Wörter der Stufe A1 sind nach Situationen geordnet, nicht nach Kategorien: Wörter einer Kategorie, zum Beispiel nur Farben oder nur Obst, werden leicht verwechselt, wenn man sie zusammen lernt. Die unregelmäßigen Verben sind nach dem Muster ihres Vokalwechsels geordnet, sodass auch das Muster selbst gelernt wird.
 
-* Stufe A1: sich kennenlernen, die Familie, die Wohnung, Einkaufen, im Restaurant, in der Stadt, Verkehr und Reisen, Uhrzeit und Tagesablauf, Arbeit, Lernen, Wetter und Kleidung, Freizeit, auf dem Amt und in der Bank, Telefon und Computer, beim Arzt.
+* Stufe A1: sich kennenlernen, die Familie, die Wohnung, Einkaufen, im Restaurant, in der Stadt, Verkehr und Reisen, Uhrzeit und Tagesablauf, Arbeit, Lernen, Wetter und Kleidung, Freizeit, auf dem Amt und in der Bank, Telefon und Computer, beim Arzt, Höflichkeit, Fragewörter und kleine Wörter, Zahlen, Wochentage und Feste, Monate und Jahreszeiten, Körper und Gesundheit.
 * Unregelmäßige Verben, Stufen A1-A2: Präteritum mit a; ei - ie und ie - o; a - u und a - ie; die wichtigsten und besondere.
 
 ## Deutsche Aussprache
@@ -147,7 +147,7 @@ Die Aufnahmen der Wörter gehören nicht zur Erweiterung, sie lädt sie getrennt
 
 Die Aufnahmen werden im Ordner `%LOCALAPPDATA%\wortly\audio` gespeichert, deshalb kopiert NVDA sie nicht zusammen mit seinen Einstellungen auf den Anmeldebildschirm. Eine portable Version von NVDA speichert sie im Ordner `wortly\audio` ihrer Benutzerkonfiguration. Nach dem Herunterladen ist für sie keine Internetverbindung mehr nötig. Wenn Sie eigene Dateien in den Ordner eines Lernsets gelegt haben, ändert die Erweiterung diesen Ordner nicht; um die veröffentlichten Aufnahmen zu erhalten, löschen Sie ihn. Beim Entfernen der Erweiterung werden die heruntergeladenen Aufnahmen gelöscht, Ihr Lernfortschritt und Ihre eigenen Dateien bleiben jedoch erhalten. Eine Aktualisierung löscht nichts. Die Stimmen sind synthetisch.
 
-Solange die Aufnahmen nicht heruntergeladen sind oder wenn es für ein Wort keine Aufnahme gibt, wird eine deutsche Stimme von Windows verwendet, und wenn auch diese fehlt, spricht NVDA das Wort selbst. Die Sprachausgabe von NVDA wird dabei nicht geändert. Für die konjugierten Formen und den Plural gibt es nie Aufnahmen.
+Solange die Aufnahmen nicht heruntergeladen sind oder wenn es für ein Wort keine Aufnahme gibt, wird eine deutsche Stimme von Windows verwendet, und wenn auch diese fehlt, spricht NVDA das Wort selbst. Die Sprachausgabe von NVDA wird dabei nicht geändert. Aufgenommen sind die Wörter, die Substantive mit Artikel und im Plural, die drei Formen eines Verbs, Präsens und Präteritum und die Beispielsätze. Futur und Perfekt, den Satz mit der Lücke und die gemischten Wörter spricht immer eine deutsche Stimme.
 
 ## Erinnerung
 Wenn Sie in der Zeit, die in den Einstellungen gewählt ist, nicht trainiert haben und es etwas zu lernen gibt, erinnert Sie die Erweiterung daran und nennt die Anzahl der wartenden Wörter. Ein neuer Tag beginnt um 5 Uhr morgens, damit Sie um Mitternacht nicht gestört werden.

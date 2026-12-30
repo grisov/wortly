@@ -31,7 +31,8 @@ FOLLOWER = " ... Gut."
 
 
 def isSentence(text: str) -> bool:
-	"""Not a word, not a noun with its article and not the three forms of a verb."""
+	"""Not a word, not a noun with its article and not the three forms of a verb.
+	A form with its pronoun, e.g. "Du gingst.", is a short sentence."""
 	isNoun = text.count(" ") == 1 and text.startswith(("Der ", "Die ", "Das "))
 	return " " in text and not isNoun and text.count(", ") < 2
 
@@ -86,7 +87,7 @@ def main(take: int, batchSize: int, lists: list[str]) -> None:
 			language=["German"] * len(texts),
 			voice_clone_prompt=prompts[voice],
 			# The three forms of a verb and the sentences are longer
-			max_new_tokens=120 if len(texts[-1]) > 15 or "," in texts[-1] else 50,
+			max_new_tokens=120 if len(texts[-1]) > 15 or any(map(isSentence, texts)) else 50,
 		)
 		for text, clip in zip(texts, clips):
 			if isSentence(text):

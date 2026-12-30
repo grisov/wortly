@@ -159,8 +159,8 @@ class Conjugation(_VerbExercise):
 
 	@override
 	def getAnswerSound(self, question: Question) -> Pronunciation:
-		"""The conjugation is never recorded."""
-		return Pronunciation(self.getFullAnswer(question))
+		"""The future and the perfect are not recorded, so nothing is found for them."""
+		return Pronunciation(self.getFullAnswer(question), RecordingKind.CONJUGATION)
 
 	@override
 	def check(self, question: Question, answer: str) -> Check:

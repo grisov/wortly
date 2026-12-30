@@ -1,0 +1,514 @@
+{
+	"format": 1,
+	"id": "a1/koerper",
+	"version": 1,
+	"level": "A1",
+	"title": {
+		"uk": "Тіло та самопочуття",
+		"de": "Körper und Gesundheit"
+	},
+	"words": [
+		{
+			"id": "koerper",
+			"type": "noun",
+			"de": "Körper",
+			"article": [
+				"der"
+			],
+			"plural": "Körper",
+			"uk": [
+				"тіло"
+			],
+			"example": {
+				"de": "Sport ist gut für den Körper.",
+				"uk": "Спорт корисний для тіла."
+			}
+		},
+		{
+			"id": "gesicht",
+			"type": "noun",
+			"de": "Gesicht",
+			"article": [
+				"das"
+			],
+			"plural": "Gesichter",
+			"uk": [
+				"обличчя"
+			],
+			"ukAlso": [
+				"лице"
+			],
+			"example": {
+				"de": "Ich wasche mir das Gesicht.",
+				"uk": "Я мию обличчя."
+			}
+		},
+		{
+			"id": "auge",
+			"type": "noun",
+			"de": "Auge",
+			"article": [
+				"das"
+			],
+			"plural": "Augen",
+			"uk": [
+				"око"
+			],
+			"example": {
+				"de": "Das linke Auge tut weh.",
+				"uk": "Болить ліве око."
+			}
+		},
+		{
+			"id": "ohr",
+			"type": "noun",
+			"de": "Ohr",
+			"article": [
+				"das"
+			],
+			"plural": "Ohren",
+			"uk": [
+				"вухо"
+			],
+			"example": {
+				"de": "Er hört auf einem Ohr schlecht.",
+				"uk": "Він погано чує одним вухом.",
+				"orders": [
+					"Er hört schlecht auf einem Ohr."
+				]
+			}
+		},
+		{
+			"id": "nase",
+			"type": "noun",
+			"de": "Nase",
+			"article": [
+				"die"
+			],
+			"plural": "Nasen",
+			"uk": [
+				"ніс"
+			],
+			"example": {
+				"de": "Meine Nase ist ganz kalt.",
+				"uk": "Мій ніс зовсім холодний."
+			}
+		},
+		{
+			"id": "mund",
+			"type": "noun",
+			"de": "Mund",
+			"article": [
+				"der"
+			],
+			"plural": "Münder",
+			"uk": [
+				"рот"
+			],
+			"example": {
+				"de": "Öffnen Sie bitte den Mund!",
+				"uk": "Відкрийте, будь ласка, рот!",
+				"orders": [
+					"Öffnen Sie den Mund bitte!"
+				]
+			}
+		},
+		{
+			"id": "haar",
+			"type": "noun",
+			"de": "Haar",
+			"article": [
+				"das"
+			],
+			"plural": "Haare",
+			"uk": [
+				"волосся"
+			],
+			"ukAlso": [
+				"волосина",
+				"волос"
+			],
+			"deAlso": [
+				{
+					"de": "Haare",
+					"article": [
+						"die"
+					]
+				}
+			],
+			"example": {
+				"de": "Sie hat langes, schwarzes Haar.",
+				"uk": "У неї довге чорне волосся.",
+				"orders": [
+					"Sie hat schwarzes, langes Haar."
+				]
+			}
+		},
+		{
+			"id": "arm",
+			"type": "noun",
+			"de": "Arm",
+			"article": [
+				"der"
+			],
+			"plural": "Arme",
+			"uk": [
+				"рука"
+			],
+			"hint": "від плеча до кисті",
+			"example": {
+				"de": "Er trägt das Kind auf dem Arm.",
+				"uk": "Він несе дитину на руках."
+			}
+		},
+		{
+			"id": "hand",
+			"type": "noun",
+			"de": "Hand",
+			"article": [
+				"die"
+			],
+			"plural": "Hände",
+			"uk": [
+				"рука"
+			],
+			"ukAlso": [
+				"кисть"
+			],
+			"hint": "кисть із пальцями",
+			"example": {
+				"de": "Sie hält meine Hand.",
+				"uk": "Вона тримає мене за руку."
+			}
+		},
+		{
+			"id": "finger",
+			"type": "noun",
+			"de": "Finger",
+			"article": [
+				"der"
+			],
+			"plural": "Finger",
+			"uk": [
+				"палець"
+			],
+			"hint": "на руці",
+			"example": {
+				"de": "Mein Finger tut noch weh.",
+				"uk": "Мій палець ще болить."
+			}
+		},
+		{
+			"id": "ruecken",
+			"type": "noun",
+			"de": "Rücken",
+			"article": [
+				"der"
+			],
+			"plural": "Rücken",
+			"uk": [
+				"спина"
+			],
+			"example": {
+				"de": "Mein Rücken tut oft weh.",
+				"uk": "Моя спина часто болить."
+			}
+		},
+		{
+			"id": "bein",
+			"type": "noun",
+			"de": "Bein",
+			"article": [
+				"das"
+			],
+			"plural": "Beine",
+			"uk": [
+				"нога"
+			],
+			"hint": "уся, від стегна до стопи",
+			"example": {
+				"de": "Das rechte Bein ist gebrochen.",
+				"uk": "Права нога зламана."
+			}
+		},
+		{
+			"id": "knie",
+			"type": "noun",
+			"de": "Knie",
+			"article": [
+				"das"
+			],
+			"plural": "Knie",
+			"uk": [
+				"коліно"
+			],
+			"example": {
+				"de": "Das Kind fällt aufs Knie.",
+				"uk": "Дитина падає на коліно."
+			}
+		},
+		{
+			"id": "fuss",
+			"type": "noun",
+			"de": "Fuß",
+			"article": [
+				"der"
+			],
+			"plural": "Füße",
+			"uk": [
+				"стопа"
+			],
+			"ukAlso": [
+				"нога",
+				"ступня"
+			],
+			"example": {
+				"de": "Mein Fuß passt nicht in den Schuh.",
+				"uk": "Моя стопа не влазить у черевик."
+			}
+		},
+		{
+			"id": "herz",
+			"type": "noun",
+			"de": "Herz",
+			"article": [
+				"das"
+			],
+			"plural": "Herzen",
+			"uk": [
+				"серце"
+			],
+			"example": {
+				"de": "Das Herz schlägt schnell.",
+				"uk": "Серце швидко б’ється."
+			}
+		},
+		{
+			"id": "haut",
+			"type": "noun",
+			"de": "Haut",
+			"article": [
+				"die"
+			],
+			"plural": null,
+			"uk": [
+				"шкіра"
+			],
+			"example": {
+				"de": "Die Sonne ist schlecht für die Haut.",
+				"uk": "Сонце шкідливе для шкіри."
+			}
+		},
+		{
+			"id": "blut",
+			"type": "noun",
+			"de": "Blut",
+			"article": [
+				"das"
+			],
+			"plural": null,
+			"uk": [
+				"кров"
+			],
+			"example": {
+				"de": "Der Arzt braucht etwas Blut.",
+				"uk": "Лікарю потрібно трохи крові."
+			}
+		},
+		{
+			"id": "brille",
+			"type": "noun",
+			"de": "Brille",
+			"article": [
+				"die"
+			],
+			"plural": "Brillen",
+			"uk": [
+				"окуляри"
+			],
+			"example": {
+				"de": "Ohne Brille sehe ich schlecht.",
+				"uk": "Без окулярів я погано бачу."
+			}
+		},
+		{
+			"id": "unfall",
+			"type": "noun",
+			"de": "Unfall",
+			"article": [
+				"der"
+			],
+			"plural": "Unfälle",
+			"uk": [
+				"нещасний випадок",
+				"аварія"
+			],
+			"example": {
+				"de": "Auf der Straße war ein Unfall.",
+				"uk": "На дорозі сталася аварія."
+			}
+		},
+		{
+			"id": "hilfe",
+			"type": "noun",
+			"de": "Hilfe",
+			"article": [
+				"die"
+			],
+			"plural": null,
+			"uk": [
+				"допомога"
+			],
+			"ukAlso": [
+				"поміч"
+			],
+			"example": {
+				"de": "Ich brauche dringend Hilfe.",
+				"uk": "Мені терміново потрібна допомога."
+			}
+		},
+		{
+			"id": "wehtun",
+			"type": "verb",
+			"de": "wehtun",
+			"uk": [
+				"боліти"
+			],
+			"ukAlso": [
+				"завдавати болю"
+			],
+			"deAlso": [
+				{
+					"de": "schmerzen"
+				},
+				{
+					"de": "weh tun"
+				}
+			],
+			"forms": {
+				"present3": "tut weh",
+				"preterite": "tat weh",
+				"participle": "wehgetan",
+				"auxiliary": "haben"
+			},
+			"example": {
+				"de": "Mein Kopf tut weh.",
+				"uk": "У мене болить голова.",
+				"form": "tut weh"
+			}
+		},
+		{
+			"id": "fuehlen",
+			"type": "verb",
+			"de": "fühlen",
+			"uk": [
+				"відчувати"
+			],
+			"ukAlso": [
+				"почувати",
+				"відчути"
+			],
+			"deAlso": [
+				{
+					"de": "spüren"
+				}
+			],
+			"forms": {
+				"present3": "fühlt",
+				"preterite": "fühlte",
+				"participle": "gefühlt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"fühle"
+					],
+					[
+						"fühlst"
+					],
+					[
+						"fühlt"
+					],
+					[
+						"fühlen"
+					],
+					[
+						"fühlt"
+					],
+					[
+						"fühlen"
+					]
+				],
+				"preterite": [
+					[
+						"fühlte"
+					],
+					[
+						"fühltest"
+					],
+					[
+						"fühlte"
+					],
+					[
+						"fühlten"
+					],
+					[
+						"fühltet"
+					],
+					[
+						"fühlten"
+					]
+				]
+			},
+			"example": {
+				"de": "Fühlst du den Wind?",
+				"uk": "Ти відчуваєш вітер?",
+				"form": "Fühlst",
+				"also": [
+					"Spürst"
+				]
+			}
+		},
+		{
+			"id": "stark",
+			"type": "adjective",
+			"de": "stark",
+			"uk": [
+				"сильний"
+			],
+			"ukAlso": [
+				"міцний"
+			],
+			"example": {
+				"de": "Mein Bruder ist sehr stark.",
+				"uk": "Мій брат дуже сильний."
+			}
+		},
+		{
+			"id": "schwach",
+			"type": "adjective",
+			"de": "schwach",
+			"uk": [
+				"слабкий"
+			],
+			"example": {
+				"de": "Der Kranke ist noch schwach.",
+				"uk": "Хворий ще слабкий."
+			}
+		},
+		{
+			"id": "blind",
+			"type": "adjective",
+			"de": "blind",
+			"uk": [
+				"незрячий",
+				"сліпий"
+			],
+			"example": {
+				"de": "Meine Kollegin ist blind.",
+				"uk": "Моя колега незряча."
+			}
+		}
+	]
+}

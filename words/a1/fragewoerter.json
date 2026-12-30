@@ -1,0 +1,379 @@
+{
+	"format": 1,
+	"id": "a1/fragewoerter",
+	"version": 1,
+	"level": "A1",
+	"title": {
+		"uk": "Питальні та інші короткі слова",
+		"de": "Fragewörter und kleine Wörter"
+	},
+	"words": [
+		{
+			"id": "wer",
+			"type": "other",
+			"de": "wer",
+			"uk": [
+				"хто"
+			],
+			"example": {
+				"de": "Wer ist diese Frau?",
+				"uk": "Хто ця жінка?"
+			}
+		},
+		{
+			"id": "was",
+			"type": "other",
+			"de": "was",
+			"uk": [
+				"що"
+			],
+			"example": {
+				"de": "Was machst du heute?",
+				"uk": "Що ти робиш сьогодні?"
+			}
+		},
+		{
+			"id": "wo",
+			"type": "other",
+			"de": "wo",
+			"uk": [
+				"де"
+			],
+			"example": {
+				"de": "Wo wohnst du jetzt?",
+				"uk": "Де ти зараз живеш?"
+			}
+		},
+		{
+			"id": "wohin",
+			"type": "other",
+			"de": "wohin",
+			"uk": [
+				"куди"
+			],
+			"example": {
+				"de": "Wohin fährt dieser Zug?",
+				"uk": "Куди їде цей потяг?"
+			}
+		},
+		{
+			"id": "woher",
+			"type": "other",
+			"de": "woher",
+			"uk": [
+				"звідки"
+			],
+			"example": {
+				"de": "Woher kommen Sie?",
+				"uk": "Звідки ви?"
+			}
+		},
+		{
+			"id": "wann",
+			"type": "other",
+			"de": "wann",
+			"uk": [
+				"коли"
+			],
+			"hint": "у запитанні",
+			"example": {
+				"de": "Wann beginnt der Kurs?",
+				"uk": "Коли починається курс?"
+			}
+		},
+		{
+			"id": "warum",
+			"type": "other",
+			"de": "warum",
+			"uk": [
+				"чому"
+			],
+			"ukAlso": [
+				"чого"
+			],
+			"deAlso": [
+				{
+					"de": "wieso"
+				},
+				{
+					"de": "weshalb"
+				}
+			],
+			"example": {
+				"de": "Warum lernst du Deutsch?",
+				"uk": "Чому ти вивчаєш німецьку?"
+			}
+		},
+		{
+			"id": "wie",
+			"type": "other",
+			"de": "wie",
+			"uk": [
+				"як"
+			],
+			"example": {
+				"de": "Wie heißt deine Schwester?",
+				"uk": "Як звати твою сестру?"
+			}
+		},
+		{
+			"id": "wie_viel",
+			"type": "phrase",
+			"de": "wie viel",
+			"uk": [
+				"скільки"
+			],
+			"hint": "наприклад, про ціну",
+			"example": {
+				"de": "Wie viel kostet das Brot?",
+				"uk": "Скільки коштує хліб?"
+			}
+		},
+		{
+			"id": "und",
+			"type": "other",
+			"de": "und",
+			"uk": [
+				"і",
+				"та"
+			],
+			"ukAlso": [
+				"й"
+			],
+			"example": {
+				"de": "Ich trinke Tee und Kaffee.",
+				"uk": "Я п’ю чай і каву."
+			}
+		},
+		{
+			"id": "oder",
+			"type": "other",
+			"de": "oder",
+			"uk": [
+				"або",
+				"чи"
+			],
+			"example": {
+				"de": "Möchtest du Tee oder Kaffee?",
+				"uk": "Ти хочеш чай чи каву?"
+			}
+		},
+		{
+			"id": "aber",
+			"type": "other",
+			"de": "aber",
+			"uk": [
+				"але"
+			],
+			"ukAlso": [
+				"проте",
+				"однак"
+			],
+			"example": {
+				"de": "Das Zimmer ist klein, aber hell.",
+				"uk": "Кімната мала, але світла."
+			}
+		},
+		{
+			"id": "weil",
+			"type": "other",
+			"de": "weil",
+			"uk": [
+				"тому що",
+				"бо"
+			],
+			"ukAlso": [
+				"оскільки"
+			],
+			"hint": "дієслово в кінці речення",
+			"example": {
+				"de": "Ich lerne, weil ich Arbeit suche.",
+				"uk": "Я вчуся, тому що шукаю роботу."
+			}
+		},
+		{
+			"id": "auch",
+			"type": "adverb",
+			"de": "auch",
+			"uk": [
+				"також",
+				"теж"
+			],
+			"example": {
+				"de": "Mein Bruder lernt auch Deutsch.",
+				"uk": "Мій брат теж вчить німецьку."
+			}
+		},
+		{
+			"id": "nicht",
+			"type": "other",
+			"de": "nicht",
+			"uk": [
+				"не"
+			],
+			"example": {
+				"de": "Das Handy ist nicht neu.",
+				"uk": "Телефон не новий."
+			}
+		},
+		{
+			"id": "nur",
+			"type": "adverb",
+			"de": "nur",
+			"uk": [
+				"тільки",
+				"лише"
+			],
+			"ukAlso": [
+				"лиш"
+			],
+			"deAlso": [
+				{
+					"de": "bloß"
+				}
+			],
+			"example": {
+				"de": "Ich habe nur zehn Euro.",
+				"uk": "Я маю тільки десять євро."
+			}
+		},
+		{
+			"id": "schon",
+			"type": "adverb",
+			"de": "schon",
+			"uk": [
+				"вже"
+			],
+			"ukAlso": [
+				"уже"
+			],
+			"deAlso": [
+				{
+					"de": "bereits"
+				}
+			],
+			"example": {
+				"de": "Ich bin schon zu Hause.",
+				"uk": "Я вже вдома."
+			}
+		},
+		{
+			"id": "noch",
+			"type": "adverb",
+			"de": "noch",
+			"uk": [
+				"ще"
+			],
+			"ukAlso": [
+				"іще"
+			],
+			"example": {
+				"de": "Wir haben noch Zeit.",
+				"uk": "Ми ще маємо час."
+			}
+		},
+		{
+			"id": "sehr",
+			"type": "adverb",
+			"de": "sehr",
+			"uk": [
+				"дуже"
+			],
+			"example": {
+				"de": "Das Essen ist sehr gut.",
+				"uk": "Їжа дуже добра."
+			}
+		},
+		{
+			"id": "vielleicht",
+			"type": "adverb",
+			"de": "vielleicht",
+			"uk": [
+				"можливо",
+				"може"
+			],
+			"ukAlso": [
+				"може бути"
+			],
+			"example": {
+				"de": "Vielleicht regnet es morgen.",
+				"uk": "Можливо, завтра буде дощ."
+			}
+		},
+		{
+			"id": "hier",
+			"type": "adverb",
+			"de": "hier",
+			"uk": [
+				"тут"
+			],
+			"ukAlso": [
+				"отут"
+			],
+			"example": {
+				"de": "Meine Tante wohnt hier.",
+				"uk": "Моя тітка живе тут."
+			}
+		},
+		{
+			"id": "dort",
+			"type": "adverb",
+			"de": "dort",
+			"uk": [
+				"там"
+			],
+			"deAlso": [
+				{
+					"de": "da"
+				}
+			],
+			"example": {
+				"de": "Dort steht mein Auto.",
+				"uk": "Там стоїть моя машина."
+			}
+		},
+		{
+			"id": "zusammen",
+			"type": "adverb",
+			"de": "zusammen",
+			"uk": [
+				"разом"
+			],
+			"deAlso": [
+				{
+					"de": "gemeinsam"
+				}
+			],
+			"example": {
+				"de": "Wir kochen heute zusammen.",
+				"uk": "Ми сьогодні готуємо разом."
+			}
+		},
+		{
+			"id": "allein",
+			"type": "adverb",
+			"de": "allein",
+			"uk": [
+				"сам",
+				"наодинці"
+			],
+			"ukAlso": [
+				"сама",
+				"один",
+				"одна",
+				"самотньо",
+				"самостійно"
+			],
+			"deAlso": [
+				{
+					"de": "alleine"
+				}
+			],
+			"hint": "без інших людей",
+			"example": {
+				"de": "Mein Großvater wohnt allein.",
+				"uk": "Мій дідусь живе сам."
+			}
+		}
+	]
+}

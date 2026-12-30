@@ -1,0 +1,410 @@
+{
+	"format": 1,
+	"id": "a1/zahlen",
+	"version": 1,
+	"level": "A1",
+	"title": {
+		"uk": "Числа",
+		"de": "Zahlen"
+	},
+	"words": [
+		{
+			"id": "zahl",
+			"type": "noun",
+			"de": "Zahl",
+			"article": [
+				"die"
+			],
+			"plural": "Zahlen",
+			"uk": [
+				"число"
+			],
+			"ukAlso": [
+				"цифра"
+			],
+			"example": {
+				"de": "Diese Zahl ist zu groß.",
+				"uk": "Це число завелике."
+			}
+		},
+		{
+			"id": "null",
+			"type": "other",
+			"de": "null",
+			"uk": [
+				"нуль"
+			],
+			"ukAlso": [
+				"0"
+			],
+			"example": {
+				"de": "Heute sind es null Grad.",
+				"uk": "Сьогодні нуль градусів."
+			}
+		},
+		{
+			"id": "eins",
+			"type": "other",
+			"de": "eins",
+			"uk": [
+				"один"
+			],
+			"ukAlso": [
+				"1",
+				"одиниця",
+				"одна",
+				"одне"
+			],
+			"hint": "число",
+			"example": {
+				"de": "Der Film beginnt um eins.",
+				"uk": "Фільм починається о першій."
+			}
+		},
+		{
+			"id": "zwei",
+			"type": "other",
+			"de": "zwei",
+			"uk": [
+				"два"
+			],
+			"ukAlso": [
+				"2",
+				"дві"
+			],
+			"example": {
+				"de": "Ich habe zwei Kinder.",
+				"uk": "Я маю двох дітей."
+			}
+		},
+		{
+			"id": "drei",
+			"type": "other",
+			"de": "drei",
+			"uk": [
+				"три"
+			],
+			"ukAlso": [
+				"3"
+			],
+			"example": {
+				"de": "Das Kind ist drei Jahre alt.",
+				"uk": "Дитині три роки."
+			}
+		},
+		{
+			"id": "vier",
+			"type": "other",
+			"de": "vier",
+			"uk": [
+				"чотири"
+			],
+			"ukAlso": [
+				"4"
+			],
+			"example": {
+				"de": "Der Tisch hat vier Beine.",
+				"uk": "Стіл має чотири ніжки."
+			}
+		},
+		{
+			"id": "fuenf",
+			"type": "other",
+			"de": "fünf",
+			"uk": [
+				"п’ять"
+			],
+			"ukAlso": [
+				"5"
+			],
+			"example": {
+				"de": "Wir brauchen fünf Stühle.",
+				"uk": "Нам потрібно п’ять стільців."
+			}
+		},
+		{
+			"id": "sechs",
+			"type": "other",
+			"de": "sechs",
+			"uk": [
+				"шість"
+			],
+			"ukAlso": [
+				"6"
+			],
+			"example": {
+				"de": "Ich stehe um sechs auf.",
+				"uk": "Я встаю о шостій."
+			}
+		},
+		{
+			"id": "sieben",
+			"type": "other",
+			"de": "sieben",
+			"uk": [
+				"сім"
+			],
+			"ukAlso": [
+				"7"
+			],
+			"example": {
+				"de": "Das Geschäft öffnet um sieben.",
+				"uk": "Магазин відчиняється о сьомій."
+			}
+		},
+		{
+			"id": "acht",
+			"type": "other",
+			"de": "acht",
+			"uk": [
+				"вісім"
+			],
+			"ukAlso": [
+				"8"
+			],
+			"example": {
+				"de": "Meine Schwester ist acht Jahre alt.",
+				"uk": "Моїй сестрі вісім років."
+			}
+		},
+		{
+			"id": "neun",
+			"type": "other",
+			"de": "neun",
+			"uk": [
+				"дев’ять"
+			],
+			"ukAlso": [
+				"9"
+			],
+			"example": {
+				"de": "Der Unterricht beginnt um neun.",
+				"uk": "Заняття починається о дев’ятій."
+			}
+		},
+		{
+			"id": "zehn",
+			"type": "other",
+			"de": "zehn",
+			"uk": [
+				"десять"
+			],
+			"ukAlso": [
+				"10"
+			],
+			"example": {
+				"de": "Der Bus kommt in zehn Minuten.",
+				"uk": "Автобус приїде за десять хвилин."
+			}
+		},
+		{
+			"id": "elf",
+			"type": "other",
+			"de": "elf",
+			"uk": [
+				"одинадцять"
+			],
+			"ukAlso": [
+				"11"
+			],
+			"example": {
+				"de": "Ein Fußballteam hat elf Spieler.",
+				"uk": "У футбольній команді одинадцять гравців."
+			}
+		},
+		{
+			"id": "zwoelf",
+			"type": "other",
+			"de": "zwölf",
+			"uk": [
+				"дванадцять"
+			],
+			"ukAlso": [
+				"12"
+			],
+			"example": {
+				"de": "Das Jahr hat zwölf Monate.",
+				"uk": "У році дванадцять місяців."
+			}
+		},
+		{
+			"id": "dreizehn",
+			"type": "other",
+			"de": "dreizehn",
+			"uk": [
+				"тринадцять"
+			],
+			"ukAlso": [
+				"13"
+			],
+			"example": {
+				"de": "Mein Sohn ist dreizehn Jahre alt.",
+				"uk": "Моєму синові тринадцять років."
+			}
+		},
+		{
+			"id": "sechzehn",
+			"type": "other",
+			"de": "sechzehn",
+			"uk": [
+				"шістнадцять"
+			],
+			"ukAlso": [
+				"16"
+			],
+			"example": {
+				"de": "Wir wohnen im Haus Nummer sechzehn.",
+				"uk": "Ми живемо в будинку номер шістнадцять."
+			}
+		},
+		{
+			"id": "siebzehn",
+			"type": "other",
+			"de": "siebzehn",
+			"uk": [
+				"сімнадцять"
+			],
+			"ukAlso": [
+				"17"
+			],
+			"example": {
+				"de": "Die Fahrkarte kostet siebzehn Euro.",
+				"uk": "Квиток коштує сімнадцять євро."
+			}
+		},
+		{
+			"id": "zwanzig",
+			"type": "other",
+			"de": "zwanzig",
+			"uk": [
+				"двадцять"
+			],
+			"ukAlso": [
+				"20"
+			],
+			"example": {
+				"de": "Der Zug hat zwanzig Minuten Verspätung.",
+				"uk": "Потяг запізнюється на двадцять хвилин."
+			}
+		},
+		{
+			"id": "einundzwanzig",
+			"type": "other",
+			"de": "einundzwanzig",
+			"uk": [
+				"двадцять один"
+			],
+			"ukAlso": [
+				"21",
+				"двадцять одна",
+				"двадцять одне"
+			],
+			"example": {
+				"de": "Heute sind es einundzwanzig Grad.",
+				"uk": "Сьогодні двадцять один градус."
+			}
+		},
+		{
+			"id": "dreissig",
+			"type": "other",
+			"de": "dreißig",
+			"uk": [
+				"тридцять"
+			],
+			"ukAlso": [
+				"30"
+			],
+			"example": {
+				"de": "Der April hat dreißig Tage.",
+				"uk": "У квітні тридцять днів."
+			}
+		},
+		{
+			"id": "sechzig",
+			"type": "other",
+			"de": "sechzig",
+			"uk": [
+				"шістдесят"
+			],
+			"ukAlso": [
+				"60"
+			],
+			"example": {
+				"de": "Eine Stunde hat sechzig Minuten.",
+				"uk": "Година має шістдесят хвилин."
+			}
+		},
+		{
+			"id": "siebzig",
+			"type": "other",
+			"de": "siebzig",
+			"uk": [
+				"сімдесят"
+			],
+			"ukAlso": [
+				"70"
+			],
+			"example": {
+				"de": "Meine Großmutter wird heute siebzig.",
+				"uk": "Моїй бабусі сьогодні виповнюється сімдесят."
+			}
+		},
+		{
+			"id": "hundert",
+			"type": "other",
+			"de": "hundert",
+			"uk": [
+				"сто"
+			],
+			"ukAlso": [
+				"100",
+				"сотня"
+			],
+			"deAlso": [
+				{
+					"de": "einhundert"
+				}
+			],
+			"example": {
+				"de": "Das Hotel hat hundert Zimmer.",
+				"uk": "Готель має сто номерів."
+			}
+		},
+		{
+			"id": "tausend",
+			"type": "other",
+			"de": "tausend",
+			"uk": [
+				"тисяча"
+			],
+			"ukAlso": [
+				"1000"
+			],
+			"deAlso": [
+				{
+					"de": "eintausend"
+				}
+			],
+			"example": {
+				"de": "Der Computer kostet tausend Euro.",
+				"uk": "Комп’ютер коштує тисячу євро."
+			}
+		},
+		{
+			"id": "haelfte",
+			"type": "noun",
+			"de": "Hälfte",
+			"article": [
+				"die"
+			],
+			"plural": "Hälften",
+			"uk": [
+				"половина"
+			],
+			"example": {
+				"de": "Ich esse nur die Hälfte.",
+				"uk": "Я їм лише половину."
+			}
+		}
+	]
+}

@@ -1,0 +1,551 @@
+{
+	"format": 1,
+	"id": "a1/wochentage",
+	"version": 1,
+	"level": "A1",
+	"title": {
+		"uk": "Дні тижня та свята",
+		"de": "Wochentage und Feste"
+	},
+	"words": [
+		{
+			"id": "montag",
+			"type": "noun",
+			"de": "Montag",
+			"article": [
+				"der"
+			],
+			"plural": "Montage",
+			"uk": [
+				"понеділок"
+			],
+			"example": {
+				"de": "Am Montag habe ich Unterricht.",
+				"uk": "У понеділок я маю заняття."
+			}
+		},
+		{
+			"id": "dienstag",
+			"type": "noun",
+			"de": "Dienstag",
+			"article": [
+				"der"
+			],
+			"plural": "Dienstage",
+			"uk": [
+				"вівторок"
+			],
+			"example": {
+				"de": "Der Kurs beginnt am Dienstag.",
+				"uk": "Курс починається у вівторок."
+			}
+		},
+		{
+			"id": "mittwoch",
+			"type": "noun",
+			"de": "Mittwoch",
+			"article": [
+				"der"
+			],
+			"plural": "Mittwoche",
+			"uk": [
+				"середа"
+			],
+			"example": {
+				"de": "Am Mittwoch ist das Museum geschlossen.",
+				"uk": "У середу музей зачинений."
+			}
+		},
+		{
+			"id": "donnerstag",
+			"type": "noun",
+			"de": "Donnerstag",
+			"article": [
+				"der"
+			],
+			"plural": "Donnerstage",
+			"uk": [
+				"четвер"
+			],
+			"example": {
+				"de": "Der Arzt arbeitet am Donnerstag nicht.",
+				"uk": "Лікар у четвер не працює.",
+				"orders": [
+					"Der Arzt arbeitet nicht am Donnerstag."
+				]
+			}
+		},
+		{
+			"id": "freitag",
+			"type": "noun",
+			"de": "Freitag",
+			"article": [
+				"der"
+			],
+			"plural": "Freitage",
+			"uk": [
+				"п’ятниця"
+			],
+			"example": {
+				"de": "Am Freitag gehen wir tanzen.",
+				"uk": "У п’ятницю ми йдемо танцювати."
+			}
+		},
+		{
+			"id": "samstag",
+			"type": "noun",
+			"de": "Samstag",
+			"article": [
+				"der"
+			],
+			"plural": "Samstage",
+			"uk": [
+				"субота"
+			],
+			"deAlso": [
+				{
+					"de": "Sonnabend",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Am Samstag kaufe ich ein.",
+				"uk": "У суботу я ходжу по покупки."
+			}
+		},
+		{
+			"id": "sonntag",
+			"type": "noun",
+			"de": "Sonntag",
+			"article": [
+				"der"
+			],
+			"plural": "Sonntage",
+			"uk": [
+				"неділя"
+			],
+			"example": {
+				"de": "Am Sonntag schlafen wir lange.",
+				"uk": "У неділю ми довго спимо."
+			}
+		},
+		{
+			"id": "datum",
+			"type": "noun",
+			"de": "Datum",
+			"article": [
+				"das"
+			],
+			"plural": "Daten",
+			"uk": [
+				"дата"
+			],
+			"example": {
+				"de": "Schreiben Sie bitte das Datum.",
+				"uk": "Напишіть, будь ласка, дату.",
+				"orders": [
+					"Schreiben Sie das Datum bitte."
+				]
+			}
+		},
+		{
+			"id": "kalender",
+			"type": "noun",
+			"de": "Kalender",
+			"article": [
+				"der"
+			],
+			"plural": "Kalender",
+			"uk": [
+				"календар"
+			],
+			"example": {
+				"de": "Der Termin steht im Kalender.",
+				"uk": "Зустріч записана в календарі."
+			}
+		},
+		{
+			"id": "feiertag",
+			"type": "noun",
+			"de": "Feiertag",
+			"article": [
+				"der"
+			],
+			"plural": "Feiertage",
+			"uk": [
+				"святковий день"
+			],
+			"ukAlso": [
+				"свято"
+			],
+			"example": {
+				"de": "Morgen ist ein Feiertag.",
+				"uk": "Завтра святковий день."
+			}
+		},
+		{
+			"id": "fest",
+			"type": "noun",
+			"de": "Fest",
+			"article": [
+				"das"
+			],
+			"plural": "Feste",
+			"uk": [
+				"свято"
+			],
+			"ukAlso": [
+				"святкування"
+			],
+			"deAlso": [
+				{
+					"de": "Feier",
+					"article": [
+						"die"
+					]
+				}
+			],
+			"hint": "подія з гостями",
+			"example": {
+				"de": "Das Fest beginnt am Abend.",
+				"uk": "Свято починається ввечері."
+			}
+		},
+		{
+			"id": "party",
+			"type": "noun",
+			"de": "Party",
+			"article": [
+				"die"
+			],
+			"plural": "Partys",
+			"uk": [
+				"вечірка"
+			],
+			"deAlso": [
+				{
+					"de": "Feier",
+					"article": [
+						"die"
+					]
+				}
+			],
+			"example": {
+				"de": "Die Party war sehr lustig.",
+				"uk": "Вечірка була дуже весела."
+			}
+		},
+		{
+			"id": "gast",
+			"type": "noun",
+			"de": "Gast",
+			"article": [
+				"der"
+			],
+			"plural": "Gäste",
+			"uk": [
+				"гість"
+			],
+			"example": {
+				"de": "Unser Gast kommt aus Wien.",
+				"uk": "Наш гість із Відня."
+			}
+		},
+		{
+			"id": "geschenk",
+			"type": "noun",
+			"de": "Geschenk",
+			"article": [
+				"das"
+			],
+			"plural": "Geschenke",
+			"uk": [
+				"подарунок"
+			],
+			"example": {
+				"de": "Das Geschenk ist für dich.",
+				"uk": "Подарунок для тебе."
+			}
+		},
+		{
+			"id": "kerze",
+			"type": "noun",
+			"de": "Kerze",
+			"article": [
+				"die"
+			],
+			"plural": "Kerzen",
+			"uk": [
+				"свічка"
+			],
+			"example": {
+				"de": "Auf dem Tisch brennt eine Kerze.",
+				"uk": "На столі горить свічка."
+			}
+		},
+		{
+			"id": "weihnachten",
+			"type": "noun",
+			"de": "Weihnachten",
+			"plural": null,
+			"uk": [
+				"Різдво"
+			],
+			"example": {
+				"de": "Weihnachten feiern wir zu Hause.",
+				"uk": "Різдво ми святкуємо вдома."
+			}
+		},
+		{
+			"id": "ostern",
+			"type": "noun",
+			"de": "Ostern",
+			"plural": null,
+			"uk": [
+				"Великдень"
+			],
+			"ukAlso": [
+				"Пасха"
+			],
+			"example": {
+				"de": "Zu Ostern besuchen wir die Großeltern.",
+				"uk": "На Великдень ми відвідуємо бабусю й дідуся."
+			}
+		},
+		{
+			"id": "silvester",
+			"type": "noun",
+			"de": "Silvester",
+			"plural": null,
+			"uk": [
+				"новорічна ніч",
+				"переддень Нового року"
+			],
+			"ukAlso": [
+				"31 грудня"
+			],
+			"hint": "31 грудня",
+			"example": {
+				"de": "Silvester feiern wir mit Freunden.",
+				"uk": "Новорічну ніч ми святкуємо з друзями."
+			}
+		},
+		{
+			"id": "schenken",
+			"type": "verb",
+			"de": "schenken",
+			"uk": [
+				"дарувати"
+			],
+			"ukAlso": [
+				"подарувати"
+			],
+			"forms": {
+				"present3": "schenkt",
+				"preterite": "schenkte",
+				"participle": "geschenkt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"schenke"
+					],
+					[
+						"schenkst"
+					],
+					[
+						"schenkt"
+					],
+					[
+						"schenken"
+					],
+					[
+						"schenkt"
+					],
+					[
+						"schenken"
+					]
+				],
+				"preterite": [
+					[
+						"schenkte"
+					],
+					[
+						"schenktest"
+					],
+					[
+						"schenkte"
+					],
+					[
+						"schenkten"
+					],
+					[
+						"schenktet"
+					],
+					[
+						"schenkten"
+					]
+				]
+			},
+			"example": {
+				"de": "Wir schenken ihr ein Buch.",
+				"uk": "Ми даруємо їй книжку."
+			}
+		},
+		{
+			"id": "gratulieren",
+			"type": "verb",
+			"de": "gratulieren",
+			"uk": [
+				"вітати"
+			],
+			"ukAlso": [
+				"привітати"
+			],
+			"hint": "зі святом",
+			"forms": {
+				"present3": "gratuliert",
+				"preterite": "gratulierte",
+				"participle": "gratuliert",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"gratuliere"
+					],
+					[
+						"gratulierst"
+					],
+					[
+						"gratuliert"
+					],
+					[
+						"gratulieren"
+					],
+					[
+						"gratuliert"
+					],
+					[
+						"gratulieren"
+					]
+				],
+				"preterite": [
+					[
+						"gratulierte"
+					],
+					[
+						"gratuliertest"
+					],
+					[
+						"gratulierte"
+					],
+					[
+						"gratulierten"
+					],
+					[
+						"gratuliertet"
+					],
+					[
+						"gratulierten"
+					]
+				]
+			},
+			"example": {
+				"de": "Alle gratulieren dem Kind.",
+				"uk": "Усі вітають дитину."
+			}
+		},
+		{
+			"id": "wuenschen",
+			"type": "verb",
+			"de": "wünschen",
+			"uk": [
+				"бажати"
+			],
+			"ukAlso": [
+				"побажати"
+			],
+			"forms": {
+				"present3": "wünscht",
+				"preterite": "wünschte",
+				"participle": "gewünscht",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"wünsche"
+					],
+					[
+						"wünschst"
+					],
+					[
+						"wünscht"
+					],
+					[
+						"wünschen"
+					],
+					[
+						"wünscht"
+					],
+					[
+						"wünschen"
+					]
+				],
+				"preterite": [
+					[
+						"wünschte"
+					],
+					[
+						"wünschtest"
+					],
+					[
+						"wünschte"
+					],
+					[
+						"wünschten"
+					],
+					[
+						"wünschtet"
+					],
+					[
+						"wünschten"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich wünsche dir viel Glück.",
+				"uk": "Я бажаю тобі щастя.",
+				"form": "wünsche"
+			}
+		},
+		{
+			"id": "uebermorgen",
+			"type": "adverb",
+			"de": "übermorgen",
+			"uk": [
+				"післязавтра"
+			],
+			"example": {
+				"de": "Übermorgen fliegen wir nach Spanien.",
+				"uk": "Післязавтра ми летимо до Іспанії."
+			}
+		},
+		{
+			"id": "vorgestern",
+			"type": "adverb",
+			"de": "vorgestern",
+			"uk": [
+				"позавчора"
+			],
+			"example": {
+				"de": "Vorgestern war es sehr kalt.",
+				"uk": "Позавчора було дуже холодно."
+			}
+		}
+	]
+}

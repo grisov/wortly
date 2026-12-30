@@ -22,10 +22,10 @@ addon_info = AddonInfo(
 	# Translators: Long description to be shown for this add-on on add-on information from add-on store
 	addon_description=_("""Learn German words with flashcards and spaced repetition."""),
 	# version
-	addon_version="0.3.0",
+	addon_version="0.4.0",
 	# Brief changelog for this version
 	# Translators: what's new content for the add-on version to be shown in the add-on store
-	addon_changelog=_("""Belarusian: the interface, the guide and the translations of all words and sentences. The language can be chosen in the settings."""),
+	addon_changelog=_("""Six new word sets of level A1: polite phrases, small words, numbers, days and holidays, months, the body. The plural of nouns and the present and the preterite of verbs are recorded."""),
 	# Author(s)
 	addon_author="Oleksandr Gryshchenko <grisov.nvaccess@mailgw.com>",
 	# URL for the add-on documentation support

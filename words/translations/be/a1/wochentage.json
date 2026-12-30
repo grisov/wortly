@@ -1,0 +1,183 @@
+{
+	"format": 1,
+	"set": "a1/wochentage",
+	"language": "be",
+	"title": "Дні тыдня і святы",
+	"words": {
+		"montag": {
+			"translations": [
+				"панядзелак"
+			],
+			"example": "У панядзелак у мяне заняткі."
+		},
+		"dienstag": {
+			"translations": [
+				"аўторак"
+			],
+			"example": "Курс пачынаецца ў аўторак."
+		},
+		"mittwoch": {
+			"translations": [
+				"серада"
+			],
+			"example": "У сераду музей зачынены."
+		},
+		"donnerstag": {
+			"translations": [
+				"чацвер"
+			],
+			"example": "Лекар у чацвер не працуе."
+		},
+		"freitag": {
+			"translations": [
+				"пятніца"
+			],
+			"example": "У пятніцу мы ідзём танцаваць."
+		},
+		"samstag": {
+			"translations": [
+				"субота"
+			],
+			"example": "У суботу я хаджу па пакупкі."
+		},
+		"sonntag": {
+			"translations": [
+				"нядзеля"
+			],
+			"example": "У нядзелю мы доўга спім."
+		},
+		"datum": {
+			"translations": [
+				"дата"
+			],
+			"example": "Напішыце, калі ласка, дату."
+		},
+		"kalender": {
+			"translations": [
+				"каляндар"
+			],
+			"example": "Сустрэча запісана ў календары."
+		},
+		"feiertag": {
+			"translations": [
+				"святочны дзень"
+			],
+			"also": [
+				"свята"
+			],
+			"example": "Заўтра святочны дзень."
+		},
+		"fest": {
+			"translations": [
+				"свята"
+			],
+			"also": [
+				"святкаванне"
+			],
+			"hint": "падзея з гасцямі",
+			"example": "Свята пачынаецца ўвечары."
+		},
+		"party": {
+			"translations": [
+				"вечарына"
+			],
+			"also": [
+				"вечарынка"
+			],
+			"example": "Вечарына была вельмі вясёлая."
+		},
+		"gast": {
+			"translations": [
+				"госць"
+			],
+			"example": "Наш госць з Вены."
+		},
+		"geschenk": {
+			"translations": [
+				"падарунак"
+			],
+			"example": "Падарунак для цябе."
+		},
+		"kerze": {
+			"translations": [
+				"свечка"
+			],
+			"also": [
+				"свяча"
+			],
+			"example": "На стале гарыць свечка."
+		},
+		"weihnachten": {
+			"translations": [
+				"Каляды"
+			],
+			"also": [
+				"Раство"
+			],
+			"example": "Каляды мы святкуем дома."
+		},
+		"ostern": {
+			"translations": [
+				"Вялікдзень"
+			],
+			"also": [
+				"Пасха"
+			],
+			"example": "На Вялікдзень мы наведваем бабулю і дзядулю."
+		},
+		"silvester": {
+			"translations": [
+				"навагодняя ноч",
+				"пярэдадзень Новага года"
+			],
+			"also": [
+				"31 снежня"
+			],
+			"hint": "31 снежня",
+			"example": "Навагоднюю ноч мы святкуем з сябрамі."
+		},
+		"schenken": {
+			"translations": [
+				"дарыць"
+			],
+			"also": [
+				"падарыць"
+			],
+			"example": "Мы дорым ёй кнігу."
+		},
+		"gratulieren": {
+			"translations": [
+				"віншаваць"
+			],
+			"also": [
+				"павіншаваць"
+			],
+			"hint": "са святам",
+			"example": "Усе віншуюць дзіця."
+		},
+		"wuenschen": {
+			"translations": [
+				"жадаць"
+			],
+			"also": [
+				"пажадаць"
+			],
+			"example": "Я жадаю табе шчасця."
+		},
+		"uebermorgen": {
+			"translations": [
+				"паслязаўтра"
+			],
+			"example": "Паслязаўтра мы ляцім у Іспанію."
+		},
+		"vorgestern": {
+			"translations": [
+				"пазаўчора"
+			],
+			"also": [
+				"заўчора"
+			],
+			"example": "Пазаўчора было вельмі холадна."
+		}
+	}
+}

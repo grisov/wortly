@@ -542,8 +542,8 @@ msgstr "Verbleibende Fragen: {remaining}. Richtig: {right}. Fehler: {mistakes}."
 
 #. Brief changelog for this version
 #. Translators: what's new content for the add-on version to be shown in the add-on store
-msgid "Belarusian: the interface, the guide and the translations of all words and sentences. The language can be chosen in the settings."
-msgstr "Belarussisch: die Oberfläche, die Anleitung und die Übersetzungen aller Wörter und Sätze. Die Sprache kann in den Einstellungen gewählt werden."
+msgid "Six new word sets of level A1: polite phrases, small words, numbers, days and holidays, months, the body. The plural of nouns and the present and the preterite of verbs are recorded."
+msgstr "Sechs neue Lernsets der Stufe A1: Höflichkeit, kleine Wörter, Zahlen, Wochentage und Feste, Monate, Körper. Der Plural der Substantive sowie Präsens und Präteritum der Verben sind aufgenommen."
 
 #. Translators: The button that shows the words of the chosen set
 msgid "&Get to know the words"
