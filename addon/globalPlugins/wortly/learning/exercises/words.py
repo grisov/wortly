@@ -175,8 +175,8 @@ class FromGerman(Exercise):
 
 	@override
 	def getRightAnswer(self, question: Question) -> str:
-		"""Get all main translations."""
-		return ", ".join(question.word.translations)
+		"""Get all main translations, with the clarification: "знати" alone does not tell kennen from wissen."""
+		return ", ".join([getPrompt(question.word), *question.word.translations[1:]])
 
 	@override
 	def check(self, question: Question, answer: str) -> Check:

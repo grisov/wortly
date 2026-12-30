@@ -28,6 +28,11 @@ class TestDescription(unittest.TestCase):
       ],
   )
 
+	def test_title(self):
+		word = makeWord("k", "kennen", "знати", "бути знайомим", hint="людину")
+		self.assertEqual(words.getWordTitle(word), "kennen - знати (людину)")
+		self.assertEqual(words.getWordTitle(makeWord("n", "neu", "новий")), "neu - новий")
+
 	def test_forms(self):
 		milch = makeWord("m", "Milch", "молоко", article=("die",))
 		eltern = makeWord("e", "Eltern", "батьки", article=("die",), plural="Eltern", pluralOnly=True)

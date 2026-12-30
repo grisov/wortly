@@ -204,6 +204,14 @@ class TestUkrainian(unittest.TestCase):
 		self.assertFalse(answers.checkTranslation("лікар, стіл, доктор", ARZT).right)
 		self.assertFalse(answers.checkTranslation(",", ARZT).right)
 
+	def test_clarification_in_brackets(self):
+		"""The right answer is shown with it, so the user may type it too."""
+		word = makeWord("w", "kennen", "знати", "бути знайомим", hint="людину, місце або річ")
+		for answer in ("знати (людину, місце або річ)", "знати (людину, місце або річ), бути знайомим", "знати(людину)"):
+			self.assertTrue(answers.checkTranslation(answer, word).right, answer)
+		for answer in ("(знати)", "вміти (людину)"):
+			self.assertFalse(answers.checkTranslation(answer, word).right, answer)
+
 	def test_latin_letter(self):
 		edits = answers.checkTranslation("лiкар", ARZT).edits
 		self.assertEqual([(e.flaw, e.position, e.expected) for e in edits], [(Flaw.LATIN, 2, "і")])

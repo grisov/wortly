@@ -235,7 +235,7 @@ Eine Übung fragt nur nach Wörtern aus den Lernsets: Der Lernfortschritt und di
 
 ### Eine Sprache der Übersetzungen hinzufügen
 1. Erstellen Sie einen Ordner mit dem Code der Sprache, zum Beispiel `words/translations/pl`, und darin für jedes Lernset eine Datei mit demselben Pfad wie das Lernset, zum Beispiel `words/translations/pl/a1/arzt.json`. Vorbild sind die belarussischen Dateien.
-2. Jede Datei enthält den Titel des Lernsets und für die `id` jedes Wortes seine `translations`, die Übersetzung des Satzes `example` und bei Bedarf weitere akzeptierte Übersetzungen `also` und eine Erläuterung `hint`. Die erste der `translations` ist die Frage, daher brauchen Wörter mit derselben ersten Übersetzung eine Erläuterung.
+2. Jede Datei enthält den Titel des Lernsets und für die `id` jedes Wortes seine `translations`, die Übersetzung des Satzes `example` und bei Bedarf weitere akzeptierte Übersetzungen `also` und eine Erläuterung `hint`. Die erste der `translations` ist die Frage, daher brauchen Wörter mit derselben ersten Übersetzung eine Erläuterung. Haben verschiedene deutsche Wörter eine andere der `translations` gemeinsam, brauchen ebenfalls alle bis auf eines eine Erläuterung, außer bei Synonymen aus `deAlso`.
 3. Übersetzen Sie die Texte der Erweiterung in `addon/locale` und diese Anleitung in `addon/doc`: Die Sprache wird für die Wörter und für die Texte gewählt.
 4. Tragen Sie die Sprache in die Tests `test_wordsets.py`, `test_translations.py` und `tests/wortlySupport/case.py` ein und führen Sie sie aus. Danach erscheint sie von selbst in den Einstellungen, der Code wird nicht geändert.
 5. Wer später ein Wort oder ein Lernset hinzufügt, übersetzt es in alle Sprachen: Ein Lernset ohne vollständige Übersetzung wird in dieser Sprache übersprungen.

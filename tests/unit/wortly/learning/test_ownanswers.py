@@ -77,6 +77,20 @@ class TestSessionWithOwnAnswers(AddonTestCase):
 		self.assertEqual(self.change(exercises.DE_TO_UK, "МЕДИК", makeWord("doc", "Arzt", "доктор", article=("der",))), (OwnChange.REMOVED, False))
 		self.assertEqual(self.own.toData(), {"der Arzt": {"uk": ["ескулап"]}})
 
+	def test_clarification_in_brackets(self):
+		"""It is not a part of the translation, neither in the answer nor in what is saved."""
+		word = makeWord("k", "kennen", "знати", hint="людину")
+		for answer in ("відати (людину)", "відати (людину, річ)", "знати (людину), відати"):
+			self.own = OwnAnswers()
+			self.assertEqual(self.change(exercises.DE_TO_UK, answer, word), (OwnChange.ADDED, True), answer)
+			self.assertEqual(self.own.extend(word).translationsAlso, ("відати",), answer)
+			self.assertEqual(self.change(exercises.DE_TO_UK, "відати (річ)", word), (OwnChange.REMOVED, False), answer)
+		self.assertEqual(self.change(exercises.DE_TO_UK, "(людину)", word), (OwnChange.UNSUITABLE, False))
+		# Saved by an older version
+		self.own._set(word, word.language, ["відати (людину)", "(людину)"])
+		self.assertEqual(self.change(exercises.DE_TO_UK, "відати", word), (OwnChange.REMOVED, False))
+		self.assertFalse(self.start(exercises.DE_TO_UK, word).check("").typedRight)
+
 	def test_german_noun(self):
 		self.assertEqual(self.change(exercises.UK_TO_DE, "mediziner"), (OwnChange.ADDED, True))
 		self.assertEqual(self.own.toData(), {"der Arzt": {"de": ["Mediziner"]}})

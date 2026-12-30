@@ -235,7 +235,7 @@ An exercise asks only about words of the word sets: the progress and the repetit
 
 ### Adding a language of the translations
 1. Create a folder with the code of the language, for example `words/translations/pl`, and in it a file for each word set with the same path as that of the set, for example `words/translations/pl/a1/arzt.json`. Follow the Belarusian files.
-2. Each file has the title of the set and for the `id` of each word its `translations`, the translation of the sentence `example` and, if necessary, other accepted translations `also` and a clarification `hint`. The first of the `translations` is the question, so words with the same one need a hint.
+2. Each file has the title of the set and for the `id` of each word its `translations`, the translation of the sentence `example` and, if necessary, other accepted translations `also` and a clarification `hint`. The first of the `translations` is the question, so words with the same one need a hint. If different German words have any other of the `translations` in common, all of them except one need a hint too, unless they are synonyms from `deAlso`.
 3. Translate the texts of the add-on in `addon/locale` and this guide in `addon/doc`: the language is chosen for both the words and the texts.
 4. Add the language to the tests `test_wordsets.py`, `test_translations.py` and `tests/wortlySupport/case.py` and run them. After that it appears in the settings by itself, the code is not changed.
 5. Whoever adds a word or a word set later translates it into all languages: a set without a complete translation is skipped in that language.

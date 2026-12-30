@@ -5,6 +5,11 @@
 - Six new word sets of level A1, 136 entries: polite phrases, questions and small words, numbers, days of the week and holidays, months and seasons, the body and health. Numbers may be typed in digits when a German word is translated.
 - The plural of nouns and the conjugation in the present and in the preterite are recorded with both voices. The future and the perfect are still spoken by a German voice of Windows.
 
+### Changed
+
+- The clarification of a translation is also shown in the list of words, in the right answer and in the list of hard words, for example kennen: "знати (людину, місце або річ)", wissen: "знати (факт або інформацію)".
+- The Ukrainian and Belarusian translations are compared with a dictionary again and misleading ones are corrected. If different German words have a common translation, a clarification tells them apart.
+
 ## Version 0.3.0
 
 ### Added

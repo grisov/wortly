@@ -31,6 +31,8 @@ MAX_EDITS = 2
 OTHER_ARTICLES = ("den", "dem", "des", "ein", "eine", "einen", "einem", "einer", "eines")
 # Separate several translations typed in one answer
 SEPARATORS = re.compile("[,;/]")
+# A clarification of a translation: "знати (факт)"
+CLARIFICATION = re.compile(r"\([^()]*\)")
 # A longer answer about a verb is not analysed
 MAX_VERB_WORDS = 12
 PRONOUNS = frozenset("/".join(PERSONS).lower().split("/"))
@@ -153,13 +155,23 @@ def clean(text: str) -> str:
 	return " ".join(unicodedata.normalize("NFC", text).split()).rstrip(TRAILING_PUNCTUATION)
 
 
+def removeClarification(text: str) -> str:
+	"""Remove the text in brackets: a clarification is shown with the right answer, so it may be typed as well.
+
+	:param text: the typed answer or a saved translation
+	:return: only the translation
+	"""
+	return CLARIFICATION.sub(" ", text)
+
+
 def cleanTranslation(text: str) -> str:
-	"""Prepare a translation for comparing: also without stress marks, with one kind of apostrophe and case.
+	"""Prepare a translation for comparing: also without a clarification and stress marks, with one kind of apostrophe
+	and case.
 
 	:param text: the typed answer or an expected translation
 	:return: the text to compare
 	"""
-	decomposed = unicodedata.normalize("NFD", text)
+	decomposed = unicodedata.normalize("NFD", removeClarification(text))
 	text = clean("".join(char for char in decomposed if char not in STRESS_MARKS)).lower()
 	return "".join(APOSTROPHES[0] if char in APOSTROPHES else char for char in text)
 
@@ -255,7 +267,10 @@ def checkTranslation(answer: str, word: Word) -> Match:
 	:param word: the word in question
 	:return: the result, for several translations that of the first wrong one
 	"""
-	accepted = {cleanTranslation(text): text for text in (*word.translations, *word.translationsAlso)}
+	# There may be a comma in a clarification
+	answer = removeClarification(answer)
+	texts = (*word.translations, *word.translationsAlso)
+	accepted = {key: text for text in texts if (key := cleanTranslation(text))}
 	match = _matchBest(cleanTranslation(answer), accepted)
 	parts = [part for part in map(cleanTranslation, SEPARATORS.split(answer)) if part]
 	if match.right or not 1 < len(parts) <= len(accepted):

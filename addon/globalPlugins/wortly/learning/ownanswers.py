@@ -10,7 +10,7 @@ from dataclasses import replace
 from enum import Enum, auto
 from typing import Any, cast
 
-from .answers import SEPARATORS, clean, cleanTranslation, splitArticle
+from .answers import SEPARATORS, clean, cleanTranslation, removeClarification, splitArticle
 from .exercises import Question
 from .wordsets import ARTICLES, LANGUAGE, Synonym, Word
 
@@ -101,7 +101,8 @@ class OwnAnswers:
 
 	def _changeTranslation(self, word: Word, answer: str, isRight: bool) -> OwnChange:
 		saved = self._get(word, word.language)
-		typed = {cleanTranslation(part): clean(part) for part in SEPARATORS.split(answer) if clean(part)}
+		parts = SEPARATORS.split(removeClarification(answer))
+		typed = {cleanTranslation(part): clean(part) for part in parts if clean(part)}
 		if isRight:
 			left = [text for text in saved if cleanTranslation(text) not in typed]
 			if left == saved:

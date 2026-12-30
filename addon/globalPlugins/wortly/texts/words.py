@@ -10,7 +10,7 @@ from collections.abc import Iterable
 from datetime import date
 
 from ..learning.conjugation import joinPrincipalParts
-from ..learning.exercises import EXERCISES, Question
+from ..learning.exercises import EXERCISES, Question, getPrompt
 from ..learning.overview import Answers, Overview, WordCount
 from ..learning.repetition import INTERVALS, Progress
 from ..learning.wordsets import Word
@@ -39,7 +39,7 @@ def getHardWords(questions: Iterable[tuple[Question, int]]) -> list[str]:
 		# Translators: A word in the list of hard words, e.g. "der Arzt - doctor, 2 mistakes"
 		text = ngettext("{german} - {word}, {count} mistake", "{german} - {word}, {count} mistakes", count)
 		german = question.exercise.getTitle(question)
-		return text.format(german=german, word=question.word.translations[0], count=count)
+		return text.format(german=german, word=getPrompt(question.word), count=count)
 
 	return [describe(question, count) for question, count in questions]
 
@@ -48,9 +48,9 @@ def getWordTitle(word: Word) -> str:
 	"""Get the short description of a word for a list.
 
 	:param word: the word
-	:return: the German word with its article and its main translation
+	:return: the German word with its article and its main translation, with a clarification if there is one
 	"""
-	return f"{word.full} - {word.translations[0]}"
+	return f"{word.full} - {getPrompt(word)}"
 
 
 def _describeForms(word: Word) -> str:

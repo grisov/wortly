@@ -82,6 +82,24 @@ class TestBundledWords(unittest.TestCase):
 					accepted = {synonym.de for synonym in word.deAlso}
 					self.assertTrue(word.hint or others <= accepted, (language, text, word.de))
 
+	def test_the_same_answers_are_clear(self):
+		"""If different German words have a common shown translation, a clarification tells them apart."""
+		for language in wordsets.findLanguages(WORDS_DIR):
+			meanings = {}
+			for word in (word for item in wordsets.loadWordSets(WORDS_DIR, language)[0] for word in item.words):
+				for text in word.translations:
+					meanings.setdefault(text, {}).setdefault(word.de, []).append(word)
+			for text, words in meanings.items():
+				unclear = [
+					german
+					for german, entries in words.items()
+					if any(
+						not word.hint and not set(words) - {german} <= {synonym.de for synonym in word.deAlso}
+						for word in entries
+					)
+				]
+				self.assertLessEqual(len(unclear), 1, (language, text, unclear))
+
 	def test_grammar(self):
 		for wordSet in wordsets.loadWordSets(WORDS_DIR)[0]:
 			for word in wordSet.words:

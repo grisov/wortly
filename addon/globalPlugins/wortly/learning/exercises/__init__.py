@@ -8,7 +8,7 @@ Only the statistics name an exercise: a word is learned when it is translated in
 """
 
 from ..conjugation import Tense
-from .base import Check, Exercise, Grade, Question
+from .base import Check, Exercise, Grade, Question, getPrompt
 from .nouns import ArticleByEar, ArticleTranslation, Plural
 from .sentences import SentenceByEar, SentenceFromWords, SentenceGap
 from .verbs import Conjugation, VerbForms
@@ -59,4 +59,4 @@ def findExercise(exerciseId: str) -> Exercise | None:
 	return next((exercise for exercise in EXERCISES if exercise.id == exerciseId), None)
 
 
-__all__ = ["EXERCISES", "UK_TO_DE", "Check", "Exercise", "Grade", "Question", "findExercise"]
+__all__ = ["EXERCISES", "UK_TO_DE", "Check", "Exercise", "Grade", "Question", "findExercise", "getPrompt"]

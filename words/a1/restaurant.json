@@ -116,6 +116,7 @@
 			"uk": [
 				"обід"
 			],
+			"hint": "їжа",
 			"example": {
 				"de": "Das Mittagessen ist um eins.",
 				"uk": "Обід о першій."
@@ -202,9 +203,10 @@
 			],
 			"plural": "Kuchen",
 			"uk": [
-				"пиріг",
-				"тістечко",
-				"торт"
+				"пиріг"
+			],
+			"ukAlso": [
+				"тістечко"
 			],
 			"example": {
 				"de": "Der Kuchen schmeckt gut.",
