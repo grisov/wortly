@@ -627,6 +627,22 @@ msgstr "Напамін Wortly"
 msgid "&Open Wortly"
 msgstr "&Адкрыць Wortly"
 
+#. Translators: The name of a group of options in the settings panel: the language and the updates
+msgid "General"
+msgstr "Агульныя"
+
+#. Translators: The name of a group of options in the settings panel: the voices and the recordings of words
+msgid "Pronunciation"
+msgstr "Вымаўленне"
+
+#. Translators: The name of a group of options in the settings panel: the numbers of words and the corrections
+msgid "Training"
+msgstr "Трэніроўка"
+
+#. Translators: The name of a group of options in the settings panel: how often and in what way to remind
+msgid "Reminders"
+msgstr "Напаміны"
+
 #. Translators: A check box in the settings panel
 msgid "Check for &updates once a day"
 msgstr "&Штодня правяраць абнаўленні"

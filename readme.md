@@ -158,9 +158,10 @@ If you have not trained for the time chosen in the settings and there is somethi
 The reminder never interrupts a training or a dialog of NVDA.
 
 ## Settings
-The panel "Wortly" in the NVDA settings has these options:
+The panel "Wortly" in the NVDA settings has four groups of options. NVDA tells the name of the group when you move into it. General: the language and the updates. Pronunciation: from the voice of the recordings to their state. Training: the numbers of words and questions and the correction of mistakes. Reminders: how often and in what way. The options in their order:
 
 * Language of Wortly and of the translations: automatic by default. Then the texts of the add-on are in the language of NVDA. If the add-on has no translation into it, they are in Belarusian on a Belarusian Windows, otherwise in English. The words are translated into the language of NVDA or, if the add-on does not have it, into that of Windows, otherwise into Ukrainian. If you choose Ukrainian or Belarusian here, both the texts and the words are in it. If Belarusian is not used automatically, choose it here: NVDA itself has no such interface. The menu and the names of the commands change after a restart of NVDA, and an open window of Wortly after it is opened again. The progress does not depend on the language, but the translations you saved with F7 belong to theirs. The questions and results in Ukrainian or Belarusian are read in this language even if the voice of NVDA is in another one: the automatic language switching must be on in the speech settings of NVDA, as it is by default, and the synthesizer must know the language, for example eSpeak NG does. The fields and buttons are read by the usual voice.
+* Check for updates once a day: on by default, see below.
 * Voice of the recordings: the female and the male voice take turns by default, or choose one of them. If a word is not recorded with this voice, another recording is played.
 * German voice for the words without recordings.
 * Folder with recordings of words: by default `%LOCALAPPDATA%\wortly\audio`, in a portable copy `wortly\audio` in the NVDA user configuration. The recordings are downloaded only into the default folder: clear the field to return to it.
@@ -172,7 +173,6 @@ The panel "Wortly" in the NVDA settings has these options:
 * Type the right answer after a mistake: on by default. If it is off, Enter goes on to the next word right after the explanation.
 * Remind of the training: never, every 3 or 6 hours, once a day, every 2 or 3 days, once a week. Once a day by default.
 * Kind of the reminder: by voice when NVDA is silent, or with a window. By voice by default.
-* Check for updates once a day: on by default, see below.
 
 ## Updates
 Once a day the add-on asks GitHub, where it is published, whether there is a newer version. If there is one, a window tells your version and the new one and shows the changes. It never interrupts a training: it waits until the window of the add-on is closed.

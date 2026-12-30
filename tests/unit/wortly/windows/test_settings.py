@@ -35,7 +35,7 @@ class TestSettings(WindowTestCase):
 		panel.dailyLimitField.SetValue(100)
 		panel.onSave()
 		self.assertEqual(options, {"language": "", "voice": "id2", "recordingVoice": "male", "recordingsFolder": "", "downloadRecordings": "ask", "newWords": 12, "dailyLimit": 100, "correctMistakes": True, "checkUpdates": True, "reminderInterval": "day", "reminderKind": "voice"})
-		self.assertIs(controls(panel)[-1], panel.updatesCheckBox)
+		self.assertIs(controls(panel)[1], panel.updatesCheckBox)
 		panel.updatesCheckBox.SetValue(False)
 		panel.onSave()
 		self.assertIs(options["checkUpdates"], False)
@@ -101,7 +101,7 @@ class TestSettings(WindowTestCase):
 		def findKeys(labels):
 			return [label[label.index("&") + 1].lower() for label in labels if "&" in label]
 
-		labels = [child.GetLabel() for child in self.createPanel().GetChildren() if isinstance(child, (wx.StaticText, wx.Button, wx.CheckBox))]
+		labels = [child.GetLabel() for box in self.createPanel().GetChildren() for child in box.GetChildren() if isinstance(child, (wx.StaticText, wx.Button, wx.CheckBox))]
 		self.assertEqual(len(findKeys(labels)), 13)
 		for keys in (
 			findKeys([*labels, "&Categories:", "&Apply"]),
@@ -170,6 +170,16 @@ class TestSettings(WindowTestCase):
 		self.assertEqual(panel.voiceChoice.GetSelection(), 2)
 		panel.onSave()
 		self.assertEqual(options["voice"], "gone")
+
+	def test_groups(self):
+		"""NVDA tells the name of the group when the focus moves into it, so every option is in one."""
+		panel = self.createPanel()
+		boxes = panel.GetChildren()
+		self.assertTrue(all(isinstance(box, wx.StaticBox) for box in boxes))
+		self.assertEqual([box.GetLabel() for box in boxes], ["General", "Pronunciation", "Training", "Reminders"])
+		self.assertEqual(controls(boxes[0]), [panel.languageChoice, panel.updatesCheckBox])
+		self.assertEqual(controls(boxes[2]), [panel.newWordsField, panel.dailyLimitField, panel.correctionCheckBox])
+		self.assertEqual(controls(boxes[3]), [panel.reminderIntervalChoice, panel.reminderKindChoice])
 
 	def test_every_field_has_a_label(self):
 		panel = self.createPanel()

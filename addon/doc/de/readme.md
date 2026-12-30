@@ -158,9 +158,10 @@ Wenn Sie in der Zeit, die in den Einstellungen gewählt ist, nicht trainiert hab
 Die Erinnerung unterbricht nie ein Training oder einen Dialog von NVDA.
 
 ## Einstellungen
-Die Kategorie „Wortly“ in den NVDA-Einstellungen bietet diese Optionen:
+Die Kategorie „Wortly“ in den NVDA-Einstellungen hat vier Gruppen von Optionen. NVDA nennt den Namen der Gruppe, wenn Sie sie erreichen. Allgemein: die Sprache und die Aktualisierungen. Aussprache: von der Stimme der Aufnahmen bis zu ihrem Stand. Training: die Anzahl der Wörter und Fragen und die Korrektur von Fehlern. Erinnerungen: wie oft und auf welche Art. Die Optionen der Reihe nach:
 
 * Sprache von Wortly und der Übersetzungen: standardmäßig automatisch. Dann sind die Texte der Erweiterung in der Sprache von NVDA. Hat die Erweiterung dafür keine Übersetzung, sind sie unter einem belarussischen Windows auf Belarussisch, sonst auf Englisch. Die Wörter werden in die Sprache von NVDA übersetzt oder, wenn die Erweiterung sie nicht hat, in die von Windows, sonst ins Ukrainische. Wenn Sie hier Ukrainisch oder Belarussisch wählen, sind sowohl die Texte als auch die Wörter in dieser Sprache. Wird Belarussisch nicht automatisch verwendet, wählen Sie es hier: NVDA selbst hat keine solche Oberfläche. Das Menü und die Namen der Befehle ändern sich nach einem Neustart von NVDA, ein offenes Fenster von Wortly nach dem erneuten Öffnen. Der Lernfortschritt hängt nicht von der Sprache ab, aber die mit F7 gespeicherten Übersetzungen gehören zu ihrer Sprache. Fragen und Ergebnisse auf Ukrainisch oder Belarussisch werden in dieser Sprache vorgelesen, auch wenn die Stimme von NVDA eine andere Sprache spricht: In den Spracheinstellungen von NVDA muss die automatische Sprachumschaltung eingeschaltet sein, was der Standard ist, und die Sprachausgabe muss die Sprache beherrschen, wie zum Beispiel eSpeak NG. Felder und Schalter liest die gewohnte Stimme vor.
+* Einmal täglich nach Aktualisierungen suchen: standardmäßig eingeschaltet, siehe unten.
 * Stimme der Aufnahmen: Standardmäßig wechseln sich die weibliche und die männliche Stimme ab, oder Sie wählen eine davon. Wenn ein Wort nicht mit dieser Stimme aufgenommen ist, wird eine andere Aufnahme abgespielt.
 * Deutsche Stimme für Wörter ohne Aufnahmen.
 * Ordner mit den Wortaufnahmen: standardmäßig `%LOCALAPPDATA%\wortly\audio`, in einer portablen Version `wortly\audio` in der Benutzerkonfiguration von NVDA. Die Aufnahmen werden nur in den Standardordner heruntergeladen: Leeren Sie das Feld, um zu ihm zurückzukehren.
@@ -172,7 +173,6 @@ Die Kategorie „Wortly“ in den NVDA-Einstellungen bietet diese Optionen:
 * Nach einem Fehler die richtige Antwort eingeben: standardmäßig eingeschaltet. Wenn es ausgeschaltet ist, geht die Eingabetaste gleich nach der Erklärung zum nächsten Wort.
 * An das Training erinnern: nie, alle 3 oder 6 Stunden, einmal täglich, alle 2 oder 3 Tage, einmal wöchentlich. Standardmäßig einmal täglich.
 * Art der Erinnerung: per Sprachausgabe, wenn NVDA schweigt, oder mit einem Fenster. Standardmäßig per Sprachausgabe.
-* Einmal täglich nach Aktualisierungen suchen: standardmäßig eingeschaltet, siehe unten.
 
 ## Aktualisierungen
 Einmal täglich fragt die Erweiterung bei GitHub, wo sie veröffentlicht ist, ob es eine neuere Version gibt. Wenn ja, nennt ein Fenster Ihre und die neue Version und zeigt die Änderungen. Es unterbricht nie ein Training, sondern wartet, bis das Fenster der Erweiterung geschlossen ist.

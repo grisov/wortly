@@ -23,8 +23,14 @@ exercises = module("exercises")
 
 
 def controls(window):
-	"""The controls that can be reached with Tab, in this order."""
-	return [child for child in window.GetChildren() if not isinstance(child, wx.StaticText)]
+	"""The controls that can be reached with Tab, in this order. Those of a group are the children of its box."""
+	found = []
+	for child in window.GetChildren():
+		if isinstance(child, wx.StaticBox):
+			found += controls(child)
+		elif not isinstance(child, wx.StaticText):
+			found.append(child)
+	return found
 
 
 @unittest.skipUnless(REAL_WX, "needs wxPython on Windows")

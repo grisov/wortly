@@ -792,6 +792,22 @@ msgstr "{title}: nicht begonnen, {total} Wörter"
 msgid "{title}: started {started} of {total}, learned {learned}"
 msgstr "{title}: {started} von {total} begonnen, {learned} gelernt"
 
+#. Translators: The name of a group of options in the settings panel: the language and the updates
+msgid "General"
+msgstr "Allgemein"
+
+#. Translators: The name of a group of options in the settings panel: the voices and the recordings of words
+msgid "Pronunciation"
+msgstr "Aussprache"
+
+#. Translators: The name of a group of options in the settings panel: the numbers of words and the corrections
+msgid "Training"
+msgstr "Training"
+
+#. Translators: The name of a group of options in the settings panel: how often and in what way to remind
+msgid "Reminders"
+msgstr "Erinnerungen"
+
 #. Translators: A check box in the settings panel
 msgid "Check for &updates once a day"
 msgstr "Einmal täglich nach Akt&ualisierungen suchen"

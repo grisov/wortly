@@ -812,6 +812,22 @@ msgstr "{title}: не розпочато, слів: {total}"
 msgid "{title}: started {started} of {total}, learned {learned}"
 msgstr "{title}: розпочато {started} з {total}, вивчено {learned}"
 
+#. Translators: The name of a group of options in the settings panel: the language and the updates
+msgid "General"
+msgstr "Загальні"
+
+#. Translators: The name of a group of options in the settings panel: the voices and the recordings of words
+msgid "Pronunciation"
+msgstr "Вимова"
+
+#. Translators: The name of a group of options in the settings panel: the numbers of words and the corrections
+msgid "Training"
+msgstr "Тренування"
+
+#. Translators: The name of a group of options in the settings panel: how often and in what way to remind
+msgid "Reminders"
+msgstr "Нагадування"
+
 #. Translators: A check box in the settings panel
 msgid "Check for &updates once a day"
 msgstr "&Щодня перевіряти оновлення"

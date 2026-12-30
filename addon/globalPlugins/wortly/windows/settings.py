@@ -52,20 +52,39 @@ class WortlySettingsPanel(SettingsPanel):
 
 		:param sizer: the sizer of the panel
 		"""
-		# BoxSizerHelper works with any window, NVDA annotates its parent as a dialog
-		self._helper = guiHelper.BoxSizerHelper(cast(wx.Dialog, self), sizer=sizer)
+		self._panelHelper = self._createHelper(self, sizer)
 		# The lists by the names of their options, with the value of the option for each item
 		self._choices: dict[str, tuple[wx.Choice, list[str]]] = {}
+		# Translators: The name of a group of options in the settings panel: the language and the updates
+		self._addGroup(_("General"))
 		self._addLanguage()
+		self._addUpdates()
+		# Translators: The name of a group of options in the settings panel: the voices and the recordings of words
+		self._addGroup(_("Pronunciation"))
 		self._addVoices()
 		self._addRecordings()
+		# Translators: The name of a group of options in the settings panel: the numbers of words and the corrections
+		self._addGroup(_("Training"))
 		self._addTraining()
+		# Translators: The name of a group of options in the settings panel: how often and in what way to remind
+		self._addGroup(_("Reminders"))
 		self._addReminder()
-		self.updatesCheckBox: wx.CheckBox = self._helper.addItem(
-			# Translators: A check box in the settings panel
-			wx.CheckBox(self, label=_("Check for &updates once a day")),
-		)
-		self.updatesCheckBox.SetValue(getOption("checkUpdates"))
+
+	@staticmethod
+	def _createHelper(parent: wx.Window, sizer: wx.BoxSizer) -> guiHelper.BoxSizerHelper:
+		# BoxSizerHelper works with any window, NVDA annotates its parent as a dialog
+		return guiHelper.BoxSizerHelper(cast(wx.Dialog, parent), sizer=sizer)
+
+	def _addGroup(self, label: str) -> None:
+		"""Begin a group of options: NVDA tells its name when the focus moves into it.
+
+		:param label: the name of the group
+		"""
+		sizer = wx.StaticBoxSizer(wx.VERTICAL, self, label=label)
+		# The parent of the controls of the group
+		self._box: wx.StaticBox = sizer.GetStaticBox()
+		self._helper = self._createHelper(self._box, sizer)
+		self._panelHelper.addItem(self._helper)
 
 	def _addChoice(self, option: str, label: str, items: Mapping[str, str]) -> wx.Choice:
 		"""Add a list with the values of an option.
@@ -98,6 +117,13 @@ class WortlySettingsPanel(SettingsPanel):
 			_("Lan&guage of Wortly and of the translations:"),
 			languages,
 		)
+
+	def _addUpdates(self) -> None:
+		self.updatesCheckBox: wx.CheckBox = self._helper.addItem(
+			# Translators: A check box in the settings panel
+			wx.CheckBox(self._box, label=_("Check for &updates once a day")),
+		)
+		self.updatesCheckBox.SetValue(getOption("checkUpdates"))
 
 	def _addVoices(self) -> None:
 		self.recordingVoiceChoice = self._addChoice(
@@ -134,16 +160,16 @@ class WortlySettingsPanel(SettingsPanel):
 			size=self.FromDIP(wx.Size(400, -1)),
 		)
 		# Translators: The button in the settings panel that opens the choice of the folder with recordings
-		browseButton = self._helper.addItem(wx.Button(self, label=_("&Browse...")))
+		browseButton = self._helper.addItem(wx.Button(self._box, label=_("&Browse...")))
 		browseButton.Bind(wx.EVT_BUTTON, self.onBrowseButton)
 		self.downloadCheckBox: wx.CheckBox = self._helper.addItem(
 			# Translators: A check box in the settings panel
-			wx.CheckBox(self, label=_("&Download the recordings of words automatically")),
+			wx.CheckBox(self._box, label=_("&Download the recordings of words automatically")),
 		)
 		self.downloadCheckBox.SetValue(getOption("downloadRecordings") == DownloadMode.YES.value)
 		# Translators: The button in the settings panel that downloads the absent and changed recordings at once
 		self.downloadButton: wx.Button = self._helper.addItem(
-			wx.Button(self, label=_("Download the recordings no&w")),
+			wx.Button(self._box, label=_("Download the recordings no&w")),
 		)
 		self.downloadButton.Bind(wx.EVT_BUTTON, self.onDownloadButton)
 		self.stateField = self._helper.addLabeledControl(
@@ -176,7 +202,7 @@ class WortlySettingsPanel(SettingsPanel):
 		)
 		self.correctionCheckBox: wx.CheckBox = self._helper.addItem(
 			# Translators: A check box in the settings panel
-			wx.CheckBox(self, label=_("&Type the right answer after a mistake")),
+			wx.CheckBox(self._box, label=_("&Type the right answer after a mistake")),
 		)
 		self.correctionCheckBox.SetValue(getOption("correctMistakes"))
 

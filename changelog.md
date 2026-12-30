@@ -9,6 +9,7 @@
 
 ### Changed
 
+- The options of the add-on in the NVDA settings are in groups: General, Pronunciation, Training and Reminders.
 - The questions "любити" (lieben) and "рахунок" (Rechnung) have a clarification.
 - The names of the exercises do not mention Ukrainian any more, for example "Translation into German" instead of "From Ukrainian into German".
 
