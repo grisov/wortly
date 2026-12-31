@@ -90,8 +90,6 @@ def main(wordsDir: Path, takesDir: Path, only: list[str]) -> None:
 					for item in old.get(word["id"], {}).get(kind, [])
 					if text is None or item.get("text", text) == text
 				]
-				# The last sound of a verb is often a quiet "t"
-				end = SENTENCE_END if kind in ("sentence", "conjugation") else MARGIN
 				added = []
 				for folder, voice in VOICES.items():
 					prefix = f"{folder}/{getKey(spoken)}."
@@ -119,7 +117,12 @@ def main(wordsDir: Path, takesDir: Path, only: list[str]) -> None:
 					samples, rate = soundfile.read(takesDir / f"rec_{best}")
 					name = f"{word['id']}.{form}.{voice}.wav"
 					target.mkdir(parents=True, exist_ok=True)
-					soundfile.write(target / name, normalize(samples, rate, end), RATE, subtype="PCM_16")
+					soundfile.write(
+						target / name,
+						normalize(samples, rate, SENTENCE_END),
+						RATE,
+						subtype="PCM_16",
+					)
 					item = {"file": name, "kind": "generated", "voice": voice}
 					if text is not None:
 						item["text"] = text
@@ -132,6 +135,7 @@ def main(wordsDir: Path, takesDir: Path, only: list[str]) -> None:
 					name = f"{word['id']}.{form}.professional.wav"
 					target.mkdir(parents=True, exist_ok=True)
 					samples, rate = soundfile.read(recording)
+					end = SENTENCE_END if kind in ("sentence", "conjugation") else MARGIN
 					soundfile.write(target / name, normalize(samples, rate, end), RATE, subtype="PCM_16")
 					item = {"file": name, "kind": "professional", **credits[recording.name]}
 					if text is not None:

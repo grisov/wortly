@@ -19,8 +19,8 @@ TAIL = 0.25  # Silence added after the word, so its quiet end is not lost, in se
 # A complete word fades out before the end of the take, relative to the loudest 10 ms
 COMPLETE_DB = -35
 THRESHOLD_DB = -38  # Relative to the loudest 10 ms of the recording
-# What is kept after a sentence, its last sound may be much quieter than the vowels, in seconds
-SENTENCE_END = 0.2
+# What is kept after a generated recording, its last sound may be much quieter than the vowels, in seconds
+SENTENCE_END = 0.3
 TARGET_RMS_DB = -20
 PEAK = 0.89
 PAUSE_DB = -43  # Relative to the loudest 10 ms
@@ -37,9 +37,9 @@ def isComplete(samples: np.ndarray, rate: int) -> bool:
 
 
 def cutFollower(samples: np.ndarray, rate: int) -> np.ndarray | None:
-	"""Cut off the last word, which was spoken only to keep the end of the sentence before it complete.
+	"""Cut off the last word, which was spoken only to keep the end of the text before it complete.
 
-	:return: the sentence with a part of the pause after it, or None if there is no clear pause
+	:return: the text with a part of the pause after it, or None if there is no clear pause
 	"""
 	frame = rate // 100
 	count = len(samples) // frame
