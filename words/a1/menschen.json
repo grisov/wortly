@@ -1,0 +1,785 @@
+{
+	"format": 1,
+	"id": "a1/menschen",
+	"version": 1,
+	"level": "A1",
+	"title": {
+		"uk": "Люди та почуття",
+		"de": "Menschen und Gefühle"
+	},
+	"words": [
+		{
+			"id": "mensch",
+			"type": "noun",
+			"de": "Mensch",
+			"article": [
+				"der"
+			],
+			"plural": "Menschen",
+			"uk": [
+				"людина"
+			],
+			"example": {
+				"de": "Jeder Mensch macht Fehler.",
+				"uk": "Кожна людина робить помилки."
+			}
+		},
+		{
+			"id": "leute",
+			"type": "noun",
+			"de": "Leute",
+			"article": [
+				"die"
+			],
+			"plural": "Leute",
+			"pluralOnly": true,
+			"uk": [
+				"люди"
+			],
+			"deAlso": [
+				{
+					"de": "Menschen",
+					"article": [
+						"die"
+					]
+				}
+			],
+			"example": {
+				"de": "Auf der Party sind viele Leute.",
+				"uk": "На вечірці багато людей.",
+				"also": [
+					"Menschen"
+				]
+			}
+		},
+		{
+			"id": "junge",
+			"type": "noun",
+			"de": "Junge",
+			"article": [
+				"der"
+			],
+			"plural": "Jungen",
+			"pluralAlso": [
+				"Jungs"
+			],
+			"uk": [
+				"хлопчик"
+			],
+			"ukAlso": [
+				"хлопець"
+			],
+			"example": {
+				"de": "Der Junge spielt im Garten.",
+				"uk": "Хлопчик грається в саду."
+			}
+		},
+		{
+			"id": "maedchen",
+			"type": "noun",
+			"de": "Mädchen",
+			"article": [
+				"das"
+			],
+			"plural": "Mädchen",
+			"uk": [
+				"дівчинка"
+			],
+			"ukAlso": [
+				"дівчина"
+			],
+			"example": {
+				"de": "Das Mädchen ist sechs Jahre alt.",
+				"uk": "Дівчинці шість років."
+			}
+		},
+		{
+			"id": "herr",
+			"type": "noun",
+			"de": "Herr",
+			"article": [
+				"der"
+			],
+			"plural": "Herren",
+			"uk": [
+				"пан"
+			],
+			"ukAlso": [
+				"добродій",
+				"чоловік"
+			],
+			"example": {
+				"de": "Herr Müller ist heute nicht da.",
+				"uk": "Пана Мюллера сьогодні немає."
+			}
+		},
+		{
+			"id": "dame",
+			"type": "noun",
+			"de": "Dame",
+			"article": [
+				"die"
+			],
+			"plural": "Damen",
+			"uk": [
+				"дама",
+				"пані"
+			],
+			"ukAlso": [
+				"жінка"
+			],
+			"hint": "ввічливо про жінку",
+			"example": {
+				"de": "Die Dame möchte bezahlen.",
+				"uk": "Пані хоче розрахуватися."
+			}
+		},
+		{
+			"id": "gefuehl",
+			"type": "noun",
+			"de": "Gefühl",
+			"article": [
+				"das"
+			],
+			"plural": "Gefühle",
+			"uk": [
+				"почуття",
+				"відчуття"
+			],
+			"example": {
+				"de": "Das ist ein schönes Gefühl.",
+				"uk": "Це приємне відчуття."
+			}
+		},
+		{
+			"id": "angst",
+			"type": "noun",
+			"de": "Angst",
+			"article": [
+				"die"
+			],
+			"plural": "Ängste",
+			"uk": [
+				"страх"
+			],
+			"example": {
+				"de": "Das Kind hat Angst vor Hunden.",
+				"uk": "Дитина боїться собак.",
+				"orders": [
+					"Das Kind hat vor Hunden Angst."
+				]
+			}
+		},
+		{
+			"id": "freude",
+			"type": "noun",
+			"de": "Freude",
+			"article": [
+				"die"
+			],
+			"plural": "Freuden",
+			"uk": [
+				"радість"
+			],
+			"example": {
+				"de": "Sie weint vor Freude.",
+				"uk": "Вона плаче від радості."
+			}
+		},
+		{
+			"id": "glueck",
+			"type": "noun",
+			"de": "Glück",
+			"article": [
+				"das"
+			],
+			"plural": null,
+			"uk": [
+				"щастя",
+				"удача"
+			],
+			"example": {
+				"de": "Er hatte großes Glück.",
+				"uk": "Йому дуже пощастило."
+			}
+		},
+		{
+			"id": "lachen",
+			"type": "verb",
+			"de": "lachen",
+			"uk": [
+				"сміятися"
+			],
+			"ukAlso": [
+				"сміятись",
+				"засміятися"
+			],
+			"forms": {
+				"present3": "lacht",
+				"preterite": "lachte",
+				"participle": "gelacht",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"lache"
+					],
+					[
+						"lachst"
+					],
+					[
+						"lacht"
+					],
+					[
+						"lachen"
+					],
+					[
+						"lacht"
+					],
+					[
+						"lachen"
+					]
+				],
+				"preterite": [
+					[
+						"lachte"
+					],
+					[
+						"lachtest"
+					],
+					[
+						"lachte"
+					],
+					[
+						"lachten"
+					],
+					[
+						"lachtet"
+					],
+					[
+						"lachten"
+					]
+				]
+			},
+			"example": {
+				"de": "Die Kinder lachen laut.",
+				"uk": "Діти голосно сміються."
+			}
+		},
+		{
+			"id": "weinen",
+			"type": "verb",
+			"de": "weinen",
+			"uk": [
+				"плакати"
+			],
+			"ukAlso": [
+				"заплакати"
+			],
+			"forms": {
+				"present3": "weint",
+				"preterite": "weinte",
+				"participle": "geweint",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"weine"
+					],
+					[
+						"weinst"
+					],
+					[
+						"weint"
+					],
+					[
+						"weinen"
+					],
+					[
+						"weint"
+					],
+					[
+						"weinen"
+					]
+				],
+				"preterite": [
+					[
+						"weinte"
+					],
+					[
+						"weintest"
+					],
+					[
+						"weinte"
+					],
+					[
+						"weinten"
+					],
+					[
+						"weintet"
+					],
+					[
+						"weinten"
+					]
+				]
+			},
+			"example": {
+				"de": "Warum weint das Baby?",
+				"uk": "Чому плаче немовля?",
+				"form": "weint"
+			}
+		},
+		{
+			"id": "hoffen",
+			"type": "verb",
+			"de": "hoffen",
+			"uk": [
+				"сподіватися"
+			],
+			"ukAlso": [
+				"сподіватись",
+				"надіятися",
+				"надіятись"
+			],
+			"forms": {
+				"present3": "hofft",
+				"preterite": "hoffte",
+				"participle": "gehofft",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"hoffe"
+					],
+					[
+						"hoffst"
+					],
+					[
+						"hofft"
+					],
+					[
+						"hoffen"
+					],
+					[
+						"hofft"
+					],
+					[
+						"hoffen"
+					]
+				],
+				"preterite": [
+					[
+						"hoffte"
+					],
+					[
+						"hofftest"
+					],
+					[
+						"hoffte"
+					],
+					[
+						"hofften"
+					],
+					[
+						"hofftet"
+					],
+					[
+						"hofften"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich hoffe, du kommst bald.",
+				"uk": "Сподіваюся, ти скоро прийдеш.",
+				"form": "hoffe"
+			}
+		},
+		{
+			"id": "glauben",
+			"type": "verb",
+			"de": "glauben",
+			"uk": [
+				"вірити"
+			],
+			"ukAlso": [
+				"повірити",
+				"вважати",
+				"думати",
+				"гадати"
+			],
+			"forms": {
+				"present3": "glaubt",
+				"preterite": "glaubte",
+				"participle": "geglaubt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"glaube"
+					],
+					[
+						"glaubst"
+					],
+					[
+						"glaubt"
+					],
+					[
+						"glauben"
+					],
+					[
+						"glaubt"
+					],
+					[
+						"glauben"
+					]
+				],
+				"preterite": [
+					[
+						"glaubte"
+					],
+					[
+						"glaubtest"
+					],
+					[
+						"glaubte"
+					],
+					[
+						"glaubten"
+					],
+					[
+						"glaubtet"
+					],
+					[
+						"glaubten"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich glaube dir nicht.",
+				"uk": "Я тобі не вірю.",
+				"form": "glaube"
+			}
+		},
+		{
+			"id": "danken",
+			"type": "verb",
+			"de": "danken",
+			"uk": [
+				"дякувати"
+			],
+			"ukAlso": [
+				"подякувати"
+			],
+			"forms": {
+				"present3": "dankt",
+				"preterite": "dankte",
+				"participle": "gedankt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"danke"
+					],
+					[
+						"dankst"
+					],
+					[
+						"dankt"
+					],
+					[
+						"danken"
+					],
+					[
+						"dankt"
+					],
+					[
+						"danken"
+					]
+				],
+				"preterite": [
+					[
+						"dankte"
+					],
+					[
+						"danktest"
+					],
+					[
+						"dankte"
+					],
+					[
+						"dankten"
+					],
+					[
+						"danktet"
+					],
+					[
+						"dankten"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich danke dir für die Hilfe.",
+				"uk": "Дякую тобі за допомогу.",
+				"form": "danke"
+			}
+		},
+		{
+			"id": "gluecklich",
+			"type": "adjective",
+			"de": "glücklich",
+			"uk": [
+				"щасливий"
+			],
+			"ukAlso": [
+				"щаслива",
+				"щасливе",
+				"щасливі"
+			],
+			"example": {
+				"de": "Sie sind sehr glücklich zusammen.",
+				"uk": "Вони дуже щасливі разом.",
+				"orders": [
+					"Sie sind zusammen sehr glücklich."
+				]
+			}
+		},
+		{
+			"id": "traurig",
+			"type": "adjective",
+			"de": "traurig",
+			"uk": [
+				"сумний"
+			],
+			"ukAlso": [
+				"засмучений",
+				"печальний",
+				"сумна",
+				"сумне",
+				"сумні",
+				"засмучена",
+				"засмучене",
+				"засмучені",
+				"печальна",
+				"печальне",
+				"печальні"
+			],
+			"example": {
+				"de": "Warum bist du so traurig?",
+				"uk": "Чому ти такий сумний?"
+			}
+		},
+		{
+			"id": "freundlich",
+			"type": "adjective",
+			"de": "freundlich",
+			"uk": [
+				"привітний",
+				"дружній"
+			],
+			"ukAlso": [
+				"люб’язний",
+				"приязний",
+				"доброзичливий",
+				"привітна",
+				"привітне",
+				"привітні",
+				"дружня",
+				"дружнє",
+				"дружні",
+				"люб’язна",
+				"люб’язне",
+				"люб’язні",
+				"приязна",
+				"приязне",
+				"приязні",
+				"доброзичлива",
+				"доброзичливе",
+				"доброзичливі"
+			],
+			"deAlso": [
+				{
+					"de": "nett"
+				}
+			],
+			"example": {
+				"de": "Der Verkäufer ist sehr freundlich.",
+				"uk": "Продавець дуже привітний.",
+				"also": [
+					"nett"
+				]
+			}
+		},
+		{
+			"id": "hoeflich",
+			"type": "adjective",
+			"de": "höflich",
+			"uk": [
+				"ввічливий"
+			],
+			"ukAlso": [
+				"чемний",
+				"ввічлива",
+				"ввічливе",
+				"ввічливі",
+				"чемна",
+				"чемне",
+				"чемні"
+			],
+			"example": {
+				"de": "Der Kellner war sehr höflich.",
+				"uk": "Офіціант був дуже ввічливий."
+			}
+		},
+		{
+			"id": "klug",
+			"type": "adjective",
+			"de": "klug",
+			"uk": [
+				"розумний"
+			],
+			"ukAlso": [
+				"кмітливий",
+				"мудрий",
+				"розумна",
+				"розумне",
+				"розумні",
+				"кмітлива",
+				"кмітливе",
+				"кмітливі",
+				"мудра",
+				"мудре",
+				"мудрі"
+			],
+			"deAlso": [
+				{
+					"de": "intelligent"
+				},
+				{
+					"de": "schlau"
+				}
+			],
+			"example": {
+				"de": "Deine Tochter ist sehr klug.",
+				"uk": "Твоя донька дуже розумна.",
+				"also": [
+					"intelligent",
+					"schlau"
+				]
+			}
+		},
+		{
+			"id": "faul",
+			"type": "adjective",
+			"de": "faul",
+			"uk": [
+				"ледачий",
+				"лінивий"
+			],
+			"ukAlso": [
+				"гнилий",
+				"ледача",
+				"ледаче",
+				"ледачі",
+				"лінива",
+				"ліниве",
+				"ліниві",
+				"гнила",
+				"гниле",
+				"гнилі"
+			],
+			"example": {
+				"de": "Am Sonntag bin ich faul.",
+				"uk": "У неділю я лінуюся."
+			}
+		},
+		{
+			"id": "fleissig",
+			"type": "adjective",
+			"de": "fleißig",
+			"uk": [
+				"старанний",
+				"працьовитий"
+			],
+			"ukAlso": [
+				"старанна",
+				"старанне",
+				"старанні",
+				"працьовита",
+				"працьовите",
+				"працьовиті"
+			],
+			"example": {
+				"de": "Die Schüler sind sehr fleißig.",
+				"uk": "Учні дуже старанні."
+			}
+		},
+		{
+			"id": "boese",
+			"type": "adjective",
+			"de": "böse",
+			"uk": [
+				"злий"
+			],
+			"ukAlso": [
+				"сердитий",
+				"лихий",
+				"зла",
+				"зле",
+				"злі",
+				"сердита",
+				"сердите",
+				"сердиті",
+				"лиха",
+				"лихе",
+				"лихі"
+			],
+			"example": {
+				"de": "Warum ist er so böse?",
+				"uk": "Чому він такий злий?"
+			}
+		},
+		{
+			"id": "lustig",
+			"type": "adjective",
+			"de": "lustig",
+			"uk": [
+				"веселий",
+				"смішний"
+			],
+			"ukAlso": [
+				"кумедний",
+				"весело",
+				"весела",
+				"веселе",
+				"веселі",
+				"смішна",
+				"смішне",
+				"смішні",
+				"кумедна",
+				"кумедне",
+				"кумедні"
+			],
+			"deAlso": [
+				{
+					"de": "witzig"
+				},
+				{
+					"de": "komisch"
+				}
+			],
+			"example": {
+				"de": "Der Film ist sehr lustig.",
+				"uk": "Фільм дуже смішний.",
+				"also": [
+					"witzig",
+					"komisch"
+				]
+			}
+		}
+	]
+}

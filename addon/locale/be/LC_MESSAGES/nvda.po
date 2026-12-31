@@ -1212,5 +1212,5 @@ msgstr "Вывучайце нямецкія словы з дапамогай к�
 
 #. Brief changelog for this version
 #. Translators: what's new content for the add-on version to be shown in the add-on store
-msgid "Six new word sets of level A1: polite phrases, small words, numbers, days and holidays, months, the body. The plural of nouns and the present and the preterite of verbs are recorded."
-msgstr "Шэсць новых набораў слоў узроўню A1: ветлівыя фразы, кароткія словы, лікі, дні тыдня і святы, месяцы, цела. Запісаны множны лік назоўнікаў, цяперашні час і прэтэрыт дзеясловаў."
+msgid "Six new word sets of level A1: food and the kitchen, housework, people and feelings, describing things, everyday activities, nature and animals."
+msgstr "Шэсць новых набораў слоў узроўню A1: прадукты і кухня, хатнія справы, людзі і пачуцці, апісанне рэчаў, штодзённыя дзеянні, прырода і жывёлы."

@@ -1,0 +1,167 @@
+{
+	"format": 1,
+	"set": "a1/natur",
+	"language": "be",
+	"title": "Прырода і жывёлы",
+	"words": {
+		"natur": {
+			"translations": [
+				"прырода"
+			],
+			"example": "Мы любім бываць на прыродзе."
+		},
+		"tier": {
+			"translations": [
+				"жывёла"
+			],
+			"example": "Сабака - разумная жывёла."
+		},
+		"hund": {
+			"translations": [
+				"сабака"
+			],
+			"example": "Наш сабака бегае ў парку."
+		},
+		"katze": {
+			"translations": [
+				"котка"
+			],
+			"also": [
+				"кот",
+				"кошка"
+			],
+			"example": "Котка п’е малако."
+		},
+		"vogel": {
+			"translations": [
+				"птушка"
+			],
+			"example": "Птушка спявае ў садзе."
+		},
+		"pferd": {
+			"translations": [
+				"конь"
+			],
+			"example": "Конь бяжыць вельмі хутка."
+		},
+		"kuh": {
+			"translations": [
+				"карова"
+			],
+			"example": "Карова дае малако."
+		},
+		"schwein": {
+			"translations": [
+				"свіння"
+			],
+			"example": "Свіння есць бульбу."
+		},
+		"baum": {
+			"translations": [
+				"дрэва"
+			],
+			"example": "Дрэва вельмі старое."
+		},
+		"blume": {
+			"translations": [
+				"кветка"
+			],
+			"example": "Яна купляе кветкі для маці."
+		},
+		"gras": {
+			"translations": [
+				"трава"
+			],
+			"example": "Трава яшчэ мокрая."
+		},
+		"wald": {
+			"translations": [
+				"лес"
+			],
+			"example": "У лесе ціха."
+		},
+		"berg": {
+			"translations": [
+				"гара"
+			],
+			"example": "На гары ляжыць снег."
+		},
+		"fluss": {
+			"translations": [
+				"рака"
+			],
+			"also": [
+				"рэчка"
+			],
+			"example": "Рака тут вельмі шырокая."
+		},
+		"see": {
+			"translations": [
+				"возера"
+			],
+			"example": "Мы любім плаваць у возеры."
+		},
+		"meer": {
+			"translations": [
+				"мора"
+			],
+			"example": "Летам мы едзем на мора."
+		},
+		"strand": {
+			"translations": [
+				"пляж"
+			],
+			"example": "Пляж сёння пусты."
+		},
+		"himmel": {
+			"translations": [
+				"неба"
+			],
+			"example": "На небе няма ніводнай хмары."
+		},
+		"stern": {
+			"translations": [
+				"зорка"
+			],
+			"example": "Я не бачу на небе ніводнай зоркі."
+		},
+		"mond": {
+			"translations": [
+				"месяц"
+			],
+			"hint": "на небе",
+			"example": "Месяц ярка свеціць."
+		},
+		"dorf": {
+			"translations": [
+				"вёска"
+			],
+			"also": [
+				"сяло"
+			],
+			"example": "Мае бабуля і дзядуля жывуць у вёсцы."
+		},
+		"insel": {
+			"translations": [
+				"востраў"
+			],
+			"example": "Востраў вельмі маленькі."
+		},
+		"feuer": {
+			"translations": [
+				"агонь"
+			],
+			"also": [
+				"пажар",
+				"вогнішча"
+			],
+			"example": "Асцярожна, агонь гарачы!"
+		},
+		"luft": {
+			"translations": [
+				"паветра"
+			],
+			"example": "Паветра тут вельмі свежае."
+		}
+	}
+}

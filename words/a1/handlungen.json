@@ -1,0 +1,1568 @@
+{
+	"format": 1,
+	"id": "a1/handlungen",
+	"version": 1,
+	"level": "A1",
+	"title": {
+		"uk": "Щоденні дії",
+		"de": "Tägliche Aktivitäten"
+	},
+	"words": [
+		{
+			"id": "machen",
+			"type": "verb",
+			"de": "machen",
+			"uk": [
+				"робити"
+			],
+			"ukAlso": [
+				"зробити",
+				"займатися",
+				"займатись"
+			],
+			"deAlso": [
+				{
+					"de": "tun"
+				}
+			],
+			"forms": {
+				"present3": "macht",
+				"preterite": "machte",
+				"participle": "gemacht",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"mache"
+					],
+					[
+						"machst"
+					],
+					[
+						"macht"
+					],
+					[
+						"machen"
+					],
+					[
+						"macht"
+					],
+					[
+						"machen"
+					]
+				],
+				"preterite": [
+					[
+						"machte"
+					],
+					[
+						"machtest"
+					],
+					[
+						"machte"
+					],
+					[
+						"machten"
+					],
+					[
+						"machtet"
+					],
+					[
+						"machten"
+					]
+				]
+			},
+			"example": {
+				"de": "Was machst du am Wochenende?",
+				"uk": "Що ти робиш на вихідних?",
+				"form": "machst",
+				"also": [
+					"tust"
+				]
+			}
+		},
+		{
+			"id": "sagen",
+			"type": "verb",
+			"de": "sagen",
+			"uk": [
+				"сказати",
+				"казати"
+			],
+			"ukAlso": [
+				"говорити",
+				"промовити"
+			],
+			"forms": {
+				"present3": "sagt",
+				"preterite": "sagte",
+				"participle": "gesagt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"sage"
+					],
+					[
+						"sagst"
+					],
+					[
+						"sagt"
+					],
+					[
+						"sagen"
+					],
+					[
+						"sagt"
+					],
+					[
+						"sagen"
+					]
+				],
+				"preterite": [
+					[
+						"sagte"
+					],
+					[
+						"sagtest"
+					],
+					[
+						"sagte"
+					],
+					[
+						"sagten"
+					],
+					[
+						"sagtet"
+					],
+					[
+						"sagten"
+					]
+				]
+			},
+			"example": {
+				"de": "Was sagt der Arzt?",
+				"uk": "Що каже лікар?",
+				"form": "sagt"
+			}
+		},
+		{
+			"id": "erzaehlen",
+			"type": "verb",
+			"de": "erzählen",
+			"uk": [
+				"розповідати"
+			],
+			"ukAlso": [
+				"розповісти",
+				"оповідати",
+				"розказувати",
+				"розказати"
+			],
+			"forms": {
+				"present3": "erzählt",
+				"preterite": "erzählte",
+				"participle": "erzählt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"erzähle"
+					],
+					[
+						"erzählst"
+					],
+					[
+						"erzählt"
+					],
+					[
+						"erzählen"
+					],
+					[
+						"erzählt"
+					],
+					[
+						"erzählen"
+					]
+				],
+				"preterite": [
+					[
+						"erzählte"
+					],
+					[
+						"erzähltest"
+					],
+					[
+						"erzählte"
+					],
+					[
+						"erzählten"
+					],
+					[
+						"erzähltet"
+					],
+					[
+						"erzählten"
+					]
+				]
+			},
+			"example": {
+				"de": "Er erzählt gern von seiner Reise.",
+				"uk": "Він любить розповідати про свою подорож.",
+				"form": "erzählt",
+				"orders": [
+					"Er erzählt von seiner Reise gern."
+				]
+			}
+		},
+		{
+			"id": "zeigen",
+			"type": "verb",
+			"de": "zeigen",
+			"uk": [
+				"показувати"
+			],
+			"ukAlso": [
+				"показати"
+			],
+			"forms": {
+				"present3": "zeigt",
+				"preterite": "zeigte",
+				"participle": "gezeigt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"zeige"
+					],
+					[
+						"zeigst"
+					],
+					[
+						"zeigt"
+					],
+					[
+						"zeigen"
+					],
+					[
+						"zeigt"
+					],
+					[
+						"zeigen"
+					]
+				],
+				"preterite": [
+					[
+						"zeigte"
+					],
+					[
+						"zeigtest"
+					],
+					[
+						"zeigte"
+					],
+					[
+						"zeigten"
+					],
+					[
+						"zeigtet"
+					],
+					[
+						"zeigten"
+					]
+				]
+			},
+			"example": {
+				"de": "Können Sie mir den Weg zeigen?",
+				"uk": "Ви можете показати мені дорогу?"
+			}
+		},
+		{
+			"id": "legen",
+			"type": "verb",
+			"de": "legen",
+			"uk": [
+				"класти"
+			],
+			"ukAlso": [
+				"покласти"
+			],
+			"forms": {
+				"present3": "legt",
+				"preterite": "legte",
+				"participle": "gelegt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"lege"
+					],
+					[
+						"legst"
+					],
+					[
+						"legt"
+					],
+					[
+						"legen"
+					],
+					[
+						"legt"
+					],
+					[
+						"legen"
+					]
+				],
+				"preterite": [
+					[
+						"legte"
+					],
+					[
+						"legtest"
+					],
+					[
+						"legte"
+					],
+					[
+						"legten"
+					],
+					[
+						"legtet"
+					],
+					[
+						"legten"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich lege das Buch auf den Tisch.",
+				"uk": "Я кладу книжку на стіл.",
+				"form": "lege"
+			}
+		},
+		{
+			"id": "stellen",
+			"type": "verb",
+			"de": "stellen",
+			"uk": [
+				"ставити"
+			],
+			"ukAlso": [
+				"поставити"
+			],
+			"forms": {
+				"present3": "stellt",
+				"preterite": "stellte",
+				"participle": "gestellt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"stelle"
+					],
+					[
+						"stellst"
+					],
+					[
+						"stellt"
+					],
+					[
+						"stellen"
+					],
+					[
+						"stellt"
+					],
+					[
+						"stellen"
+					]
+				],
+				"preterite": [
+					[
+						"stellte"
+					],
+					[
+						"stelltest"
+					],
+					[
+						"stellte"
+					],
+					[
+						"stellten"
+					],
+					[
+						"stelltet"
+					],
+					[
+						"stellten"
+					]
+				]
+			},
+			"example": {
+				"de": "Stell die Gläser auf den Tisch!",
+				"uk": "Постав склянки на стіл!",
+				"form": "Stell",
+				"also": [
+					"Stelle"
+				]
+			}
+		},
+		{
+			"id": "holen",
+			"type": "verb",
+			"de": "holen",
+			"uk": [
+				"принести",
+				"забрати"
+			],
+			"ukAlso": [
+				"приносити",
+				"забирати",
+				"сходити"
+			],
+			"hint": "піти кудись і повернутися з цим",
+			"forms": {
+				"present3": "holt",
+				"preterite": "holte",
+				"participle": "geholt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"hole"
+					],
+					[
+						"holst"
+					],
+					[
+						"holt"
+					],
+					[
+						"holen"
+					],
+					[
+						"holt"
+					],
+					[
+						"holen"
+					]
+				],
+				"preterite": [
+					[
+						"holte"
+					],
+					[
+						"holtest"
+					],
+					[
+						"holte"
+					],
+					[
+						"holten"
+					],
+					[
+						"holtet"
+					],
+					[
+						"holten"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich hole uns einen Kaffee.",
+				"uk": "Я принесу нам каву.",
+				"form": "hole"
+			}
+		},
+		{
+			"id": "benutzen",
+			"type": "verb",
+			"de": "benutzen",
+			"uk": [
+				"користуватися"
+			],
+			"ukAlso": [
+				"користуватись",
+				"скористатися",
+				"використовувати",
+				"використати"
+			],
+			"deAlso": [
+				{
+					"de": "verwenden"
+				},
+				{
+					"de": "benützen"
+				},
+				{
+					"de": "nutzen"
+				}
+			],
+			"forms": {
+				"present3": "benutzt",
+				"preterite": "benutzte",
+				"participle": "benutzt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"benutze"
+					],
+					[
+						"benutzt"
+					],
+					[
+						"benutzt"
+					],
+					[
+						"benutzen"
+					],
+					[
+						"benutzt"
+					],
+					[
+						"benutzen"
+					]
+				],
+				"preterite": [
+					[
+						"benutzte"
+					],
+					[
+						"benutztest"
+					],
+					[
+						"benutzte"
+					],
+					[
+						"benutzten"
+					],
+					[
+						"benutztet"
+					],
+					[
+						"benutzten"
+					]
+				]
+			},
+			"example": {
+				"de": "Darf ich dein Handy benutzen?",
+				"uk": "Можна мені скористатися твоїм мобільним?",
+				"also": [
+					"verwenden",
+					"benützen",
+					"nutzen"
+				]
+			}
+		},
+		{
+			"id": "leben",
+			"type": "verb",
+			"de": "leben",
+			"uk": [
+				"жити"
+			],
+			"deAlso": [
+				{
+					"de": "wohnen"
+				}
+			],
+			"forms": {
+				"present3": "lebt",
+				"preterite": "lebte",
+				"participle": "gelebt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"lebe"
+					],
+					[
+						"lebst"
+					],
+					[
+						"lebt"
+					],
+					[
+						"leben"
+					],
+					[
+						"lebt"
+					],
+					[
+						"leben"
+					]
+				],
+				"preterite": [
+					[
+						"lebte"
+					],
+					[
+						"lebtest"
+					],
+					[
+						"lebte"
+					],
+					[
+						"lebten"
+					],
+					[
+						"lebtet"
+					],
+					[
+						"lebten"
+					]
+				]
+			},
+			"example": {
+				"de": "Meine Eltern leben in Kyjiw.",
+				"uk": "Мої батьки живуть у Києві.",
+				"also": [
+					"wohnen"
+				]
+			}
+		},
+		{
+			"id": "kennenlernen",
+			"type": "verb",
+			"de": "kennenlernen",
+			"uk": [
+				"знайомитися"
+			],
+			"ukAlso": [
+				"знайомитись",
+				"познайомитися",
+				"познайомитись"
+			],
+			"deAlso": [
+				{
+					"de": "kennen lernen"
+				}
+			],
+			"forms": {
+				"present3": "lernt kennen",
+				"preterite": "lernte kennen",
+				"participle": "kennengelernt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"lerne kennen"
+					],
+					[
+						"lernst kennen"
+					],
+					[
+						"lernt kennen"
+					],
+					[
+						"lernen kennen"
+					],
+					[
+						"lernt kennen"
+					],
+					[
+						"lernen kennen"
+					]
+				],
+				"preterite": [
+					[
+						"lernte kennen"
+					],
+					[
+						"lerntest kennen"
+					],
+					[
+						"lernte kennen"
+					],
+					[
+						"lernten kennen"
+					],
+					[
+						"lerntet kennen"
+					],
+					[
+						"lernten kennen"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich möchte deine Freunde kennenlernen.",
+				"uk": "Я хочу познайомитися з твоїми друзями."
+			}
+		},
+		{
+			"id": "vorbereiten",
+			"type": "verb",
+			"de": "vorbereiten",
+			"uk": [
+				"підготувати",
+				"готувати"
+			],
+			"ukAlso": [
+				"готуватися",
+				"підготуватися",
+				"приготувати"
+			],
+			"hint": "заздалегідь, до події",
+			"forms": {
+				"present3": "bereitet vor",
+				"preterite": "bereitete vor",
+				"participle": "vorbereitet",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"bereite vor"
+					],
+					[
+						"bereitest vor"
+					],
+					[
+						"bereitet vor"
+					],
+					[
+						"bereiten vor"
+					],
+					[
+						"bereitet vor"
+					],
+					[
+						"bereiten vor"
+					]
+				],
+				"preterite": [
+					[
+						"bereitete vor"
+					],
+					[
+						"bereitetest vor"
+					],
+					[
+						"bereitete vor"
+					],
+					[
+						"bereiteten vor"
+					],
+					[
+						"bereitetet vor"
+					],
+					[
+						"bereiteten vor"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich muss das Fest vorbereiten.",
+				"uk": "Мені треба підготувати свято."
+			}
+		},
+		{
+			"id": "aufhoeren",
+			"type": "verb",
+			"de": "aufhören",
+			"uk": [
+				"переставати",
+				"припинятися"
+			],
+			"ukAlso": [
+				"перестати",
+				"припинитися",
+				"припиняти",
+				"припинити",
+				"закінчуватися",
+				"закінчитися"
+			],
+			"forms": {
+				"present3": "hört auf",
+				"preterite": "hörte auf",
+				"participle": "aufgehört",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"höre auf"
+					],
+					[
+						"hörst auf"
+					],
+					[
+						"hört auf"
+					],
+					[
+						"hören auf"
+					],
+					[
+						"hört auf"
+					],
+					[
+						"hören auf"
+					]
+				],
+				"preterite": [
+					[
+						"hörte auf"
+					],
+					[
+						"hörtest auf"
+					],
+					[
+						"hörte auf"
+					],
+					[
+						"hörten auf"
+					],
+					[
+						"hörtet auf"
+					],
+					[
+						"hörten auf"
+					]
+				]
+			},
+			"example": {
+				"de": "Wann hört der Regen auf?",
+				"uk": "Коли припиниться дощ?",
+				"form": "hört auf"
+			}
+		},
+		{
+			"id": "mitkommen",
+			"type": "verb",
+			"de": "mitkommen",
+			"uk": [
+				"іти разом"
+			],
+			"ukAlso": [
+				"йти разом",
+				"піти разом",
+				"приєднатися",
+				"приєднуватися"
+			],
+			"forms": {
+				"present3": "kommt mit",
+				"preterite": "kam mit",
+				"participle": "mitgekommen",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"komme mit"
+					],
+					[
+						"kommst mit"
+					],
+					[
+						"kommt mit"
+					],
+					[
+						"kommen mit"
+					],
+					[
+						"kommt mit"
+					],
+					[
+						"kommen mit"
+					]
+				],
+				"preterite": [
+					[
+						"kam mit"
+					],
+					[
+						"kamst mit"
+					],
+					[
+						"kam mit"
+					],
+					[
+						"kamen mit"
+					],
+					[
+						"kamt mit"
+					],
+					[
+						"kamen mit"
+					]
+				]
+			},
+			"example": {
+				"de": "Kommst du heute mit?",
+				"uk": "Ти сьогодні підеш з нами?",
+				"form": "Kommst mit"
+			}
+		},
+		{
+			"id": "mitnehmen",
+			"type": "verb",
+			"de": "mitnehmen",
+			"uk": [
+				"брати з собою"
+			],
+			"ukAlso": [
+				"взяти з собою",
+				"брати із собою",
+				"взяти із собою",
+				"забрати"
+			],
+			"forms": {
+				"present3": "nimmt mit",
+				"preterite": "nahm mit",
+				"participle": "mitgenommen",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"nehme mit"
+					],
+					[
+						"nimmst mit"
+					],
+					[
+						"nimmt mit"
+					],
+					[
+						"nehmen mit"
+					],
+					[
+						"nehmt mit"
+					],
+					[
+						"nehmen mit"
+					]
+				],
+				"preterite": [
+					[
+						"nahm mit"
+					],
+					[
+						"nahmst mit"
+					],
+					[
+						"nahm mit"
+					],
+					[
+						"nahmen mit"
+					],
+					[
+						"nahmt mit"
+					],
+					[
+						"nahmen mit"
+					]
+				]
+			},
+			"example": {
+				"de": "Nimm bitte einen Regenschirm mit!",
+				"uk": "Візьми, будь ласка, з собою парасольку!",
+				"form": "Nimm mit",
+				"orders": [
+					"Nimm einen Regenschirm bitte mit!",
+					"Nimm einen Regenschirm mit, bitte!"
+				]
+			}
+		},
+		{
+			"id": "zurueckkommen",
+			"type": "verb",
+			"de": "zurückkommen",
+			"uk": [
+				"повертатися"
+			],
+			"ukAlso": [
+				"повертатись",
+				"повернутися",
+				"повернутись",
+				"вертатися",
+				"вернутися"
+			],
+			"deAlso": [
+				{
+					"de": "zurückkehren"
+				}
+			],
+			"forms": {
+				"present3": "kommt zurück",
+				"preterite": "kam zurück",
+				"participle": "zurückgekommen",
+				"auxiliary": "sein"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"komme zurück"
+					],
+					[
+						"kommst zurück"
+					],
+					[
+						"kommt zurück"
+					],
+					[
+						"kommen zurück"
+					],
+					[
+						"kommt zurück"
+					],
+					[
+						"kommen zurück"
+					]
+				],
+				"preterite": [
+					[
+						"kam zurück"
+					],
+					[
+						"kamst zurück"
+					],
+					[
+						"kam zurück"
+					],
+					[
+						"kamen zurück"
+					],
+					[
+						"kamt zurück"
+					],
+					[
+						"kamen zurück"
+					]
+				]
+			},
+			"example": {
+				"de": "Wann kommst du zurück?",
+				"uk": "Коли ти повернешся?",
+				"form": "kommst zurück",
+				"also": [
+					"kehrst zurück"
+				]
+			}
+		},
+		{
+			"id": "einschalten",
+			"type": "verb",
+			"de": "einschalten",
+			"uk": [
+				"вмикати"
+			],
+			"ukAlso": [
+				"увімкнути",
+				"ввімкнути",
+				"включати",
+				"включити"
+			],
+			"deAlso": [
+				{
+					"de": "anmachen"
+				},
+				{
+					"de": "anschalten"
+				}
+			],
+			"forms": {
+				"present3": "schaltet ein",
+				"preterite": "schaltete ein",
+				"participle": "eingeschaltet",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"schalte ein"
+					],
+					[
+						"schaltest ein"
+					],
+					[
+						"schaltet ein"
+					],
+					[
+						"schalten ein"
+					],
+					[
+						"schaltet ein"
+					],
+					[
+						"schalten ein"
+					]
+				],
+				"preterite": [
+					[
+						"schaltete ein"
+					],
+					[
+						"schaltetest ein"
+					],
+					[
+						"schaltete ein"
+					],
+					[
+						"schalteten ein"
+					],
+					[
+						"schaltetet ein"
+					],
+					[
+						"schalteten ein"
+					]
+				]
+			},
+			"example": {
+				"de": "Schalten Sie bitte das Licht ein!",
+				"uk": "Увімкніть, будь ласка, світло!",
+				"form": "Schalten ein",
+				"also": [
+					"Machen an",
+					"Schalten an"
+				],
+				"orders": [
+					"Schalten Sie das Licht bitte ein!",
+					"Schalten Sie das Licht ein, bitte!"
+				]
+			}
+		},
+		{
+			"id": "ausschalten",
+			"type": "verb",
+			"de": "ausschalten",
+			"uk": [
+				"вимикати"
+			],
+			"ukAlso": [
+				"вимкнути",
+				"виключати",
+				"виключити"
+			],
+			"deAlso": [
+				{
+					"de": "ausmachen"
+				},
+				{
+					"de": "abschalten"
+				}
+			],
+			"forms": {
+				"present3": "schaltet aus",
+				"preterite": "schaltete aus",
+				"participle": "ausgeschaltet",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"schalte aus"
+					],
+					[
+						"schaltest aus"
+					],
+					[
+						"schaltet aus"
+					],
+					[
+						"schalten aus"
+					],
+					[
+						"schaltet aus"
+					],
+					[
+						"schalten aus"
+					]
+				],
+				"preterite": [
+					[
+						"schaltete aus"
+					],
+					[
+						"schaltetest aus"
+					],
+					[
+						"schaltete aus"
+					],
+					[
+						"schalteten aus"
+					],
+					[
+						"schaltetet aus"
+					],
+					[
+						"schalteten aus"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich schalte den Computer aus.",
+				"uk": "Я вимикаю комп’ютер.",
+				"form": "schalte aus",
+				"also": [
+					"mache aus",
+					"schalte ab"
+				]
+			}
+		},
+		{
+			"id": "aufpassen",
+			"type": "verb",
+			"de": "aufpassen",
+			"uk": [
+				"бути уважним",
+				"наглядати"
+			],
+			"ukAlso": [
+				"пильнувати",
+				"стежити",
+				"доглядати"
+			],
+			"forms": {
+				"present3": "passt auf",
+				"preterite": "passte auf",
+				"participle": "aufgepasst",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"passe auf"
+					],
+					[
+						"passt auf"
+					],
+					[
+						"passt auf"
+					],
+					[
+						"passen auf"
+					],
+					[
+						"passt auf"
+					],
+					[
+						"passen auf"
+					]
+				],
+				"preterite": [
+					[
+						"passte auf"
+					],
+					[
+						"passtest auf"
+					],
+					[
+						"passte auf"
+					],
+					[
+						"passten auf"
+					],
+					[
+						"passtet auf"
+					],
+					[
+						"passten auf"
+					]
+				]
+			},
+			"example": {
+				"de": "Pass auf, der Boden ist nass!",
+				"uk": "Обережно, підлога мокра!",
+				"form": "Pass auf"
+			}
+		},
+		{
+			"id": "versuchen",
+			"type": "verb",
+			"de": "versuchen",
+			"uk": [
+				"намагатися",
+				"пробувати"
+			],
+			"ukAlso": [
+				"намагатись",
+				"спробувати",
+				"старатися",
+				"старатись"
+			],
+			"deAlso": [
+				{
+					"de": "probieren"
+				}
+			],
+			"forms": {
+				"present3": "versucht",
+				"preterite": "versuchte",
+				"participle": "versucht",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"versuche"
+					],
+					[
+						"versuchst"
+					],
+					[
+						"versucht"
+					],
+					[
+						"versuchen"
+					],
+					[
+						"versucht"
+					],
+					[
+						"versuchen"
+					]
+				],
+				"preterite": [
+					[
+						"versuchte"
+					],
+					[
+						"versuchtest"
+					],
+					[
+						"versuchte"
+					],
+					[
+						"versuchten"
+					],
+					[
+						"versuchtet"
+					],
+					[
+						"versuchten"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich versuche es noch einmal.",
+				"uk": "Я спробую ще раз.",
+				"form": "versuche",
+				"also": [
+					"probiere"
+				]
+			}
+		},
+		{
+			"id": "aendern",
+			"type": "verb",
+			"de": "ändern",
+			"uk": [
+				"змінювати"
+			],
+			"ukAlso": [
+				"змінити",
+				"міняти",
+				"поміняти"
+			],
+			"forms": {
+				"present3": "ändert",
+				"preterite": "änderte",
+				"participle": "geändert",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"ändere",
+						"ändre"
+					],
+					[
+						"änderst"
+					],
+					[
+						"ändert"
+					],
+					[
+						"ändern"
+					],
+					[
+						"ändert"
+					],
+					[
+						"ändern"
+					]
+				],
+				"preterite": [
+					[
+						"änderte"
+					],
+					[
+						"ändertest"
+					],
+					[
+						"änderte"
+					],
+					[
+						"änderten"
+					],
+					[
+						"ändertet"
+					],
+					[
+						"änderten"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich muss mein Passwort ändern.",
+				"uk": "Мені треба змінити пароль."
+			}
+		},
+		{
+			"id": "wechseln",
+			"type": "verb",
+			"de": "wechseln",
+			"uk": [
+				"міняти"
+			],
+			"ukAlso": [
+				"поміняти",
+				"обмінювати",
+				"обміняти",
+				"змінювати",
+				"змінити",
+				"замінити"
+			],
+			"hint": "одне на інше, наприклад гроші",
+			"forms": {
+				"present3": "wechselt",
+				"preterite": "wechselte",
+				"participle": "gewechselt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"wechsle",
+						"wechsele"
+					],
+					[
+						"wechselst"
+					],
+					[
+						"wechselt"
+					],
+					[
+						"wechseln"
+					],
+					[
+						"wechselt"
+					],
+					[
+						"wechseln"
+					]
+				],
+				"preterite": [
+					[
+						"wechselte"
+					],
+					[
+						"wechseltest"
+					],
+					[
+						"wechselte"
+					],
+					[
+						"wechselten"
+					],
+					[
+						"wechseltet"
+					],
+					[
+						"wechselten"
+					]
+				]
+			},
+			"example": {
+				"de": "Kann ich hier Geld wechseln?",
+				"uk": "Тут можна поміняти гроші?",
+				"orders": [
+					"Kann ich Geld hier wechseln?"
+				]
+			}
+		},
+		{
+			"id": "packen",
+			"type": "verb",
+			"de": "packen",
+			"uk": [
+				"пакувати"
+			],
+			"ukAlso": [
+				"спакувати",
+				"запакувати",
+				"складати",
+				"скласти"
+			],
+			"forms": {
+				"present3": "packt",
+				"preterite": "packte",
+				"participle": "gepackt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"packe"
+					],
+					[
+						"packst"
+					],
+					[
+						"packt"
+					],
+					[
+						"packen"
+					],
+					[
+						"packt"
+					],
+					[
+						"packen"
+					]
+				],
+				"preterite": [
+					[
+						"packte"
+					],
+					[
+						"packtest"
+					],
+					[
+						"packte"
+					],
+					[
+						"packten"
+					],
+					[
+						"packtet"
+					],
+					[
+						"packten"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich packe heute meinen Koffer.",
+				"uk": "Сьогодні я пакую валізу.",
+				"form": "packe",
+				"orders": [
+					"Ich packe meinen Koffer heute."
+				]
+			}
+		}
+	]
+}

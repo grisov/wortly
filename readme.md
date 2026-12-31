@@ -1,13 +1,13 @@
 # Wortly
 
 * Author: Oleksandr Gryshchenko
-* Version: 0.4.0
+* Version: 0.5.0
 * NVDA compatibility: 2026.3 and beyond
 * Download: [releases of the add-on][1]
 
 Wortly helps blind and visually impaired people learn German words with NVDA. The add-on speaks the translation of a word or plays the word in German, and you type the answer. Learning is based on flashcards and spaced repetition: the words you get wrong come back more often, and the words you know well come back less often.
 
-The add-on contains 25 word sets, 580 entries in total. The translations of the words and sentences are in Ukrainian and Belarusian.
+The add-on contains 31 word sets, 724 entries in total. The translations of the words and sentences are in Ukrainian and Belarusian.
 
 ## Installation
 1. Download the file with the extension `.nvda-addon` from the [releases page][1].
@@ -135,7 +135,7 @@ Then there are two lists: the word sets, each with the number of words started a
 ## Word sets
 The words of level A1 are grouped by situation, not by category: words of one category, for example only colours or only fruit, are easily confused when they are learned together. The irregular verbs are grouped by the pattern in which their vowel changes, so the pattern itself is learned too.
 
-* Level A1: getting to know each other, the family, the home, shopping, at the restaurant, in the city, transport and travel, time and the daily routine, work, learning, weather and clothes, free time, at an office and a bank, telephone and computer, at the doctor, polite phrases, questions and small words, numbers, days of the week and holidays, months and seasons, the body and health.
+* Level A1: getting to know each other, the family, the home, shopping, at the restaurant, in the city, transport and travel, time and the daily routine, work, learning, weather and clothes, free time, at an office and a bank, telephone and computer, at the doctor, polite phrases, questions and small words, numbers, days of the week and holidays, months and seasons, the body and health, food and the kitchen, housework, people and feelings, describing things, everyday activities, nature and animals.
 * Irregular verbs, levels A1-A2: the preterite with a; ei - ie and ie - o; a - u and a - ie; the most important and special ones.
 
 ## German pronunciation

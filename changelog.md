@@ -1,3 +1,14 @@
+## Version 0.5.0
+
+### Added
+
+- Six new word sets of level A1, 144 entries: food and the kitchen, housework, people and feelings, describing things, everyday activities, nature and animals. All of them are translated into Ukrainian and Belarusian.
+
+### Changed
+
+- The Belarusian question "каштаваць" (kosten) has a clarification.
+- The feminine, neuter and plural forms of the adjectives in the sets about the body and the months are right answers too, for example "сильна" for stark.
+
 ## Version 0.4.0
 
 ### Added

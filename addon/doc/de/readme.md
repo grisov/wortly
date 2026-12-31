@@ -1,13 +1,13 @@
 # Wortly
 
 * Autor: Oleksandr Gryshchenko
-* Version: 0.4.0
+* Version: 0.5.0
 * NVDA-Kompatibilität: 2026.3 und neuer
 * Download: [Versionen der Erweiterung][1]
 
 Wortly hilft blinden und sehbehinderten Menschen, mit NVDA deutsche Wörter zu lernen. Die Erweiterung spricht die Übersetzung eines Wortes oder spielt das Wort auf Deutsch ab, und Sie geben die Antwort ein. Das Lernen beruht auf Karteikarten und zeitlich verteilter Wiederholung: Wörter, bei denen Sie Fehler machen, kommen häufiger wieder, und gut bekannte Wörter seltener.
 
-Die Erweiterung enthält 25 Lernsets mit insgesamt 580 Einträgen. Die Wörter und Sätze sind ins Ukrainische und ins Belarussische übersetzt.
+Die Erweiterung enthält 31 Lernsets mit insgesamt 724 Einträgen. Die Wörter und Sätze sind ins Ukrainische und ins Belarussische übersetzt.
 
 ## Installation
 1. Laden Sie die Datei mit der Endung `.nvda-addon` von der [Seite mit den Versionen][1] herunter.
@@ -135,7 +135,7 @@ Danach folgen zwei Listen: die Lernsets, jeweils mit der Anzahl der begonnenen u
 ## Lernsets
 Die Wörter der Stufe A1 sind nach Situationen geordnet, nicht nach Kategorien: Wörter einer Kategorie, zum Beispiel nur Farben oder nur Obst, werden leicht verwechselt, wenn man sie zusammen lernt. Die unregelmäßigen Verben sind nach dem Muster ihres Vokalwechsels geordnet, sodass auch das Muster selbst gelernt wird.
 
-* Stufe A1: sich kennenlernen, die Familie, die Wohnung, Einkaufen, im Restaurant, in der Stadt, Verkehr und Reisen, Uhrzeit und Tagesablauf, Arbeit, Lernen, Wetter und Kleidung, Freizeit, auf dem Amt und in der Bank, Telefon und Computer, beim Arzt, Höflichkeit, Fragewörter und kleine Wörter, Zahlen, Wochentage und Feste, Monate und Jahreszeiten, Körper und Gesundheit.
+* Stufe A1: sich kennenlernen, die Familie, die Wohnung, Einkaufen, im Restaurant, in der Stadt, Verkehr und Reisen, Uhrzeit und Tagesablauf, Arbeit, Lernen, Wetter und Kleidung, Freizeit, auf dem Amt und in der Bank, Telefon und Computer, beim Arzt, Höflichkeit, Fragewörter und kleine Wörter, Zahlen, Wochentage und Feste, Monate und Jahreszeiten, Körper und Gesundheit, Lebensmittel und Küche, Haushalt, Menschen und Gefühle, Dinge beschreiben, tägliche Aktivitäten, Natur und Tiere.
 * Unregelmäßige Verben, Stufen A1-A2: Präteritum mit a; ei - ie und ie - o; a - u und a - ie; die wichtigsten und besondere.
 
 ## Deutsche Aussprache

@@ -1,0 +1,438 @@
+{
+	"format": 1,
+	"id": "a1/natur",
+	"version": 1,
+	"level": "A1",
+	"title": {
+		"uk": "Природа та тварини",
+		"de": "Natur und Tiere"
+	},
+	"words": [
+		{
+			"id": "natur",
+			"type": "noun",
+			"de": "Natur",
+			"article": [
+				"die"
+			],
+			"plural": null,
+			"uk": [
+				"природа"
+			],
+			"example": {
+				"de": "Wir sind gern in der Natur.",
+				"uk": "Ми любимо бувати на природі."
+			}
+		},
+		{
+			"id": "tier",
+			"type": "noun",
+			"de": "Tier",
+			"article": [
+				"das"
+			],
+			"plural": "Tiere",
+			"uk": [
+				"тварина"
+			],
+			"example": {
+				"de": "Der Hund ist ein kluges Tier.",
+				"uk": "Собака - розумна тварина."
+			}
+		},
+		{
+			"id": "hund",
+			"type": "noun",
+			"de": "Hund",
+			"article": [
+				"der"
+			],
+			"plural": "Hunde",
+			"uk": [
+				"собака"
+			],
+			"ukAlso": [
+				"пес"
+			],
+			"example": {
+				"de": "Unser Hund läuft im Park.",
+				"uk": "Наш собака бігає в парку."
+			}
+		},
+		{
+			"id": "katze",
+			"type": "noun",
+			"de": "Katze",
+			"article": [
+				"die"
+			],
+			"plural": "Katzen",
+			"uk": [
+				"кішка"
+			],
+			"ukAlso": [
+				"кіт"
+			],
+			"example": {
+				"de": "Die Katze trinkt Milch.",
+				"uk": "Кішка п’є молоко."
+			}
+		},
+		{
+			"id": "vogel",
+			"type": "noun",
+			"de": "Vogel",
+			"article": [
+				"der"
+			],
+			"plural": "Vögel",
+			"uk": [
+				"птах"
+			],
+			"ukAlso": [
+				"пташка",
+				"птиця"
+			],
+			"example": {
+				"de": "Der Vogel singt im Garten.",
+				"uk": "Птах співає в саду."
+			}
+		},
+		{
+			"id": "pferd",
+			"type": "noun",
+			"de": "Pferd",
+			"article": [
+				"das"
+			],
+			"plural": "Pferde",
+			"uk": [
+				"кінь"
+			],
+			"example": {
+				"de": "Das Pferd läuft sehr schnell.",
+				"uk": "Кінь біжить дуже швидко."
+			}
+		},
+		{
+			"id": "kuh",
+			"type": "noun",
+			"de": "Kuh",
+			"article": [
+				"die"
+			],
+			"plural": "Kühe",
+			"uk": [
+				"корова"
+			],
+			"example": {
+				"de": "Die Kuh gibt Milch.",
+				"uk": "Корова дає молоко."
+			}
+		},
+		{
+			"id": "schwein",
+			"type": "noun",
+			"de": "Schwein",
+			"article": [
+				"das"
+			],
+			"plural": "Schweine",
+			"uk": [
+				"свиня"
+			],
+			"example": {
+				"de": "Das Schwein frisst Kartoffeln.",
+				"uk": "Свиня їсть картоплю."
+			}
+		},
+		{
+			"id": "baum",
+			"type": "noun",
+			"de": "Baum",
+			"article": [
+				"der"
+			],
+			"plural": "Bäume",
+			"uk": [
+				"дерево"
+			],
+			"example": {
+				"de": "Der Baum ist sehr alt.",
+				"uk": "Дерево дуже старе."
+			}
+		},
+		{
+			"id": "blume",
+			"type": "noun",
+			"de": "Blume",
+			"article": [
+				"die"
+			],
+			"plural": "Blumen",
+			"uk": [
+				"квітка"
+			],
+			"example": {
+				"de": "Sie kauft Blumen für ihre Mutter.",
+				"uk": "Вона купує квіти для мами.",
+				"form": "Blumen",
+				"orders": [
+					"Sie kauft für ihre Mutter Blumen."
+				]
+			}
+		},
+		{
+			"id": "gras",
+			"type": "noun",
+			"de": "Gras",
+			"article": [
+				"das"
+			],
+			"plural": "Gräser",
+			"uk": [
+				"трава"
+			],
+			"example": {
+				"de": "Das Gras ist noch nass.",
+				"uk": "Трава ще мокра."
+			}
+		},
+		{
+			"id": "wald",
+			"type": "noun",
+			"de": "Wald",
+			"article": [
+				"der"
+			],
+			"plural": "Wälder",
+			"uk": [
+				"ліс"
+			],
+			"example": {
+				"de": "Im Wald ist es ruhig.",
+				"uk": "У лісі тихо."
+			}
+		},
+		{
+			"id": "berg",
+			"type": "noun",
+			"de": "Berg",
+			"article": [
+				"der"
+			],
+			"plural": "Berge",
+			"uk": [
+				"гора"
+			],
+			"example": {
+				"de": "Auf dem Berg liegt Schnee.",
+				"uk": "На горі лежить сніг."
+			}
+		},
+		{
+			"id": "fluss",
+			"type": "noun",
+			"de": "Fluss",
+			"article": [
+				"der"
+			],
+			"plural": "Flüsse",
+			"uk": [
+				"річка"
+			],
+			"ukAlso": [
+				"ріка"
+			],
+			"example": {
+				"de": "Der Fluss ist hier sehr breit.",
+				"uk": "Річка тут дуже широка.",
+				"orders": [
+					"Der Fluss hier ist sehr breit."
+				]
+			}
+		},
+		{
+			"id": "see",
+			"type": "noun",
+			"de": "See",
+			"article": [
+				"der"
+			],
+			"plural": "Seen",
+			"uk": [
+				"озеро"
+			],
+			"example": {
+				"de": "Wir schwimmen gern im See.",
+				"uk": "Ми любимо плавати в озері."
+			}
+		},
+		{
+			"id": "meer",
+			"type": "noun",
+			"de": "Meer",
+			"article": [
+				"das"
+			],
+			"plural": "Meere",
+			"uk": [
+				"море"
+			],
+			"deAlso": [
+				{
+					"de": "See",
+					"article": [
+						"die"
+					]
+				}
+			],
+			"example": {
+				"de": "Im Sommer fahren wir ans Meer.",
+				"uk": "Улітку ми їдемо на море."
+			}
+		},
+		{
+			"id": "strand",
+			"type": "noun",
+			"de": "Strand",
+			"article": [
+				"der"
+			],
+			"plural": "Strände",
+			"uk": [
+				"пляж"
+			],
+			"example": {
+				"de": "Der Strand ist heute leer.",
+				"uk": "Пляж сьогодні порожній."
+			}
+		},
+		{
+			"id": "himmel",
+			"type": "noun",
+			"de": "Himmel",
+			"article": [
+				"der"
+			],
+			"plural": null,
+			"uk": [
+				"небо"
+			],
+			"example": {
+				"de": "Am Himmel ist keine Wolke.",
+				"uk": "На небі немає жодної хмари."
+			}
+		},
+		{
+			"id": "stern",
+			"type": "noun",
+			"de": "Stern",
+			"article": [
+				"der"
+			],
+			"plural": "Sterne",
+			"uk": [
+				"зірка"
+			],
+			"ukAlso": [
+				"зоря"
+			],
+			"example": {
+				"de": "Ich sehe keinen Stern am Himmel.",
+				"uk": "Я не бачу на небі жодної зірки.",
+				"orders": [
+					"Ich sehe am Himmel keinen Stern."
+				]
+			}
+		},
+		{
+			"id": "mond",
+			"type": "noun",
+			"de": "Mond",
+			"article": [
+				"der"
+			],
+			"plural": "Monde",
+			"uk": [
+				"місяць"
+			],
+			"hint": "на небі",
+			"example": {
+				"de": "Der Mond scheint hell.",
+				"uk": "Місяць яскраво світить."
+			}
+		},
+		{
+			"id": "dorf",
+			"type": "noun",
+			"de": "Dorf",
+			"article": [
+				"das"
+			],
+			"plural": "Dörfer",
+			"uk": [
+				"село"
+			],
+			"example": {
+				"de": "Meine Großeltern leben in einem Dorf.",
+				"uk": "Мої бабуся й дідусь живуть у селі."
+			}
+		},
+		{
+			"id": "insel",
+			"type": "noun",
+			"de": "Insel",
+			"article": [
+				"die"
+			],
+			"plural": "Inseln",
+			"uk": [
+				"острів"
+			],
+			"example": {
+				"de": "Die Insel ist sehr klein.",
+				"uk": "Острів дуже маленький."
+			}
+		},
+		{
+			"id": "feuer",
+			"type": "noun",
+			"de": "Feuer",
+			"article": [
+				"das"
+			],
+			"plural": "Feuer",
+			"uk": [
+				"вогонь"
+			],
+			"ukAlso": [
+				"пожежа",
+				"багаття"
+			],
+			"example": {
+				"de": "Vorsicht, das Feuer ist heiß!",
+				"uk": "Обережно, вогонь гарячий!"
+			}
+		},
+		{
+			"id": "luft",
+			"type": "noun",
+			"de": "Luft",
+			"article": [
+				"die"
+			],
+			"plural": null,
+			"uk": [
+				"повітря"
+			],
+			"example": {
+				"de": "Die Luft ist hier sehr frisch.",
+				"uk": "Повітря тут дуже свіже.",
+				"orders": [
+					"Die Luft hier ist sehr frisch."
+				]
+			}
+		}
+	]
+}

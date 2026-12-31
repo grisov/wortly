@@ -554,8 +554,8 @@ msgstr "Залишилося запитань: {remaining}. Правильно: 
 
 #. Brief changelog for this version
 #. Translators: what's new content for the add-on version to be shown in the add-on store
-msgid "Six new word sets of level A1: polite phrases, small words, numbers, days and holidays, months, the body. The plural of nouns and the present and the preterite of verbs are recorded."
-msgstr "Шість нових наборів слів рівня A1: ввічливі фрази, короткі слова, числа, дні тижня та свята, місяці, тіло. Записано множину іменників, теперішній час і претерит дієслів."
+msgid "Six new word sets of level A1: food and the kitchen, housework, people and feelings, describing things, everyday activities, nature and animals."
+msgstr "Шість нових наборів слів рівня A1: продукти та кухня, домашні справи, люди та почуття, опис речей, щоденні дії, природа та тварини."
 
 #. Translators: The button that shows the words of the chosen set
 msgid "&Get to know the words"

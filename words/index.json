@@ -233,6 +233,72 @@
 			"words": 25
 		},
 		{
+			"id": "a1/lebensmittel",
+			"version": 1,
+			"level": "A1",
+			"title": {
+				"uk": "Продукти та кухня",
+				"de": "Lebensmittel und Küche"
+			},
+			"file": "a1/lebensmittel.json",
+			"words": 25
+		},
+		{
+			"id": "a1/haushalt",
+			"version": 1,
+			"level": "A1",
+			"title": {
+				"uk": "Домашні справи",
+				"de": "Haushalt"
+			},
+			"file": "a1/haushalt.json",
+			"words": 25
+		},
+		{
+			"id": "a1/menschen",
+			"version": 1,
+			"level": "A1",
+			"title": {
+				"uk": "Люди та почуття",
+				"de": "Menschen und Gefühle"
+			},
+			"file": "a1/menschen.json",
+			"words": 24
+		},
+		{
+			"id": "a1/beschreiben",
+			"version": 1,
+			"level": "A1",
+			"title": {
+				"uk": "Описуємо речі",
+				"de": "Dinge beschreiben"
+			},
+			"file": "a1/beschreiben.json",
+			"words": 24
+		},
+		{
+			"id": "a1/handlungen",
+			"version": 1,
+			"level": "A1",
+			"title": {
+				"uk": "Щоденні дії",
+				"de": "Tägliche Aktivitäten"
+			},
+			"file": "a1/handlungen.json",
+			"words": 22
+		},
+		{
+			"id": "a1/natur",
+			"version": 1,
+			"level": "A1",
+			"title": {
+				"uk": "Природа та тварини",
+				"de": "Natur und Tiere"
+			},
+			"file": "a1/natur.json",
+			"words": 24
+		},
+		{
 			"id": "verben/a",
 			"version": 1,
 			"level": "A1-A2",

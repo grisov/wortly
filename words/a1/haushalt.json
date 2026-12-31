@@ -1,0 +1,693 @@
+{
+	"format": 1,
+	"id": "a1/haushalt",
+	"version": 1,
+	"level": "A1",
+	"title": {
+		"uk": "Домашні справи",
+		"de": "Haushalt"
+	},
+	"words": [
+		{
+			"id": "haushalt",
+			"type": "noun",
+			"de": "Haushalt",
+			"article": [
+				"der"
+			],
+			"plural": "Haushalte",
+			"uk": [
+				"домашнє господарство"
+			],
+			"ukAlso": [
+				"домогосподарство",
+				"господарство"
+			],
+			"example": {
+				"de": "Im Haushalt gibt es viel Arbeit.",
+				"uk": "У домашньому господарстві багато роботи."
+			}
+		},
+		{
+			"id": "waschmaschine",
+			"type": "noun",
+			"de": "Waschmaschine",
+			"article": [
+				"die"
+			],
+			"plural": "Waschmaschinen",
+			"uk": [
+				"пральна машина"
+			],
+			"ukAlso": [
+				"пралка"
+			],
+			"example": {
+				"de": "Die Waschmaschine ist kaputt.",
+				"uk": "Пральна машина зламана."
+			}
+		},
+		{
+			"id": "herd",
+			"type": "noun",
+			"de": "Herd",
+			"article": [
+				"der"
+			],
+			"plural": "Herde",
+			"uk": [
+				"плита"
+			],
+			"ukAlso": [
+				"кухонна плита"
+			],
+			"example": {
+				"de": "Die Suppe steht auf dem Herd.",
+				"uk": "Суп стоїть на плиті."
+			}
+		},
+		{
+			"id": "backofen",
+			"type": "noun",
+			"de": "Backofen",
+			"article": [
+				"der"
+			],
+			"plural": "Backöfen",
+			"uk": [
+				"духовка"
+			],
+			"ukAlso": [
+				"духова шафа",
+				"піч"
+			],
+			"deAlso": [
+				{
+					"de": "Ofen",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Der Kuchen ist noch im Backofen.",
+				"uk": "Пиріг ще в духовці.",
+				"also": [
+					"Ofen"
+				]
+			}
+		},
+		{
+			"id": "dusche",
+			"type": "noun",
+			"de": "Dusche",
+			"article": [
+				"die"
+			],
+			"plural": "Duschen",
+			"uk": [
+				"душ"
+			],
+			"example": {
+				"de": "Die Dusche ist jetzt frei.",
+				"uk": "Душ зараз вільний."
+			}
+		},
+		{
+			"id": "toilette",
+			"type": "noun",
+			"de": "Toilette",
+			"article": [
+				"die"
+			],
+			"plural": "Toiletten",
+			"uk": [
+				"туалет"
+			],
+			"deAlso": [
+				{
+					"de": "WC",
+					"article": [
+						"das"
+					]
+				}
+			],
+			"example": {
+				"de": "Wo ist hier die Toilette?",
+				"uk": "Де тут туалет?",
+				"orders": [
+					"Wo ist die Toilette hier?"
+				]
+			}
+		},
+		{
+			"id": "seife",
+			"type": "noun",
+			"de": "Seife",
+			"article": [
+				"die"
+			],
+			"plural": "Seifen",
+			"uk": [
+				"мило"
+			],
+			"example": {
+				"de": "Ich brauche Wasser und Seife.",
+				"uk": "Мені потрібні вода й мило.",
+				"orders": [
+					"Ich brauche Seife und Wasser."
+				]
+			}
+		},
+		{
+			"id": "handtuch",
+			"type": "noun",
+			"de": "Handtuch",
+			"article": [
+				"das"
+			],
+			"plural": "Handtücher",
+			"uk": [
+				"рушник"
+			],
+			"example": {
+				"de": "Das Handtuch ist noch nass.",
+				"uk": "Рушник ще мокрий."
+			}
+		},
+		{
+			"id": "muell",
+			"type": "noun",
+			"de": "Müll",
+			"article": [
+				"der"
+			],
+			"plural": null,
+			"uk": [
+				"сміття"
+			],
+			"deAlso": [
+				{
+					"de": "Abfall",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Kannst du den Müll rausbringen?",
+				"uk": "Ти можеш винести сміття?",
+				"also": [
+					"Abfall"
+				]
+			}
+		},
+		{
+			"id": "eimer",
+			"type": "noun",
+			"de": "Eimer",
+			"article": [
+				"der"
+			],
+			"plural": "Eimer",
+			"uk": [
+				"відро"
+			],
+			"example": {
+				"de": "Der Eimer ist schon voll.",
+				"uk": "Відро вже повне."
+			}
+		},
+		{
+			"id": "treppe",
+			"type": "noun",
+			"de": "Treppe",
+			"article": [
+				"die"
+			],
+			"plural": "Treppen",
+			"uk": [
+				"сходи"
+			],
+			"example": {
+				"de": "Vorsicht, die Treppe ist nass!",
+				"uk": "Обережно, сходи мокрі!"
+			}
+		},
+		{
+			"id": "aufzug",
+			"type": "noun",
+			"de": "Aufzug",
+			"article": [
+				"der"
+			],
+			"plural": "Aufzüge",
+			"uk": [
+				"ліфт"
+			],
+			"deAlso": [
+				{
+					"de": "Lift",
+					"article": [
+						"der"
+					]
+				},
+				{
+					"de": "Fahrstuhl",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Der Aufzug ist leider kaputt.",
+				"uk": "На жаль, ліфт зламаний.",
+				"also": [
+					"Lift",
+					"Fahrstuhl"
+				]
+			}
+		},
+		{
+			"id": "boden",
+			"type": "noun",
+			"de": "Boden",
+			"article": [
+				"der"
+			],
+			"plural": "Böden",
+			"uk": [
+				"підлога"
+			],
+			"ukAlso": [
+				"земля",
+				"ґрунт",
+				"дно"
+			],
+			"deAlso": [
+				{
+					"de": "Fußboden",
+					"article": [
+						"der"
+					]
+				}
+			],
+			"example": {
+				"de": "Das Buch liegt auf dem Boden.",
+				"uk": "Книжка лежить на підлозі.",
+				"also": [
+					"Fußboden"
+				]
+			}
+		},
+		{
+			"id": "wand",
+			"type": "noun",
+			"de": "Wand",
+			"article": [
+				"die"
+			],
+			"plural": "Wände",
+			"uk": [
+				"стіна"
+			],
+			"example": {
+				"de": "Der Kalender hängt an der Wand.",
+				"uk": "Календар висить на стіні."
+			}
+		},
+		{
+			"id": "sofa",
+			"type": "noun",
+			"de": "Sofa",
+			"article": [
+				"das"
+			],
+			"plural": "Sofas",
+			"uk": [
+				"диван"
+			],
+			"ukAlso": [
+				"софа",
+				"канапа"
+			],
+			"deAlso": [
+				{
+					"de": "Couch",
+					"article": [
+						"die"
+					]
+				}
+			],
+			"example": {
+				"de": "Die Katze schläft auf dem Sofa.",
+				"uk": "Кішка спить на дивані."
+			}
+		},
+		{
+			"id": "teppich",
+			"type": "noun",
+			"de": "Teppich",
+			"article": [
+				"der"
+			],
+			"plural": "Teppiche",
+			"uk": [
+				"килим"
+			],
+			"example": {
+				"de": "Der Teppich im Schlafzimmer ist neu.",
+				"uk": "Килим у спальні новий."
+			}
+		},
+		{
+			"id": "spiegel",
+			"type": "noun",
+			"de": "Spiegel",
+			"article": [
+				"der"
+			],
+			"plural": "Spiegel",
+			"uk": [
+				"дзеркало"
+			],
+			"ukAlso": [
+				"люстро"
+			],
+			"example": {
+				"de": "Im Bad hängt ein Spiegel.",
+				"uk": "У ванній висить дзеркало."
+			}
+		},
+		{
+			"id": "licht",
+			"type": "noun",
+			"de": "Licht",
+			"article": [
+				"das"
+			],
+			"plural": "Lichter",
+			"uk": [
+				"світло"
+			],
+			"example": {
+				"de": "Mach bitte das Licht aus!",
+				"uk": "Вимкни, будь ласка, світло!",
+				"orders": [
+					"Mach das Licht bitte aus!",
+					"Mach das Licht aus, bitte!"
+				]
+			}
+		},
+		{
+			"id": "heizung",
+			"type": "noun",
+			"de": "Heizung",
+			"article": [
+				"die"
+			],
+			"plural": "Heizungen",
+			"uk": [
+				"опалення"
+			],
+			"ukAlso": [
+				"батарея"
+			],
+			"example": {
+				"de": "Die Heizung funktioniert nicht.",
+				"uk": "Опалення не працює."
+			}
+		},
+		{
+			"id": "aufraeumen",
+			"type": "verb",
+			"de": "aufräumen",
+			"uk": [
+				"прибирати"
+			],
+			"ukAlso": [
+				"прибрати",
+				"наводити лад",
+				"навести лад"
+			],
+			"hint": "складати речі на місця",
+			"forms": {
+				"present3": "räumt auf",
+				"preterite": "räumte auf",
+				"participle": "aufgeräumt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"räume auf"
+					],
+					[
+						"räumst auf"
+					],
+					[
+						"räumt auf"
+					],
+					[
+						"räumen auf"
+					],
+					[
+						"räumt auf"
+					],
+					[
+						"räumen auf"
+					]
+				],
+				"preterite": [
+					[
+						"räumte auf"
+					],
+					[
+						"räumtest auf"
+					],
+					[
+						"räumte auf"
+					],
+					[
+						"räumten auf"
+					],
+					[
+						"räumtet auf"
+					],
+					[
+						"räumten auf"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich muss mein Zimmer aufräumen.",
+				"uk": "Мені треба прибрати у своїй кімнаті."
+			}
+		},
+		{
+			"id": "spuelen",
+			"type": "verb",
+			"de": "spülen",
+			"uk": [
+				"мити посуд"
+			],
+			"ukAlso": [
+				"помити посуд",
+				"полоскати",
+				"прополоскати"
+			],
+			"deAlso": [
+				{
+					"de": "abwaschen"
+				}
+			],
+			"forms": {
+				"present3": "spült",
+				"preterite": "spülte",
+				"participle": "gespült",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"spüle"
+					],
+					[
+						"spülst"
+					],
+					[
+						"spült"
+					],
+					[
+						"spülen"
+					],
+					[
+						"spült"
+					],
+					[
+						"spülen"
+					]
+				],
+				"preterite": [
+					[
+						"spülte"
+					],
+					[
+						"spültest"
+					],
+					[
+						"spülte"
+					],
+					[
+						"spülten"
+					],
+					[
+						"spültet"
+					],
+					[
+						"spülten"
+					]
+				]
+			},
+			"example": {
+				"de": "Spülst du heute das Geschirr?",
+				"uk": "Ти сьогодні миєш посуд?",
+				"form": "Spülst",
+				"also": [
+					"Wäschst"
+				],
+				"orders": [
+					"Spülst du das Geschirr heute?"
+				]
+			}
+		},
+		{
+			"id": "buegeln",
+			"type": "verb",
+			"de": "bügeln",
+			"uk": [
+				"прасувати"
+			],
+			"ukAlso": [
+				"попрасувати",
+				"випрасувати"
+			],
+			"forms": {
+				"present3": "bügelt",
+				"preterite": "bügelte",
+				"participle": "gebügelt",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"bügle",
+						"bügele"
+					],
+					[
+						"bügelst"
+					],
+					[
+						"bügelt"
+					],
+					[
+						"bügeln"
+					],
+					[
+						"bügelt"
+					],
+					[
+						"bügeln"
+					]
+				],
+				"preterite": [
+					[
+						"bügelte"
+					],
+					[
+						"bügeltest"
+					],
+					[
+						"bügelte"
+					],
+					[
+						"bügelten"
+					],
+					[
+						"bügeltet"
+					],
+					[
+						"bügelten"
+					]
+				]
+			},
+			"example": {
+				"de": "Ich muss noch mein Hemd bügeln.",
+				"uk": "Мені ще треба попрасувати сорочку.",
+				"orders": [
+					"Ich muss mein Hemd noch bügeln."
+				]
+			}
+		},
+		{
+			"id": "sauber",
+			"type": "adjective",
+			"de": "sauber",
+			"uk": [
+				"чистий"
+			],
+			"ukAlso": [
+				"чиста",
+				"чисте",
+				"чисті"
+			],
+			"example": {
+				"de": "Die Küche ist jetzt sauber.",
+				"uk": "Кухня тепер чиста."
+			}
+		},
+		{
+			"id": "schmutzig",
+			"type": "adjective",
+			"de": "schmutzig",
+			"uk": [
+				"брудний"
+			],
+			"ukAlso": [
+				"брудна",
+				"брудне",
+				"брудні"
+			],
+			"deAlso": [
+				{
+					"de": "dreckig"
+				}
+			],
+			"example": {
+				"de": "Meine Schuhe sind schmutzig.",
+				"uk": "Мої черевики брудні.",
+				"also": [
+					"dreckig"
+				]
+			}
+		},
+		{
+			"id": "dunkel",
+			"type": "adjective",
+			"de": "dunkel",
+			"uk": [
+				"темний"
+			],
+			"ukAlso": [
+				"темно",
+				"темна",
+				"темне",
+				"темні"
+			],
+			"example": {
+				"de": "Im Winter wird es früh dunkel.",
+				"uk": "Взимку рано темніє."
+			}
+		}
+	]
+}

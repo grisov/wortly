@@ -1,0 +1,590 @@
+{
+	"format": 1,
+	"id": "a1/lebensmittel",
+	"version": 1,
+	"level": "A1",
+	"title": {
+		"uk": "Продукти та кухня",
+		"de": "Lebensmittel und Küche"
+	},
+	"words": [
+		{
+			"id": "lebensmittel",
+			"type": "noun",
+			"de": "Lebensmittel",
+			"article": [
+				"das"
+			],
+			"plural": "Lebensmittel",
+			"uk": [
+				"продукт харчування"
+			],
+			"ukAlso": [
+				"продукт",
+				"харчовий продукт"
+			],
+			"example": {
+				"de": "Reis ist ein gesundes Lebensmittel.",
+				"uk": "Рис - корисний продукт харчування."
+			}
+		},
+		{
+			"id": "reis",
+			"type": "noun",
+			"de": "Reis",
+			"article": [
+				"der"
+			],
+			"plural": null,
+			"uk": [
+				"рис"
+			],
+			"example": {
+				"de": "Ich koche heute Reis mit Gemüse.",
+				"uk": "Сьогодні я готую рис з овочами."
+			}
+		},
+		{
+			"id": "nudel",
+			"type": "noun",
+			"de": "Nudel",
+			"article": [
+				"die"
+			],
+			"plural": "Nudeln",
+			"uk": [
+				"макарони",
+				"локшина"
+			],
+			"ukAlso": [
+				"макаронина",
+				"паста"
+			],
+			"hint": "німецьке слово в однині",
+			"example": {
+				"de": "Die Kinder essen gern Nudeln.",
+				"uk": "Діти люблять макарони.",
+				"form": "Nudeln",
+				"orders": [
+					"Die Kinder essen Nudeln gern."
+				]
+			}
+		},
+		{
+			"id": "wurst",
+			"type": "noun",
+			"de": "Wurst",
+			"article": [
+				"die"
+			],
+			"plural": "Würste",
+			"uk": [
+				"ковбаса"
+			],
+			"ukAlso": [
+				"ковбаска",
+				"сосиска"
+			],
+			"example": {
+				"de": "Die Wurst liegt im Kühlschrank.",
+				"uk": "Ковбаса лежить у холодильнику."
+			}
+		},
+		{
+			"id": "haehnchen",
+			"type": "noun",
+			"de": "Hähnchen",
+			"article": [
+				"das"
+			],
+			"plural": "Hähnchen",
+			"uk": [
+				"курка"
+			],
+			"ukAlso": [
+				"курча",
+				"курятина"
+			],
+			"deAlso": [
+				{
+					"de": "Hühnchen",
+					"article": [
+						"das"
+					]
+				}
+			],
+			"hint": "страва",
+			"example": {
+				"de": "Wir essen heute Hähnchen mit Reis.",
+				"uk": "Сьогодні ми їмо курку з рисом.",
+				"also": [
+					"Hühnchen"
+				]
+			}
+		},
+		{
+			"id": "tomate",
+			"type": "noun",
+			"de": "Tomate",
+			"article": [
+				"die"
+			],
+			"plural": "Tomaten",
+			"uk": [
+				"помідор"
+			],
+			"ukAlso": [
+				"томат"
+			],
+			"example": {
+				"de": "Die Tomate ist noch grün.",
+				"uk": "Помідор ще зелений."
+			}
+		},
+		{
+			"id": "gurke",
+			"type": "noun",
+			"de": "Gurke",
+			"article": [
+				"die"
+			],
+			"plural": "Gurken",
+			"uk": [
+				"огірок"
+			],
+			"example": {
+				"de": "Ich schneide die Gurke.",
+				"uk": "Я ріжу огірок."
+			}
+		},
+		{
+			"id": "zwiebel",
+			"type": "noun",
+			"de": "Zwiebel",
+			"article": [
+				"die"
+			],
+			"plural": "Zwiebeln",
+			"uk": [
+				"цибуля"
+			],
+			"ukAlso": [
+				"цибулина"
+			],
+			"example": {
+				"de": "Ohne Zwiebel schmeckt die Suppe nicht.",
+				"uk": "Без цибулі суп несмачний."
+			}
+		},
+		{
+			"id": "banane",
+			"type": "noun",
+			"de": "Banane",
+			"article": [
+				"die"
+			],
+			"plural": "Bananen",
+			"uk": [
+				"банан"
+			],
+			"example": {
+				"de": "Das Kind isst eine Banane.",
+				"uk": "Дитина їсть банан."
+			}
+		},
+		{
+			"id": "orange",
+			"type": "noun",
+			"de": "Orange",
+			"article": [
+				"die"
+			],
+			"plural": "Orangen",
+			"uk": [
+				"апельсин"
+			],
+			"deAlso": [
+				{
+					"de": "Apfelsine",
+					"article": [
+						"die"
+					]
+				}
+			],
+			"example": {
+				"de": "Die Orange ist sehr süß.",
+				"uk": "Апельсин дуже солодкий.",
+				"also": [
+					"Apfelsine"
+				]
+			}
+		},
+		{
+			"id": "birne",
+			"type": "noun",
+			"de": "Birne",
+			"article": [
+				"die"
+			],
+			"plural": "Birnen",
+			"uk": [
+				"груша"
+			],
+			"example": {
+				"de": "Diese Birne schmeckt gut.",
+				"uk": "Ця груша смачна."
+			}
+		},
+		{
+			"id": "erdbeere",
+			"type": "noun",
+			"de": "Erdbeere",
+			"article": [
+				"die"
+			],
+			"plural": "Erdbeeren",
+			"uk": [
+				"полуниця"
+			],
+			"ukAlso": [
+				"суниця"
+			],
+			"example": {
+				"de": "Im Juni sind Erdbeeren billig.",
+				"uk": "У червні полуниця дешева.",
+				"form": "Erdbeeren"
+			}
+		},
+		{
+			"id": "saft",
+			"type": "noun",
+			"de": "Saft",
+			"article": [
+				"der"
+			],
+			"plural": "Säfte",
+			"uk": [
+				"сік"
+			],
+			"example": {
+				"de": "Möchtest du ein Glas Saft?",
+				"uk": "Хочеш склянку соку?"
+			}
+		},
+		{
+			"id": "wein",
+			"type": "noun",
+			"de": "Wein",
+			"article": [
+				"der"
+			],
+			"plural": "Weine",
+			"uk": [
+				"вино"
+			],
+			"example": {
+				"de": "Der Wein kommt aus Italien.",
+				"uk": "Це вино з Італії."
+			}
+		},
+		{
+			"id": "bier",
+			"type": "noun",
+			"de": "Bier",
+			"article": [
+				"das"
+			],
+			"plural": "Biere",
+			"uk": [
+				"пиво"
+			],
+			"example": {
+				"de": "Er trinkt ein Bier.",
+				"uk": "Він п’є пиво."
+			}
+		},
+		{
+			"id": "salz",
+			"type": "noun",
+			"de": "Salz",
+			"article": [
+				"das"
+			],
+			"plural": null,
+			"uk": [
+				"сіль"
+			],
+			"example": {
+				"de": "In der Suppe fehlt Salz.",
+				"uk": "У супі бракує солі."
+			}
+		},
+		{
+			"id": "pfeffer",
+			"type": "noun",
+			"de": "Pfeffer",
+			"article": [
+				"der"
+			],
+			"plural": null,
+			"uk": [
+				"перець"
+			],
+			"hint": "спеція",
+			"example": {
+				"de": "Bitte noch etwas Pfeffer!",
+				"uk": "Ще трохи перцю, будь ласка!"
+			}
+		},
+		{
+			"id": "oel",
+			"type": "noun",
+			"de": "Öl",
+			"article": [
+				"das"
+			],
+			"plural": "Öle",
+			"uk": [
+				"олія"
+			],
+			"ukAlso": [
+				"рослинна олія"
+			],
+			"example": {
+				"de": "Ich brauche Öl für den Salat.",
+				"uk": "Мені потрібна олія для салату.",
+				"orders": [
+					"Ich brauche für den Salat Öl."
+				]
+			}
+		},
+		{
+			"id": "sahne",
+			"type": "noun",
+			"de": "Sahne",
+			"article": [
+				"die"
+			],
+			"plural": null,
+			"uk": [
+				"вершки"
+			],
+			"example": {
+				"de": "Ich trinke Kaffee mit Sahne.",
+				"uk": "Я п’ю каву з вершками."
+			}
+		},
+		{
+			"id": "hunger",
+			"type": "noun",
+			"de": "Hunger",
+			"article": [
+				"der"
+			],
+			"plural": null,
+			"uk": [
+				"голод"
+			],
+			"example": {
+				"de": "Ich habe großen Hunger.",
+				"uk": "Я дуже хочу їсти."
+			}
+		},
+		{
+			"id": "durst",
+			"type": "noun",
+			"de": "Durst",
+			"article": [
+				"der"
+			],
+			"plural": null,
+			"uk": [
+				"спрага"
+			],
+			"example": {
+				"de": "Das Kind hat Durst.",
+				"uk": "Дитина хоче пити."
+			}
+		},
+		{
+			"id": "backen",
+			"type": "verb",
+			"de": "backen",
+			"uk": [
+				"пекти"
+			],
+			"ukAlso": [
+				"спекти",
+				"випікати"
+			],
+			"forms": {
+				"present3": "bäckt",
+				"preterite": "backte",
+				"participle": "gebacken",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"backe"
+					],
+					[
+						"bäckst",
+						"backst"
+					],
+					[
+						"bäckt",
+						"backt"
+					],
+					[
+						"backen"
+					],
+					[
+						"backt"
+					],
+					[
+						"backen"
+					]
+				],
+				"preterite": [
+					[
+						"backte",
+						"buk"
+					],
+					[
+						"backtest",
+						"bukst"
+					],
+					[
+						"backte",
+						"buk"
+					],
+					[
+						"backten",
+						"buken"
+					],
+					[
+						"backtet",
+						"bukt"
+					],
+					[
+						"backten",
+						"buken"
+					]
+				]
+			},
+			"example": {
+				"de": "Wir backen morgen Brot.",
+				"uk": "Завтра ми печемо хліб."
+			}
+		},
+		{
+			"id": "probieren",
+			"type": "verb",
+			"de": "probieren",
+			"uk": [
+				"куштувати"
+			],
+			"ukAlso": [
+				"скуштувати",
+				"покуштувати",
+				"пробувати",
+				"спробувати"
+			],
+			"deAlso": [
+				{
+					"de": "kosten"
+				}
+			],
+			"forms": {
+				"present3": "probiert",
+				"preterite": "probierte",
+				"participle": "probiert",
+				"auxiliary": "haben"
+			},
+			"conjugation": {
+				"present": [
+					[
+						"probiere"
+					],
+					[
+						"probierst"
+					],
+					[
+						"probiert"
+					],
+					[
+						"probieren"
+					],
+					[
+						"probiert"
+					],
+					[
+						"probieren"
+					]
+				],
+				"preterite": [
+					[
+						"probierte"
+					],
+					[
+						"probiertest"
+					],
+					[
+						"probierte"
+					],
+					[
+						"probierten"
+					],
+					[
+						"probiertet"
+					],
+					[
+						"probierten"
+					]
+				]
+			},
+			"example": {
+				"de": "Möchten Sie den Käse probieren?",
+				"uk": "Хочете скуштувати сир?",
+				"also": [
+					"kosten"
+				]
+			}
+		},
+		{
+			"id": "suess",
+			"type": "adjective",
+			"de": "süß",
+			"uk": [
+				"солодкий"
+			],
+			"ukAlso": [
+				"солодка",
+				"солодке",
+				"солодкі"
+			],
+			"example": {
+				"de": "Der Kuchen ist zu süß.",
+				"uk": "Пиріг занадто солодкий."
+			}
+		},
+		{
+			"id": "salzig",
+			"type": "adjective",
+			"de": "salzig",
+			"uk": [
+				"солоний"
+			],
+			"ukAlso": [
+				"солона",
+				"солоне",
+				"солоні"
+			],
+			"example": {
+				"de": "Die Wurst ist sehr salzig.",
+				"uk": "Ковбаса дуже солона."
+			}
+		}
+	]
+}

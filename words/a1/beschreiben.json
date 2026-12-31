@@ -1,0 +1,501 @@
+{
+	"format": 1,
+	"id": "a1/beschreiben",
+	"version": 1,
+	"level": "A1",
+	"title": {
+		"uk": "Описуємо речі",
+		"de": "Dinge beschreiben"
+	},
+	"words": [
+		{
+			"id": "farbe",
+			"type": "noun",
+			"de": "Farbe",
+			"article": [
+				"die"
+			],
+			"plural": "Farben",
+			"uk": [
+				"колір",
+				"фарба"
+			],
+			"example": {
+				"de": "Welche Farbe hat dein Auto?",
+				"uk": "Якого кольору твоя машина?"
+			}
+		},
+		{
+			"id": "rot",
+			"type": "adjective",
+			"de": "rot",
+			"uk": [
+				"червоний"
+			],
+			"ukAlso": [
+				"червона",
+				"червоне",
+				"червоні"
+			],
+			"example": {
+				"de": "Die Tomaten sind schon rot.",
+				"uk": "Помідори вже червоні."
+			}
+		},
+		{
+			"id": "blau",
+			"type": "adjective",
+			"de": "blau",
+			"uk": [
+				"синій"
+			],
+			"ukAlso": [
+				"блакитний",
+				"голубий",
+				"синя",
+				"синє",
+				"сині",
+				"блакитна",
+				"блакитне",
+				"блакитні",
+				"голуба",
+				"голубе",
+				"голубі"
+			],
+			"example": {
+				"de": "Meine neue Jacke ist blau.",
+				"uk": "Моя нова куртка синя."
+			}
+		},
+		{
+			"id": "gruen",
+			"type": "adjective",
+			"de": "grün",
+			"uk": [
+				"зелений"
+			],
+			"ukAlso": [
+				"зелена",
+				"зелене",
+				"зелені"
+			],
+			"example": {
+				"de": "Die Ampel ist jetzt grün.",
+				"uk": "На світлофорі тепер зелене світло."
+			}
+		},
+		{
+			"id": "gelb",
+			"type": "adjective",
+			"de": "gelb",
+			"uk": [
+				"жовтий"
+			],
+			"ukAlso": [
+				"жовта",
+				"жовте",
+				"жовті"
+			],
+			"example": {
+				"de": "Die Banane ist noch nicht gelb.",
+				"uk": "Банан ще не жовтий."
+			}
+		},
+		{
+			"id": "schwarz",
+			"type": "adjective",
+			"de": "schwarz",
+			"uk": [
+				"чорний"
+			],
+			"ukAlso": [
+				"чорна",
+				"чорне",
+				"чорні"
+			],
+			"example": {
+				"de": "Unsere Katze ist ganz schwarz.",
+				"uk": "Наша кішка зовсім чорна."
+			}
+		},
+		{
+			"id": "weiss",
+			"type": "adjective",
+			"de": "weiß",
+			"uk": [
+				"білий"
+			],
+			"ukAlso": [
+				"біла",
+				"біле",
+				"білі"
+			],
+			"example": {
+				"de": "Im Winter ist alles weiß.",
+				"uk": "Взимку все біле."
+			}
+		},
+		{
+			"id": "braun",
+			"type": "adjective",
+			"de": "braun",
+			"uk": [
+				"коричневий"
+			],
+			"ukAlso": [
+				"карий",
+				"коричнева",
+				"коричневе",
+				"коричневі",
+				"кара",
+				"каре",
+				"карі"
+			],
+			"example": {
+				"de": "Der alte Schrank ist braun.",
+				"uk": "Стара шафа коричнева."
+			}
+		},
+		{
+			"id": "grau",
+			"type": "adjective",
+			"de": "grau",
+			"uk": [
+				"сірий"
+			],
+			"ukAlso": [
+				"сивий",
+				"сіра",
+				"сіре",
+				"сірі",
+				"сива",
+				"сиве",
+				"сиві"
+			],
+			"example": {
+				"de": "Im Herbst ist der Himmel oft grau.",
+				"uk": "Восени небо часто сіре.",
+				"orders": [
+					"Im Herbst ist oft der Himmel grau."
+				]
+			}
+		},
+		{
+			"id": "lang",
+			"type": "adjective",
+			"de": "lang",
+			"uk": [
+				"довгий"
+			],
+			"ukAlso": [
+				"довга",
+				"довге",
+				"довгі"
+			],
+			"example": {
+				"de": "Das Kleid ist zu lang.",
+				"uk": "Сукня занадто довга."
+			}
+		},
+		{
+			"id": "kurz",
+			"type": "adjective",
+			"de": "kurz",
+			"uk": [
+				"короткий"
+			],
+			"ukAlso": [
+				"коротка",
+				"коротке",
+				"короткі"
+			],
+			"example": {
+				"de": "Die Pause ist sehr kurz.",
+				"uk": "Перерва дуже коротка."
+			}
+		},
+		{
+			"id": "breit",
+			"type": "adjective",
+			"de": "breit",
+			"uk": [
+				"широкий"
+			],
+			"ukAlso": [
+				"широка",
+				"широке",
+				"широкі"
+			],
+			"example": {
+				"de": "Diese Straße ist sehr breit.",
+				"uk": "Ця вулиця дуже широка."
+			}
+		},
+		{
+			"id": "schmal",
+			"type": "adjective",
+			"de": "schmal",
+			"uk": [
+				"вузький"
+			],
+			"ukAlso": [
+				"вузька",
+				"вузьке",
+				"вузькі"
+			],
+			"deAlso": [
+				{
+					"de": "eng"
+				}
+			],
+			"example": {
+				"de": "Der Weg ist sehr schmal.",
+				"uk": "Дорога дуже вузька.",
+				"also": [
+					"eng"
+				]
+			}
+		},
+		{
+			"id": "hoch",
+			"type": "adjective",
+			"de": "hoch",
+			"uk": [
+				"високий"
+			],
+			"ukAlso": [
+				"високо",
+				"висока",
+				"високе",
+				"високі"
+			],
+			"hint": "про гори, будинки, ціни",
+			"example": {
+				"de": "Der Berg ist sehr hoch.",
+				"uk": "Гора дуже висока."
+			}
+		},
+		{
+			"id": "niedrig",
+			"type": "adjective",
+			"de": "niedrig",
+			"uk": [
+				"низький"
+			],
+			"ukAlso": [
+				"низька",
+				"низьке",
+				"низькі"
+			],
+			"example": {
+				"de": "Die Preise sind hier niedrig.",
+				"uk": "Ціни тут низькі.",
+				"orders": [
+					"Die Preise hier sind niedrig."
+				]
+			}
+		},
+		{
+			"id": "dick",
+			"type": "adjective",
+			"de": "dick",
+			"uk": [
+				"товстий"
+			],
+			"ukAlso": [
+				"грубий",
+				"гладкий",
+				"товста",
+				"товсте",
+				"товсті",
+				"груба",
+				"грубе",
+				"грубі",
+				"гладка",
+				"гладке",
+				"гладкі"
+			],
+			"example": {
+				"de": "Das Buch ist sehr dick.",
+				"uk": "Книжка дуже товста."
+			}
+		},
+		{
+			"id": "duenn",
+			"type": "adjective",
+			"de": "dünn",
+			"uk": [
+				"тонкий"
+			],
+			"ukAlso": [
+				"худий",
+				"тонка",
+				"тонке",
+				"тонкі",
+				"худа",
+				"худе",
+				"худі"
+			],
+			"example": {
+				"de": "Das Papier ist sehr dünn.",
+				"uk": "Папір дуже тонкий."
+			}
+		},
+		{
+			"id": "voll",
+			"type": "adjective",
+			"de": "voll",
+			"uk": [
+				"повний"
+			],
+			"ukAlso": [
+				"повна",
+				"повне",
+				"повні"
+			],
+			"example": {
+				"de": "Der Bus ist heute voll.",
+				"uk": "Автобус сьогодні повний."
+			}
+		},
+		{
+			"id": "leer",
+			"type": "adjective",
+			"de": "leer",
+			"uk": [
+				"порожній"
+			],
+			"ukAlso": [
+				"пустий",
+				"порожня",
+				"порожнє",
+				"порожні",
+				"пуста",
+				"пусте",
+				"пусті"
+			],
+			"example": {
+				"de": "Mein Glas ist schon leer.",
+				"uk": "Моя склянка вже порожня."
+			}
+		},
+		{
+			"id": "schnell",
+			"type": "adjective",
+			"de": "schnell",
+			"uk": [
+				"швидкий",
+				"швидко"
+			],
+			"ukAlso": [
+				"швидка",
+				"швидке",
+				"швидкі"
+			],
+			"example": {
+				"de": "Der Zug ist sehr schnell.",
+				"uk": "Поїзд дуже швидкий."
+			}
+		},
+		{
+			"id": "laut",
+			"type": "adjective",
+			"de": "laut",
+			"uk": [
+				"гучний",
+				"голосний"
+			],
+			"ukAlso": [
+				"гучно",
+				"голосно",
+				"гучна",
+				"гучне",
+				"гучні",
+				"голосна",
+				"голосне",
+				"голосні"
+			],
+			"example": {
+				"de": "Die Musik ist zu laut.",
+				"uk": "Музика занадто гучна."
+			}
+		},
+		{
+			"id": "gut",
+			"type": "adjective",
+			"de": "gut",
+			"uk": [
+				"добрий",
+				"хороший",
+				"добре"
+			],
+			"ukAlso": [
+				"гарний",
+				"гарно",
+				"добра",
+				"добрі",
+				"хороша",
+				"хороше",
+				"хороші",
+				"гарна",
+				"гарне",
+				"гарні"
+			],
+			"example": {
+				"de": "Die Idee ist sehr gut.",
+				"uk": "Ідея дуже хороша."
+			}
+		},
+		{
+			"id": "schlecht",
+			"type": "adjective",
+			"de": "schlecht",
+			"uk": [
+				"поганий",
+				"погано"
+			],
+			"ukAlso": [
+				"погана",
+				"погане",
+				"погані"
+			],
+			"example": {
+				"de": "Das Wetter ist heute schlecht.",
+				"uk": "Погода сьогодні погана.",
+				"orders": [
+					"Das Wetter heute ist schlecht."
+				]
+			}
+		},
+		{
+			"id": "schoen",
+			"type": "adjective",
+			"de": "schön",
+			"uk": [
+				"гарний",
+				"красивий"
+			],
+			"ukAlso": [
+				"гарно",
+				"вродливий",
+				"прекрасний",
+				"гарна",
+				"гарне",
+				"гарні",
+				"красива",
+				"красиве",
+				"красиві",
+				"вродлива",
+				"вродливе",
+				"вродливі",
+				"прекрасна",
+				"прекрасне",
+				"прекрасні"
+			],
+			"example": {
+				"de": "Die Stadt ist sehr schön.",
+				"uk": "Місто дуже гарне."
+			}
+		}
+	]
+}
