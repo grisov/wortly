@@ -202,7 +202,12 @@
 			"hint": "на комп’ютері",
 			"example": {
 				"de": "Die Datei liegt im Ordner.",
-				"uk": "Файл лежить у папці."
+				"uk": "Файл лежить у папці.",
+				"preposition": "im",
+				"prepositionAlso": [
+					"in dem",
+					"in einem"
+				]
 			}
 		},
 		{

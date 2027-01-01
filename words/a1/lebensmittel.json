@@ -41,7 +41,8 @@
 			],
 			"example": {
 				"de": "Ich koche heute Reis mit Gemüse.",
-				"uk": "Сьогодні я готую рис з овочами."
+				"uk": "Сьогодні я готую рис з овочами.",
+				"preposition": "mit"
 			}
 		},
 		{
@@ -87,7 +88,11 @@
 			],
 			"example": {
 				"de": "Die Wurst liegt im Kühlschrank.",
-				"uk": "Ковбаса лежить у холодильнику."
+				"uk": "Ковбаса лежить у холодильнику.",
+				"preposition": "im",
+				"prepositionAlso": [
+					"in dem"
+				]
 			}
 		},
 		{
@@ -119,7 +124,8 @@
 				"uk": "Сьогодні ми їмо курку з рисом.",
 				"also": [
 					"Hühnchen"
-				]
+				],
+				"preposition": "mit"
 			}
 		},
 		{
@@ -284,7 +290,8 @@
 			],
 			"example": {
 				"de": "Der Wein kommt aus Italien.",
-				"uk": "Це вино з Італії."
+				"uk": "Це вино з Італії.",
+				"preposition": "aus"
 			}
 		},
 		{
@@ -355,6 +362,11 @@
 				"uk": "Мені потрібна олія для салату.",
 				"orders": [
 					"Ich brauche für den Salat Öl."
+				],
+				"preposition": "für den",
+				"prepositionAlso": [
+					"für einen",
+					"für meinen"
 				]
 			}
 		},
@@ -371,7 +383,8 @@
 			],
 			"example": {
 				"de": "Ich trinke Kaffee mit Sahne.",
-				"uk": "Я п’ю каву з вершками."
+				"uk": "Я п’ю каву з вершками.",
+				"preposition": "mit"
 			}
 		},
 		{

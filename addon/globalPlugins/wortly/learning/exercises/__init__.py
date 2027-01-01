@@ -11,7 +11,7 @@ from ..conjugation import Tense
 from .base import Check, Exercise, Grade, Question, getPrompt
 from .nouns import ArticleByEar, ArticleTranslation, Plural
 from .numbers import NumberByEar
-from .sentences import SentenceByEar, SentenceFromWords, SentenceGap
+from .sentences import PrepositionGap, SentenceByEar, SentenceFromWords, SentenceGap
 from .verbs import Conjugation, VerbForms
 from .words import IntoGerman, FromGerman, MissingLetters, WordByEar
 
@@ -31,6 +31,7 @@ VERB_FORMS = VerbForms()
 SENTENCE_FROM_WORDS = SentenceFromWords()
 SENTENCE_BY_EAR = SentenceByEar()
 SENTENCE_GAP = SentenceGap()
+PREPOSITION = PrepositionGap()
 
 # From the easiest to the hardest: the order in the window and in the path of a new word in today's training
 EXERCISES: list[Exercise] = [
@@ -48,6 +49,7 @@ EXERCISES: list[Exercise] = [
 	CONJUGATION_PRETERITE,
 	VERB_FORMS,
 	SENTENCE_GAP,
+	PREPOSITION,
 	SENTENCE_FROM_WORDS,
 	SENTENCE_BY_EAR,
 ]

@@ -254,7 +254,8 @@
 			],
 			"example": {
 				"de": "Ich bin schon zu Hause.",
-				"uk": "Я вже вдома."
+				"uk": "Я вже вдома.",
+				"preposition": "zu"
 			}
 		},
 		{

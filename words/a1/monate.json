@@ -112,7 +112,8 @@
 				"uk": "У моєї дочки день народження в червні.",
 				"orders": [
 					"Meine Tochter hat Geburtstag im Juni."
-				]
+				],
+				"preposition": "im"
 			}
 		},
 		{
@@ -160,7 +161,8 @@
 			],
 			"example": {
 				"de": "Die Schule beginnt im September.",
-				"uk": "Школа починається у вересні."
+				"uk": "Школа починається у вересні.",
+				"preposition": "im"
 			}
 		},
 		{
@@ -323,7 +325,8 @@
 				"form": "nächsten",
 				"also": [
 					"kommenden"
-				]
+				],
+				"preposition": "am"
 			}
 		},
 		{
@@ -357,7 +360,8 @@
 				"also": [
 					"vorigen",
 					"vergangenen"
-				]
+				],
+				"preposition": "am"
 			}
 		}
 	]

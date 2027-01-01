@@ -3,6 +3,7 @@
 ### Added
 
 - The exercise "Numbers, times and prices, by ear": a number, a time or a price is played and typed in digits.
+- The exercise "Preposition in a sentence": the preposition with its article is typed, for example "auf dem". It is about 117 sentences of the word sets, and in today's training it comes after the missing word.
 - Three new word sets of level A1, 74 entries: larger numbers and years, the time of day, prices. All of them are translated into Ukrainian and Belarusian.
 
 ### Changed

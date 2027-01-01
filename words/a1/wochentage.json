@@ -37,7 +37,8 @@
 			],
 			"example": {
 				"de": "Der Kurs beginnt am Dienstag.",
-				"uk": "Курс починається у вівторок."
+				"uk": "Курс починається у вівторок.",
+				"preposition": "am"
 			}
 		},
 		{
@@ -163,7 +164,11 @@
 			],
 			"example": {
 				"de": "Der Termin steht im Kalender.",
-				"uk": "Зустріч записана в календарі."
+				"uk": "Зустріч записана в календарі.",
+				"preposition": "im",
+				"prepositionAlso": [
+					"in dem"
+				]
 			}
 		},
 		{
@@ -250,7 +255,8 @@
 			],
 			"example": {
 				"de": "Unser Gast kommt aus Wien.",
-				"uk": "Наш гість із Відня."
+				"uk": "Наш гість із Відня.",
+				"preposition": "aus"
 			}
 		},
 		{
@@ -266,7 +272,8 @@
 			],
 			"example": {
 				"de": "Das Geschenk ist für dich.",
-				"uk": "Подарунок для тебе."
+				"uk": "Подарунок для тебе.",
+				"preposition": "für"
 			}
 		},
 		{
@@ -329,7 +336,12 @@
 			"hint": "31 грудня",
 			"example": {
 				"de": "Silvester feiern wir mit Freunden.",
-				"uk": "Новорічну ніч ми святкуємо з друзями."
+				"uk": "Новорічну ніч ми святкуємо з друзями.",
+				"preposition": "mit",
+				"prepositionAlso": [
+					"mit den",
+					"mit unseren"
+				]
 			}
 		},
 		{
@@ -532,7 +544,8 @@
 			],
 			"example": {
 				"de": "Übermorgen fliegen wir nach Spanien.",
-				"uk": "Післязавтра ми летимо до Іспанії."
+				"uk": "Післязавтра ми летимо до Іспанії.",
+				"preposition": "nach"
 			}
 		},
 		{

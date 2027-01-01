@@ -205,6 +205,10 @@
 				"uk": "У мене є рахунок у банку.",
 				"orders": [
 					"Ich habe bei der Bank ein Konto."
+				],
+				"preposition": "bei der",
+				"prepositionAlso": [
+					"bei einer"
 				]
 			}
 		},
@@ -238,7 +242,8 @@
 			],
 			"example": {
 				"de": "Die Post ist um die Ecke.",
-				"uk": "Пошта за рогом."
+				"uk": "Пошта за рогом.",
+				"preposition": "um die"
 			}
 		},
 		{
@@ -255,7 +260,12 @@
 			"hint": "поштовий",
 			"example": {
 				"de": "Der Brief ist vom Amt.",
-				"uk": "Цей лист з установи."
+				"uk": "Цей лист з установи.",
+				"preposition": "vom",
+				"prepositionAlso": [
+					"von dem",
+					"von einem"
+				]
 			}
 		},
 		{

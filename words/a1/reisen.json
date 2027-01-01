@@ -148,7 +148,13 @@
 			],
 			"example": {
 				"de": "Ich fahre mit dem Fahrrad.",
-				"uk": "Я їду на велосипеді."
+				"uk": "Я їду на велосипеді.",
+				"preposition": "mit dem",
+				"prepositionAlso": [
+					"mit einem",
+					"mit meinem",
+					"per"
+				]
 			}
 		},
 		{
@@ -189,7 +195,11 @@
 			],
 			"example": {
 				"de": "Wir fahren zum Flughafen.",
-				"uk": "Ми їдемо в аеропорт."
+				"uk": "Ми їдемо в аеропорт.",
+				"preposition": "zum",
+				"prepositionAlso": [
+					"zu dem"
+				]
 			}
 		},
 		{
@@ -235,7 +245,11 @@
 			],
 			"example": {
 				"de": "Der Zug fährt von Gleis drei.",
-				"uk": "Потяг відправляється з третьої колії."
+				"uk": "Потяг відправляється з третьої колії.",
+				"preposition": "von",
+				"prepositionAlso": [
+					"ab"
+				]
 			}
 		},
 		{
@@ -295,7 +309,11 @@
 			],
 			"example": {
 				"de": "Das Hotel liegt am Meer.",
-				"uk": "Готель біля моря."
+				"uk": "Готель біля моря.",
+				"preposition": "am",
+				"prepositionAlso": [
+					"an dem"
+				]
 			}
 		},
 		{
@@ -409,7 +427,12 @@
 			},
 			"example": {
 				"de": "Wir fahren nach Berlin.",
-				"uk": "Ми їдемо до Берліна."
+				"uk": "Ми їдемо до Берліна.",
+				"preposition": "nach",
+				"prepositionAlso": [
+					"bis",
+					"bis nach"
+				]
 			}
 		},
 		{
@@ -738,7 +761,8 @@
 			},
 			"example": {
 				"de": "Sie müssen in Köln umsteigen.",
-				"uk": "Вам треба пересісти в Кельні."
+				"uk": "Вам треба пересісти в Кельні.",
+				"preposition": "in"
 			}
 		},
 		{

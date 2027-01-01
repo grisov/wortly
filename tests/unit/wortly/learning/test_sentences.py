@@ -40,15 +40,34 @@ class TestBundledSentences(unittest.TestCase):
 				for question in exercise.ask(wordSet.id, wordSet.words):
 					self.assertTrue(exercise.check(question, question.answer).match.right, question.answer)
 
+	def test_every_preposition_is_found_in_its_example(self):
+		count = 0
+		for wordSet in module("wordsets").loadWordSets(WORDS_DIR)[0]:
+			marked = [word for word in wordSet.words if "preposition" in word.example]
+			self.assertEqual(exercises.PREPOSITION.getWords(wordSet.words), marked, wordSet.id)
+			for question in exercises.PREPOSITION.ask(wordSet.id, marked):
+				count += 1
+				for answer in (question.answer, *question.word.prepositionAlso):
+					self.assertTrue(exercises.PREPOSITION.check(question, answer).match.right, (question.word.id, answer))
+				places = sentences.findForm(question.word, question.answer)
+				self.assertEqual(places, tuple(range(places[0], places[0] + len(places))), question.word.id)
+		self.assertGreater(count, 100)
+
 	def test_question_does_not_tell_the_missing_word(self):
 		for wordSet in module("wordsets").loadWordSets(WORDS_DIR)[0]:
-			for question in exercises.SENTENCE_GAP.ask(wordSet.id, wordSet.words):
+			gaps = (exercises.SENTENCE_GAP, exercises.PREPOSITION)
+			for question in (question for exercise in gaps for question in exercise.ask(wordSet.id, wordSet.words)):
 				shown = answers.splitSentence(question.exercise.getText(question, "").braille.lower())
 				played = answers.splitSentence(question.exercise.getSound(question, "").text.lower())
-				for part in question.answer.lower().split():
-					self.assertNotIn(part, shown)
-					self.assertNotIn(part, played)
-
+				sentence = answers.splitSentence(question.word.example["de"].lower())
+				parts = question.answer.lower().split()
+				places = sentences.findForm(question.word, question.answer)
+				self.assertEqual([sentence[place] for place in places], parts)
+				rest = [item for index, item in enumerate(sentence) if index not in places]
+				self.assertEqual(played, rest)
+				for part in parts:
+					# An article may also be elsewhere in the sentence: "Die Post ist um die Ecke."
+					self.assertEqual(shown.count(part), rest.count(part), question.word.id)
 
 	def test_other_words_and_orders(self):
 		"""Other orders have the same words with the same first one, other words have as many parts as there are gaps."""
@@ -59,7 +78,7 @@ class TestBundledSentences(unittest.TestCase):
 					self.assertEqual((order[0], sorted(order)), (right[0], sorted(right)), word.id)
 					self.assertNotEqual(order, right)
 				for other in word.exampleAlso:
-					self.assertEqual(len(other.split()), len(sentences.findForm(word)), word.id)
+					self.assertEqual(len(other.split()), len(sentences.findForm(word, sentences.getForm(word))), word.id)
 
 
 class TestCheck(unittest.TestCase):
@@ -137,6 +156,27 @@ class TestExercises(TrainerTestCase):
 			with self.subTest(answer=answer):
 				self.start(exercises.SENTENCE_GAP, word)
 				self.assertEqual(self.answer(answer)[0].startswith("Right."), right)
+
+	def test_preposition(self):
+		example = {"de": "Das Buch liegt auf dem Tisch.", "translation": "Книжка лежить на столі.", "preposition": "auf dem"}
+		word = makeWord("tisch", "Tisch", "стіл", article=("der",), example=example, prepositionAlso=("auf einem",))
+		self.start(exercises.PREPOSITION, word)
+		self.assertEqual(self.view.label, "&Answer, the preposition and its article:")
+		self.assertEqual(self.view.question, "Книжка лежить на столі. Das Buch liegt ___ ___ Tisch.")
+		self.assertIn("Words 4, 5 of 6 are missing.", self.speech())
+		speech, _braille, played = self.answer("auf den")
+		self.assertIn("Word 5", speech)
+		self.assertIn("m is needed instead of n", speech)
+		self.assertEqual(played, ["Das Buch liegt auf dem Tisch."])
+		question = exercises.PREPOSITION.ask("s", [word])[0]
+		for answer, right in (("auf dem", True), ("Auf dem.", True), ("auf einem", True), ("auf, dem", True), ("auf", False), ("in dem", False), ("", False)):
+			self.assertIs(exercises.PREPOSITION.check(question, answer).match.right, right, answer)
+		self.assertEqual(exercises.PREPOSITION.getWords([AMT, GEHEN]), [])
+
+	def test_article_elsewhere_in_the_sentence_stays(self):
+		example = {"de": "Die Post ist um die Ecke.", "translation": "Пошта за рогом.", "preposition": "um die"}
+		self.start(exercises.PREPOSITION, makeWord("post", "Post", "пошта", article=("die",), example=example))
+		self.assertEqual(self.view.question, "Пошта за рогом. Die Post ist ___ ___ Ecke.")
 
 	def test_other_words_for_the_gap(self):
 		word = replace(AUSFUELLEN, exampleAlso=("trage ein",))

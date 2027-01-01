@@ -70,7 +70,8 @@
 			],
 			"example": {
 				"de": "Das Jahr beginnt im Januar.",
-				"uk": "Рік починається в січні."
+				"uk": "Рік починається в січні.",
+				"preposition": "im"
 			}
 		},
 		{
@@ -392,7 +393,8 @@
 			"example": {
 				"de": "Der Film beginnt um acht.",
 				"uk": "Фільм починається о восьмій.",
-				"form": "beginnt"
+				"form": "beginnt",
+				"preposition": "um"
 			}
 		},
 		{

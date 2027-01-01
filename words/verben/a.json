@@ -718,7 +718,8 @@
 			"example": {
 				"de": "Er ist im Mai gestorben.",
 				"uk": "Він помер у травні.",
-				"form": "gestorben"
+				"form": "gestorben",
+				"preposition": "im"
 			}
 		},
 		{
@@ -969,7 +970,12 @@
 			"example": {
 				"de": "Die Katze springt vom Tisch.",
 				"uk": "Кішка стрибає зі столу.",
-				"form": "springt"
+				"form": "springt",
+				"preposition": "vom",
+				"prepositionAlso": [
+					"von dem",
+					"von einem"
+				]
 			}
 		},
 		{
@@ -1103,7 +1109,12 @@
 			"example": {
 				"de": "Er schwimmt im See.",
 				"uk": "Він плаває в озері.",
-				"form": "schwimmt"
+				"form": "schwimmt",
+				"preposition": "im",
+				"prepositionAlso": [
+					"in dem",
+					"in einem"
+				]
 			}
 		},
 		{
@@ -1166,7 +1177,12 @@
 			"example": {
 				"de": "Ich bitte um Hilfe.",
 				"uk": "Я прошу про допомогу.",
-				"form": "bitte"
+				"form": "bitte",
+				"preposition": "um",
+				"prepositionAlso": [
+					"um deine",
+					"um Ihre"
+				]
 			}
 		},
 		{
@@ -1228,7 +1244,15 @@
 			"example": {
 				"de": "Sie sitzt am Fenster.",
 				"uk": "Вона сидить біля вікна.",
-				"form": "sitzt"
+				"form": "sitzt",
+				"preposition": "am",
+				"prepositionAlso": [
+					"an dem",
+					"an einem",
+					"neben dem",
+					"beim",
+					"bei dem"
+				]
 			}
 		},
 		{

@@ -21,7 +21,13 @@
 			],
 			"example": {
 				"de": "Sport ist gut für den Körper.",
-				"uk": "Спорт корисний для тіла."
+				"uk": "Спорт корисний для тіла.",
+				"preposition": "für den",
+				"prepositionAlso": [
+					"für deinen",
+					"für unseren",
+					"für Ihren"
+				]
 			}
 		},
 		{
@@ -158,7 +164,13 @@
 			"hint": "від плеча до кисті",
 			"example": {
 				"de": "Er trägt das Kind auf dem Arm.",
-				"uk": "Він несе дитину на руках."
+				"uk": "Він несе дитину на руках.",
+				"preposition": "auf dem",
+				"prepositionAlso": [
+					"im",
+					"in dem",
+					"auf seinem"
+				]
 			}
 		},
 		{
@@ -264,7 +276,12 @@
 			],
 			"example": {
 				"de": "Mein Fuß passt nicht in den Schuh.",
-				"uk": "Моя стопа не влазить у черевик."
+				"uk": "Моя стопа не влазить у черевик.",
+				"preposition": "in den",
+				"prepositionAlso": [
+					"in diesen",
+					"in meinen"
+				]
 			}
 		},
 		{
@@ -296,7 +313,13 @@
 			],
 			"example": {
 				"de": "Die Sonne ist schlecht für die Haut.",
-				"uk": "Сонце шкідливе для шкіри."
+				"uk": "Сонце шкідливе для шкіри.",
+				"preposition": "für die",
+				"prepositionAlso": [
+					"für deine",
+					"für unsere",
+					"für Ihre"
+				]
 			}
 		},
 		{

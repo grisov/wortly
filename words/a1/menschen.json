@@ -71,7 +71,12 @@
 			],
 			"example": {
 				"de": "Der Junge spielt im Garten.",
-				"uk": "Хлопчик грається в саду."
+				"uk": "Хлопчик грається в саду.",
+				"preposition": "im",
+				"prepositionAlso": [
+					"in dem",
+					"in einem"
+				]
 			}
 		},
 		{
@@ -167,6 +172,10 @@
 				"uk": "Дитина боїться собак.",
 				"orders": [
 					"Das Kind hat vor Hunden Angst."
+				],
+				"preposition": "vor",
+				"prepositionAlso": [
+					"vor den"
 				]
 			}
 		},
@@ -183,7 +192,8 @@
 			],
 			"example": {
 				"de": "Sie weint vor Freude.",
-				"uk": "Вона плаче від радості."
+				"uk": "Вона плаче від радості.",
+				"preposition": "vor"
 			}
 		},
 		{
@@ -525,7 +535,11 @@
 			"example": {
 				"de": "Ich danke dir für die Hilfe.",
 				"uk": "Дякую тобі за допомогу.",
-				"form": "danke"
+				"form": "danke",
+				"preposition": "für die",
+				"prepositionAlso": [
+					"für deine"
+				]
 			}
 		},
 		{

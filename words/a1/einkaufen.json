@@ -47,7 +47,8 @@
 			],
 			"example": {
 				"de": "Der Supermarkt ist um die Ecke.",
-				"uk": "Супермаркет за рогом."
+				"uk": "Супермаркет за рогом.",
+				"preposition": "um die"
 			}
 		},
 		{
@@ -63,7 +64,8 @@
 			],
 			"example": {
 				"de": "Bitte zahlen Sie an der Kasse.",
-				"uk": "Будь ласка, платіть на касі."
+				"uk": "Будь ласка, платіть на касі.",
+				"preposition": "an der"
 			}
 		},
 		{
@@ -202,7 +204,8 @@
 			"hint": "твердий",
 			"example": {
 				"de": "Der Käse kommt aus Holland.",
-				"uk": "Сир із Голландії."
+				"uk": "Сир із Голландії.",
+				"preposition": "aus"
 			}
 		},
 		{
@@ -515,6 +518,13 @@
 				"uk": "Можна заплатити карткою?",
 				"also": [
 					"zahlen"
+				],
+				"preposition": "mit",
+				"prepositionAlso": [
+					"per",
+					"mit der",
+					"mit einer",
+					"mit meiner"
 				]
 			}
 		},

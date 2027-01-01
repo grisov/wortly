@@ -80,7 +80,8 @@
 			],
 			"example": {
 				"de": "Wir essen in der Küche.",
-				"uk": "Ми їмо на кухні."
+				"uk": "Ми їмо на кухні.",
+				"preposition": "in der"
 			}
 		},
 		{
@@ -140,7 +141,8 @@
 			],
 			"example": {
 				"de": "Die Blumen stehen auf dem Balkon.",
-				"uk": "Квіти стоять на балконі."
+				"uk": "Квіти стоять на балконі.",
+				"preposition": "auf dem"
 			}
 		},
 		{
@@ -208,7 +210,11 @@
 			],
 			"example": {
 				"de": "Das Buch liegt auf dem Tisch.",
-				"uk": "Книжка лежить на столі."
+				"uk": "Книжка лежить на столі.",
+				"preposition": "auf dem",
+				"prepositionAlso": [
+					"auf einem"
+				]
 			}
 		},
 		{
@@ -240,7 +246,12 @@
 			],
 			"example": {
 				"de": "Ich gehe ins Bett.",
-				"uk": "Я йду спати."
+				"uk": "Я йду спати.",
+				"preposition": "ins",
+				"prepositionAlso": [
+					"in das",
+					"zu"
+				]
 			}
 		},
 		{
@@ -256,7 +267,12 @@
 			],
 			"example": {
 				"de": "Die Jacke hängt im Schrank.",
-				"uk": "Куртка висить у шафі."
+				"uk": "Куртка висить у шафі.",
+				"preposition": "im",
+				"prepositionAlso": [
+					"in dem",
+					"in einem"
+				]
 			}
 		},
 		{
@@ -297,7 +313,11 @@
 			],
 			"example": {
 				"de": "Die Milch ist im Kühlschrank.",
-				"uk": "Молоко в холодильнику."
+				"uk": "Молоко в холодильнику.",
+				"preposition": "im",
+				"prepositionAlso": [
+					"in dem"
+				]
 			}
 		},
 		{

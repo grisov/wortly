@@ -87,10 +87,13 @@ class Word:
 		default_factory=dict[str, tuple[tuple[str, ...], ...]],
 		hash=False,
 	)
-	# A sentence "de", its "translation" and "form": how the word is written in the sentence, if not as de
+	# A sentence "de", its "translation" and "form": how the word is written in the sentence, if not as de.
+	# "preposition" is the one to be learned with the sentence, together with its article if there is one: "auf dem"
 	example: Mapping[str, str] = field(default_factory=dict[str, str], hash=False)
 	# Other words that fit into the gap in the sentence and have the same meaning there, in the form it needs
 	exampleAlso: tuple[str, ...] = ()
+	# Other prepositions, or the same with another article, that fit instead of "preposition" in the example
+	prepositionAlso: tuple[str, ...] = ()
 	# The same sentence with other right orders of its words, the first word is the same
 	exampleOrders: tuple[str, ...] = ()
 
@@ -200,8 +203,9 @@ def _parseExample(data: object, where: str) -> dict[str, str]:
 	where = f"{where}: 'example'"
 	example = _getDict(data, where)
 	result = {"de": _getText(example, "de", where), "translation": _getText(example, BASE_LANGUAGE, where)}
-	if "form" in example:
-		result["form"] = _getText(example, "form", where)
+	for key in ("form", "preposition"):
+		if key in example:
+			result[key] = _getText(example, key, where)
 	return result
 
 
@@ -257,6 +261,7 @@ def parseWord(data: object, where: str) -> Word:
 		conjugation=_parseConjugation(item["conjugation"], where) if "conjugation" in item else {},
 		example=_parseExample(item["example"], where) if "example" in item else {},
 		exampleAlso=_getExampleTexts(item, "also", where),
+		prepositionAlso=_getExampleTexts(item, "prepositionAlso", where),
 		exampleOrders=_getExampleTexts(item, "orders", where),
 	)
 

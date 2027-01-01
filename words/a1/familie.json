@@ -91,7 +91,8 @@
 			"hint": "мати й тато, лише множина",
 			"example": {
 				"de": "Meine Eltern leben in Berlin.",
-				"uk": "Мої батьки живуть у Берліні."
+				"uk": "Мої батьки живуть у Берліні.",
+				"preposition": "in"
 			}
 		},
 		{
@@ -277,7 +278,8 @@
 			],
 			"example": {
 				"de": "Meine Tante kommt am Sonntag.",
-				"uk": "Моя тітка приїде в неділю."
+				"uk": "Моя тітка приїде в неділю.",
+				"preposition": "am"
 			}
 		},
 		{
@@ -352,7 +354,8 @@
 			],
 			"example": {
 				"de": "Die Hochzeit ist im Mai.",
-				"uk": "Весілля в травні."
+				"uk": "Весілля в травні.",
+				"preposition": "im"
 			}
 		},
 		{
@@ -638,7 +641,14 @@
 			"hint": "лише множина",
 			"example": {
 				"de": "Die Großeltern leben im Dorf.",
-				"uk": "Бабуся й дідусь живуть у селі."
+				"uk": "Бабуся й дідусь живуть у селі.",
+				"preposition": "im",
+				"prepositionAlso": [
+					"in dem",
+					"in einem",
+					"auf dem",
+					"auf einem"
+				]
 			}
 		}
 	]

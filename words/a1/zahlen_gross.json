@@ -31,7 +31,8 @@
 			"number": "15",
 			"example": {
 				"de": "Der Bus fährt in fünfzehn Minuten.",
-				"uk": "Автобус відправляється за п’ятнадцять хвилин."
+				"uk": "Автобус відправляється за п’ятнадцять хвилин.",
+				"preposition": "in"
 			}
 		},
 		{
@@ -151,7 +152,13 @@
 			"number": "47",
 			"example": {
 				"de": "Der Bus Nummer siebenundvierzig fährt zum Bahnhof.",
-				"uk": "Автобус номер сорок сім їде до вокзалу."
+				"uk": "Автобус номер сорок сім їде до вокзалу.",
+				"preposition": "zum",
+				"prepositionAlso": [
+					"zu dem",
+					"bis zum",
+					"bis zu dem"
+				]
 			}
 		},
 		{
@@ -164,7 +171,11 @@
 			"number": "74",
 			"example": {
 				"de": "Die Lektion beginnt auf Seite vierundsiebzig.",
-				"uk": "Урок починається на сторінці сімдесят чотири."
+				"uk": "Урок починається на сторінці сімдесят чотири.",
+				"preposition": "auf",
+				"prepositionAlso": [
+					"auf der"
+				]
 			}
 		},
 		{
@@ -190,7 +201,8 @@
 			"number": "65",
 			"example": {
 				"de": "Viele Menschen arbeiten bis fünfundsechzig.",
-				"uk": "Багато людей працюють до шістдесяти п’яти років."
+				"uk": "Багато людей працюють до шістдесяти п’яти років.",
+				"preposition": "bis"
 			}
 		},
 		{

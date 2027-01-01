@@ -161,7 +161,8 @@
 			],
 			"example": {
 				"de": "Was sind Sie von Beruf?",
-				"uk": "Хто ви за професією?"
+				"uk": "Хто ви за професією?",
+				"preposition": "von"
 			}
 		},
 		{
@@ -219,7 +220,8 @@
 			],
 			"example": {
 				"de": "Meine Freundin wohnt in Wien.",
-				"uk": "Моя подруга живе у Відні."
+				"uk": "Моя подруга живе у Відні.",
+				"preposition": "in"
 			}
 		},
 		{
@@ -252,7 +254,13 @@
 			],
 			"example": {
 				"de": "Danke für die Antwort.",
-				"uk": "Дякую за відповідь."
+				"uk": "Дякую за відповідь.",
+				"preposition": "für die",
+				"prepositionAlso": [
+					"für deine",
+					"für Ihre",
+					"für eure"
+				]
 			}
 		},
 		{
@@ -392,7 +400,8 @@
 				"form": "komme",
 				"also": [
 					"bin"
-				]
+				],
+				"preposition": "aus der"
 			}
 		},
 		{

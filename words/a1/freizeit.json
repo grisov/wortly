@@ -115,7 +115,11 @@
 			],
 			"example": {
 				"de": "Wir gehen ins Kino.",
-				"uk": "Ми йдемо в кіно."
+				"uk": "Ми йдемо в кіно.",
+				"preposition": "ins",
+				"prepositionAlso": [
+					"in das"
+				]
 			}
 		},
 		{
@@ -197,7 +201,12 @@
 			],
 			"example": {
 				"de": "Die Kinder spielen im Garten.",
-				"uk": "Діти граються в саду."
+				"uk": "Діти граються в саду.",
+				"preposition": "im",
+				"prepositionAlso": [
+					"in dem",
+					"in einem"
+				]
 			}
 		},
 		{
@@ -273,7 +282,13 @@
 			],
 			"example": {
 				"de": "Danke für die Einladung!",
-				"uk": "Дякую за запрошення!"
+				"uk": "Дякую за запрошення!",
+				"preposition": "für die",
+				"prepositionAlso": [
+					"für deine",
+					"für Ihre",
+					"für eure"
+				]
 			}
 		},
 		{
@@ -464,7 +479,12 @@
 			"example": {
 				"de": "Sie singt im Chor.",
 				"uk": "Вона співає в хорі.",
-				"form": "singt"
+				"form": "singt",
+				"preposition": "im",
+				"prepositionAlso": [
+					"in dem",
+					"in einem"
+				]
 			}
 		},
 		{

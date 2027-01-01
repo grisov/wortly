@@ -119,7 +119,8 @@
 			"hint": "їжа",
 			"example": {
 				"de": "Das Mittagessen ist um eins.",
-				"uk": "Обід о першій."
+				"uk": "Обід о першій.",
+				"preposition": "um"
 			}
 		},
 		{

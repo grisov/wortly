@@ -75,7 +75,8 @@
 			"example": {
 				"de": "Ich bleibe zu Hause.",
 				"uk": "Я залишаюся вдома.",
-				"form": "bleibe"
+				"form": "bleibe",
+				"preposition": "zu"
 			}
 		},
 		{
@@ -609,7 +610,13 @@
 			"example": {
 				"de": "Er greift nach dem Glas.",
 				"uk": "Він тягнеться до склянки.",
-				"form": "greift"
+				"form": "greift",
+				"preposition": "nach dem",
+				"prepositionAlso": [
+					"nach einem",
+					"zum",
+					"zu dem"
+				]
 			}
 		},
 		{
@@ -875,7 +882,8 @@
 			},
 			"example": {
 				"de": "Wir schließen um acht.",
-				"uk": "Ми зачиняємося о восьмій."
+				"uk": "Ми зачиняємося о восьмій.",
+				"preposition": "um"
 			}
 		},
 		{

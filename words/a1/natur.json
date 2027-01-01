@@ -21,7 +21,8 @@
 			],
 			"example": {
 				"de": "Wir sind gern in der Natur.",
-				"uk": "Ми любимо бувати на природі."
+				"uk": "Ми любимо бувати на природі.",
+				"preposition": "in der"
 			}
 		},
 		{
@@ -56,7 +57,13 @@
 			],
 			"example": {
 				"de": "Unser Hund läuft im Park.",
-				"uk": "Наш собака бігає в парку."
+				"uk": "Наш собака бігає в парку.",
+				"preposition": "im",
+				"prepositionAlso": [
+					"in dem",
+					"in einem",
+					"durch den"
+				]
 			}
 		},
 		{
@@ -95,7 +102,12 @@
 			],
 			"example": {
 				"de": "Der Vogel singt im Garten.",
-				"uk": "Птах співає в саду."
+				"uk": "Птах співає в саду.",
+				"preposition": "im",
+				"prepositionAlso": [
+					"in dem",
+					"in einem"
+				]
 			}
 		},
 		{
@@ -179,6 +191,12 @@
 				"form": "Blumen",
 				"orders": [
 					"Sie kauft für ihre Mutter Blumen."
+				],
+				"preposition": "für ihre",
+				"prepositionAlso": [
+					"für die",
+					"für meine",
+					"für unsere"
 				]
 			}
 		},
@@ -265,7 +283,12 @@
 			],
 			"example": {
 				"de": "Wir schwimmen gern im See.",
-				"uk": "Ми любимо плавати в озері."
+				"uk": "Ми любимо плавати в озері.",
+				"preposition": "im",
+				"prepositionAlso": [
+					"in dem",
+					"in einem"
+				]
 			}
 		},
 		{
@@ -289,7 +312,12 @@
 			],
 			"example": {
 				"de": "Im Sommer fahren wir ans Meer.",
-				"uk": "Улітку ми їдемо на море."
+				"uk": "Улітку ми їдемо на море.",
+				"preposition": "ans",
+				"prepositionAlso": [
+					"an das",
+					"zum"
+				]
 			}
 		},
 		{
@@ -343,7 +371,8 @@
 				"uk": "Я не бачу на небі жодної зірки.",
 				"orders": [
 					"Ich sehe am Himmel keinen Stern."
-				]
+				],
+				"preposition": "am"
 			}
 		},
 		{
@@ -376,7 +405,14 @@
 			],
 			"example": {
 				"de": "Meine Großeltern leben in einem Dorf.",
-				"uk": "Мої бабуся й дідусь живуть у селі."
+				"uk": "Мої бабуся й дідусь живуть у селі.",
+				"preposition": "in einem",
+				"prepositionAlso": [
+					"im",
+					"in dem",
+					"auf einem",
+					"auf dem"
+				]
 			}
 		},
 		{

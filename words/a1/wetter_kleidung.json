@@ -347,7 +347,8 @@
 			"example": {
 				"de": "Es regnet seit gestern.",
 				"uk": "Дощ іде від учора.",
-				"form": "regnet"
+				"form": "regnet",
+				"preposition": "seit"
 			}
 		},
 		{

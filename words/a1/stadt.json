@@ -57,7 +57,11 @@
 			],
 			"example": {
 				"de": "Der Platz ist im Zentrum.",
-				"uk": "Площа в центрі."
+				"uk": "Площа в центрі.",
+				"preposition": "im",
+				"prepositionAlso": [
+					"in dem"
+				]
 			}
 		},
 		{
@@ -73,7 +77,8 @@
 			],
 			"example": {
 				"de": "Gehen Sie über die Brücke.",
-				"uk": "Ідіть через міст."
+				"uk": "Ідіть через міст.",
+				"preposition": "über die"
 			}
 		},
 		{
@@ -124,7 +129,11 @@
 			"hint": "місце, де сходяться дві вулиці",
 			"example": {
 				"de": "Die Bank ist an der Ecke.",
-				"uk": "Банк на розі."
+				"uk": "Банк на розі.",
+				"preposition": "an der",
+				"prepositionAlso": [
+					"an einer"
+				]
 			}
 		},
 		{
@@ -160,7 +169,15 @@
 			],
 			"example": {
 				"de": "Wie komme ich ins Zentrum?",
-				"uk": "Як дістатися до центру?"
+				"uk": "Як дістатися до центру?",
+				"preposition": "ins",
+				"prepositionAlso": [
+					"in das",
+					"zum",
+					"zu dem",
+					"bis zum",
+					"bis ins"
+				]
 			}
 		},
 		{
@@ -213,7 +230,11 @@
 			],
 			"example": {
 				"de": "Wir gehen in den Park.",
-				"uk": "Ми йдемо в парк."
+				"uk": "Ми йдемо в парк.",
+				"preposition": "in den",
+				"prepositionAlso": [
+					"in einen"
+				]
 			}
 		},
 		{
@@ -373,7 +394,8 @@
 				"form": "gehe",
 				"also": [
 					"laufe"
-				]
+				],
+				"preposition": "nach"
 			}
 		},
 		{
@@ -515,7 +537,8 @@
 			],
 			"example": {
 				"de": "Gehen Sie nach links.",
-				"uk": "Ідіть ліворуч."
+				"uk": "Ідіть ліворуч.",
+				"preposition": "nach"
 			}
 		},
 		{

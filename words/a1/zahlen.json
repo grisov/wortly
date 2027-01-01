@@ -204,7 +204,8 @@
 			],
 			"example": {
 				"de": "Der Bus kommt in zehn Minuten.",
-				"uk": "Автобус приїде за десять хвилин."
+				"uk": "Автобус приїде за десять хвилин.",
+				"preposition": "in"
 			},
 			"number": "10"
 		},

@@ -126,7 +126,13 @@
 			],
 			"example": {
 				"de": "Schreib das ins Heft.",
-				"uk": "Запиши це в зошит."
+				"uk": "Запиши це в зошит.",
+				"preposition": "ins",
+				"prepositionAlso": [
+					"in das",
+					"in ein",
+					"in dein"
+				]
 			}
 		},
 		{

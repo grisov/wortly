@@ -374,11 +374,13 @@ class WindowManager:
 			# Translators: Advice after a message that the word set does not suit the exercise
 			advice = _("For this exercise choose another word set, for example “{wordSet}”.")
 			text += " " + advice.format(wordSet=getSetTitle(bestSet))
-		# The most special exercise, i.e. with the fewest words, e.g. about verbs for a set of verbs
+		# The most special exercise, i.e. with the fewest words, e.g. about verbs for a set of verbs,
+		# but not one for which only a few words of this set are suitable
 		special = min(
 			(item for item in EXERCISES if item.getWords(wordSet.words)),
 			key=lambda item: (
 				item.isSideline,
+				len(item.getWords(wordSet.words)) * 2 < len(wordSet.words),
 				sum(len(item.getWords(other.words)) for other in self._wordSets),
 			),
 		)

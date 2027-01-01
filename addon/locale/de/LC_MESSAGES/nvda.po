@@ -542,8 +542,8 @@ msgstr "Verbleibende Fragen: {remaining}. Richtig: {right}. Fehler: {mistakes}."
 
 #. Brief changelog for this version
 #. Translators: what's new content for the add-on version to be shown in the add-on store
-msgid "A new exercise: numbers, times and prices by ear, typed in digits. Three new word sets of level A1: larger numbers and years, the time of day, prices."
-msgstr "Eine neue Übung: Zahlen, Uhrzeiten und Preise nach Gehör, Eingabe in Ziffern. Drei neue Lernsets der Stufe A1: größere Zahlen und Jahre, Uhrzeit, Preise."
+msgid "Two new exercises: numbers, times and prices by ear, typed in digits, and the preposition in a sentence. Three new word sets of level A1: larger numbers and years, the time of day, prices."
+msgstr "Zwei neue Übungen: Zahlen, Uhrzeiten und Preise nach Gehör mit Eingabe in Ziffern und die Präposition im Satz. Drei neue Lernsets der Stufe A1: größere Zahlen und Jahre, Uhrzeit, Preise."
 
 #. Translators: The button that shows the words of the chosen set
 msgid "&Get to know the words"
@@ -1227,3 +1227,18 @@ msgstr "Hören Sie zu und geben Sie es in Ziffern ein."
 
 msgid "There is no example for this word."
 msgstr "Für dieses Wort gibt es kein Beispiel."
+
+msgid "Preposition in a sentence"
+msgstr "Präposition im Satz"
+
+msgid "Preposition"
+msgstr "Präposition"
+
+msgid "&Answer, the preposition and its article:"
+msgstr "&Antwort, die Präposition und ihr Artikel:"
+
+msgid "Type the right &answer, the missing preposition:"
+msgstr "Geben Sie die richtige &Antwort ein, die fehlende Präposition:"
+
+msgid "The exercise “{exercise}” needs sentences with prepositions, but the word set “{wordSet}” has none."
+msgstr "Für die Übung „{exercise}“ werden Sätze mit Präpositionen gebraucht, aber das Lernset „{wordSet}“ hat keine."

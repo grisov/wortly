@@ -66,7 +66,8 @@
 			],
 			"example": {
 				"de": "Gute Nacht und bis morgen!",
-				"uk": "На добраніч і до завтра!"
+				"uk": "На добраніч і до завтра!",
+				"preposition": "bis"
 			}
 		},
 		{
@@ -379,6 +380,11 @@
 				"uk": "Вітаю з днем народження!",
 				"also": [
 					"Alles Gute"
+				],
+				"preposition": "zum",
+				"prepositionAlso": [
+					"zu deinem",
+					"zu Ihrem"
 				]
 			}
 		},
@@ -398,6 +404,17 @@
 				"uk": "Успіхів на іспиті!",
 				"also": [
 					"Viel Glück"
+				],
+				"preposition": "bei der",
+				"prepositionAlso": [
+					"in der",
+					"bei deiner",
+					"bei Ihrer",
+					"bei eurer",
+					"für die",
+					"für deine",
+					"für Ihre",
+					"für eure"
 				]
 			}
 		}

@@ -554,8 +554,8 @@ msgstr "Залишилося запитань: {remaining}. Правильно: 
 
 #. Brief changelog for this version
 #. Translators: what's new content for the add-on version to be shown in the add-on store
-msgid "A new exercise: numbers, times and prices by ear, typed in digits. Three new word sets of level A1: larger numbers and years, the time of day, prices."
-msgstr "Нова вправа: числа, час і ціни на слух, відповідь цифрами. Три нові набори слів рівня A1: більші числа та роки, котра година, ціни."
+msgid "Two new exercises: numbers, times and prices by ear, typed in digits, and the preposition in a sentence. Three new word sets of level A1: larger numbers and years, the time of day, prices."
+msgstr "Дві нові вправи: числа, час і ціни на слух з відповіддю цифрами та прийменник у реченні. Три нові набори слів рівня A1: більші числа та роки, котра година, ціни."
 
 #. Translators: The button that shows the words of the chosen set
 msgid "&Get to know the words"
@@ -1252,3 +1252,18 @@ msgstr "Прослухайте і введіть цифрами."
 
 msgid "There is no example for this word."
 msgstr "Для цього слова немає прикладу."
+
+msgid "Preposition in a sentence"
+msgstr "Прийменник у реченні"
+
+msgid "Preposition"
+msgstr "Прийменник"
+
+msgid "&Answer, the preposition and its article:"
+msgstr "&Відповідь, прийменник і його артикль:"
+
+msgid "Type the right &answer, the missing preposition:"
+msgstr "Введіть правильну &відповідь, пропущений прийменник:"
+
+msgid "The exercise “{exercise}” needs sentences with prepositions, but the word set “{wordSet}” has none."
+msgstr "Для вправи «{exercise}» потрібні речення з прийменниками, але в наборі «{wordSet}» їх немає."

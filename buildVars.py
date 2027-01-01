@@ -25,7 +25,7 @@ addon_info = AddonInfo(
 	addon_version="0.6.0",
 	# Brief changelog for this version
 	# Translators: what's new content for the add-on version to be shown in the add-on store
-	addon_changelog=_("""A new exercise: numbers, times and prices by ear, typed in digits. Three new word sets of level A1: larger numbers and years, the time of day, prices."""),
+	addon_changelog=_("""Two new exercises: numbers, times and prices by ear, typed in digits, and the preposition in a sentence. Three new word sets of level A1: larger numbers and years, the time of day, prices."""),
 	# Author(s)
 	addon_author="Oleksandr Gryshchenko <grisov.nvaccess@mailgw.com>",
 	# URL for the add-on documentation support

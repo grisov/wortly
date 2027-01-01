@@ -612,7 +612,8 @@
 				"uk": "Що я можу для вас зробити?",
 				"also": [
 					"machen"
-				]
+				],
+				"preposition": "für"
 			}
 		},
 		{
@@ -745,7 +746,8 @@
 			"example": {
 				"de": "Ich denke an dich.",
 				"uk": "Я думаю про тебе.",
-				"form": "denke"
+				"form": "denke",
+				"preposition": "an"
 			}
 		},
 		{
@@ -1003,6 +1005,14 @@
 				"form": "rennt",
 				"also": [
 					"läuft"
+				],
+				"preposition": "zur",
+				"prepositionAlso": [
+					"zu der",
+					"zu einer",
+					"bis zur",
+					"bis zu der",
+					"an die"
 				]
 			}
 		},
@@ -1280,7 +1290,8 @@
 				"form": "will",
 				"also": [
 					"möchte"
-				]
+				],
+				"preposition": "nach"
 			}
 		},
 		{

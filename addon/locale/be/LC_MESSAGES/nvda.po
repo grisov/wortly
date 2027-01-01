@@ -1212,8 +1212,8 @@ msgstr "Вывучайце нямецкія словы з дапамогай к�
 
 #. Brief changelog for this version
 #. Translators: what's new content for the add-on version to be shown in the add-on store
-msgid "A new exercise: numbers, times and prices by ear, typed in digits. Three new word sets of level A1: larger numbers and years, the time of day, prices."
-msgstr "Новае практыкаванне: лікі, час і цэны на слых, адказ лічбамі. Тры новыя наборы слоў узроўню A1: большыя лікі і гады, каторая гадзіна, цэны."
+msgid "Two new exercises: numbers, times and prices by ear, typed in digits, and the preposition in a sentence. Three new word sets of level A1: larger numbers and years, the time of day, prices."
+msgstr "Два новыя практыкаванні: лікі, час і цэны на слых з адказам лічбамі і прыназоўнік у сказе. Тры новыя наборы слоў узроўню A1: большыя лікі і гады, каторая гадзіна, цэны."
 
 msgid "Numbers, times and prices, by ear"
 msgstr "Лікі, час і цэны, на слых"
@@ -1232,3 +1232,18 @@ msgstr "Праслухайце і ўвядзіце лічбамі."
 
 msgid "There is no example for this word."
 msgstr "Для гэтага слова няма прыкладу."
+
+msgid "Preposition in a sentence"
+msgstr "Прыназоўнік у сказе"
+
+msgid "Preposition"
+msgstr "Прыназоўнік"
+
+msgid "&Answer, the preposition and its article:"
+msgstr "&Адказ, прыназоўнік і яго артыкль:"
+
+msgid "Type the right &answer, the missing preposition:"
+msgstr "Увядзіце правільны &адказ, прапушчаны прыназоўнік:"
+
+msgid "The exercise “{exercise}” needs sentences with prepositions, but the word set “{wordSet}” has none."
+msgstr "Для практыкавання «{exercise}» патрэбны сказы з прыназоўнікамі, але ў наборы «{wordSet}» іх няма."

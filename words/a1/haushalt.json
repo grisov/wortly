@@ -63,7 +63,8 @@
 			],
 			"example": {
 				"de": "Die Suppe steht auf dem Herd.",
-				"uk": "Суп стоїть на плиті."
+				"uk": "Суп стоїть на плиті.",
+				"preposition": "auf dem"
 			}
 		},
 		{
@@ -94,6 +95,10 @@
 				"uk": "Пиріг ще в духовці.",
 				"also": [
 					"Ofen"
+				],
+				"preposition": "im",
+				"prepositionAlso": [
+					"in dem"
 				]
 			}
 		},
@@ -297,6 +302,11 @@
 				"uk": "Книжка лежить на підлозі.",
 				"also": [
 					"Fußboden"
+				],
+				"preposition": "auf dem",
+				"prepositionAlso": [
+					"am",
+					"an dem"
 				]
 			}
 		},
@@ -313,7 +323,11 @@
 			],
 			"example": {
 				"de": "Der Kalender hängt an der Wand.",
-				"uk": "Календар висить на стіні."
+				"uk": "Календар висить на стіні.",
+				"preposition": "an der",
+				"prepositionAlso": [
+					"an einer"
+				]
 			}
 		},
 		{
@@ -341,7 +355,11 @@
 			],
 			"example": {
 				"de": "Die Katze schläft auf dem Sofa.",
-				"uk": "Кішка спить на дивані."
+				"uk": "Кішка спить на дивані.",
+				"preposition": "auf dem",
+				"prepositionAlso": [
+					"auf einem"
+				]
 			}
 		},
 		{
@@ -357,7 +375,12 @@
 			],
 			"example": {
 				"de": "Der Teppich im Schlafzimmer ist neu.",
-				"uk": "Килим у спальні новий."
+				"uk": "Килим у спальні новий.",
+				"preposition": "im",
+				"prepositionAlso": [
+					"in dem",
+					"in meinem"
+				]
 			}
 		},
 		{

@@ -163,7 +163,12 @@
 			],
 			"example": {
 				"de": "Er liegt im Krankenhaus.",
-				"uk": "Він лежить у лікарні."
+				"uk": "Він лежить у лікарні.",
+				"preposition": "im",
+				"prepositionAlso": [
+					"in dem",
+					"in einem"
+				]
 			}
 		},
 		{
@@ -227,7 +232,11 @@
 			"hint": "однина",
 			"example": {
 				"de": "Dieses Medikament hilft gegen Schmerzen.",
-				"uk": "Ці ліки допомагають від болю."
+				"uk": "Ці ліки допомагають від болю.",
+				"preposition": "gegen",
+				"prepositionAlso": [
+					"bei"
+				]
 			}
 		},
 		{
@@ -255,7 +264,8 @@
 				"uk": "Приймайте одну таблетку ввечері.",
 				"orders": [
 					"Nehmen Sie eine Tablette am Abend."
-				]
+				],
+				"preposition": "am"
 			}
 		},
 		{

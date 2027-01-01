@@ -79,7 +79,8 @@
 				"form": "machst",
 				"also": [
 					"tust"
-				]
+				],
+				"preposition": "am"
 			}
 		},
 		{
@@ -215,6 +216,10 @@
 				"form": "erzählt",
 				"orders": [
 					"Er erzählt von seiner Reise gern."
+				],
+				"preposition": "von seiner",
+				"prepositionAlso": [
+					"über seine"
 				]
 			}
 		},
@@ -342,7 +347,11 @@
 			"example": {
 				"de": "Ich lege das Buch auf den Tisch.",
 				"uk": "Я кладу книжку на стіл.",
-				"form": "lege"
+				"form": "lege",
+				"preposition": "auf den",
+				"prepositionAlso": [
+					"auf einen"
+				]
 			}
 		},
 		{
@@ -409,6 +418,10 @@
 				"form": "Stell",
 				"also": [
 					"Stelle"
+				],
+				"preposition": "auf den",
+				"prepositionAlso": [
+					"auf einen"
 				]
 			}
 		},
@@ -627,7 +640,8 @@
 				"uk": "Мої батьки живуть у Києві.",
 				"also": [
 					"wohnen"
-				]
+				],
+				"preposition": "in"
 			}
 		},
 		{

@@ -97,7 +97,11 @@
 			],
 			"example": {
 				"de": "Der Chef ist im Büro.",
-				"uk": "Начальник в офісі."
+				"uk": "Начальник в офісі.",
+				"preposition": "im",
+				"prepositionAlso": [
+					"in dem"
+				]
 			}
 		},
 		{
@@ -144,7 +148,12 @@
 			],
 			"example": {
 				"de": "Ich arbeite im Büro.",
-				"uk": "Я працюю в офісі."
+				"uk": "Я працюю в офісі.",
+				"preposition": "im",
+				"prepositionAlso": [
+					"in dem",
+					"in einem"
+				]
 			}
 		},
 		{
@@ -170,7 +179,11 @@
 			],
 			"example": {
 				"de": "Das Gehalt kommt am Monatsende.",
-				"uk": "Зарплата приходить наприкінці місяця."
+				"uk": "Зарплата приходить наприкінці місяця.",
+				"preposition": "am",
+				"prepositionAlso": [
+					"zum"
+				]
 			}
 		},
 		{
@@ -667,7 +680,8 @@
 			],
 			"example": {
 				"de": "Er ist seit Mai arbeitslos.",
-				"uk": "Він безробітний із травня."
+				"uk": "Він безробітний із травня.",
+				"preposition": "seit"
 			}
 		},
 		{

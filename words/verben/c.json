@@ -68,7 +68,8 @@
 			"example": {
 				"de": "Er fährt nach Hause.",
 				"uk": "Він їде додому.",
-				"form": "fährt"
+				"form": "fährt",
+				"preposition": "nach"
 			}
 		},
 		{
@@ -586,7 +587,12 @@
 			"example": {
 				"de": "Das Glas fällt vom Tisch.",
 				"uk": "Склянка падає зі столу.",
-				"form": "fällt"
+				"form": "fällt",
+				"preposition": "vom",
+				"prepositionAlso": [
+					"von dem",
+					"von einem"
+				]
 			}
 		},
 		{
