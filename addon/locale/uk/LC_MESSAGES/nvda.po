@@ -554,8 +554,8 @@ msgstr "Залишилося запитань: {remaining}. Правильно: 
 
 #. Brief changelog for this version
 #. Translators: what's new content for the add-on version to be shown in the add-on store
-msgid "Two new exercises: numbers, times and prices by ear, typed in digits, and the preposition in a sentence. Three new word sets of level A1: larger numbers and years, the time of day, prices."
-msgstr "Дві нові вправи: числа, час і ціни на слух з відповіддю цифрами та прийменник у реченні. Три нові набори слів рівня A1: більші числа та роки, котра година, ціни."
+msgid "Two new exercises: numbers, times and prices by ear, typed in digits, and the preposition in a sentence. Three new word sets of level A1: larger numbers and years, the time of day, prices. Your own word sets in text files. The progress can be moved to another computer."
+msgstr "Дві нові вправи: числа, час і ціни на слух з відповіддю цифрами та прийменник у реченні. Три нові набори слів рівня A1: більші числа та роки, котра година, ціни. Власні набори слів у текстових файлах. Прогрес можна перенести на інший комп’ютер."
 
 #. Translators: The button that shows the words of the chosen set
 msgid "&Get to know the words"
