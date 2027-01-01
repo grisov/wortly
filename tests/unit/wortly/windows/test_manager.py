@@ -110,7 +110,7 @@ class TestWindows(WindowTestCase):
 		self.manager.open()
 		dialog = self.window
 		self.assertEqual(
-			[type(control).__name__ for control in controls(dialog)], ["Button", "Choice", "Choice", *["Button"] * 4],
+			[type(control).__name__ for control in controls(dialog)], ["Button", "Choice", "Choice", *["Button"] * 5],
 		)
 		self.assertEqual(dialog.exerciseChoice.GetCount(), len(exercises.EXERCISES))
 		# A focused button is the default one itself, Start is pressed with Enter in the lists
@@ -122,6 +122,34 @@ class TestWindows(WindowTestCase):
 		dialog.Close()
 		self.manager.open()
 		self.assertEqual(len(self.shown), 2)
+
+	def test_own_word_sets(self):
+		startfile = self.enterContext(patch.object(windows.ownsets.os, "startfile", create=True))
+		folder = self.folder / "sets"
+		self.manager.open()
+		self.click(self.window.ownSetsButton)
+		startfile.assert_called_once_with(folder)
+		instructions = folder / "How to make a word set.txt"
+		self.assertTrue(all(line.startswith("#") for line in instructions.read_text(encoding="utf-8-sig").splitlines()))
+		instructions.write_text("# changed by the user", encoding="utf-8")
+		self.click(self.window.ownSetsButton)
+		self.assertEqual(instructions.read_text(encoding="utf-8"), "# changed by the user")
+		self.window.Close()
+		(folder / "Сад.txt").write_text("der Garten, die Gärten = сад\nBaum\n" + "x\n" * 7, encoding="utf-8")
+		options.update(wordSet="own/Сад", newWords=5)
+		self.manager.open()
+		[message] = dialogs
+		self.assertIn("Сад, line 2: there is no = between the German word and its translation.", message)
+		self.assertIn("And 3 more lines.", message)
+		self.assertEqual(self.window.wordSetChoice.GetStringSelection(), "Сад, own, 1 word")
+		self.click(self.window.dailyButton)
+		self.assertEqual(self.window._trainer._session.question.word.full, "der Garten")
+		self.window.Close()
+		self.manager.open()
+		self.assertEqual(len(dialogs), 1)
+		with patch.object(windows.ownsets.os, "startfile", side_effect=OSError, create=True):
+			self.click(self.window.ownSetsButton)
+		self.assertEqual(dialogs[-1], "The folder of your word sets could not be opened.")
 
 	def test_the_last_choice_is_remembered(self):
 		self.manager.open()

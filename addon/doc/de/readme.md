@@ -142,6 +142,27 @@ Die Wörter der Stufe A1 sind nach Situationen geordnet, nicht nach Kategorien: 
 * Stufe A1: sich kennenlernen, die Familie, die Wohnung, Einkaufen, im Restaurant, in der Stadt, Verkehr und Reisen, Uhrzeit und Tagesablauf, Arbeit, Lernen, Wetter und Kleidung, Freizeit, auf dem Amt und in der Bank, Telefon und Computer, beim Arzt, Höflichkeit, Fragewörter und kleine Wörter, Zahlen, größere Zahlen und Jahre, Uhrzeit, Preise, Wochentage und Feste, Monate und Jahreszeiten, Körper und Gesundheit, Lebensmittel und Küche, Haushalt, Menschen und Gefühle, Dinge beschreiben, tägliche Aktivitäten, Natur und Tiere.
 * Unregelmäßige Verben, Stufen A1-A2: Präteritum mit a; ei - ie und ie - o; a - u und a - ie; die wichtigsten und besondere.
 
+## Eigene Lernsets
+Sie können selbst Wörter hinzufügen, zum Beispiel aus Ihrem Lehrbuch. Der Schalter „Meine Lernsets“ im Startfenster öffnet den Ordner `sets` im Ordner der Erweiterung; eine Datei darin erklärt, wie man ein Lernset schreibt. Jede Textdatei ist ein Lernset, und der Name der Datei ist sein Name in der Liste. Ihre Lernsets stehen am Ende der Liste.
+
+Schreiben Sie jedes Wort in eine eigene Zeile: das deutsche Wort, das Zeichen `=` und die Übersetzung. Zum Beispiel:
+
+```
+der Garten, die Gärten = сад; садок
+> Der Garten ist groß. = Сад великий.
+das Schloss, die Schlösser = замок (на дверях)
+schnell = швидко; швидкий
+```
+
+* Substantive schreibt man mit dem Artikel und nach einem Komma den Plural, wenn Sie ihn lernen möchten.
+* Mehrere Übersetzungen trennt man mit einem Semikolon: Alle sind richtige Antworten, gefragt wird nach der ersten. Eine Erläuterung in Klammern nach der ersten wird mit der Frage gesprochen.
+* In der nächsten Zeile kann ein Beispielsatz mit seiner Übersetzung stehen, er beginnt mit dem Zeichen `>`. Er wird für die Übungen mit Sätzen gebraucht.
+* Zeilen, die mit `#` beginnen, sind Kommentare.
+
+Schließen Sie nach dem Speichern der Datei das Fenster von Wortly und öffnen Sie es wieder. Wenn eine Zeile einen Fehler hat, nennt die Erweiterung die Datei, die Zeile und den Fehler und verwendet die übrigen Zeilen. Ihre Wörter werden im heutigen Training mit allen anderen wiederholt und von der deutschen Stimme von Windows gesprochen, da es für sie keine Aufnahmen gibt. Die Übungen zu Verbformen, Zahlen und Präpositionen funktionieren mit ihnen nicht.
+
+Der Lernfortschritt gehört zum Namen der Datei und zum deutschen Wort: Wenn Sie die Datei umbenennen, werden ihre Wörter wieder neu. Der exportierte Lernfortschritt enthält diese Dateien nicht, kopieren Sie deshalb auch den Ordner `sets` auf den anderen Computer.
+
 ## Deutsche Aussprache
 Die Aufnahmen der Wörter gehören nicht zur Erweiterung, sie lädt sie getrennt herunter. Kurz nach dem Start von NVDA nennt ein Fenster ihren Umfang und fragt, ob sie heruntergeladen werden sollen. Es unterbricht nie ein Training.
 

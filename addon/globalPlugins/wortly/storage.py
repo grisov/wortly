@@ -26,6 +26,8 @@ FORMAT = 1
 PROGRESS_FILE = "progress.json"
 ANSWERS_FILE = "answers.json"
 HISTORY_FILE = "history.jsonl"
+# The text files with the word sets made by the user
+OWN_SETS_FOLDER = "sets"
 # The copies of the files, one for each day of training
 BACKUP_FOLDER = "backups"
 BACKUP_COUNT = 7
@@ -392,6 +394,11 @@ class Storage:
 		timed += [(_getTime(line) or 0, line) for line in new]
 		timed.sort(key=lambda item: item[0])
 		self._write(self.historyFile, "".join(f"{line}\n" for _time, line in timed).encode("utf-8"))
+
+	@property
+	def ownSetsFolder(self) -> Path:
+		"""The folder with the word sets made by the user, it may not exist yet."""
+		return self._folder / OWN_SETS_FOLDER
 
 	@property
 	def historyFile(self) -> Path:

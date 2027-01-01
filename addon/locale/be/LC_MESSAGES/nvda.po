@@ -1283,3 +1283,87 @@ msgstr "У файле няма навейшых вынікаў, чым на гэ
 
 msgid "A part of the file could not be read. Maybe it is from a newer version of Wortly."
 msgstr "Частку файла не ўдалося прачытаць. Магчыма, ён створаны ў навейшай версіі Wortly."
+
+msgid "the file can't be read, save it in the encoding UTF-8"
+msgstr "файл не ўдалося прачытаць, захавайце яго ў кадзіроўцы UTF-8"
+
+msgid "there is no = between the German word and its translation"
+msgstr "няма знака = паміж нямецкім словам і перакладам"
+
+msgid "the German word or its translation is missing"
+msgstr "бракуе нямецкага слова або перакладу"
+
+msgid "the line is too long"
+msgstr "радок занадта доўгі"
+
+msgid "after the comma there must be the plural with the article die"
+msgstr "пасля коскі мусіць стаяць множны лік з артыклем die"
+
+msgid "this word is already in the file"
+msgstr "гэтае слова ўжо ёсць у файле"
+
+msgid "an example must follow its word, only one for each word"
+msgstr "прыклад мусіць стаяць пасля свайго слова, толькі адзін для кожнага"
+
+msgid "{file}, line {line}: {flaw}."
+msgstr "{file}, радок {line}: {flaw}."
+
+msgid "{file}: {flaw}."
+msgstr "{file}: {flaw}."
+
+msgid "Your own word sets have mistakes, these lines are skipped:"
+msgstr "У вашых уласных наборах слоў ёсць памылкі, гэтыя радкі прапушчаны:"
+
+msgid "How to make a word set"
+msgstr "Як стварыць набор слоў"
+
+msgid "Each text file in this folder is a word set, the name of the file is its name in the list."
+msgstr "Кожны тэкставы файл у гэтай папцы - гэта набор слоў, назва файла будзе яго назвай у спісе."
+
+msgid "Write each word on its own line: the German word, the sign = and the translation."
+msgstr "Пішыце кожнае слова ў асобным радку: нямецкае слова, знак = і пераклад."
+
+msgid "Nouns are written with the article, and after a comma the plural if you want to learn it."
+msgstr "Назоўнікі пішыце з артыклем, а пасля коскі - множны лік, калі хочаце яго вывучаць."
+
+msgid "Separate several translations by a semicolon. A clarification in brackets is spoken with the question."
+msgstr "Некалькі перакладаў раздзяляйце кропкай з коскай. Удакладненне ў дужках агучваецца разам з пытаннем."
+
+msgid "The next line may be an example sentence, it begins with the sign >."
+msgstr "У наступным радку можа быць сказ-прыклад, ён пачынаецца са знака >."
+
+msgid "Lines that begin with the sign # are comments, as all lines of this file. For example:"
+msgstr "Радкі, якія пачынаюцца са знака #, - гэта каментарыі, як і ўсе радкі гэтага файла. Напрыклад:"
+
+msgid "der Garten, die Gärten = garden"
+msgstr "der Garten, die Gärten = сад"
+
+msgid "> Der Garten ist groß. = The garden is big."
+msgstr "> Der Garten ist groß. = Сад вялікі."
+
+msgid "das Schloss, die Schlösser = lock (on a door)"
+msgstr "das Schloss, die Schlösser = замок (на дзвярах)"
+
+msgid "schnell = fast; quick"
+msgstr "schnell = хутка; хуткі"
+
+msgid "After you save a file, close the window of Wortly and open it again."
+msgstr "Пасля захавання файла закрыйце акно Wortly і адкрыйце яго зноў."
+
+msgid "The folder of your word sets could not be opened."
+msgstr "Не ўдалося адкрыць папку вашых набораў слоў."
+
+msgid "own"
+msgstr "уласны"
+
+msgid "&My word sets"
+msgstr "Ма&е наборы слоў"
+
+msgid "And {count} more line."
+msgid_plural "And {count} more lines."
+msgstr[0] "І яшчэ {count} радок."
+msgstr[1] "І яшчэ {count} радкі."
+msgstr[2] "І яшчэ {count} радкоў."
+
+msgid "the file is too large, divide it into several ones"
+msgstr "файл занадта вялікі, падзяліце яго на некалькі"

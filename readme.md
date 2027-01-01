@@ -142,6 +142,27 @@ The words of level A1 are grouped by situation, not by category: words of one ca
 * Level A1: getting to know each other, the family, the home, shopping, at the restaurant, in the city, transport and travel, time and the daily routine, work, learning, weather and clothes, free time, at an office and a bank, telephone and computer, at the doctor, polite phrases, questions and small words, numbers, larger numbers and years, the time of day, prices, days of the week and holidays, months and seasons, the body and health, food and the kitchen, housework, people and feelings, describing things, everyday activities, nature and animals.
 * Irregular verbs, levels A1-A2: the preterite with a; ei - ie and ie - o; a - u and a - ie; the most important and special ones.
 
+## Your own word sets
+You can add words yourself, for example those of your textbook. The button "My word sets" in the start dialog opens the folder `sets` in the folder of the add-on, with a file that explains how to write them. Each text file is a word set, and the name of the file is its name in the list. The sets made by you stand at the end of the list.
+
+Write each word on its own line: the German word, the sign `=` and the translation. For example:
+
+```
+der Garten, die Gärten = сад; садок
+> Der Garten ist groß. = Сад великий.
+das Schloss, die Schlösser = замок (на дверях)
+schnell = швидко; швидкий
+```
+
+* Nouns are written with the article, and after a comma the plural if you want to learn it.
+* Several translations are separated by a semicolon, all of them are right answers, and the first one is asked. A clarification in brackets after the first one is spoken with the question.
+* The next line may be an example sentence with its translation, it begins with the sign `>`. It is needed for the exercises with sentences.
+* Lines that begin with `#` are comments.
+
+After you save the file, close the window of Wortly and open it again. If a line has a mistake, the add-on tells the file, the line and what is wrong, and uses the other lines. Your words are repeated in today's training with all the others and are spoken by the German voice of Windows, as there are no recordings of them. The exercises about the forms of verbs, numbers and prepositions do not work with them.
+
+The progress belongs to the name of the file and to the German word: if you rename the file, its words become new. An exported progress does not contain the files, so copy the folder `sets` to the other computer too.
+
 ## German pronunciation
 The recordings of the word sets are not a part of the add-on, it downloads them separately. Soon after the start of NVDA a window tells their size and asks whether to download them. It never interrupts a training.
 

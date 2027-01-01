@@ -24,6 +24,7 @@ from ..configuration import (
 )
 from ..learning.daily import DailyPlan
 from ..learning.exercises import EXERCISES, Exercise, Question
+from ..learning.ownsets import Problem, loadOwnSets
 from ..learning.overview import HARD_WORDS_DAYS, Overview, readHistory
 from ..learning.repetition import Progress, countDueQuestions, selectExtraQuestions, selectQuestions
 from ..learning.session import Session
@@ -36,7 +37,7 @@ from ..storage import Storage
 from ..texts.feedback import getLeftCount
 from ..texts.words import getDailyLabel
 from ..translation import _
-from . import transfer
+from . import ownsets, transfer
 from .base import getMainFrame, getSetTitle
 from .start import StartDialog
 from .statistics import StatisticsDialog
@@ -59,6 +60,8 @@ class WindowManager:
 		self._audio: GermanAudio | None = None
 		self._greeting = Greeting(getDataFolder())
 		self._wordSets: Sequence[WordSet] = ()
+		# The mistakes in the word sets of the user that were told last time
+		self._toldProblems: list[Problem] = []
 		self._storage = Storage(getDataFolder())
 		# The voices of the recordings continue to take turns in the next training
 		self._lastVoices: dict[tuple[str, str], RecordingVoice] = {}
@@ -77,7 +80,7 @@ class WindowManager:
 			return False
 		# The profile of NVDA, and the language with it, may have changed
 		loadInterfaceTranslations()
-		wordSets, errors = loadWordSets(WORDS_FOLDER, getTranslationLanguage())
+		wordSets, errors, problems = self._loadWordSets()
 		for error in errors:
 			log.error(error)
 		if not wordSets:
@@ -89,7 +92,21 @@ class WindowManager:
 			return False
 		self._wordSets = wordSets
 		self._tellRestored()
+		# Only once, until the files change
+		if problems and problems != self._toldProblems:
+			ownsets.tellProblems(problems)
+		self._toldProblems = problems
 		return True
+
+	def _loadWordSets(self) -> tuple[list[WordSet], list[str], list[Problem]]:
+		"""Load the bundled word sets and after them those of the user.
+
+		:return: the sets, the errors in the bundled ones and the skipped lines in the files of the user
+		"""
+		language = getTranslationLanguage()
+		wordSets, errors = loadWordSets(WORDS_FOLDER, language)
+		own, problems = loadOwnSets(self._storage.ownSetsFolder, language)
+		return [*wordSets, *own] if wordSets else [], errors, problems
 
 	def _tellRestored(self) -> None:
 		"""Tell if the progress or the answers of the user were lost and are restored from a copy."""
@@ -140,6 +157,7 @@ class WindowManager:
 				self._onStart,
 				self._browse,
 				self._showStatistics,
+				lambda: ownsets.openFolder(self._storage.ownSetsFolder, self._window),
 				self.release,
 			),
 		)
@@ -161,7 +179,7 @@ class WindowManager:
 
 		:return: the number of words to be repeated and of new ones
 		"""
-		wordSets, _errors = loadWordSets(WORDS_FOLDER, getTranslationLanguage())
+		wordSets, _errors, _problems = self._loadWordSets()
 		if not wordSets:
 			return 0, 0
 		plan = DailyPlan.create(self._storage.load(), wordSets, date.today())

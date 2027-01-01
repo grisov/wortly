@@ -5,6 +5,7 @@
 - The exercise "Numbers, times and prices, by ear": a number, a time or a price is played and typed in digits.
 - The exercise "Preposition in a sentence": the preposition with its article is typed, for example "auf dem". It is about 117 sentences of the word sets, and in today's training it comes after the missing word.
 - Three new word sets of level A1, 74 entries: larger numbers and years, the time of day, prices. All of them are translated into Ukrainian and Belarusian.
+- Your own word sets: text files with a word on each line, for example "der Garten, die Gärten = сад; садок". The button "My word sets" in the start dialog opens their folder. If a line has a mistake, the add-on tells where it is.
 - The progress can be moved to another computer in one file: the buttons "Export the progress" and "Import progress" in the statistics. The import keeps the later result of each word, so learning on two computers is possible too.
 
 ### Changed

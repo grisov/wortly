@@ -177,7 +177,7 @@ class DailyPlan:
 		for (setId, wordId, skill), card in progress.cards.items():
 			cards.setdefault((setId, wordId), {})[skill] = card
 		due: list[tuple[date, Question]] = []
-		new: dict[str, tuple[Question, ...]] = {}
+		new: dict[str, list[Question]] = {}
 		postponed: set[str] = set()
 		for same in entries.values():
 			learned = _Learned(same, cards)
@@ -191,10 +191,11 @@ class DailyPlan:
 			else:
 				for entry in same:
 					first, *_others = getPath(entry.word)
-					new[entry.setId] = *new.get(entry.setId, ()), *first.ask(entry.setId, [entry.word])
+					new.setdefault(entry.setId, []).extend(first.ask(entry.setId, [entry.word]))
 		shuffle(due)
 		due.sort(key=lambda item: item[0])
-		return cls(tuple(question for _date, question in due), new, frozenset(postponed))
+		questions = tuple(question for _date, question in due)
+		return cls(questions, {setId: tuple(items) for setId, items in new.items()}, frozenset(postponed))
 
 	def choose(self, setId: str, limit: int, newLimit: int) -> list[Question]:
 		"""Choose the questions of one session.

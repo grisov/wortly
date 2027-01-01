@@ -1278,3 +1278,86 @@ msgstr "Die Datei enthält keine neueren Ergebnisse als dieser Computer."
 
 msgid "A part of the file could not be read. Maybe it is from a newer version of Wortly."
 msgstr "Ein Teil der Datei konnte nicht gelesen werden. Vielleicht stammt sie aus einer neueren Version von Wortly."
+
+msgid "the file can't be read, save it in the encoding UTF-8"
+msgstr "die Datei kann nicht gelesen werden, speichern Sie sie in der Codierung UTF-8"
+
+msgid "there is no = between the German word and its translation"
+msgstr "das Zeichen = zwischen dem deutschen Wort und der Übersetzung fehlt"
+
+msgid "the German word or its translation is missing"
+msgstr "das deutsche Wort oder die Übersetzung fehlt"
+
+msgid "the line is too long"
+msgstr "die Zeile ist zu lang"
+
+msgid "after the comma there must be the plural with the article die"
+msgstr "nach dem Komma muss der Plural mit dem Artikel die stehen"
+
+msgid "this word is already in the file"
+msgstr "dieses Wort steht schon in der Datei"
+
+msgid "an example must follow its word, only one for each word"
+msgstr "ein Beispiel muss nach seinem Wort stehen, nur eines für jedes Wort"
+
+msgid "{file}, line {line}: {flaw}."
+msgstr "{file}, Zeile {line}: {flaw}."
+
+msgid "{file}: {flaw}."
+msgstr "{file}: {flaw}."
+
+msgid "Your own word sets have mistakes, these lines are skipped:"
+msgstr "Ihre eigenen Lernsets enthalten Fehler, diese Zeilen werden übersprungen:"
+
+msgid "How to make a word set"
+msgstr "So erstellen Sie ein Lernset"
+
+msgid "Each text file in this folder is a word set, the name of the file is its name in the list."
+msgstr "Jede Textdatei in diesem Ordner ist ein Lernset, der Name der Datei ist sein Name in der Liste."
+
+msgid "Write each word on its own line: the German word, the sign = and the translation."
+msgstr "Schreiben Sie jedes Wort in eine eigene Zeile: das deutsche Wort, das Zeichen = und die Übersetzung."
+
+msgid "Nouns are written with the article, and after a comma the plural if you want to learn it."
+msgstr "Substantive schreibt man mit dem Artikel und nach einem Komma den Plural, wenn Sie ihn lernen möchten."
+
+msgid "Separate several translations by a semicolon. A clarification in brackets is spoken with the question."
+msgstr "Trennen Sie mehrere Übersetzungen mit einem Semikolon. Eine Erläuterung in Klammern wird mit der Frage gesprochen."
+
+msgid "The next line may be an example sentence, it begins with the sign >."
+msgstr "In der nächsten Zeile kann ein Beispielsatz stehen, er beginnt mit dem Zeichen >."
+
+msgid "Lines that begin with the sign # are comments, as all lines of this file. For example:"
+msgstr "Zeilen, die mit dem Zeichen # beginnen, sind Kommentare, wie alle Zeilen dieser Datei. Zum Beispiel:"
+
+msgid "der Garten, die Gärten = garden"
+msgstr "der Garten, die Gärten = сад"
+
+msgid "> Der Garten ist groß. = The garden is big."
+msgstr "> Der Garten ist groß. = Сад великий."
+
+msgid "das Schloss, die Schlösser = lock (on a door)"
+msgstr "das Schloss, die Schlösser = замок (на дверях)"
+
+msgid "schnell = fast; quick"
+msgstr "schnell = швидко; швидкий"
+
+msgid "After you save a file, close the window of Wortly and open it again."
+msgstr "Schließen Sie nach dem Speichern einer Datei das Fenster von Wortly und öffnen Sie es wieder."
+
+msgid "The folder of your word sets could not be opened."
+msgstr "Der Ordner mit Ihren Lernsets konnte nicht geöffnet werden."
+
+msgid "own"
+msgstr "eigenes"
+
+msgid "&My word sets"
+msgstr "&Meine Lernsets"
+
+msgid "And {count} more line."
+msgid_plural "And {count} more lines."
+msgstr[0] "Und {count} weitere Zeile."
+msgstr[1] "Und {count} weitere Zeilen."
+
+msgid "the file is too large, divide it into several ones"
+msgstr "die Datei ist zu groß, teilen Sie sie in mehrere auf"

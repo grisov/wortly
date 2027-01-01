@@ -21,7 +21,8 @@ def _describeWordSet(wordSet: WordSet, dueCount: int | None) -> str:
 	# Translators: A word set in the list, e.g. "At the doctor, A1, 25 words".
 	# The title is the first, so it can be found by pressing its first letter
 	text = ngettext("{title}, {level}, {count} word", "{title}, {level}, {count} words", count)
-	text = text.format(level=wordSet.level, title=getSetTitle(wordSet), count=count)
+	# Translators: Stands in the list instead of the level, e.g. A1, for a word set made by the user
+	text = text.format(level=wordSet.level or _("own"), title=getSetTitle(wordSet), count=count)
 	if dueCount is None:
 		# Translators: Added to a word set in the list if the chosen exercise can't be done with it,
 		# e.g. it is about nouns and the set has only verbs
@@ -46,6 +47,7 @@ class StartDialog(BaseDialog):
 		onStart: Callable[[WordSet, Exercise], None],
 		onBrowse: Callable[[WordSet, Exercise], None],
 		onStatistics: Callable[[WordSet, Exercise], None],
+		onOwnSets: Callable[[], None],
 		onClosed: Callable[[], None],
 	) -> None:
 		"""Create the dialog.
@@ -59,6 +61,7 @@ class StartDialog(BaseDialog):
 		:param onStart: called with the chosen set and exercise; the dialog stays open
 		:param onBrowse: called with the same to show the words of the set; the dialog stays open
 		:param onStatistics: called with the same to show the statistics; the dialog stays open
+		:param onOwnSets: called to open the folder with the word sets of the user; the dialog stays open
 		:param onClosed: called when the user closes the dialog
 		"""
 		super().__init__(parent, ADDON_SUMMARY, onClosed)
@@ -110,6 +113,12 @@ class StartDialog(BaseDialog):
 			# Translators: The button that shows the statistics of learning
 			_("St&atistics"),
 			lambda: onStatistics(self._getWordSet(), self._getExercise()),
+		)
+		self.ownSetsButton = self._addButton(
+			buttons,
+			# Translators: The button that opens the folder with the word sets made by the user
+			_("&My word sets"),
+			onOwnSets,
 		)
 		self._addCloseButton(buttons)
 		self._complete(self.dailyButton)
