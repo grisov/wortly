@@ -1242,3 +1242,39 @@ msgstr "Geben Sie die richtige &Antwort ein, die fehlende Präposition:"
 
 msgid "The exercise “{exercise}” needs sentences with prepositions, but the word set “{wordSet}” has none."
 msgstr "Für die Übung „{exercise}“ werden Sätze mit Präpositionen gebraucht, aber das Lernset „{wordSet}“ hat keine."
+
+msgid "&Export the progress..."
+msgstr "Lernfortschritt &exportieren..."
+
+msgid "&Import progress..."
+msgstr "Lernfortschritt &importieren..."
+
+msgid "Progress of Wortly"
+msgstr "Lernfortschritt von Wortly"
+
+msgid "Export the progress"
+msgstr "Lernfortschritt exportieren"
+
+msgid "The progress could not be exported. Try another folder."
+msgstr "Der Lernfortschritt konnte nicht exportiert werden. Versuchen Sie es mit einem anderen Ordner."
+
+msgid "The progress is saved in the file {name}. Copy it to another computer and import it there in the statistics of Wortly."
+msgstr "Der Lernfortschritt ist in der Datei {name} gespeichert. Kopieren Sie sie auf einen anderen Computer und importieren Sie sie dort in der Statistik von Wortly."
+
+msgid "Import progress"
+msgstr "Lernfortschritt importieren"
+
+msgid "The progress could not be imported."
+msgstr "Der Lernfortschritt konnte nicht importiert werden."
+
+msgid "This file has no progress of Wortly."
+msgstr "Diese Datei enthält keinen Lernfortschritt von Wortly."
+
+msgid "Newer results are added from the file: {count}."
+msgstr "Neuere Ergebnisse aus der Datei hinzugefügt: {count}."
+
+msgid "The file has no newer results than this computer."
+msgstr "Die Datei enthält keine neueren Ergebnisse als dieser Computer."
+
+msgid "A part of the file could not be read. Maybe it is from a newer version of Wortly."
+msgstr "Ein Teil der Datei konnte nicht gelesen werden. Vielleicht stammt sie aus einer neueren Version von Wortly."

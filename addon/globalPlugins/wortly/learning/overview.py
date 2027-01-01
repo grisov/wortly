@@ -49,8 +49,12 @@ class Record(NamedTuple):
 		return self.time[:10]
 
 
-def _parse(line: bytes) -> Record | None:
-	"""Read a line of the history, None if it is damaged."""
+def parseRecord(line: bytes | str) -> Record | None:
+	"""Read a line of the history.
+
+	:param line: the line
+	:return: the record, None if the line is damaged
+	"""
 	try:
 		data = cast(dict[str, Any], json.loads(line))
 		texts = [data[name] for name in ("time", "set", "word", "exercise", "skill")]
@@ -87,7 +91,7 @@ def readHistory(file: Path, since: date) -> Iterator[Record]:
 			stream.seek(position)
 			lines = (stream.read(size) + rest).split(b"\n")
 			rest = lines.pop(0) if position else b""
-			records = [record for line in reversed(lines) if line.strip() and (record := _parse(line))]
+			records = [record for line in reversed(lines) if line.strip() and (record := parseRecord(line))]
 			recent = [record for record in records if record.day >= firstDay]
 			yield from recent
 			if records and not recent:

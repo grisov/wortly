@@ -1267,3 +1267,39 @@ msgstr "Введіть правильну &відповідь, пропущен�
 
 msgid "The exercise “{exercise}” needs sentences with prepositions, but the word set “{wordSet}” has none."
 msgstr "Для вправи «{exercise}» потрібні речення з прийменниками, але в наборі «{wordSet}» їх немає."
+
+msgid "&Export the progress..."
+msgstr "&Експортувати прогрес..."
+
+msgid "&Import progress..."
+msgstr "&Імпортувати прогрес..."
+
+msgid "Progress of Wortly"
+msgstr "Прогрес Wortly"
+
+msgid "Export the progress"
+msgstr "Експорт прогресу"
+
+msgid "The progress could not be exported. Try another folder."
+msgstr "Не вдалося експортувати прогрес. Спробуйте іншу папку."
+
+msgid "The progress is saved in the file {name}. Copy it to another computer and import it there in the statistics of Wortly."
+msgstr "Прогрес збережено у файлі {name}. Скопіюйте його на інший комп’ютер та імпортуйте там у статистиці Wortly."
+
+msgid "Import progress"
+msgstr "Імпорт прогресу"
+
+msgid "The progress could not be imported."
+msgstr "Не вдалося імпортувати прогрес."
+
+msgid "This file has no progress of Wortly."
+msgstr "У цьому файлі немає прогресу Wortly."
+
+msgid "Newer results are added from the file: {count}."
+msgstr "З файлу додано новіших результатів: {count}."
+
+msgid "The file has no newer results than this computer."
+msgstr "У файлі немає новіших результатів, ніж на цьому комп’ютері."
+
+msgid "A part of the file could not be read. Maybe it is from a newer version of Wortly."
+msgstr "Частину файлу не вдалося прочитати. Можливо, його створено в новішій версії Wortly."

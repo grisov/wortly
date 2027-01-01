@@ -134,6 +134,8 @@ The button "Statistics" in the start dialog opens a window that first tells how 
 
 Then there are two lists: the word sets, each with the number of words started and learned, and up to 20 words in which you made the most mistakes in the last 30 days. The button "Practise the hard words" starts a training with them: each word is asked in the exercise that was the hardest one for it. Escape returns to the start dialog.
 
+To continue learning on another computer, press "Export the progress": the add-on saves the progress, your own right answers and the history of answers in one file. Copy it, and on the other computer press "Import progress" in the same window. Nothing is lost there: for each word the result of the later answer is kept, so you can learn on two computers and carry the file in both directions. The options of the add-on are not in the file. It contains the answers you have typed, so do not give it to others if you do not want them to see these.
+
 ## Word sets
 The words of level A1 are grouped by situation, not by category: words of one category, for example only colours or only fruit, are easily confused when they are learned together. The irregular verbs are grouped by the pattern in which their vowel changes, so the pattern itself is learned too.
 

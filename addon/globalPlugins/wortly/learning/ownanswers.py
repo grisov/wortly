@@ -145,6 +145,21 @@ class OwnAnswers:
 		"""
 		self._answers.update(other._answers)
 
+	def join(self, other: "OwnAnswers") -> int:
+		"""Add the answers of another collection that are not in this one.
+
+		:param other: answers, e.g. from another computer
+		:return: the number of added answers
+		"""
+		count = 0
+		for word, answers in other._answers.items():
+			for language, texts in answers.items():
+				own = self._answers.setdefault(word, {}).setdefault(language, [])
+				new = [text for text in dict.fromkeys(texts) if text not in own]
+				own += new
+				count += len(new)
+		return count
+
 	def toData(self) -> dict[str, dict[str, list[str]]]:
 		"""Convert the answers for saving.
 

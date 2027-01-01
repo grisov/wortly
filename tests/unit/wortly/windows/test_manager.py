@@ -333,7 +333,7 @@ class TestWindows(WindowTestCase):
 
 	def test_statistics_at_the_beginning(self):
 		dialog = self.showStatistics()
-		self.assertEqual([type(control).__name__ for control in controls(dialog)], ["ListBox", "Button"])
+		self.assertEqual([type(control).__name__ for control in controls(dialog)], ["ListBox", *["Button"] * 3])
 		text = dialog.GetChildren()[0].GetLabel()
 		wordSets = module("wordsets").loadWordSets(windows.WORDS_FOLDER)[0]
 		# A word that is in several sets is counted once
@@ -369,6 +369,66 @@ class TestWindows(WindowTestCase):
 		self.answerRight()
 		self.click(self.window.practiseButton)
 		self.assertEqual(self.window.GetTitle(), "Hard words")
+
+	def chooseFile(self, path):
+		"""Imitate the dialog that chooses a file, None cancels it."""
+		dialog = MagicMock()
+		dialog.__enter__.return_value = dialog
+		dialog.ShowModal.return_value = wx.ID_CANCEL if path is None else wx.ID_OK
+		dialog.GetPath.return_value = str(path)
+		return patch.object(wx, "FileDialog", return_value=dialog)
+
+	def test_progress_is_carried_in_a_file(self):
+		file = self.folder / "export" / "wortly.json"
+		self.startTraining(exercises.UK_TO_DE, newWords=1)
+		self.window.answerField.SetValue("Arzt")
+		self.press(wx.WXK_RETURN)
+		self.window.Close()
+		dialog = self.showStatistics()
+		with self.chooseFile(None):
+			self.click(dialog.exportButton)
+			self.click(dialog.importButton)
+		self.assertEqual((dialogs, self.window), ([], dialog))
+		with self.chooseFile(file):
+			self.click(dialog.exportButton)
+			self.assertIn("The progress is saved in the file wortly.json.", dialogs[-1])
+			self.click(dialog.importButton)
+			self.assertEqual(dialogs[-1], "The file has no newer results than this computer.")
+			# Like another computer
+			for name in ("progress.json", "history.jsonl", "backups/*.json"):
+				for data in self.folder.glob(name):
+					data.unlink()
+			self.click(self.window.importButton)
+		self.assertEqual(dialogs[-1], "Newer results are added from the file: 1.")
+		self.assertIsNot(self.window, dialog)
+		text = self.window.GetChildren()[0].GetLabel()
+		self.assertIn("Words started: 1 of", text)
+		self.assertIn("Today: 1 answer", text)
+		file.write_text("{}", encoding="utf-8")
+		with self.chooseFile(file):
+			self.click(self.window.importButton)
+		self.assertEqual(dialogs[-1], "This file has no progress of Wortly.")
+		with self.chooseFile(self.folder / "absent.json"):
+			self.click(self.window.importButton)
+		self.assertEqual(dialogs[-1], "The progress could not be imported.")
+		with self.chooseFile(self.folder):
+			self.click(self.window.exportButton)
+		self.assertEqual(dialogs[-1], "The progress could not be exported. Try another folder.")
+
+	def test_add_on_is_not_disturbed_while_a_file_is_chosen(self):
+		dialog = self.showStatistics()
+
+		def use():
+			with patch.object(dialog, "Raise", side_effect=AssertionError):
+				self.manager.open()
+				self.manager.startDaily()
+			self.manager.terminate()
+			return wx.ID_OK
+
+		with self.chooseFile(self.folder / "absent.json") as fileDialog:
+			fileDialog.return_value.ShowModal = use
+			self.click(dialog.importButton)
+		self.assertEqual((dialogs, self.window), ([], dialog))
 
 	def test_statistics_with_an_unreadable_history(self):
 		(self.folder / "history.jsonl").mkdir()

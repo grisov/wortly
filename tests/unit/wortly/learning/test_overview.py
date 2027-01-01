@@ -77,7 +77,7 @@ class TestReading(HistoryTestCase):
 
 	def test_only_the_recent_part_is_parsed(self):
 		self.write(*(line(days=400) for _number in range(20000)), *(line(days=2) for _number in range(10)))
-		with patch.object(overview, "_parse", side_effect=overview._parse) as parse:
+		with patch.object(overview, "parseRecord", side_effect=overview.parseRecord) as parse:
 			self.assertEqual(len(self.read()), 10)
 		self.assertLess(parse.call_count, 5000)
 

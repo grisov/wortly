@@ -122,6 +122,25 @@ class Progress:
 		"""
 		self.cards.update(other.cards)
 
+	def join(self, other: "Progress", isLater: Callable[[CardKey], bool]) -> int:
+		"""Take over only the cards that were answered later than the own ones, e.g. on another computer.
+
+		:param other: another progress
+		:param isLater: tells whether the other card is later, asked if both were answered on the same day
+		:return: the number of taken cards
+		"""
+		newer: dict[CardKey, Card] = {}
+		for key, card in other.cards.items():
+			own = self.cards.get(key)
+			if (
+				own is None
+				or card.last > own.last
+				or (card.last == own.last and card != own and isLater(key))
+			):
+				newer[key] = card
+		self.cards.update(newer)
+		return len(newer)
+
 	def toData(self) -> dict[str, dict[str, dict[str, dict[str, Any]]]]:
 		"""Convert the progress for saving: sets, words, skills.
 

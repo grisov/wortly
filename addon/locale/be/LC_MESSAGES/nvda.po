@@ -1247,3 +1247,39 @@ msgstr "Увядзіце правільны &адказ, прапушчаны п
 
 msgid "The exercise “{exercise}” needs sentences with prepositions, but the word set “{wordSet}” has none."
 msgstr "Для практыкавання «{exercise}» патрэбны сказы з прыназоўнікамі, але ў наборы «{wordSet}» іх няма."
+
+msgid "&Export the progress..."
+msgstr "&Экспартаваць прагрэс..."
+
+msgid "&Import progress..."
+msgstr "&Імпартаваць прагрэс..."
+
+msgid "Progress of Wortly"
+msgstr "Прагрэс Wortly"
+
+msgid "Export the progress"
+msgstr "Экспарт прагрэсу"
+
+msgid "The progress could not be exported. Try another folder."
+msgstr "Не ўдалося экспартаваць прагрэс. Паспрабуйце іншую папку."
+
+msgid "The progress is saved in the file {name}. Copy it to another computer and import it there in the statistics of Wortly."
+msgstr "Прагрэс захаваны ў файле {name}. Скапіруйце яго на іншы камп’ютар і імпартуйце там у статыстыцы Wortly."
+
+msgid "Import progress"
+msgstr "Імпарт прагрэсу"
+
+msgid "The progress could not be imported."
+msgstr "Не ўдалося імпартаваць прагрэс."
+
+msgid "This file has no progress of Wortly."
+msgstr "У гэтым файле няма прагрэсу Wortly."
+
+msgid "Newer results are added from the file: {count}."
+msgstr "З файла дададзена навейшых вынікаў: {count}."
+
+msgid "The file has no newer results than this computer."
+msgstr "У файле няма навейшых вынікаў, чым на гэтым камп’ютары."
+
+msgid "A part of the file could not be read. Maybe it is from a newer version of Wortly."
+msgstr "Частку файла не ўдалося прачытаць. Магчыма, ён створаны ў навейшай версіі Wortly."

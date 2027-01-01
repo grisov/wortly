@@ -199,3 +199,127 @@ class TestBackups(AddonTestCase):
 		with patch.object(Path, "replace", side_effect=PermissionError):
 			self.storage.backUp()
 		self.assertEqual(len(errors), 1)
+
+
+class TestTransfer(AddonTestCase):
+	"""The progress of two computers."""
+
+	def setUp(self):
+		super().setUp()
+		self.first, self.second = (storageModule.Storage(self.folder / name) for name in ("first", "second"))
+		self.file = self.folder / "wortly.json"
+
+	def learn(self, storage, key, day, right=True):
+		progress = storage.load()
+		progress.answer(key, right, False, day)
+		storage.save(progress)
+
+	def writeHistory(self, storage, *times):
+		lines = [
+			json.dumps({"time": time, "set": "s", "word": "arzt", "exercise": "uk2de", "skill": "uk2de", "right": True, "answer": "Ärzte"}, ensure_ascii=False)
+			for time in times
+		]
+		storage.historyFile.parent.mkdir(exist_ok=True)
+		storage.historyFile.write_text("".join(f"{line}\n" for line in lines), encoding="utf-8")
+		return lines
+
+	def transfer(self, source, target):
+		source.exportAll(self.file)
+		return target.importAll(self.file)
+
+	def test_later_results_are_kept(self):
+		other = ("s", "kopf", "uk2de")
+		self.learn(self.first, KEY, TODAY)
+		self.learn(self.first, other, TODAY)
+		self.learn(self.second, KEY, TODAY + timedelta(days=1), right=False)
+		self.assertEqual(self.transfer(self.first, self.second), (1, 0, True))
+		cards = self.second.load().cards
+		self.assertEqual(cards[other], self.first.load().cards[other])
+		self.assertEqual(cards[KEY].last, TODAY + timedelta(days=1))
+		self.assertEqual(self.transfer(self.second, self.first), (1, 0, True))
+		self.assertEqual(self.first.load().cards, cards)
+		self.assertEqual(self.transfer(self.second, self.first), (0, 0, True))
+
+	def test_later_result_of_the_same_day_is_kept(self):
+		self.learn(self.first, KEY, TODAY, right=False)
+		self.learn(self.second, KEY, TODAY)
+		self.writeHistory(self.first, f"{TODAY}T10:00:00+02:00")
+		# 11:30 in the time zone of the first computer
+		self.writeHistory(self.second, f"{TODAY}T10:30:00+01:00")
+		later = self.second.load().cards
+		self.assertEqual(self.transfer(self.first, self.second), (0, 0, True))
+		self.assertEqual(self.second.load().cards, later)
+		self.assertEqual(self.transfer(self.second, self.first), (1, 0, True))
+		self.assertEqual(self.first.load().cards, later)
+
+	def test_import_is_repeated_after_a_failure(self):
+		self.learn(self.first, KEY, TODAY, right=False)
+		self.learn(self.second, KEY, TODAY)
+		self.writeHistory(self.first, f"{TODAY}T10:00:00+02:00")
+		self.writeHistory(self.second, f"{TODAY}T12:00:00+02:00")
+		self.second.exportAll(self.file)
+		write = self.first._write
+		for name in ("progress.json", "history.jsonl"):
+
+			def fail(file, text, name=name):
+				if file.name == name and file.parent.name == "first":
+					raise OSError("disk full")
+				write(file, text)
+
+			with patch.object(storageModule.Storage, "_write", staticmethod(fail)), self.assertRaises(OSError):
+				self.first.importAll(self.file)
+		errors.clear()
+		self.assertEqual(self.first.importAll(self.file), (0, 0, True))
+		self.assertEqual(self.first.load().cards, self.second.load().cards)
+		self.assertEqual(len(self.first.historyFile.read_text(encoding="utf-8").splitlines()), 2)
+
+	def test_damaged_lines_of_the_history(self):
+		[good] = self.writeHistory(self.first, "2026-12-01T10:00:00+02:00")
+		with self.first.historyFile.open("a", encoding="utf-8") as file:
+			file.write('{"time": \n')
+		self.assertEqual(self.transfer(self.first, self.second), (0, 0, True))
+		self.assertEqual(self.second.historyFile.read_text(encoding="utf-8").splitlines(), [good])
+		self.file.write_text(json.dumps({"format": 1, "cards": {}, "history": [good.replace("Ä", "\ud800")]}), encoding="utf-8")
+		self.assertEqual(self.second.importAll(self.file), (0, 0, False))
+
+	def test_answers_are_joined(self):
+		for storage, texts in ((self.first, ["a", "b"]), (self.second, ["b", "c"])):
+			storage.saveOwnAnswers(storageModule.OwnAnswers.fromData({"der Arzt": {"uk": texts}})[0])
+		self.assertEqual(self.transfer(self.first, self.second), (0, 1, True))
+		self.assertEqual(self.second.loadOwnAnswers().toData(), {"der Arzt": {"uk": ["b", "c", "a"]}})
+
+	def test_history_is_in_the_order_of_time(self):
+		old, new = self.writeHistory(self.first, "2026-12-01T10:00:00+02:00", "2026-12-03T10:00:00+02:00")
+		# Later than 10:30 in the time zone of the first computer
+		[middle] = self.writeHistory(self.second, "2026-12-01T09:30:00+01:00")
+		self.transfer(self.first, self.second)
+		self.transfer(self.first, self.second)
+		self.assertEqual(self.second.historyFile.read_text(encoding="utf-8").splitlines(), [old, middle, new])
+
+	def test_damaged_and_foreign_files(self):
+		self.learn(self.second, KEY, TODAY)
+		before = self.second.load().cards
+		for content in (b"", b"[]", b"{", b'{"format": 2, "cards": {}}', b'{"format": 1}'):
+			self.file.write_bytes(content)
+			self.assertIsNone(self.second.importAll(self.file), content)
+		self.file.write_text(json.dumps({"format": 1, "cards": {"s": {"kopf": {"new": {}}}}, "history": ["x", 1]}), encoding="utf-8")
+		self.assertEqual(self.second.importAll(self.file), (0, 0, False))
+		self.assertEqual(self.second.load().cards, before)
+		self.assertFalse(self.second.historyFile.exists())
+
+	def test_file_with_the_progress_only(self):
+		self.learn(self.first, KEY, TODAY)
+		self.assertEqual(self.second.importAll(self.folder / "first" / "progress.json"), (1, 0, True))
+
+	def test_failures(self):
+		self.learn(self.first, KEY, TODAY)
+		self.first.exportAll(self.file)
+		with patch.object(storageModule.os, "fsync", side_effect=OSError("disk full")), self.assertRaises(OSError):
+			self.second.importAll(self.file)
+		errors.clear()
+		(self.folder / "first" / "progress.json").write_bytes(b"{")
+		with patch.object(Path, "replace", side_effect=PermissionError), self.assertRaises(OSError):
+			self.first.exportAll(self.file)
+		errors.clear()
+		with patch.object(storageModule, "shouldWriteToDisk", lambda: False), self.assertRaises(OSError):
+			self.second.importAll(self.file)

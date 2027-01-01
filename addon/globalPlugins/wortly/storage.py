@@ -7,15 +7,16 @@
 
 import json
 import os
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from datetime import date, datetime
 from pathlib import Path
-from typing import Any, Protocol, Self, cast
+from typing import Any, NamedTuple, Protocol, Self, cast
 
 from logHandler import log
 from NVDAState import shouldWriteToDisk
 
 from .configuration import isAddonPendingRemove
+from .learning.overview import parseRecord
 from .learning.ownanswers import OwnAnswers
 from .learning.repetition import Progress
 from .learning.session import Outcome
@@ -76,6 +77,38 @@ class TimeFile:
 			self._file.unlink(missing_ok=True)
 		except OSError as error:
 			log.warning(f"Unable to delete {self._file}: {error}")
+
+
+def _getTime(line: str) -> float | None:
+	"""Get the time of a line of the history, None if it is damaged."""
+	record = parseRecord(line)
+	try:
+		# A line that can't be encoded can't be saved either
+		line.encode("utf-8")
+		return datetime.fromisoformat(record.time).timestamp() if record and "\n" not in line else None
+	except (ValueError, OverflowError, OSError):
+		return None
+
+
+def _getLastTimes(lines: Iterable[str]) -> dict[tuple[str, str, str], float]:
+	"""Find in the history when each card was answered last time."""
+	result: dict[tuple[str, str, str], float] = {}
+	for line in lines:
+		record, time = parseRecord(line), _getTime(line)
+		if record is not None and time is not None:
+			key = record.setId, record.wordId, record.skill
+			result[key] = max(time, result.get(key, time))
+	return result
+
+
+class Imported(NamedTuple):
+	"""What is taken from a file with the progress of another computer."""
+
+	# The number of cards, i.e. of words in each exercise
+	cards: int
+	answers: int
+	# Whether everything in the file could be read
+	isComplete: bool
 
 
 class _Savable(Protocol):
@@ -277,6 +310,88 @@ class Storage:
 			log.error(f"Unable to save {file}", exc_info=True)
 			return False
 		return True
+
+	def exportAll(self, file: Path) -> None:
+		"""Write everything about the user into one file, to continue on another computer.
+
+		:param file: the new file
+		:raises OSError: if the data can't be read or the file can't be written
+		"""
+		progress, own = self._loadAll()
+		data = {
+			"format": FORMAT,
+			"cards": progress.toData(),
+			"answers": own.toData(),
+			"history": [line for line in self._readHistoryLines() if _getTime(line) is not None],
+		}
+		self._write(file, json.dumps(data, indent="\t").encode("ascii"))
+
+	def importAll(self, file: Path) -> Imported | None:
+		"""Add the data of another computer to the own ones. What was answered later is kept,
+		so a repeated import changes nothing.
+
+		:param file: the file written by exportAll(), or only a file with the progress
+		:return: what is taken, None if the file is not suitable
+		:raises OSError: if the file can't be read or the data can't be saved
+		"""
+		data = self._parse(file.read_bytes())
+		if data is None or "cards" not in data:
+			return None
+		otherProgress, areCardsValid = Progress.fromData(data["cards"])
+		otherOwn, areAnswersValid = OwnAnswers.fromData(data.get("answers", {}))
+		lines = data.get("history", [])
+		records = cast(list[object], lines) if isinstance(lines, list) else []
+		history = [line for line in records if isinstance(line, str) and _getTime(line) is not None]
+		progress, own = self._loadAll()
+		if not shouldWriteToDisk():
+			raise PermissionError("NVDA does not allow to write files")
+		self.backUp()
+		# The cards have only the day, and the same word may be repeated on both computers on the same day
+		ownTimes, otherTimes = _getLastTimes(self._readHistoryLines()), _getLastTimes(history)
+		result = Imported(
+			progress.join(otherProgress, lambda key: otherTimes.get(key, 0) > ownTimes.get(key, 0)),
+			own.join(otherOwn),
+			areCardsValid and areAnswersValid and isinstance(lines, list) and len(history) == len(records),
+		)
+		if (result.answers and not self.saveOwnAnswers(own)) or (result.cards and not self.save(progress)):
+			raise OSError("The imported data are not saved")
+		# The last one: after a failure the history must still tell which cards are later
+		self._addHistoryLines(history)
+		return result
+
+	def _loadAll(self) -> tuple[Progress, OwnAnswers]:
+		"""Read the progress and the answers.
+
+		:raises OSError: if one of the files exists, but can't be read
+		"""
+		result = self.load(), self.loadOwnAnswers()
+		if self._blocked:
+			raise OSError(f"Unable to read {', '.join(sorted(self._blocked))}")
+		return result
+
+	def _readHistoryLines(self) -> list[str]:
+		"""Read the whole history, damaged lines too."""
+		try:
+			text = self.historyFile.read_bytes().decode("utf-8", errors="replace")
+		except FileNotFoundError:
+			return []
+		return [line for line in text.split("\n") if line.strip()]
+
+	def _addHistoryLines(self, lines: Iterable[str]) -> None:
+		"""Add the lines that are not in the history yet. It stays in the order of time, as it is read from the end."""
+		own = self._readHistoryLines()
+		known = set(own)
+		new = [line for line in lines if line not in known]
+		if not new:
+			return
+		timed: list[tuple[float, str]] = []
+		for line in own:
+			time = _getTime(line)
+			# A damaged line stays after the previous one
+			timed.append((time if time is not None else timed[-1][0] if timed else 0, line))
+		timed += [(_getTime(line) or 0, line) for line in new]
+		timed.sort(key=lambda item: item[0])
+		self._write(self.historyFile, "".join(f"{line}\n" for _time, line in timed).encode("utf-8"))
 
 	@property
 	def historyFile(self) -> Path:

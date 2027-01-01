@@ -23,6 +23,8 @@ class StatisticsDialog(BaseDialog):
 		parent: wx.Window | None,
 		overview: Overview,
 		onPractise: Callable[[], None],
+		onExport: Callable[[], None],
+		onImport: Callable[[], None],
 		onClosed: Callable[[], None],
 	) -> None:
 		"""Create the dialog.
@@ -30,6 +32,8 @@ class StatisticsDialog(BaseDialog):
 		:param parent: the parent window
 		:param overview: the statistics
 		:param onPractise: called to practise the hardest words, instead of onClosed
+		:param onExport: called to save the progress into a file; the dialog stays open
+		:param onImport: called to add the progress from a file; the dialog stays open
 		:param onClosed: called when the user closes the dialog
 		"""
 		# Translators: The title of the window with the statistics of learning
@@ -58,5 +62,17 @@ class StatisticsDialog(BaseDialog):
 				_("&Practise the hard words"),
 				lambda: self._replaceWith(onPractise),
 			)
+		self.exportButton = self._addButton(
+			buttons,
+			# Translators: The button that saves the progress into a file, to continue on another computer
+			_("&Export the progress..."),
+			onExport,
+		)
+		self.importButton = self._addButton(
+			buttons,
+			# Translators: The button that adds the progress from a file saved on another computer
+			_("&Import progress..."),
+			onImport,
+		)
 		self._addCloseButton(buttons).SetDefault()
 		self._complete(self.setsList)

@@ -134,6 +134,8 @@ Der Schalter „Statistik“ im Startfenster öffnet ein Fenster, das zuerst nen
 
 Danach folgen zwei Listen: die Lernsets, jeweils mit der Anzahl der begonnenen und gelernten Wörter, und bis zu 20 Wörter, bei denen Sie in den letzten 30 Tagen die meisten Fehler gemacht haben. Der Schalter „Schwierige Wörter üben“ startet ein Training mit ihnen: Jedes Wort wird in der Übung abgefragt, die für dieses Wort die schwerste war. Escape führt zurück zum Startfenster.
 
+Um auf einem anderen Computer weiterzulernen, drücken Sie „Lernfortschritt exportieren“: Die Erweiterung speichert den Lernfortschritt, Ihre eigenen richtigen Antworten und den Verlauf der Antworten in einer Datei. Kopieren Sie sie und drücken Sie auf dem anderen Computer im selben Fenster „Lernfortschritt importieren“. Dort geht nichts verloren: Für jedes Wort bleibt das Ergebnis der späteren Antwort erhalten, Sie können also an zwei Computern lernen und die Datei in beide Richtungen übertragen. Die Einstellungen der Erweiterung sind nicht in der Datei. Sie enthält aber die von Ihnen eingegebenen Antworten; geben Sie sie deshalb nicht weiter, wenn andere diese nicht sehen sollen.
+
 ## Lernsets
 Die Wörter der Stufe A1 sind nach Situationen geordnet, nicht nach Kategorien: Wörter einer Kategorie, zum Beispiel nur Farben oder nur Obst, werden leicht verwechselt, wenn man sie zusammen lernt. Die unregelmäßigen Verben sind nach dem Muster ihres Vokalwechsels geordnet, sodass auch das Muster selbst gelernt wird.
 

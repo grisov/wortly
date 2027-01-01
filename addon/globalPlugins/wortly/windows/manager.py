@@ -36,6 +36,7 @@ from ..storage import Storage
 from ..texts.feedback import getLeftCount
 from ..texts.words import getDailyLabel
 from ..translation import _
+from . import transfer
 from .base import getMainFrame, getSetTitle
 from .start import StartDialog
 from .statistics import StatisticsDialog
@@ -53,6 +54,8 @@ class WindowManager:
 		super().__init__()
 		self._window: wx.Dialog | None = None
 		self._isTerminated = False
+		# The dialog that chooses a file is above the window, which must not take the focus from it
+		self._isFileDialogOpen = False
 		self._audio: GermanAudio | None = None
 		self._greeting = Greeting(getDataFolder())
 		self._wordSets: Sequence[WordSet] = ()
@@ -69,7 +72,8 @@ class WindowManager:
 			MessageDialog.focusBlockingInstances()
 			return False
 		if self._window:
-			self._window.Raise()
+			if not self._isFileDialogOpen:
+				self._window.Raise()
 			return False
 		# The profile of NVDA, and the language with it, may have changed
 		loadInterfaceTranslations()
@@ -346,7 +350,30 @@ class WindowManager:
 				title=title,
 			)
 
-		self._showBeforeStart(StatisticsDialog(getMainFrame(), overview, practise, self._reopen))
+		def importProgress() -> None:
+			if self._transfer(transfer.importProgress):
+				self._showStatistics(wordSet, exercise)
+
+		self._showBeforeStart(
+			StatisticsDialog(
+				getMainFrame(),
+				overview,
+				practise,
+				lambda: self._transfer(transfer.exportProgress),
+				importProgress,
+				self._reopen,
+			),
+		)
+
+	def _transfer[T](self, action: Callable[[Storage, wx.Window, Callable[[], bool]], T]) -> T | None:
+		"""Export or import the progress, the current window is the parent of the dialogs."""
+		if not self._window or self._isFileDialogOpen:
+			return None
+		self._isFileDialogOpen = True
+		try:
+			return action(self._storage, self._window, lambda: self._isTerminated)
+		finally:
+			self._isFileDialogOpen = False
 
 	def _showBeforeStart(self, window: wx.Dialog) -> None:
 		"""Replace the start dialog with a window after which it opens again with the same choice."""
