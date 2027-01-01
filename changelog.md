@@ -9,6 +9,10 @@
 - The Belarusian question "каштаваць" (kosten) has a clarification.
 - The feminine, neuter and plural forms of the adjectives in the sets about the body and the months are right answers too, for example "сильна" for stark.
 
+### Fixed
+
+- The last sound, most often "t", was cut off in many recordings of words and of the three forms of verbs. They are recorded again. All recordings are downloaded once more after the update.
+
 ## Version 0.4.0
 
 ### Added
