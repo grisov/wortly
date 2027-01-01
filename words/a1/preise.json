@@ -1,0 +1,329 @@
+{
+	"format": 1,
+	"id": "a1/preise",
+	"version": 1,
+	"level": "A1",
+	"title": {
+		"uk": "Ціни",
+		"de": "Preise"
+	},
+	"words": [
+		{
+			"id": "p0_75",
+			"type": "phrase",
+			"de": "fünfundsiebzig Cent",
+			"uk": [
+				"75 центів"
+			],
+			"number": "0,75",
+			"example": {
+				"de": "Das Brötchen kostet fünfundsiebzig Cent.",
+				"uk": "Булочка коштує 75 центів."
+			}
+		},
+		{
+			"id": "p0_89",
+			"type": "phrase",
+			"de": "neunundachtzig Cent",
+			"uk": [
+				"89 центів"
+			],
+			"number": "0,89",
+			"example": {
+				"de": "Die Milch kostet neunundachtzig Cent.",
+				"uk": "Молоко коштує 89 центів."
+			}
+		},
+		{
+			"id": "p1_50",
+			"type": "phrase",
+			"de": "ein Euro fünfzig",
+			"uk": [
+				"1 євро 50 центів"
+			],
+			"deAlso": [
+				{
+					"de": "ein Euro fünfzig Cent"
+				},
+				{
+					"de": "ein Euro und fünfzig Cent"
+				}
+			],
+			"number": "1,50",
+			"example": {
+				"de": "Das sind ein Euro fünfzig.",
+				"uk": "Це буде 1 євро 50 центів."
+			}
+		},
+		{
+			"id": "p2_20",
+			"type": "phrase",
+			"de": "zwei Euro zwanzig",
+			"uk": [
+				"2 євро 20 центів"
+			],
+			"deAlso": [
+				{
+					"de": "zwei Euro zwanzig Cent"
+				},
+				{
+					"de": "zwei Euro und zwanzig Cent"
+				}
+			],
+			"number": "2,20",
+			"example": {
+				"de": "Das Wasser kostet zwei Euro zwanzig.",
+				"uk": "Вода коштує 2 євро 20 центів."
+			}
+		},
+		{
+			"id": "p3_99",
+			"type": "phrase",
+			"de": "drei Euro neunundneunzig",
+			"uk": [
+				"3 євро 99 центів"
+			],
+			"deAlso": [
+				{
+					"de": "drei Euro neunundneunzig Cent"
+				},
+				{
+					"de": "drei Euro und neunundneunzig Cent"
+				}
+			],
+			"number": "3,99",
+			"example": {
+				"de": "Die Erdbeeren kosten drei Euro neunundneunzig.",
+				"uk": "Полуниця коштує 3 євро 99 центів."
+			}
+		},
+		{
+			"id": "p6_05",
+			"type": "phrase",
+			"de": "sechs Euro fünf",
+			"uk": [
+				"6 євро 5 центів"
+			],
+			"deAlso": [
+				{
+					"de": "sechs Euro fünf Cent"
+				},
+				{
+					"de": "sechs Euro und fünf Cent"
+				}
+			],
+			"number": "6,05",
+			"example": {
+				"de": "Das macht sechs Euro fünf.",
+				"uk": "З вас 6 євро 5 центів."
+			}
+		},
+		{
+			"id": "p7_80",
+			"type": "phrase",
+			"de": "sieben Euro achtzig",
+			"uk": [
+				"7 євро 80 центів"
+			],
+			"deAlso": [
+				{
+					"de": "sieben Euro achtzig Cent"
+				},
+				{
+					"de": "sieben Euro und achtzig Cent"
+				}
+			],
+			"number": "7,80",
+			"example": {
+				"de": "Die Suppe kostet sieben Euro achtzig.",
+				"uk": "Суп коштує 7 євро 80 центів."
+			}
+		},
+		{
+			"id": "p12_50",
+			"type": "phrase",
+			"de": "zwölf Euro fünfzig",
+			"uk": [
+				"12 євро 50 центів"
+			],
+			"deAlso": [
+				{
+					"de": "zwölf Euro fünfzig Cent"
+				},
+				{
+					"de": "zwölf Euro und fünfzig Cent"
+				}
+			],
+			"number": "12,50",
+			"example": {
+				"de": "Die Pizza kostet zwölf Euro fünfzig.",
+				"uk": "Піца коштує 12 євро 50 центів."
+			}
+		},
+		{
+			"id": "p16_30",
+			"type": "phrase",
+			"de": "sechzehn Euro dreißig",
+			"uk": [
+				"16 євро 30 центів"
+			],
+			"deAlso": [
+				{
+					"de": "sechzehn Euro dreißig Cent"
+				},
+				{
+					"de": "sechzehn Euro und dreißig Cent"
+				}
+			],
+			"number": "16,30",
+			"example": {
+				"de": "Die Fahrkarte kostet sechzehn Euro dreißig.",
+				"uk": "Квиток коштує 16 євро 30 центів."
+			}
+		},
+		{
+			"id": "p19_99",
+			"type": "phrase",
+			"de": "neunzehn Euro neunundneunzig",
+			"uk": [
+				"19 євро 99 центів"
+			],
+			"deAlso": [
+				{
+					"de": "neunzehn Euro neunundneunzig Cent"
+				},
+				{
+					"de": "neunzehn Euro und neunundneunzig Cent"
+				}
+			],
+			"number": "19,99",
+			"example": {
+				"de": "Das Buch kostet neunzehn Euro neunundneunzig.",
+				"uk": "Книга коштує 19 євро 99 центів."
+			}
+		},
+		{
+			"id": "p34_00",
+			"type": "phrase",
+			"de": "vierunddreißig Euro",
+			"uk": [
+				"34 євро"
+			],
+			"number": "34,00",
+			"example": {
+				"de": "Die Bluse kostet vierunddreißig Euro.",
+				"uk": "Блузка коштує 34 євро."
+			}
+		},
+		{
+			"id": "p43_00",
+			"type": "phrase",
+			"de": "dreiundvierzig Euro",
+			"uk": [
+				"43 євро"
+			],
+			"number": "43,00",
+			"example": {
+				"de": "Das Hemd kostet dreiundvierzig Euro.",
+				"uk": "Сорочка коштує 43 євро."
+			}
+		},
+		{
+			"id": "p65_40",
+			"type": "phrase",
+			"de": "fünfundsechzig Euro vierzig",
+			"uk": [
+				"65 євро 40 центів"
+			],
+			"deAlso": [
+				{
+					"de": "fünfundsechzig Euro vierzig Cent"
+				},
+				{
+					"de": "fünfundsechzig Euro und vierzig Cent"
+				}
+			],
+			"number": "65,40",
+			"example": {
+				"de": "Der Einkauf kostet fünfundsechzig Euro vierzig.",
+				"uk": "Покупки коштують 65 євро 40 центів."
+			}
+		},
+		{
+			"id": "p56_70",
+			"type": "phrase",
+			"de": "sechsundfünfzig Euro siebzig",
+			"uk": [
+				"56 євро 70 центів"
+			],
+			"deAlso": [
+				{
+					"de": "sechsundfünfzig Euro siebzig Cent"
+				},
+				{
+					"de": "sechsundfünfzig Euro und siebzig Cent"
+				}
+			],
+			"number": "56,70",
+			"example": {
+				"de": "Das Kleid kostet sechsundfünfzig Euro siebzig.",
+				"uk": "Сукня коштує 56 євро 70 центів."
+			}
+		},
+		{
+			"id": "p120_00",
+			"type": "phrase",
+			"de": "hundertzwanzig Euro",
+			"uk": [
+				"120 євро"
+			],
+			"deAlso": [
+				{
+					"de": "einhundertzwanzig Euro"
+				}
+			],
+			"number": "120,00",
+			"example": {
+				"de": "Das Zimmer kostet hundertzwanzig Euro pro Nacht.",
+				"uk": "Номер коштує 120 євро за ніч.",
+				"orders": [
+					"Das Zimmer kostet pro Nacht hundertzwanzig Euro."
+				]
+			}
+		},
+		{
+			"id": "p249_00",
+			"type": "phrase",
+			"de": "zweihundertneunundvierzig Euro",
+			"uk": [
+				"249 євро"
+			],
+			"number": "249,00",
+			"example": {
+				"de": "Die Waschmaschine kostet zweihundertneunundvierzig Euro.",
+				"uk": "Пральна машина коштує 249 євро."
+			}
+		},
+		{
+			"id": "p1500_00",
+			"type": "phrase",
+			"de": "tausendfünfhundert Euro",
+			"uk": [
+				"1500 євро"
+			],
+			"deAlso": [
+				{
+					"de": "eintausendfünfhundert Euro"
+				},
+				{
+					"de": "fünfzehnhundert Euro"
+				}
+			],
+			"number": "1500,00",
+			"example": {
+				"de": "Der Laptop kostet tausendfünfhundert Euro.",
+				"uk": "Ноутбук коштує 1500 євро."
+			}
+		}
+	]
+}

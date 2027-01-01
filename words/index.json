@@ -200,6 +200,39 @@
 			"words": 25
 		},
 		{
+			"id": "a1/zahlen_gross",
+			"version": 1,
+			"level": "A1",
+			"title": {
+				"uk": "Більші числа та роки",
+				"de": "Größere Zahlen und Jahre"
+			},
+			"file": "a1/zahlen_gross.json",
+			"words": 30
+		},
+		{
+			"id": "a1/uhrzeit",
+			"version": 1,
+			"level": "A1",
+			"title": {
+				"uk": "Котра година",
+				"de": "Uhrzeit"
+			},
+			"file": "a1/uhrzeit.json",
+			"words": 27
+		},
+		{
+			"id": "a1/preise",
+			"version": 1,
+			"level": "A1",
+			"title": {
+				"uk": "Ціни",
+				"de": "Preise"
+			},
+			"file": "a1/preise.json",
+			"words": 17
+		},
+		{
 			"id": "a1/wochentage",
 			"version": 1,
 			"level": "A1",

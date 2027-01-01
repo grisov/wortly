@@ -9,8 +9,9 @@ import random
 from typing import override
 
 from ...translation import _
-from ..answers import checkTranslation
+from ..answers import Match, checkTranslation
 from ..letters import GAP, Message, spell
+from ..numbers import isSameNumber
 from ..pronunciation import Pronunciation, RecordingKind
 from ..wordsets import Word
 from .base import Check, Exercise, Question, getPrompt
@@ -159,7 +160,8 @@ class FromGerman(Exercise):
 
 	@override
 	def isInPath(self, word: Word) -> bool:
-		return True
+		"""A number is understood if it is typed in digits, that is another exercise."""
+		return not word.number
 
 	@override
 	def getText(self, question: Question, puzzle: str) -> Message:
@@ -180,7 +182,10 @@ class FromGerman(Exercise):
 
 	@override
 	def check(self, question: Question, answer: str) -> Check:
-		return Check(checkTranslation(answer, question.word))
+		word = question.word
+		if word.number and isSameNumber(answer, word.number):
+			return Check(Match(right=True, expected=word.translations[0]))
+		return Check(checkTranslation(answer, word))
 
 
 class WordByEar(Exercise):

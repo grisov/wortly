@@ -1,13 +1,13 @@
 # Wortly
 
 * Author: Oleksandr Gryshchenko
-* Version: 0.5.0
+* Version: 0.6.0
 * NVDA compatibility: 2026.3 and beyond
 * Download: [releases of the add-on][1]
 
 Wortly helps blind and visually impaired people learn German words with NVDA. The add-on speaks the translation of a word or plays the word in German, and you type the answer. Learning is based on flashcards and spaced repetition: the words you get wrong come back more often, and the words you know well come back less often.
 
-The add-on contains 31 word sets, 724 entries in total. The translations of the words and sentences are in Ukrainian and Belarusian.
+The add-on contains 34 word sets, 798 entries in total. The translations of the words and sentences are in Ukrainian and Belarusian.
 
 ## Installation
 1. Download the file with the extension `.nvda-addon` from the [releases page][1].
@@ -66,8 +66,8 @@ To go on right after the explanation, clear the check box "Type the right answer
 ## Today's training
 One training over all word sets, enough for every day. The button tells how many words are to be repeated and how many new ones will be added from the chosen set. If the set has no new words left, the add-on suggests another one.
 
-* A new word goes from easy to hard exercises: translation from German, missing letters, translation into German, dictation (for nouns with the article), and then the plural of nouns or the three forms of irregular verbs, and at the end the missing word in a sentence. The next exercise begins on another day, after the previous one is answered right, its mistakes are overcome (see "Repetition") and nothing else about the word is to be repeated.
-* The first two exercises only prepare for the translation into German, so they are not repeated after a right answer. If there were mistakes, they are asked again the next day or on several days in a row, and only then the word goes on. The same is true of the missing word in a sentence: it is not repeated after a right answer either, to leave more room for new words; to repeat it, train it separately. It waits until the other repetitions of the same word are done, and together with the conjugation it takes at most a quarter of a training, so after an update to the version with this exercise the words you already know come to it gradually, although the button counts them all at once. All the other exercises that you have started are repeated on their days, also those you train separately.
+* A new word goes from easy to hard exercises: translation from German (a number, a time or a price is typed in digits instead), missing letters, translation into German, dictation (for nouns with the article), and then the plural of nouns or the three forms of irregular verbs, and at the end the missing word in a sentence. The next exercise begins on another day, after the previous one is answered right, its mistakes are overcome (see "Repetition") and nothing else about the word is to be repeated.
+* The translation from German and the missing letters only prepare for the translation into German, so they are not repeated after a right answer. If there were mistakes, they are asked again the next day or on several days in a row, and only then the word goes on. The same is true of the missing word in a sentence: it is not repeated after a right answer either, to leave more room for new words; to repeat it, train it separately. It waits until the other repetitions of the same word are done, and together with the conjugation it takes at most a quarter of a training, so after an update to the version with this exercise the words you already know come to it gradually, although the button counts them all at once. All the other exercises that you have started are repeated on their days, also those you train separately.
 * Each word is asked only once a day, not counting the repeats after a mistake. If the same German word is in several sets, it is asked once, and it is not new if you know it from another set.
 * The conjugation is repeated only if you have started it separately, and it takes at most a quarter of a training. A verb that was asked only in the conjugation is still a new word.
 * The exercise may change with every question. Its short name is spoken when it changes, and the label of the answer field tells what to type. The translations from German come last, so you change the keyboard layout only once.
@@ -83,9 +83,10 @@ Choose a word set and an exercise in the start dialog and press Start. The add-o
 * The training contains all words to be repeated today and several new ones. If there is nothing to repeat, you can practise anyway; right answers then do not change the dates of the next repetitions.
 
 ## Exercises
-There are fifteen exercises, from the easiest to the hardest.
+There are sixteen exercises, from the easiest to the hardest.
 
 * Translation from German, by ear: the German word is played, you type any of its translations. Rarer translations are accepted too, although the right answer does not list them.
+* Numbers, times and prices, by ear: a number, a time or a price is played, you type it in digits, for example 47, 3:15 or 2,50. The usual ways of writing are accepted: 3.15 and 15:15 for "Viertel nach drei", 2.50 for 2,50. Hours after twelve and midnight, for example "sechzehn Uhr dreißig", are typed exactly: 16:30. Units may be typed too, but only the right ones: "16 Euro 30" is not a time. In today's training it replaces the translation from German for such words.
 * Missing letters: NVDA speaks the translation and spells the German word with gaps instead of some letters, you type the whole word. The window and a braille display show the gaps as "_".
 * Translation into German: NVDA speaks the translation, you type the German word. A noun may be typed with its article; a wrong article is mentioned, but the word still counts as right.
 * Dictation, by ear: any German word is played, you type it. A synonym is not accepted.
@@ -135,7 +136,7 @@ Then there are two lists: the word sets, each with the number of words started a
 ## Word sets
 The words of level A1 are grouped by situation, not by category: words of one category, for example only colours or only fruit, are easily confused when they are learned together. The irregular verbs are grouped by the pattern in which their vowel changes, so the pattern itself is learned too.
 
-* Level A1: getting to know each other, the family, the home, shopping, at the restaurant, in the city, transport and travel, time and the daily routine, work, learning, weather and clothes, free time, at an office and a bank, telephone and computer, at the doctor, polite phrases, questions and small words, numbers, days of the week and holidays, months and seasons, the body and health, food and the kitchen, housework, people and feelings, describing things, everyday activities, nature and animals.
+* Level A1: getting to know each other, the family, the home, shopping, at the restaurant, in the city, transport and travel, time and the daily routine, work, learning, weather and clothes, free time, at an office and a bank, telephone and computer, at the doctor, polite phrases, questions and small words, numbers, larger numbers and years, the time of day, prices, days of the week and holidays, months and seasons, the body and health, food and the kitchen, housework, people and feelings, describing things, everyday activities, nature and animals.
 * Irregular verbs, levels A1-A2: the preterite with a; ei - ie and ie - o; a - u and a - ie; the most important and special ones.
 
 ## German pronunciation
@@ -223,7 +224,7 @@ The word sets are in the folder `words` in the root of the repository, the build
 
 No other module has to be changed.
 
-An exercise asks only about words of the word sets: the progress and the repetition find a word by its set, so questions made up by the exercise itself, for example random numbers, would never be repeated. To learn numbers or times, add a word set with them, for example "siebenundvierzig" with the translation "47": the existing exercises work with it.
+An exercise asks only about words of the word sets: the progress and the repetition find a word by its set, so questions made up by the exercise itself, for example random numbers, would never be repeated. To learn numbers or times, add a word set with them and give the digits in `number`: "47", a time "3:15" or a price "2,50", always with cents: "34,00". The exercise "Numbers, times and prices, by ear" asks about such words.
 
 ### Adding a word set
 1. Create a file in the folder `words`, for example `words/a1/garten.json`, by the example of another set. Its `id` is the path without the extension: `a1/garten`. The title is given in Ukrainian and German, the translations of the words in Ukrainian. The `id` of each word is unique in the set and consists of small Latin letters, digits, `-` and `_`.

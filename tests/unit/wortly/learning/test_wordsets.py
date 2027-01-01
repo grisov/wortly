@@ -114,6 +114,17 @@ class TestBundledWords(unittest.TestCase):
 							self.assertEqual(len(word.conjugation[tense]), 6)
 							self.assertEqual(word.conjugation[tense][2][0], word.forms[form])
 
+	def test_digits_mean_the_same_as_the_translation(self):
+		"""The numbers whose translation is not in words, e.g. "2 євро 50 центів" and "16:30"."""
+		isSameNumber, count = module("learning.numbers").isSameNumber, 0
+		for language in wordsets.findLanguages(WORDS_DIR):
+			for word in (word for item in wordsets.loadWordSets(WORDS_DIR, language)[0] for word in item.words if word.number):
+				self.assertTrue(isSameNumber(word.number, word.number), word.de)
+				if word.translations[0][0].isdigit():
+					count += 1
+					self.assertTrue(isSameNumber(word.translations[0], word.number), (language, word.de))
+		self.assertGreater(count, 50)
+
 	def test_saved_progress_stays_valid(self):
 		"""The ids are the keys of the saved progress, so the published ones never change."""
 		ids = (
@@ -207,6 +218,9 @@ class TestValidation(AddonTestCase):
 			{"pluralOnly": 1},
 			{"pluralOnly": True},
 			{"pluralOnly": True, "plural": "Arzt"},
+			{"number": 5},
+			{"number": "3:5"},
+			{"number": "zwei"},
 			{"conjugation": {"present": [["x"]] * 6, "preterite": [["x"]] * 6}},
 			{"deAlso": "Doktor"},
 			{"deAlso": ["Doktor"]},

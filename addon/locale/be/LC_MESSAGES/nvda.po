@@ -1212,5 +1212,23 @@ msgstr "Вывучайце нямецкія словы з дапамогай к�
 
 #. Brief changelog for this version
 #. Translators: what's new content for the add-on version to be shown in the add-on store
-msgid "Six new word sets of level A1: food and the kitchen, housework, people and feelings, describing things, everyday activities, nature and animals."
-msgstr "Шэсць новых набораў слоў узроўню A1: прадукты і кухня, хатнія справы, людзі і пачуцці, апісанне рэчаў, штодзённыя дзеянні, прырода і жывёлы."
+msgid "A new exercise: numbers, times and prices by ear, typed in digits. Three new word sets of level A1: larger numbers and years, the time of day, prices."
+msgstr "Новае практыкаванне: лікі, час і цэны на слых, адказ лічбамі. Тры новыя наборы слоў узроўню A1: большыя лікі і гады, каторая гадзіна, цэны."
+
+msgid "Numbers, times and prices, by ear"
+msgstr "Лікі, час і цэны, на слых"
+
+msgid "In digits"
+msgstr "Лічбамі"
+
+msgid "&Answer in digits:"
+msgstr "&Адказ лічбамі:"
+
+msgid "The exercise “{exercise}” needs numbers, but the word set “{wordSet}” has none."
+msgstr "Для практыкавання «{exercise}» патрэбны лікі, але ў наборы «{wordSet}» іх няма."
+
+msgid "Listen and type it in digits."
+msgstr "Праслухайце і ўвядзіце лічбамі."
+
+msgid "There is no example for this word."
+msgstr "Для гэтага слова няма прыкладу."

@@ -1,0 +1,542 @@
+{
+	"format": 1,
+	"id": "a1/uhrzeit",
+	"version": 1,
+	"level": "A1",
+	"title": {
+		"uk": "Котра година",
+		"de": "Uhrzeit"
+	},
+	"words": [
+		{
+			"id": "t1_00",
+			"type": "phrase",
+			"de": "ein Uhr",
+			"uk": [
+				"перша година"
+			],
+			"hint": "1:00",
+			"number": "1:00",
+			"example": {
+				"de": "Die Pause beginnt um ein Uhr.",
+				"uk": "Перерва починається о першій годині."
+			}
+		},
+		{
+			"id": "t3_00",
+			"type": "phrase",
+			"de": "drei Uhr",
+			"uk": [
+				"третя година"
+			],
+			"hint": "3:00",
+			"number": "3:00",
+			"example": {
+				"de": "Jetzt ist es drei Uhr.",
+				"uk": "Зараз третя година."
+			}
+		},
+		{
+			"id": "t12_00",
+			"type": "phrase",
+			"de": "zwölf Uhr",
+			"uk": [
+				"дванадцята година"
+			],
+			"hint": "12:00",
+			"number": "12:00",
+			"example": {
+				"de": "Wir essen um zwölf Uhr.",
+				"uk": "Ми їмо о дванадцятій годині."
+			}
+		},
+		{
+			"id": "t3_30",
+			"type": "phrase",
+			"de": "halb vier",
+			"uk": [
+				"пів на четверту"
+			],
+			"ukAlso": [
+				"третя тридцять"
+			],
+			"deAlso": [
+				{
+					"de": "drei Uhr dreißig"
+				}
+			],
+			"hint": "3:30",
+			"number": "3:30",
+			"example": {
+				"de": "Der Unterricht endet um halb vier.",
+				"uk": "Заняття закінчується о пів на четверту."
+			}
+		},
+		{
+			"id": "t9_30",
+			"type": "phrase",
+			"de": "halb zehn",
+			"uk": [
+				"пів на десяту"
+			],
+			"ukAlso": [
+				"дев’ята тридцять"
+			],
+			"deAlso": [
+				{
+					"de": "neun Uhr dreißig"
+				}
+			],
+			"hint": "9:30",
+			"number": "9:30",
+			"example": {
+				"de": "Das Geschäft öffnet um halb zehn.",
+				"uk": "Магазин відчиняється о пів на десяту."
+			}
+		},
+		{
+			"id": "t12_30",
+			"type": "phrase",
+			"de": "halb eins",
+			"uk": [
+				"пів на першу"
+			],
+			"ukAlso": [
+				"дванадцята тридцять"
+			],
+			"deAlso": [
+				{
+					"de": "zwölf Uhr dreißig"
+				}
+			],
+			"hint": "12:30",
+			"number": "12:30",
+			"example": {
+				"de": "Ich habe um halb eins einen Termin.",
+				"uk": "О пів на першу в мене зустріч.",
+				"orders": [
+					"Ich habe einen Termin um halb eins."
+				]
+			}
+		},
+		{
+			"id": "t3_15",
+			"type": "phrase",
+			"de": "Viertel nach drei",
+			"uk": [
+				"чверть по третій"
+			],
+			"ukAlso": [
+				"чверть на четверту",
+				"третя п’ятнадцять"
+			],
+			"deAlso": [
+				{
+					"de": "drei Uhr fünfzehn"
+				}
+			],
+			"hint": "3:15",
+			"number": "3:15",
+			"example": {
+				"de": "Auf meiner Uhr ist es Viertel nach drei.",
+				"uk": "На моєму годиннику чверть по третій."
+			}
+		},
+		{
+			"id": "t12_15",
+			"type": "phrase",
+			"de": "Viertel nach zwölf",
+			"uk": [
+				"чверть по дванадцятій"
+			],
+			"ukAlso": [
+				"чверть на першу",
+				"дванадцята п’ятнадцять"
+			],
+			"deAlso": [
+				{
+					"de": "zwölf Uhr fünfzehn"
+				}
+			],
+			"hint": "12:15",
+			"number": "12:15",
+			"example": {
+				"de": "Es ist erst Viertel nach zwölf.",
+				"uk": "Зараз лише чверть по дванадцятій."
+			}
+		},
+		{
+			"id": "t3_45",
+			"type": "phrase",
+			"de": "Viertel vor vier",
+			"uk": [
+				"за чверть четверта"
+			],
+			"ukAlso": [
+				"чверть до четвертої",
+				"третя сорок п’ять"
+			],
+			"deAlso": [
+				{
+					"de": "drei Uhr fünfundvierzig"
+				}
+			],
+			"hint": "3:45",
+			"number": "3:45",
+			"example": {
+				"de": "Es ist schon Viertel vor vier.",
+				"uk": "Уже за чверть четверта."
+			}
+		},
+		{
+			"id": "t12_45",
+			"type": "phrase",
+			"de": "Viertel vor eins",
+			"uk": [
+				"за чверть перша"
+			],
+			"ukAlso": [
+				"чверть до першої",
+				"дванадцята сорок п’ять"
+			],
+			"deAlso": [
+				{
+					"de": "zwölf Uhr fünfundvierzig"
+				}
+			],
+			"hint": "12:45",
+			"number": "12:45",
+			"example": {
+				"de": "Es ist gleich Viertel vor eins.",
+				"uk": "Зараз буде за чверть перша."
+			}
+		},
+		{
+			"id": "t3_05",
+			"type": "phrase",
+			"de": "fünf nach drei",
+			"uk": [
+				"п’ять по третій"
+			],
+			"ukAlso": [
+				"п’ять хвилин по третій",
+				"п’ять хвилин на четверту",
+				"третя нуль п’ять"
+			],
+			"deAlso": [
+				{
+					"de": "drei Uhr fünf"
+				}
+			],
+			"hint": "3:05",
+			"number": "3:05",
+			"example": {
+				"de": "Jetzt ist es genau fünf nach drei.",
+				"uk": "Зараз рівно п’ять по третій."
+			}
+		},
+		{
+			"id": "t8_10",
+			"type": "phrase",
+			"de": "zehn nach acht",
+			"uk": [
+				"десять по восьмій"
+			],
+			"ukAlso": [
+				"десять хвилин по восьмій",
+				"десять хвилин на дев’яту",
+				"восьма десять"
+			],
+			"deAlso": [
+				{
+					"de": "acht Uhr zehn"
+				}
+			],
+			"hint": "8:10",
+			"number": "8:10",
+			"example": {
+				"de": "Der Bus kam um zehn nach acht.",
+				"uk": "Автобус приїхав о восьмій десять."
+			}
+		},
+		{
+			"id": "t6_20",
+			"type": "phrase",
+			"de": "zwanzig nach sechs",
+			"uk": [
+				"двадцять по шостій"
+			],
+			"ukAlso": [
+				"двадцять хвилин по шостій",
+				"двадцять хвилин на сьому",
+				"шоста двадцять"
+			],
+			"deAlso": [
+				{
+					"de": "sechs Uhr zwanzig"
+				},
+				{
+					"de": "zehn vor halb sieben"
+				}
+			],
+			"hint": "6:20",
+			"number": "6:20",
+			"example": {
+				"de": "Ich stehe um zwanzig nach sechs auf.",
+				"uk": "Я встаю о шостій двадцять."
+			}
+		},
+		{
+			"id": "t1_50",
+			"type": "phrase",
+			"de": "zehn vor zwei",
+			"uk": [
+				"за десять друга"
+			],
+			"ukAlso": [
+				"за десять хвилин друга",
+				"десять до другої",
+				"перша п’ятдесят"
+			],
+			"deAlso": [
+				{
+					"de": "ein Uhr fünfzig"
+				}
+			],
+			"hint": "1:50",
+			"number": "1:50",
+			"example": {
+				"de": "Es ist jetzt zehn vor zwei.",
+				"uk": "Зараз за десять друга."
+			}
+		},
+		{
+			"id": "t11_55",
+			"type": "phrase",
+			"de": "fünf vor zwölf",
+			"uk": [
+				"за п’ять дванадцята"
+			],
+			"ukAlso": [
+				"за п’ять хвилин дванадцята",
+				"п’ять до дванадцятої",
+				"одинадцята п’ятдесят п’ять"
+			],
+			"deAlso": [
+				{
+					"de": "elf Uhr fünfundfünfzig"
+				}
+			],
+			"hint": "11:55",
+			"number": "11:55",
+			"example": {
+				"de": "Ist es schon fünf vor zwölf?",
+				"uk": "Уже за п’ять дванадцята?"
+			}
+		},
+		{
+			"id": "t10_40",
+			"type": "phrase",
+			"de": "zwanzig vor elf",
+			"uk": [
+				"за двадцять одинадцята"
+			],
+			"ukAlso": [
+				"за двадцять хвилин одинадцята",
+				"двадцять до одинадцятої",
+				"десята сорок"
+			],
+			"deAlso": [
+				{
+					"de": "zehn Uhr vierzig"
+				},
+				{
+					"de": "zehn nach halb elf"
+				}
+			],
+			"hint": "10:40",
+			"number": "10:40",
+			"example": {
+				"de": "Der Zug fährt um zwanzig vor elf ab.",
+				"uk": "Потяг відправляється о десятій сорок."
+			}
+		},
+		{
+			"id": "t6_25",
+			"type": "phrase",
+			"de": "fünf vor halb sieben",
+			"uk": [
+				"двадцять п’ять по шостій"
+			],
+			"ukAlso": [
+				"двадцять п’ять хвилин по шостій",
+				"двадцять п’ять хвилин на сьому",
+				"шоста двадцять п’ять"
+			],
+			"deAlso": [
+				{
+					"de": "sechs Uhr fünfundzwanzig"
+				}
+			],
+			"hint": "6:25",
+			"number": "6:25",
+			"example": {
+				"de": "Der Wecker klingelt um fünf vor halb sieben.",
+				"uk": "Будильник дзвонить о шостій двадцять п’ять."
+			}
+		},
+		{
+			"id": "t7_35",
+			"type": "phrase",
+			"de": "fünf nach halb acht",
+			"uk": [
+				"за двадцять п’ять восьма"
+			],
+			"ukAlso": [
+				"за двадцять п’ять хвилин восьма",
+				"двадцять п’ять до восьмої",
+				"сьома тридцять п’ять"
+			],
+			"deAlso": [
+				{
+					"de": "sieben Uhr fünfunddreißig"
+				}
+			],
+			"hint": "7:35",
+			"number": "7:35",
+			"example": {
+				"de": "Mein Bus kommt um fünf nach halb acht.",
+				"uk": "Мій автобус приходить о сьомій тридцять п’ять."
+			}
+		},
+		{
+			"id": "t7_15",
+			"type": "phrase",
+			"de": "sieben Uhr fünfzehn",
+			"uk": [
+				"7:15"
+			],
+			"hint": "офіційно",
+			"number": "7:15",
+			"example": {
+				"de": "Der Zug nach Berlin fährt um sieben Uhr fünfzehn.",
+				"uk": "Потяг до Берліна відправляється о 7:15.",
+				"orders": [
+					"Der Zug fährt um sieben Uhr fünfzehn nach Berlin."
+				]
+			}
+		},
+		{
+			"id": "t9_45",
+			"type": "phrase",
+			"de": "neun Uhr fünfundvierzig",
+			"uk": [
+				"9:45"
+			],
+			"hint": "офіційно",
+			"number": "9:45",
+			"example": {
+				"de": "Das Flugzeug startet um neun Uhr fünfundvierzig.",
+				"uk": "Літак злітає о 9:45."
+			}
+		},
+		{
+			"id": "t14_10",
+			"type": "phrase",
+			"de": "vierzehn Uhr zehn",
+			"uk": [
+				"14:10"
+			],
+			"hint": "офіційно",
+			"number": "14:10",
+			"example": {
+				"de": "Ihr Termin ist um vierzehn Uhr zehn.",
+				"uk": "Ваш прийом о 14:10."
+			}
+		},
+		{
+			"id": "t16_30",
+			"type": "phrase",
+			"de": "sechzehn Uhr dreißig",
+			"uk": [
+				"16:30"
+			],
+			"hint": "офіційно",
+			"number": "16:30",
+			"example": {
+				"de": "Die Bank schließt um sechzehn Uhr dreißig.",
+				"uk": "Банк зачиняється о 16:30."
+			}
+		},
+		{
+			"id": "t18_05",
+			"type": "phrase",
+			"de": "achtzehn Uhr fünf",
+			"uk": [
+				"18:05"
+			],
+			"hint": "офіційно",
+			"number": "18:05",
+			"example": {
+				"de": "Der Film beginnt um achtzehn Uhr fünf.",
+				"uk": "Фільм починається о 18:05."
+			}
+		},
+		{
+			"id": "t20_15",
+			"type": "phrase",
+			"de": "zwanzig Uhr fünfzehn",
+			"uk": [
+				"20:15"
+			],
+			"hint": "офіційно",
+			"number": "20:15",
+			"example": {
+				"de": "Die Sendung beginnt um zwanzig Uhr fünfzehn.",
+				"uk": "Передача починається о 20:15."
+			}
+		},
+		{
+			"id": "t21_40",
+			"type": "phrase",
+			"de": "einundzwanzig Uhr vierzig",
+			"uk": [
+				"21:40"
+			],
+			"hint": "офіційно",
+			"number": "21:40",
+			"example": {
+				"de": "Wir landen um einundzwanzig Uhr vierzig.",
+				"uk": "Ми приземляємося о 21:40."
+			}
+		},
+		{
+			"id": "t23_59",
+			"type": "phrase",
+			"de": "dreiundzwanzig Uhr neunundfünfzig",
+			"uk": [
+				"23:59"
+			],
+			"hint": "офіційно",
+			"number": "23:59",
+			"example": {
+				"de": "Das Angebot endet um dreiundzwanzig Uhr neunundfünfzig.",
+				"uk": "Пропозиція закінчується о 23:59."
+			}
+		},
+		{
+			"id": "t0_30",
+			"type": "phrase",
+			"de": "null Uhr dreißig",
+			"uk": [
+				"0:30"
+			],
+			"hint": "офіційно",
+			"number": "0:30",
+			"example": {
+				"de": "Der letzte Bus fährt um null Uhr dreißig.",
+				"uk": "Останній автобус їде о 0:30."
+			}
+		}
+	]
+}

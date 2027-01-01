@@ -61,18 +61,32 @@ class TestExercises(unittest.TestCase):
 		tenses = ("present", "future", "perfect", "preterite")
 		self.assertEqual(
 			[exercise.id for exercise in exercises.EXERCISES], [
-				"de2uk", "missingLetters", "uk2de", "wordByEar", "articleByEar", "articleTranslation", "plural",
+				"de2uk", "numberByEar", "missingLetters", "uk2de", "wordByEar", "articleByEar", "articleTranslation", "plural",
 				*(f"conjugation{tense.capitalize()}" for tense in tenses), "verbForms",
 				"sentenceGap", "sentenceFromWords", "sentenceByEar",
 			],
 		)
 		self.assertEqual(
 			{skill for exercise in exercises.EXERCISES for skill in exercise.skills}, {
-				"de2uk", "missingLetters", "uk2de", "wordByEar", "article", "dictation", "plural", "verbForms",
+				"de2uk", "numberByEar", "missingLetters", "uk2de", "wordByEar", "article", "dictation", "plural", "verbForms",
 				"sentenceGap", "sentenceFromWords", "sentenceByEar",
 				*(f"{tense}{person}" for tense in tenses for person in range(1, 7)),
 			},
 		)
+
+	def test_only_numbers_in_digits(self):
+		number = makeWord("drei", "drei", "три", number="3")
+		self.assertEqual(exercises.NUMBER_BY_EAR.getWords([number, HELFEN]), [number])
+		self.assertEqual([exercises.NUMBER_BY_EAR.isInPath(word) for word in (number, HELFEN)], [True, False])
+		# The same is asked once: a number in digits, another word as a translation
+		self.assertEqual([exercises.DE_TO_UK.isInPath(word) for word in (number, HELFEN)], [False, True])
+
+	def test_digits_are_a_translation_of_a_number(self):
+		price = makeWord("p", "zwei Euro fünfzig", "2 євро 50 центів", number="2,50")
+		(question,) = exercises.DE_TO_UK.ask("s", [price])
+		for answer, right in (("2,50", True), ("2 євро 50 центів", True), ("2,15", False), ("", False)):
+			match = exercises.DE_TO_UK.check(question, answer).match
+			self.assertEqual((match.right, match.expected), (right, "2 євро 50 центів"), answer)
 
 	def test_gaps(self):
 		for text, count in (("Krankenhaus", 4), ("neu", 1), ("Ei", 1), ("E-Mail", 2), ("Guten Tag", 3)):
@@ -210,6 +224,16 @@ class TestNewExercise(RegisteredMixin, TrainerTestCase):
 		questions = [exercise.ask("s", [time])[0], exercises.UK_TO_DE.ask("s", [ARZT])[0]]
 		session = module("session").Session(questions, module("repetition").Progress())
 		self.assertIs(session.exercise, exercises.UK_TO_DE)
+
+	def test_numbers_by_ear(self):
+		time = makeWord("halb_acht", "halb acht", "пів на восьму", number="7:30")
+		self.start(exercises.NUMBER_BY_EAR, time)
+		self.assertEqual((self.view.label, self.view.question), ("&Answer in digits:", "Listen and type it in digits."))
+		speech, _braille, played = self.answer("8:30")
+		self.assertEqual((speech, played), ("Wrong. The right answer: 7:30", []))
+		self.assertEqual(self.do(self.trainer.pronounce)[2], ["halb acht"])
+		self.do(self.trainer.proceed)
+		self.assertEqual(self.answer("19.30")[0], "Right.")
 
 	def test_word_set_with_numbers(self):
 		"""The existing exercises are enough to learn numbers."""

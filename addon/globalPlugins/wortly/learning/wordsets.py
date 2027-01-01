@@ -12,6 +12,8 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, cast
 
+from .numbers import FORMAT as NUMBER_FORMAT
+
 # The version of the format of the index and of the word sets
 FORMAT = 1
 INDEX_FILE = "index.json"
@@ -77,6 +79,8 @@ class Word:
 	hint: str = ""
 	# The language of the translations
 	language: str = BASE_LANGUAGE
+	# The same in digits if the word is a number, a time or a price, in the format of the module numbers
+	number: str = ""
 	forms: Mapping[str, str] = field(default_factory=dict[str, str], hash=False)
 	# The accepted forms of a verb by the tense and the number of the person; empty for an impersonal verb
 	conjugation: Mapping[str, tuple[tuple[str, ...], ...]] = field(
@@ -233,6 +237,8 @@ def parseWord(data: object, where: str) -> Word:
 		not pluralOnly or (plural == word and article == ("die",)),
 		f"{where}: a noun used only in the plural must have the article die and the same plural",
 	)
+	number = _getText(item, "number", where, optional=True)
+	_check(not number or NUMBER_FORMAT.fullmatch(number) is not None, f"{where}: wrong number {number!r}")
 	_check(wordType == "verb" or "conjugation" not in item, f"{where}: only a verb has a conjugation")
 	return Word(
 		id=wordId,
@@ -246,6 +252,7 @@ def parseWord(data: object, where: str) -> Word:
 		pluralOnly=pluralOnly,
 		deAlso=_parseSynonyms(item.get("deAlso", []), isNoun, where),
 		hint=_getText(item, "hint", where, optional=True),
+		number=number,
 		forms=_getTextDict(item, "forms", VERB_FORMS, where) if wordType == "verb" else {},
 		conjugation=_parseConjugation(item["conjugation"], where) if "conjugation" in item else {},
 		example=_parseExample(item["example"], where) if "example" in item else {},

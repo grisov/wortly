@@ -1,0 +1,471 @@
+{
+	"format": 1,
+	"id": "a1/zahlen_gross",
+	"version": 1,
+	"level": "A1",
+	"title": {
+		"uk": "Більші числа та роки",
+		"de": "Größere Zahlen und Jahre"
+	},
+	"words": [
+		{
+			"id": "n14",
+			"type": "other",
+			"de": "vierzehn",
+			"uk": [
+				"чотирнадцять"
+			],
+			"number": "14",
+			"example": {
+				"de": "Meine Tochter ist vierzehn Jahre alt.",
+				"uk": "Моїй доньці чотирнадцять років."
+			}
+		},
+		{
+			"id": "n15",
+			"type": "other",
+			"de": "fünfzehn",
+			"uk": [
+				"п’ятнадцять"
+			],
+			"number": "15",
+			"example": {
+				"de": "Der Bus fährt in fünfzehn Minuten.",
+				"uk": "Автобус відправляється за п’ятнадцять хвилин."
+			}
+		},
+		{
+			"id": "n18",
+			"type": "other",
+			"de": "achtzehn",
+			"uk": [
+				"вісімнадцять"
+			],
+			"number": "18",
+			"example": {
+				"de": "Mit achtzehn darf man Auto fahren.",
+				"uk": "З вісімнадцяти років можна водити автомобіль."
+			}
+		},
+		{
+			"id": "n19",
+			"type": "other",
+			"de": "neunzehn",
+			"uk": [
+				"дев’ятнадцять"
+			],
+			"number": "19",
+			"example": {
+				"de": "Im Kurs sind neunzehn Personen.",
+				"uk": "На курсі дев’ятнадцять осіб."
+			}
+		},
+		{
+			"id": "n40",
+			"type": "other",
+			"de": "vierzig",
+			"uk": [
+				"сорок"
+			],
+			"number": "40",
+			"example": {
+				"de": "Ich arbeite vierzig Stunden pro Woche.",
+				"uk": "Я працюю сорок годин на тиждень.",
+				"orders": [
+					"Ich arbeite pro Woche vierzig Stunden."
+				]
+			}
+		},
+		{
+			"id": "n50",
+			"type": "other",
+			"de": "fünfzig",
+			"uk": [
+				"п’ятдесят"
+			],
+			"number": "50",
+			"example": {
+				"de": "Mein Vater wird heute fünfzig.",
+				"uk": "Моєму батькові сьогодні виповнюється п’ятдесят."
+			}
+		},
+		{
+			"id": "n80",
+			"type": "other",
+			"de": "achtzig",
+			"uk": [
+				"вісімдесят"
+			],
+			"number": "80",
+			"example": {
+				"de": "Meine Oma ist achtzig Jahre alt.",
+				"uk": "Моїй бабусі вісімдесят років."
+			}
+		},
+		{
+			"id": "n90",
+			"type": "other",
+			"de": "neunzig",
+			"uk": [
+				"дев’яносто"
+			],
+			"number": "90",
+			"example": {
+				"de": "Der Film dauert neunzig Minuten.",
+				"uk": "Фільм триває дев’яносто хвилин."
+			}
+		},
+		{
+			"id": "n23",
+			"type": "other",
+			"de": "dreiundzwanzig",
+			"uk": [
+				"двадцять три"
+			],
+			"number": "23",
+			"example": {
+				"de": "In der Klasse sind dreiundzwanzig Kinder.",
+				"uk": "У класі двадцять троє дітей."
+			}
+		},
+		{
+			"id": "n32",
+			"type": "other",
+			"de": "zweiunddreißig",
+			"uk": [
+				"тридцять два"
+			],
+			"number": "32",
+			"example": {
+				"de": "Heute sind es zweiunddreißig Grad.",
+				"uk": "Сьогодні тридцять два градуси."
+			}
+		},
+		{
+			"id": "n47",
+			"type": "other",
+			"de": "siebenundvierzig",
+			"uk": [
+				"сорок сім"
+			],
+			"number": "47",
+			"example": {
+				"de": "Der Bus Nummer siebenundvierzig fährt zum Bahnhof.",
+				"uk": "Автобус номер сорок сім їде до вокзалу."
+			}
+		},
+		{
+			"id": "n74",
+			"type": "other",
+			"de": "vierundsiebzig",
+			"uk": [
+				"сімдесят чотири"
+			],
+			"number": "74",
+			"example": {
+				"de": "Die Lektion beginnt auf Seite vierundsiebzig.",
+				"uk": "Урок починається на сторінці сімдесят чотири."
+			}
+		},
+		{
+			"id": "n56",
+			"type": "other",
+			"de": "sechsundfünfzig",
+			"uk": [
+				"п’ятдесят шість"
+			],
+			"number": "56",
+			"example": {
+				"de": "Wir wohnen im Haus Nummer sechsundfünfzig.",
+				"uk": "Ми живемо в будинку номер п’ятдесят шість."
+			}
+		},
+		{
+			"id": "n65",
+			"type": "other",
+			"de": "fünfundsechzig",
+			"uk": [
+				"шістдесят п’ять"
+			],
+			"number": "65",
+			"example": {
+				"de": "Viele Menschen arbeiten bis fünfundsechzig.",
+				"uk": "Багато людей працюють до шістдесяти п’яти років."
+			}
+		},
+		{
+			"id": "n89",
+			"type": "other",
+			"de": "neunundachtzig",
+			"uk": [
+				"вісімдесят дев’ять"
+			],
+			"number": "89",
+			"example": {
+				"de": "Das Ticket kostet neunundachtzig Euro.",
+				"uk": "Квиток коштує вісімдесят дев’ять євро."
+			}
+		},
+		{
+			"id": "n98",
+			"type": "other",
+			"de": "achtundneunzig",
+			"uk": [
+				"дев’яносто вісім"
+			],
+			"number": "98",
+			"example": {
+				"de": "Das Dorf hat nur achtundneunzig Einwohner.",
+				"uk": "У селі лише дев’яносто вісім мешканців."
+			}
+		},
+		{
+			"id": "n101",
+			"type": "other",
+			"de": "hunderteins",
+			"uk": [
+				"101"
+			],
+			"deAlso": [
+				{
+					"de": "einhunderteins"
+				},
+				{
+					"de": "hundertundeins"
+				},
+				{
+					"de": "einhundertundeins"
+				}
+			],
+			"number": "101",
+			"example": {
+				"de": "Das Buch hat hunderteins Seiten.",
+				"uk": "У книзі 101 сторінка."
+			}
+		},
+		{
+			"id": "n120",
+			"type": "other",
+			"de": "hundertzwanzig",
+			"uk": [
+				"120"
+			],
+			"deAlso": [
+				{
+					"de": "einhundertzwanzig"
+				}
+			],
+			"number": "120",
+			"example": {
+				"de": "Das Auto fährt hundertzwanzig Kilometer pro Stunde.",
+				"uk": "Автомобіль їде зі швидкістю 120 кілометрів на годину.",
+				"orders": [
+					"Das Auto fährt pro Stunde hundertzwanzig Kilometer."
+				]
+			}
+		},
+		{
+			"id": "n250",
+			"type": "other",
+			"de": "zweihundertfünfzig",
+			"uk": [
+				"250"
+			],
+			"number": "250",
+			"example": {
+				"de": "Ich brauche zweihundertfünfzig Gramm Butter.",
+				"uk": "Мені потрібно 250 грамів масла."
+			}
+		},
+		{
+			"id": "n365",
+			"type": "other",
+			"de": "dreihundertfünfundsechzig",
+			"uk": [
+				"365"
+			],
+			"number": "365",
+			"example": {
+				"de": "Ein Jahr hat dreihundertfünfundsechzig Tage.",
+				"uk": "У році 365 днів."
+			}
+		},
+		{
+			"id": "n712",
+			"type": "other",
+			"de": "siebenhundertzwölf",
+			"uk": [
+				"712"
+			],
+			"number": "712",
+			"example": {
+				"de": "Mein Zimmer hat die Nummer siebenhundertzwölf.",
+				"uk": "Моя кімната має номер 712."
+			}
+		},
+		{
+			"id": "n1200",
+			"type": "other",
+			"de": "tausendzweihundert",
+			"uk": [
+				"1200"
+			],
+			"deAlso": [
+				{
+					"de": "eintausendzweihundert"
+				},
+				{
+					"de": "zwölfhundert"
+				}
+			],
+			"number": "1200",
+			"example": {
+				"de": "Die Wohnung kostet tausendzweihundert Euro im Monat.",
+				"uk": "Квартира коштує 1200 євро на місяць.",
+				"orders": [
+					"Die Wohnung kostet im Monat tausendzweihundert Euro."
+				]
+			}
+		},
+		{
+			"id": "n3400",
+			"type": "other",
+			"de": "dreitausendvierhundert",
+			"uk": [
+				"3400"
+			],
+			"number": "3400",
+			"example": {
+				"de": "Sie verdient dreitausendvierhundert Euro im Monat.",
+				"uk": "Вона заробляє 3400 євро на місяць.",
+				"orders": [
+					"Sie verdient im Monat dreitausendvierhundert Euro."
+				]
+			}
+		},
+		{
+			"id": "n25000",
+			"type": "other",
+			"de": "fünfundzwanzigtausend",
+			"uk": [
+				"25000"
+			],
+			"number": "25000",
+			"example": {
+				"de": "Das neue Auto kostet fünfundzwanzigtausend Euro.",
+				"uk": "Нове авто коштує 25000 євро."
+			}
+		},
+		{
+			"id": "n100000",
+			"type": "other",
+			"de": "hunderttausend",
+			"uk": [
+				"100000"
+			],
+			"deAlso": [
+				{
+					"de": "einhunderttausend"
+				}
+			],
+			"number": "100000",
+			"example": {
+				"de": "Die Stadt hat hunderttausend Einwohner.",
+				"uk": "У місті 100000 мешканців."
+			}
+		},
+		{
+			"id": "n1000000",
+			"type": "phrase",
+			"de": "eine Million",
+			"uk": [
+				"мільйон"
+			],
+			"ukAlso": [
+				"один мільйон"
+			],
+			"number": "1000000",
+			"example": {
+				"de": "Köln hat etwa eine Million Einwohner.",
+				"uk": "У Кельні приблизно мільйон мешканців."
+			}
+		},
+		{
+			"id": "y1989",
+			"type": "other",
+			"de": "neunzehnhundertneunundachtzig",
+			"uk": [
+				"1989"
+			],
+			"deAlso": [
+				{
+					"de": "tausendneunhundertneunundachtzig"
+				},
+				{
+					"de": "eintausendneunhundertneunundachtzig"
+				}
+			],
+			"hint": "рік",
+			"number": "1989",
+			"example": {
+				"de": "Die Berliner Mauer fiel neunzehnhundertneunundachtzig.",
+				"uk": "Берлінський мур упав 1989 року."
+			}
+		},
+		{
+			"id": "y1995",
+			"type": "other",
+			"de": "neunzehnhundertfünfundneunzig",
+			"uk": [
+				"1995"
+			],
+			"deAlso": [
+				{
+					"de": "tausendneunhundertfünfundneunzig"
+				},
+				{
+					"de": "eintausendneunhundertfünfundneunzig"
+				}
+			],
+			"hint": "рік",
+			"number": "1995",
+			"example": {
+				"de": "Mein Bruder ist neunzehnhundertfünfundneunzig geboren.",
+				"uk": "Мій брат народився 1995 року."
+			}
+		},
+		{
+			"id": "y2001",
+			"type": "other",
+			"de": "zweitausendeins",
+			"uk": [
+				"2001"
+			],
+			"deAlso": [
+				{
+					"de": "zweitausendundeins"
+				}
+			],
+			"hint": "рік",
+			"number": "2001",
+			"example": {
+				"de": "Wir haben zweitausendeins geheiratet.",
+				"uk": "Ми одружилися 2001 року."
+			}
+		},
+		{
+			"id": "y2027",
+			"type": "other",
+			"de": "zweitausendsiebenundzwanzig",
+			"uk": [
+				"2027"
+			],
+			"hint": "рік",
+			"number": "2027",
+			"example": {
+				"de": "Das Jahr zweitausendsiebenundzwanzig beginnt heute.",
+				"uk": "Сьогодні починається 2027 рік."
+			}
+		}
+	]
+}

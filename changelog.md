@@ -1,3 +1,14 @@
+## Version 0.6.0
+
+### Added
+
+- The exercise "Numbers, times and prices, by ear": a number, a time or a price is played and typed in digits.
+- Three new word sets of level A1, 74 entries: larger numbers and years, the time of day, prices. All of them are translated into Ukrainian and Belarusian.
+
+### Changed
+
+- In today's training numbers are typed in digits instead of being translated from German. If you have already learned the numbers, they are asked once more in this way, so one of the next trainings may have many of them.
+
 ## Version 0.5.0
 
 ### Added

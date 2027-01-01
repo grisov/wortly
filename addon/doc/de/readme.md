@@ -1,13 +1,13 @@
 # Wortly
 
 * Autor: Oleksandr Gryshchenko
-* Version: 0.5.0
+* Version: 0.6.0
 * NVDA-Kompatibilität: 2026.3 und neuer
 * Download: [Versionen der Erweiterung][1]
 
 Wortly hilft blinden und sehbehinderten Menschen, mit NVDA deutsche Wörter zu lernen. Die Erweiterung spricht die Übersetzung eines Wortes oder spielt das Wort auf Deutsch ab, und Sie geben die Antwort ein. Das Lernen beruht auf Karteikarten und zeitlich verteilter Wiederholung: Wörter, bei denen Sie Fehler machen, kommen häufiger wieder, und gut bekannte Wörter seltener.
 
-Die Erweiterung enthält 31 Lernsets mit insgesamt 724 Einträgen. Die Wörter und Sätze sind ins Ukrainische und ins Belarussische übersetzt.
+Die Erweiterung enthält 34 Lernsets mit insgesamt 798 Einträgen. Die Wörter und Sätze sind ins Ukrainische und ins Belarussische übersetzt.
 
 ## Installation
 1. Laden Sie die Datei mit der Endung `.nvda-addon` von der [Seite mit den Versionen][1] herunter.
@@ -66,8 +66,8 @@ Um gleich nach der Erklärung weiterzugehen, deaktivieren Sie in den Einstellung
 ## Heutiges Training
 Ein Training über alle Lernsets, das für jeden Tag ausreicht. Der Schalter nennt, wie viele Wörter zu wiederholen sind und wie viele neue aus dem gewählten Lernset hinzukommen. Wenn das Lernset keine neuen Wörter mehr hat, schlägt die Erweiterung ein anderes vor.
 
-* Ein neues Wort durchläuft die Übungen von leicht bis schwer: Übersetzung aus dem Deutschen, fehlende Buchstaben, Übersetzung ins Deutsche, Diktat (bei Substantiven mit Artikel) und danach der Plural der Substantive oder die drei Formen der unregelmäßigen Verben und am Ende das fehlende Wort im Satz. Die nächste Übung beginnt an einem anderen Tag, nachdem die vorherige richtig beantwortet wurde, ihre Fehler überwunden sind (siehe „Wiederholung“) und sonst nichts zu diesem Wort zu wiederholen ist.
-* Die ersten beiden Übungen bereiten nur auf die Übersetzung ins Deutsche vor, deshalb werden sie nach einer richtigen Antwort nicht wiederholt. Gab es Fehler, werden sie am nächsten Tag oder an mehreren Tagen hintereinander noch einmal abgefragt, und erst dann geht das Wort weiter. Dasselbe gilt für das fehlende Wort im Satz: Auch dieses wird nach einer richtigen Antwort nicht wiederholt, damit mehr Platz für neue Wörter bleibt; um es zu wiederholen, trainieren Sie diese Übung einzeln. Es wartet, bis die anderen Wiederholungen desselben Wortes erledigt sind, und nimmt zusammen mit der Konjugation höchstens ein Viertel des Trainings ein. Nach der Aktualisierung auf die Version mit dieser Übung kommen die schon gelernten Wörter deshalb nach und nach an die Reihe, obwohl der Schalter sie alle auf einmal zählt. Alle anderen Übungen, die Sie begonnen haben, werden an ihren Tagen wiederholt, auch die, die Sie einzeln trainieren.
+* Ein neues Wort durchläuft die Übungen von leicht bis schwer: Übersetzung aus dem Deutschen (eine Zahl, eine Uhrzeit oder ein Preis wird stattdessen in Ziffern eingegeben), fehlende Buchstaben, Übersetzung ins Deutsche, Diktat (bei Substantiven mit Artikel) und danach der Plural der Substantive oder die drei Formen der unregelmäßigen Verben und am Ende das fehlende Wort im Satz. Die nächste Übung beginnt an einem anderen Tag, nachdem die vorherige richtig beantwortet wurde, ihre Fehler überwunden sind (siehe „Wiederholung“) und sonst nichts zu diesem Wort zu wiederholen ist.
+* Die Übersetzung aus dem Deutschen und die fehlenden Buchstaben bereiten nur auf die Übersetzung ins Deutsche vor, deshalb werden sie nach einer richtigen Antwort nicht wiederholt. Gab es Fehler, werden sie am nächsten Tag oder an mehreren Tagen hintereinander noch einmal abgefragt, und erst dann geht das Wort weiter. Dasselbe gilt für das fehlende Wort im Satz: Auch dieses wird nach einer richtigen Antwort nicht wiederholt, damit mehr Platz für neue Wörter bleibt; um es zu wiederholen, trainieren Sie diese Übung einzeln. Es wartet, bis die anderen Wiederholungen desselben Wortes erledigt sind, und nimmt zusammen mit der Konjugation höchstens ein Viertel des Trainings ein. Nach der Aktualisierung auf die Version mit dieser Übung kommen die schon gelernten Wörter deshalb nach und nach an die Reihe, obwohl der Schalter sie alle auf einmal zählt. Alle anderen Übungen, die Sie begonnen haben, werden an ihren Tagen wiederholt, auch die, die Sie einzeln trainieren.
 * Nach jedem Wort wird nur einmal am Tag gefragt, abgesehen von den Wiederholungen nach einem Fehler. Wenn dasselbe deutsche Wort in mehreren Lernsets vorkommt, wird es nur einmal abgefragt, und es ist nicht neu, wenn Sie es aus einem anderen Lernset kennen.
 * Die Konjugation wird nur wiederholt, wenn Sie sie einzeln begonnen haben, und sie nimmt höchstens ein Viertel des Trainings ein. Ein Verb, das nur in der Konjugation abgefragt wurde, ist weiterhin ein neues Wort.
 * Die Übung kann mit jeder Frage wechseln. Ihr kurzer Name wird beim Wechsel gesprochen, und die Beschriftung des Antwortfelds sagt, was einzugeben ist. Die Übersetzungen aus dem Deutschen kommen zuletzt, sodass Sie die Tastaturbelegung nur einmal umschalten.
@@ -83,9 +83,10 @@ Wählen Sie im Startfenster ein Lernset und eine Übung und drücken Sie „Star
 * Das Training enthält alle Wörter, die heute zu wiederholen sind, und einige neue. Wenn es nichts zu wiederholen gibt, können Sie trotzdem üben; richtige Antworten ändern dann die Termine der nächsten Wiederholungen nicht.
 
 ## Übungen
-Es gibt fünfzehn Übungen, von der leichtesten bis zur schwersten.
+Es gibt sechzehn Übungen, von der leichtesten bis zur schwersten.
 
 * Übersetzung aus dem Deutschen, nach Gehör: Das deutsche Wort wird abgespielt, Sie geben eine seiner Übersetzungen ein. Auch seltenere Übersetzungen werden akzeptiert, obwohl die richtige Antwort sie nicht aufführt.
+* Zahlen, Uhrzeiten und Preise, nach Gehör: Eine Zahl, eine Uhrzeit oder ein Preis wird abgespielt, Sie geben sie in Ziffern ein, zum Beispiel 47, 3:15 oder 2,50. Die üblichen Schreibweisen werden akzeptiert: 3.15 und 15:15 für „Viertel nach drei“, 2.50 für 2,50. Stunden nach zwölf und null Uhr, zum Beispiel „sechzehn Uhr dreißig“, geben Sie genau ein: 16:30. Einheiten können Sie auch eingeben, aber nur die richtigen: „16 Euro 30“ ist keine Uhrzeit. Im heutigen Training ersetzt diese Übung bei solchen Wörtern die Übersetzung aus dem Deutschen.
 * Fehlende Buchstaben: NVDA spricht die Übersetzung und buchstabiert das deutsche Wort mit Lücken anstelle einiger Buchstaben, Sie geben das ganze Wort ein. Das Fenster und die Braillezeile zeigen die Lücken als „_“.
 * Übersetzung ins Deutsche: NVDA spricht die Übersetzung, Sie geben das deutsche Wort ein. Ein Substantiv kann mit seinem Artikel eingegeben werden; auf einen falschen Artikel wird hingewiesen, das Wort gilt aber trotzdem als richtig.
 * Diktat, nach Gehör: Ein beliebiges deutsches Wort wird abgespielt, Sie geben es ein. Ein Synonym wird nicht akzeptiert.
@@ -135,7 +136,7 @@ Danach folgen zwei Listen: die Lernsets, jeweils mit der Anzahl der begonnenen u
 ## Lernsets
 Die Wörter der Stufe A1 sind nach Situationen geordnet, nicht nach Kategorien: Wörter einer Kategorie, zum Beispiel nur Farben oder nur Obst, werden leicht verwechselt, wenn man sie zusammen lernt. Die unregelmäßigen Verben sind nach dem Muster ihres Vokalwechsels geordnet, sodass auch das Muster selbst gelernt wird.
 
-* Stufe A1: sich kennenlernen, die Familie, die Wohnung, Einkaufen, im Restaurant, in der Stadt, Verkehr und Reisen, Uhrzeit und Tagesablauf, Arbeit, Lernen, Wetter und Kleidung, Freizeit, auf dem Amt und in der Bank, Telefon und Computer, beim Arzt, Höflichkeit, Fragewörter und kleine Wörter, Zahlen, Wochentage und Feste, Monate und Jahreszeiten, Körper und Gesundheit, Lebensmittel und Küche, Haushalt, Menschen und Gefühle, Dinge beschreiben, tägliche Aktivitäten, Natur und Tiere.
+* Stufe A1: sich kennenlernen, die Familie, die Wohnung, Einkaufen, im Restaurant, in der Stadt, Verkehr und Reisen, Uhrzeit und Tagesablauf, Arbeit, Lernen, Wetter und Kleidung, Freizeit, auf dem Amt und in der Bank, Telefon und Computer, beim Arzt, Höflichkeit, Fragewörter und kleine Wörter, Zahlen, größere Zahlen und Jahre, Uhrzeit, Preise, Wochentage und Feste, Monate und Jahreszeiten, Körper und Gesundheit, Lebensmittel und Küche, Haushalt, Menschen und Gefühle, Dinge beschreiben, tägliche Aktivitäten, Natur und Tiere.
 * Unregelmäßige Verben, Stufen A1-A2: Präteritum mit a; ei - ie und ie - o; a - u und a - ie; die wichtigsten und besondere.
 
 ## Deutsche Aussprache
@@ -223,7 +224,7 @@ Die Lernsets liegen im Ordner `words` im Stammordner des Repositorys, beim Erste
 
 Andere Module müssen nicht geändert werden.
 
-Eine Übung fragt nur nach Wörtern aus den Lernsets: Der Lernfortschritt und die Wiederholung finden ein Wort über sein Lernset, deshalb würden Fragen, die die Übung selbst erzeugt, zum Beispiel zufällige Zahlen, nie wiederholt. Um Zahlen oder Uhrzeiten zu lernen, fügen Sie ein Lernset damit hinzu, zum Beispiel „siebenundvierzig“ mit der Übersetzung „47“: Die vorhandenen Übungen funktionieren damit.
+Eine Übung fragt nur nach Wörtern aus den Lernsets: Der Lernfortschritt und die Wiederholung finden ein Wort über sein Lernset, deshalb würden Fragen, die die Übung selbst erzeugt, zum Beispiel zufällige Zahlen, nie wiederholt. Um Zahlen oder Uhrzeiten zu lernen, fügen Sie ein Lernset damit hinzu und geben Sie die Ziffern in `number` an: „47“, eine Uhrzeit „3:15“ oder einen Preis „2,50“, immer mit Cent: „34,00“. Nach solchen Wörtern fragt die Übung „Zahlen, Uhrzeiten und Preise, nach Gehör“.
 
 ### Ein Lernset hinzufügen
 1. Erstellen Sie eine Datei im Ordner `words`, zum Beispiel `words/a1/garten.json`, nach dem Vorbild eines anderen Lernsets. Seine `id` ist der Pfad ohne die Endung: `a1/garten`. Der Titel wird auf Ukrainisch und Deutsch angegeben, die Übersetzungen der Wörter auf Ukrainisch. Die `id` jedes Wortes ist im Lernset eindeutig und besteht aus kleinen lateinischen Buchstaben, Ziffern, `-` und `_`.

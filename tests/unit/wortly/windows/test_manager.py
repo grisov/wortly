@@ -134,7 +134,7 @@ class TestWindows(WindowTestCase):
 		self.manager.open()
 		dialog = self.window
 		self.assertTrue(dialog.wordSetChoice.GetStringSelection().startswith("У лікаря, A1, 25 words"))
-		self.assertEqual(dialog.exerciseChoice.GetSelection(), 1)
+		self.assertEqual(dialog.exerciseChoice.GetSelection(), exercises.EXERCISES.index(exercises.MISSING_LETTERS))
 		dialog.Close()
 		options.update(wordSet="removed", exercise="removed")
 		self.manager.open()
@@ -434,6 +434,14 @@ class TestWindows(WindowTestCase):
 		spoken.clear()
 		self.press(wx.WXK_F4, focus=dialog.wordsList)
 		self.assertEqual((spoken, self.manager._audio.played), ([["There are no plural or verb forms for this word."]], []))
+
+	def test_word_without_an_example(self):
+		dialog = self.browse()
+		word = replace(dialog._word, example={})
+		spoken.clear()
+		with patch.object(type(dialog), "_word", word):
+			self.press(wx.WXK_F6, focus=dialog.wordsList)
+		self.assertEqual((spoken, self.manager._audio.played), ([["There is no example for this word."]], []))
 
 	def test_voices_alternate_when_a_word_is_repeated(self):
 		voices = []

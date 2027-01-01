@@ -114,7 +114,12 @@ class WordsDialog(ActionDialog):
 
 	def pronounceExample(self) -> None:
 		"""Play the German example."""
-		self._play(Pronunciation(self._word.example["de"], RecordingKind.SENTENCE))
+		if self._word.example:
+			self._play(Pronunciation(self._word.example["de"], RecordingKind.SENTENCE))
+		else:
+			self._speaker.interrupt()
+			# Translators: Spoken when the user asks for the example sentence of a word without it
+			self._speaker.say(_("There is no example for this word."))
 
 	def _play(self, sound: Pronunciation, isVoiceChanging: bool = False) -> None:
 		self._speaker.pronounce(self._wordSet.id, self._word.id, sound, isVoiceChanging)

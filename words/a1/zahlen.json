@@ -40,7 +40,8 @@
 			"example": {
 				"de": "Heute sind es null Grad.",
 				"uk": "Сьогодні нуль градусів."
-			}
+			},
+			"number": "0"
 		},
 		{
 			"id": "eins",
@@ -59,7 +60,8 @@
 			"example": {
 				"de": "Der Film beginnt um eins.",
 				"uk": "Фільм починається о першій."
-			}
+			},
+			"number": "1"
 		},
 		{
 			"id": "zwei",
@@ -75,7 +77,8 @@
 			"example": {
 				"de": "Ich habe zwei Kinder.",
 				"uk": "Я маю двох дітей."
-			}
+			},
+			"number": "2"
 		},
 		{
 			"id": "drei",
@@ -90,7 +93,8 @@
 			"example": {
 				"de": "Das Kind ist drei Jahre alt.",
 				"uk": "Дитині три роки."
-			}
+			},
+			"number": "3"
 		},
 		{
 			"id": "vier",
@@ -105,7 +109,8 @@
 			"example": {
 				"de": "Der Tisch hat vier Beine.",
 				"uk": "Стіл має чотири ніжки."
-			}
+			},
+			"number": "4"
 		},
 		{
 			"id": "fuenf",
@@ -120,7 +125,8 @@
 			"example": {
 				"de": "Wir brauchen fünf Stühle.",
 				"uk": "Нам потрібно п’ять стільців."
-			}
+			},
+			"number": "5"
 		},
 		{
 			"id": "sechs",
@@ -135,7 +141,8 @@
 			"example": {
 				"de": "Ich stehe um sechs auf.",
 				"uk": "Я встаю о шостій."
-			}
+			},
+			"number": "6"
 		},
 		{
 			"id": "sieben",
@@ -150,7 +157,8 @@
 			"example": {
 				"de": "Das Geschäft öffnet um sieben.",
 				"uk": "Магазин відчиняється о сьомій."
-			}
+			},
+			"number": "7"
 		},
 		{
 			"id": "acht",
@@ -165,7 +173,8 @@
 			"example": {
 				"de": "Meine Schwester ist acht Jahre alt.",
 				"uk": "Моїй сестрі вісім років."
-			}
+			},
+			"number": "8"
 		},
 		{
 			"id": "neun",
@@ -180,7 +189,8 @@
 			"example": {
 				"de": "Der Unterricht beginnt um neun.",
 				"uk": "Заняття починається о дев’ятій."
-			}
+			},
+			"number": "9"
 		},
 		{
 			"id": "zehn",
@@ -195,7 +205,8 @@
 			"example": {
 				"de": "Der Bus kommt in zehn Minuten.",
 				"uk": "Автобус приїде за десять хвилин."
-			}
+			},
+			"number": "10"
 		},
 		{
 			"id": "elf",
@@ -210,7 +221,8 @@
 			"example": {
 				"de": "Ein Fußballteam hat elf Spieler.",
 				"uk": "У футбольній команді одинадцять гравців."
-			}
+			},
+			"number": "11"
 		},
 		{
 			"id": "zwoelf",
@@ -225,7 +237,8 @@
 			"example": {
 				"de": "Das Jahr hat zwölf Monate.",
 				"uk": "У році дванадцять місяців."
-			}
+			},
+			"number": "12"
 		},
 		{
 			"id": "dreizehn",
@@ -240,7 +253,8 @@
 			"example": {
 				"de": "Mein Sohn ist dreizehn Jahre alt.",
 				"uk": "Моєму синові тринадцять років."
-			}
+			},
+			"number": "13"
 		},
 		{
 			"id": "sechzehn",
@@ -255,7 +269,8 @@
 			"example": {
 				"de": "Wir wohnen im Haus Nummer sechzehn.",
 				"uk": "Ми живемо в будинку номер шістнадцять."
-			}
+			},
+			"number": "16"
 		},
 		{
 			"id": "siebzehn",
@@ -270,7 +285,8 @@
 			"example": {
 				"de": "Die Fahrkarte kostet siebzehn Euro.",
 				"uk": "Квиток коштує сімнадцять євро."
-			}
+			},
+			"number": "17"
 		},
 		{
 			"id": "zwanzig",
@@ -285,7 +301,8 @@
 			"example": {
 				"de": "Der Zug hat zwanzig Minuten Verspätung.",
 				"uk": "Потяг запізнюється на двадцять хвилин."
-			}
+			},
+			"number": "20"
 		},
 		{
 			"id": "einundzwanzig",
@@ -302,7 +319,8 @@
 			"example": {
 				"de": "Heute sind es einundzwanzig Grad.",
 				"uk": "Сьогодні двадцять один градус."
-			}
+			},
+			"number": "21"
 		},
 		{
 			"id": "dreissig",
@@ -317,7 +335,8 @@
 			"example": {
 				"de": "Der April hat dreißig Tage.",
 				"uk": "У квітні тридцять днів."
-			}
+			},
+			"number": "30"
 		},
 		{
 			"id": "sechzig",
@@ -332,7 +351,8 @@
 			"example": {
 				"de": "Eine Stunde hat sechzig Minuten.",
 				"uk": "Година має шістдесят хвилин."
-			}
+			},
+			"number": "60"
 		},
 		{
 			"id": "siebzig",
@@ -347,7 +367,8 @@
 			"example": {
 				"de": "Meine Großmutter wird heute siebzig.",
 				"uk": "Моїй бабусі сьогодні виповнюється сімдесят."
-			}
+			},
+			"number": "70"
 		},
 		{
 			"id": "hundert",
@@ -368,7 +389,8 @@
 			"example": {
 				"de": "Das Hotel hat hundert Zimmer.",
 				"uk": "Готель має сто номерів."
-			}
+			},
+			"number": "100"
 		},
 		{
 			"id": "tausend",
@@ -388,7 +410,8 @@
 			"example": {
 				"de": "Der Computer kostet tausend Euro.",
 				"uk": "Комп’ютер коштує тисячу євро."
-			}
+			},
+			"number": "1000"
 		},
 		{
 			"id": "haelfte",

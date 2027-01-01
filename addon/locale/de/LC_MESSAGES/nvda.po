@@ -542,8 +542,8 @@ msgstr "Verbleibende Fragen: {remaining}. Richtig: {right}. Fehler: {mistakes}."
 
 #. Brief changelog for this version
 #. Translators: what's new content for the add-on version to be shown in the add-on store
-msgid "Six new word sets of level A1: food and the kitchen, housework, people and feelings, describing things, everyday activities, nature and animals."
-msgstr "Sechs neue Lernsets der Stufe A1: Lebensmittel und Küche, Haushalt, Menschen und Gefühle, Dinge beschreiben, tägliche Aktivitäten, Natur und Tiere."
+msgid "A new exercise: numbers, times and prices by ear, typed in digits. Three new word sets of level A1: larger numbers and years, the time of day, prices."
+msgstr "Eine neue Übung: Zahlen, Uhrzeiten und Preise nach Gehör, Eingabe in Ziffern. Drei neue Lernsets der Stufe A1: größere Zahlen und Jahre, Uhrzeit, Preise."
 
 #. Translators: The button that shows the words of the chosen set
 msgid "&Get to know the words"
@@ -1209,3 +1209,21 @@ msgstr "Nach einem Fehler die richtige Antwort ein&geben"
 #. Translators: Told after a right answer with a hint, when the word is to be remembered after a mistake
 msgid "But with a hint, so the word will come back."
 msgstr "Aber mit einem Hinweis, deshalb kommt das Wort wieder."
+
+msgid "Numbers, times and prices, by ear"
+msgstr "Zahlen, Uhrzeiten und Preise, nach Gehör"
+
+msgid "In digits"
+msgstr "In Ziffern"
+
+msgid "&Answer in digits:"
+msgstr "&Antwort in Ziffern:"
+
+msgid "The exercise “{exercise}” needs numbers, but the word set “{wordSet}” has none."
+msgstr "Für die Übung „{exercise}“ werden Zahlen gebraucht, aber das Lernset „{wordSet}“ hat keine."
+
+msgid "Listen and type it in digits."
+msgstr "Hören Sie zu und geben Sie es in Ziffern ein."
+
+msgid "There is no example for this word."
+msgstr "Für dieses Wort gibt es kein Beispiel."

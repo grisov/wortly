@@ -554,8 +554,8 @@ msgstr "Залишилося запитань: {remaining}. Правильно: 
 
 #. Brief changelog for this version
 #. Translators: what's new content for the add-on version to be shown in the add-on store
-msgid "Six new word sets of level A1: food and the kitchen, housework, people and feelings, describing things, everyday activities, nature and animals."
-msgstr "Шість нових наборів слів рівня A1: продукти та кухня, домашні справи, люди та почуття, опис речей, щоденні дії, природа та тварини."
+msgid "A new exercise: numbers, times and prices by ear, typed in digits. Three new word sets of level A1: larger numbers and years, the time of day, prices."
+msgstr "Нова вправа: числа, час і ціни на слух, відповідь цифрами. Три нові набори слів рівня A1: більші числа та роки, котра година, ціни."
 
 #. Translators: The button that shows the words of the chosen set
 msgid "&Get to know the words"
@@ -1234,3 +1234,21 @@ msgstr "Після помилки &вводити правильну відпо�
 #. Translators: Told after a right answer with a hint, when the word is to be remembered after a mistake
 msgid "But with a hint, so the word will come back."
 msgstr "Але з підказкою, тому слово ще повернеться."
+
+msgid "Numbers, times and prices, by ear"
+msgstr "Числа, час і ціни, на слух"
+
+msgid "In digits"
+msgstr "Цифрами"
+
+msgid "&Answer in digits:"
+msgstr "&Відповідь цифрами:"
+
+msgid "The exercise “{exercise}” needs numbers, but the word set “{wordSet}” has none."
+msgstr "Для вправи «{exercise}» потрібні числа, але в наборі «{wordSet}» їх немає."
+
+msgid "Listen and type it in digits."
+msgstr "Прослухайте і введіть цифрами."
+
+msgid "There is no example for this word."
+msgstr "Для цього слова немає прикладу."
